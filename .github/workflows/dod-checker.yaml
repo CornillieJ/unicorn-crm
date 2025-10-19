@@ -1,0 +1,26 @@
+name: "Check Linked Issue DoD"
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize]
+
+jobs:
+  enforce-issue-checklist:
+    runs-on: ubuntu-latest
+    steps:
+      # Step 1: Check for a linked issue
+      - name: Verify Linked Issue
+        uses: nearform-actions/github-action-check-linked-issues@v1.3
+        id: check_linked_issues
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          comment: false # Do not add a comment to the PR if no issue is linked
+
+      # Step 2: Use the linked issue's checklist
+      - name: Check linked issue for completed DoD
+        if: steps.check_linked_issues.outputs.is-pull-request-linked-to-issues == 'True'
+        uses: mheap/require-checklist-action@v2
+        with:
+          issueNumber: ${{ steps.check_linked_issues.outputs.linked-issues }}
+          requireChecklist: true
+          requireDescription: false
