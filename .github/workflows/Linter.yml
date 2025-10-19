@@ -1,0 +1,35 @@
+name: Lint Code Base
+
+on:
+  pull_request:
+
+jobs:
+  super-linter:
+    name: Lint Code Base
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+        with:
+          # Super-Linter needs the full git history to properly track changes and fix issues
+          fetch-depth: 0
+
+      - name: Super-Linter
+        uses: super-linter/super-linter/slim@v6
+        env:
+          # Pass the GITHUB_TOKEN to allow status checks and actions
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Enable auto-fixing mode
+          APPLY_FIXES: true
+          VALIDATE_CSHARP: true
+          # Exclude common .NET build directories from linting
+          FILTER_REGEX_EXCLUDE: ".*/(obj|bin)/.*"
+
+      # This action commits any files that were automatically fixed by Super-Linter
+      - name: Create Pull Request with fixes
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "Fix with automatic linting"
+          commit_user_name: "Super-Linter"
+          commit_user_email: "super-linter@github.com"
