@@ -1,35 +1,59 @@
-name: Lint Code Base
+name: MegaLinter
 
 on:
   pull_request:
+  push:
+    branches: [main, master]
+
+env:
+  APPLY_FIXES: all
+  # Apply fixes when the workflow runs on a pull request
+  APPLY_FIXES_EVENT: pull_request
+  # Commit fixes directly to the branch (alternative: pull_request)
+  APPLY_FIXES_MODE: commit
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
 
 jobs:
-  super-linter:
-    name: Lint Code Base
+  megalinter:
+    name: Lint and Auto-Fix Code
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout Code
+      - name: Checkout Repository
         uses: actions/checkout@v4
         with:
-          # Super-Linter needs the full git history to properly track changes and fix issues
+          token: ${{ secrets.PAT || secrets.GITHUB_TOKEN }}
           fetch-depth: 0
 
-      - name: Super-Linter
-        uses: super-linter/super-linter/slim@v6
+      - name: Run MegaLinter
+        id: ml
+        uses: oxsecurity/megalinter@v8
         env:
-          # Pass the GITHUB_TOKEN to allow status checks and actions
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          # Enable auto-fixing mode
-          APPLY_FIXES: true
-          VALIDATE_CSHARP: true
-          # Exclude common .NET build directories from linting
+          VALIDATE_ALL_CODEBASE: false
           FILTER_REGEX_EXCLUDE: ".*/(obj|bin)/.*"
 
-      # This action commits any files that were automatically fixed by Super-Linter
-      - name: Create Pull Request with fixes
+      # Commit any automatically fixed files
+      - name: Commit and Push Linter Fixes
+        if: steps.ml.outputs.has_updated_sources == 1 &&
+            (env.APPLY_FIXES_EVENT == 'all' || env.APPLY_FIXES_EVENT == github.event_name) &&
+            env.APPLY_FIXES_MODE == 'commit' &&
+            github.ref != 'refs/heads/main'
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
-          commit_message: "Fix with automatic linting"
-          commit_user_name: "Super-Linter"
-          commit_user_email: "super-linter@github.com"
+          commit_message: "[MegaLinter] Apply automatic fixes"
+          commit_user_name: "MegaLinter Bot"
+          commit_user_email: "megalinter@oxsecurity.io"
+          branch: ${{ github.head_ref || github.ref }}
+
+      # Upload reports for inspection
+      - name: Upload Linter Reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: megalinter-reports
+          path: megalinter-reports/
