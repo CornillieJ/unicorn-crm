@@ -13,11 +13,7 @@ env:
   APPLY_FIXES_MODE: commit
 
   # Disable linters
-  DISABLE_LINTERS: 
-    COPYPASTE_JSCPD
-    REPOSITORY_CHECKOV
-    SPELL_LYCHEE
-    REPOSITORY_DEVSKIM
+  DISABLE_LINTERS: COPYPASTE_JSCPD,REPOSITORY_CHECKOV,SPELL_LYCHEE,REPOSITORY_DEVSKIM
 
   # Exclude generated/build directories and specific files
   FILTER_REGEX_EXCLUDE: >
@@ -48,6 +44,7 @@ jobs:
         uses: oxsecurity/megalinter@v8
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DISABLE_LINTERS: COPYPASTE_JSCPD,REPOSITORY_CHECKOV,SPELL_LYCHEE,REPOSITORY_DEVSKIM
 
       # Commit any automatically fixed files
       - name: Commit and Push Linter Fixes
