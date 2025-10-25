@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Identity;
+
 namespace Wx1.Unicorn.Api.Pm.Core.Entities;
 
 public class ApplicationUser : IdentityUser

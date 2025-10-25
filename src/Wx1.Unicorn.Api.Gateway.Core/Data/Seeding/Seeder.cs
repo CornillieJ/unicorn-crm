@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Wx1.Unicorn.Api.Gateway.Core.Entities;
+
 namespace Wx1.Unicorn.Api.Gateway.Core.Data.Seeding;
 
 public static class Seeder
@@ -8,19 +9,19 @@ public static class Seeder
     public static void Seed(ModelBuilder modelBuilder)
     {
         #region Get data
-        
-        //Example of seeding, build seeding in separate method 
+
+        //Example of seeding, build seeding in separate method
         IEnumerable<ApplicationUser> users = GetUsers();
-        
+
         #endregion Get data
-        
+
         #region hasData methods
-        
+
         modelBuilder.Entity<ApplicationUser>().HasData(users);
-        
+
         #endregion hasData methods
     }
-    
+
     private static IEnumerable<ApplicationUser> GetUsers()
     {
         ApplicationUser[] users =

@@ -1,4 +1,5 @@
 using Wx1.Unicorn.Api.Shared.Entities.Base;
+
 namespace Wx1.Unicorn.Api.Crm.Core.Entities;
 
 public class History : BaseEntity
@@ -11,7 +12,7 @@ public class History : BaseEntity
     // Navigation props
     public Person Person { get; set; }
     public HistoryType HistoryType { get; set; }
-    
+
     // Unshadowed Ids
     public Guid PersonId { get; set; }
     public Guid HistoryTypeId { get; set; }

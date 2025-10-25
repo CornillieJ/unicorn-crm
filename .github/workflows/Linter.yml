@@ -44,7 +44,7 @@ jobs:
       - name: Setup .NET 8.0 SDK
         uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: '8.0.x'
+          dotnet-version: "8.0.x"
 
       - name: MegaLinter
         # More info at https://megalinter.io/latest/flavors/
@@ -135,4 +135,3 @@ jobs:
           commit_message: "[MegaLinter] Apply linters fixes"
           commit_user_name: megalinter-bot
           commit_user_email: megalinter-bot@users.noreply.github.com
-

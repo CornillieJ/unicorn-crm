@@ -4,6 +4,7 @@ using Wx1.Unicorn.Api.Shared.Entities.Base;
 using Wx1.Unicorn.Api.Shared.Extensions;
 using Wx1.Unicorn.Api.Shared.Mappers.Interfaces;
 using Wx1.Unicorn.Api.Shared.Services.Interfaces;
+
 namespace Wx1.Unicorn.Api.Shared.Controllers.Base;
 
 public abstract class CrudController<TEntity, TDto, TService> : BaseController
@@ -40,8 +41,11 @@ public abstract class CrudController<TEntity, TDto, TService> : BaseController
     public virtual async Task<IActionResult> Create([FromBody] TDto dto)
     {
         var result = await _service.CreateNewAsync(_mapper.ToCreateRequestModel(dto));
-        return result.ToActionResult(this, created => 
-            CreatedAtAction(nameof(GetById), new {id = created.Id}, _mapper.ToDto(created) ));
+        return result.ToActionResult(
+            this,
+            created =>
+                CreatedAtAction(nameof(GetById), new { id = created.Id }, _mapper.ToDto(created))
+        );
     }
 
     [HttpPut("{id}")]

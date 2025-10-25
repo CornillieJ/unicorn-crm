@@ -8,6 +8,7 @@ using Microsoft.OpenApi.Models;
 using Wx1.Unicorn.Api.Gateway.Core.Data;
 using Wx1.Unicorn.Api.Gateway.Core.Entities;
 using Wx1.Unicorn.Api.Gateway.Helpers;
+
 namespace Wx1.Unicorn.Api.Gateway.Extensions;
 
 public static class WebApplicationBuilderExtensions
@@ -18,10 +19,14 @@ public static class WebApplicationBuilderExtensions
     /// </summary>
     /// <param name="builder"></param>
     /// <returns>The builder, to enable method chaining</returns>
-    public static WebApplicationBuilder AddIdentityWithJwtConfiguration(this WebApplicationBuilder builder)
+    public static WebApplicationBuilder AddIdentityWithJwtConfiguration(
+        this WebApplicationBuilder builder
+    )
     {
         // Identity configuration
-        builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options => {
+        builder
+            .Services.AddIdentity<ApplicationUser, IdentityRole>(options =>
+            {
                 //only for testing purposes!
                 options.SignIn.RequireConfirmedEmail = false;
                 options.Password.RequireNonAlphanumeric = false;
@@ -32,11 +37,14 @@ public static class WebApplicationBuilderExtensions
             })
             .AddEntityFrameworkStores<ApplicationDbContext>();
 
-        builder.Services.AddAuthentication(option => {
+        builder
+            .Services.AddAuthentication(option =>
+            {
                 option.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
                 option.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
             })
-            .AddJwtBearer(jwtOptions => {
+            .AddJwtBearer(jwtOptions =>
+            {
                 jwtOptions.TokenValidationParameters = new TokenValidationParameters()
                 {
                     ValidateActor = true,
@@ -44,9 +52,9 @@ public static class WebApplicationBuilderExtensions
                     ValidateLifetime = true,
                     ValidIssuer = builder.Configuration["JWTConfiguration:Issuer"],
                     ValidAudience = builder.Configuration["JWTConfiguration:Audience"],
-                    IssuerSigningKey =
-                        new SymmetricSecurityKey(
-                        Encoding.UTF8.GetBytes(builder.Configuration["JWTConfiguration:SigningKey"]))
+                    IssuerSigningKey = new SymmetricSecurityKey(
+                        Encoding.UTF8.GetBytes(builder.Configuration["JWTConfiguration:SigningKey"])
+                    ),
                 };
             });
         return builder;
@@ -60,33 +68,51 @@ public static class WebApplicationBuilderExtensions
     /// <returns>The builder to enable method chaining</returns>
     public static WebApplicationBuilder AddSwaggerWithJwt(this WebApplicationBuilder builder)
     {
-        builder.Services.AddSwaggerGen(options => {
-            options.SwaggerDoc("v1", new OpenApiInfo
-            {
-                Title = "WorkPlace Experience 1 - Unicorn - Gateway",
-                Version = "v1",
-                TermsOfService = null,
-                Contact = new OpenApiContact()
+        builder.Services.AddSwaggerGen(options =>
+        {
+            options.SwaggerDoc(
+                "v1",
+                new OpenApiInfo
                 {
-                    Name = "Jeffrey Cornillie",
-                    Email = "jeffrey.cornillie@student.howest.be",
-                    Url = new Uri("https://github.com/CornillieJ")
-                },
-                Description = "API For WorkPlace Experience 1 - Team unicorn",
-            });
-            options.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
-            {
-                Name = "Authorization",
-                Type = SecuritySchemeType.Http,
-                Scheme = "Bearer",
-                BearerFormat = "JWT",
-                In = ParameterLocation.Header,
-                Description = "Enter your token in the text input below."
-            });
-            options.AddSecurityRequirement(new OpenApiSecurityRequirement
-            {
-                [new OpenApiSecurityScheme { Reference = new OpenApiReference { Type = ReferenceType.SecurityScheme, Id = "Bearer" } }] = new List<string>()
-            });
+                    Title = "WorkPlace Experience 1 - Unicorn - Gateway",
+                    Version = "v1",
+                    TermsOfService = null,
+                    Contact = new OpenApiContact()
+                    {
+                        Name = "Jeffrey Cornillie",
+                        Email = "jeffrey.cornillie@student.howest.be",
+                        Url = new Uri("https://github.com/CornillieJ"),
+                    },
+                    Description = "API For WorkPlace Experience 1 - Team unicorn",
+                }
+            );
+            options.AddSecurityDefinition(
+                "Bearer",
+                new OpenApiSecurityScheme
+                {
+                    Name = "Authorization",
+                    Type = SecuritySchemeType.Http,
+                    Scheme = "Bearer",
+                    BearerFormat = "JWT",
+                    In = ParameterLocation.Header,
+                    Description = "Enter your token in the text input below.",
+                }
+            );
+            options.AddSecurityRequirement(
+                new OpenApiSecurityRequirement
+                {
+                    [
+                        new OpenApiSecurityScheme
+                        {
+                            Reference = new OpenApiReference
+                            {
+                                Type = ReferenceType.SecurityScheme,
+                                Id = "Bearer",
+                            },
+                        }
+                    ] = new List<string>(),
+                }
+            );
         });
 
         return builder;
@@ -100,10 +126,12 @@ public static class WebApplicationBuilderExtensions
     public static WebApplicationBuilder AddSqlServer(this WebApplicationBuilder builder)
     {
         string connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
-        builder.Services.AddDbContext<ApplicationDbContext>(options => 
+        builder.Services.AddDbContext<ApplicationDbContext>(options =>
         {
-            options.UseSqlServer(connectionString,
-            sql => sql.MigrationsAssembly("Wx1.Unicorn.Api.Gateway.Core"));
+            options.UseSqlServer(
+                connectionString,
+                sql => sql.MigrationsAssembly("Wx1.Unicorn.Api.Gateway.Core")
+            );
         });
         return builder;
     }
@@ -118,5 +146,4 @@ public static class WebApplicationBuilderExtensions
         ServiceRegistration.RegisterServices(builder.Services);
         return builder;
     }
-
 }

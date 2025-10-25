@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Authentication;
+
 namespace Wx1.Unicorn.Api.Gateway.Helpers;
 
 internal static class ServiceRegistration
@@ -13,6 +14,5 @@ internal static class ServiceRegistration
     {
         // Register services
         services.AddScoped<IAuthenticationService, AuthenticationService>();
-        
-    } 
+    }
 }

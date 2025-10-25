@@ -19,7 +19,7 @@ jobs:
         id: check_linked_issues
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
-          comment: true 
+          comment: true
 
       # Step 2: Use the linked issue's checklist
       - name: Check linked issue for completed DoD

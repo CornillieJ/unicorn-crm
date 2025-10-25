@@ -1,4 +1,5 @@
 using Wx1.Unicorn.Api.Shared.Entities.Base;
+
 namespace Wx1.Unicorn.Api.Crm.Core.Entities;
 
 public class DocumentType : BaseEntity

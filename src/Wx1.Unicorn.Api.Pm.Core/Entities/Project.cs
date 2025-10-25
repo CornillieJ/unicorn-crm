@@ -1,4 +1,5 @@
 using Wx1.Unicorn.Api.Shared.Entities.Base;
+
 namespace Wx1.Unicorn.Api.Pm.Core.Entities;
 
 public class Project : BaseEntity

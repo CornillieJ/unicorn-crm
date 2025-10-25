@@ -1,4 +1,5 @@
 using Wx1.Unicorn.Api.Shared.Entities.Base;
+
 namespace Wx1.Unicorn.Api.Crm.Core.Entities;
 
 public class Organisation : BaseEntity
@@ -10,7 +11,7 @@ public class Organisation : BaseEntity
     public OrganisationType Type { get; set; }
     public Country? Country { get; set; }
     public ICollection<Department> Departments { get; set; }
-    
+
     // Unshadowed ids
     public Guid TypeId { get; set; }
     public Guid? CountryId { get; set; }

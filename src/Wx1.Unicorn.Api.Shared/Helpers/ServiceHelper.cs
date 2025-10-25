@@ -1,5 +1,6 @@
 ﻿using System.Data.Common;
 using Wx1.Unicorn.Api.Shared.Services.Models.ResultModels;
+
 namespace Wx1.Unicorn.Api.Shared.Helpers;
 
 public class ServiceHelper
@@ -22,7 +23,8 @@ public class ServiceHelper
         try
         {
             var value = await func();
-            if (value == null) throw new KeyNotFoundException();
+            if (value == null)
+                throw new KeyNotFoundException();
             return ResultModel<T>.Success(value);
         }
         catch (KeyNotFoundException keyException)

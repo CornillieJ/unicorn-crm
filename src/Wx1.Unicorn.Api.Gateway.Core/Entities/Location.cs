@@ -1,4 +1,5 @@
 using Wx1.Unicorn.Api.Shared.Entities.Base;
+
 namespace Wx1.Unicorn.Api.Gateway.Core.Entities;
 
 public class Location : BaseEntity
@@ -15,5 +16,4 @@ public class Location : BaseEntity
 
     // Unshadowed Ids
     public ICollection<Guid> MeetingIds { get; set; }
-
 }

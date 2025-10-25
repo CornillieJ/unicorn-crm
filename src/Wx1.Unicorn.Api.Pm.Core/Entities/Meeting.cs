@@ -1,4 +1,5 @@
 using Wx1.Unicorn.Api.Shared.Entities.Base;
+
 namespace Wx1.Unicorn.Api.Pm.Core.Entities;
 
 public class Meeting : BaseEntity
@@ -18,6 +19,7 @@ public class Meeting : BaseEntity
     public ICollection<Document> Documents { get; set; }
     public RequestStatus RequestStatus { get; set; }
     public ProgressStatus ProgressStatus { get; set; }
+
     // Unshadowed Ids
     public Guid MeetingTypeId { get; set; }
     public Guid HostId { get; set; }

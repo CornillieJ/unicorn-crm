@@ -1,4 +1,5 @@
 using Wx1.Unicorn.Api.Shared.Entities.Base;
+
 namespace Wx1.Unicorn.Api.Crm.Core.Entities;
 
 public class Person : BaseEntity
@@ -17,12 +18,12 @@ public class Person : BaseEntity
     public ClearanceLevel ClearanceLevel { get; set; }
     public ICollection<Relation> Relations { get; set; }
     public ICollection<Insight> Insights { get; set; }
-    public ICollection<History> Histories { get; set; } 
+    public ICollection<History> Histories { get; set; }
     public ICollection<Position> Positions { get; set; }
     public ICollection<Document> Documents { get; set; }
     public ICollection<LicensePlate> LicensePlates { get; set; }
     public ICollection<PointOfContact> PointsOfContact { get; set; }
-    
+
     // Unshadowed Ids
     public Guid DepartmentId { get; set; }
     public Guid CountryId { get; set; }

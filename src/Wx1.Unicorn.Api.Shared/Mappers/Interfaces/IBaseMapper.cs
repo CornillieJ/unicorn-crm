@@ -1,4 +1,5 @@
 ﻿using Wx1.Unicorn.Api.Shared.Services.Models.Interfaces;
+
 namespace Wx1.Unicorn.Api.Shared.Mappers.Interfaces;
 
 public interface IBaseMapper<TEntity, TDto>
