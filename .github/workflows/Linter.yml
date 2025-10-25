@@ -51,9 +51,8 @@ jobs:
         uses: oxsecurity/megalinter/flavors/dotnet@v9.1.0
 
         id: ml
-        with:
-          DEFAULT_WORKSPACE: src
         env:
+          DOTNET_WORKSPACE: src
           VALIDATE_ALL_CODEBASE: false
           FILTER_REGEX_EXCLUDE: (obj|bin|generated|launchSettings\.json)
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
