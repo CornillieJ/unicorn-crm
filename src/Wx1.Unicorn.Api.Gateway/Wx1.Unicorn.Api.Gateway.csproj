@@ -21,6 +21,7 @@
 
     <ItemGroup>
       <ProjectReference Include="..\Wx1.Unicorn.Api.Gateway.Core\Wx1.Unicorn.Api.Gateway.Core.csproj" />
+      <ProjectReference Include="..\Wx1.Unicorn.Api.Shared\Wx1.Unicorn.Api.Shared.csproj" />
     </ItemGroup>
 
 </Project>
