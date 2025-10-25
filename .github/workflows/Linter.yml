@@ -52,7 +52,7 @@ jobs:
 
         id: ml
         with:
-          workspace: src
+          DEFAULT_WORKSPACE: src
         env:
           VALIDATE_ALL_CODEBASE: false
           FILTER_REGEX_EXCLUDE: (obj|bin|generated|launchSettings\.json)
