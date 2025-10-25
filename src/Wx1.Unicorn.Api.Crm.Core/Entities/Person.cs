@@ -1,0 +1,30 @@
+using Wx1.Unicorn.Api.Shared.Entities.Base;
+namespace Wx1.Unicorn.Api.Crm.Core.Entities;
+
+public class Person : BaseEntity
+{
+    public string FirstName { get; set; }
+    public string LastName { get; set; }
+    public string Email { get; set; }
+    public string Phone { get; set; }
+    public string Mobile { get; set; }
+    public string Address { get; set; }
+    public string Website { get; set; }
+
+    // Navigation props
+    public Department Department { get; set; }
+    public Country Country { get; set; }
+    public ClearanceLevel ClearanceLevel { get; set; }
+    public ICollection<Relation> Relations { get; set; }
+    public ICollection<Insight> Insights { get; set; }
+    public ICollection<History> Histories { get; set; } 
+    public ICollection<Position> Positions { get; set; }
+    public ICollection<Document> Documents { get; set; }
+    public ICollection<LicensePlate> LicensePlates { get; set; }
+    public ICollection<PointOfContact> PointsOfContact { get; set; }
+    
+    // Unshadowed Ids
+    public Guid DepartmentId { get; set; }
+    public Guid CountryId { get; set; }
+    public Guid ClearanceLevelId { get; set; }
+}
