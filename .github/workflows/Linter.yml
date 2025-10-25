@@ -52,7 +52,7 @@ jobs:
 
         id: ml
         env:
-          DOTNET_WORKSPACE: src
+          CSHARP_DOTNET_FORMAT_ARGUMENTS: "src/Wx1.Unicorn.sln"
           VALIDATE_ALL_CODEBASE: false
           FILTER_REGEX_EXCLUDE: (obj|bin|generated|launchSettings\.json)
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
