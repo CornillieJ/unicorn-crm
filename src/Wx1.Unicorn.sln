@@ -10,6 +10,10 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Wx1.Unicorn.Api.Pm.Core", "
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Wx1.Unicorn.Api.Contracts", "Wx1.Unicorn.Api.Contracts\Wx1.Unicorn.Api.Contracts.csproj", "{E97DFFDA-CFA6-4F1E-9498-7D4252FF4769}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Wx1.Unicorn.Api.Gateway.Core", "Wx1.Unicorn.Api.Gateway.Core\Wx1.Unicorn.Api.Gateway.Core.csproj", "{275E82FC-19A0-414C-9D0E-1B9228D3693D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Wx1.Unicorn.Api.Gateway", "Wx1.Unicorn.Api.Gateway\Wx1.Unicorn.Api.Gateway.csproj", "{FB4E5E06-33CC-4177-B883-B0DFA1E655A6}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -36,5 +40,13 @@ Global
 		{E97DFFDA-CFA6-4F1E-9498-7D4252FF4769}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{E97DFFDA-CFA6-4F1E-9498-7D4252FF4769}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{E97DFFDA-CFA6-4F1E-9498-7D4252FF4769}.Release|Any CPU.Build.0 = Release|Any CPU
+		{275E82FC-19A0-414C-9D0E-1B9228D3693D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{275E82FC-19A0-414C-9D0E-1B9228D3693D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{275E82FC-19A0-414C-9D0E-1B9228D3693D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{275E82FC-19A0-414C-9D0E-1B9228D3693D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FB4E5E06-33CC-4177-B883-B0DFA1E655A6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FB4E5E06-33CC-4177-B883-B0DFA1E655A6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FB4E5E06-33CC-4177-B883-B0DFA1E655A6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FB4E5E06-33CC-4177-B883-B0DFA1E655A6}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal
