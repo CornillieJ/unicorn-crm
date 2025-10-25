@@ -19,7 +19,7 @@ jobs:
     - name: Setup .NET
       uses: actions/setup-dotnet@v4
       with:
-        dotnet-version: 8.0.xrsr
+        dotnet-version: 8.0.x
     - name: Restore dependencies
       run: dotnet restore Wx1.Unicorn.sln
       working-directory: ./src
