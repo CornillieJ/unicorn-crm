@@ -2,7 +2,7 @@
 
 namespace Wx1.Unicorn.Api.Shared.Mappers.Interfaces;
 
-public interface IBaseMapper<TEntity, TDto>
+public interface IMapper<TEntity, TDto>
 {
     public TDto ToDto(TEntity entity);
     public IEnumerable<TDto> ToDto(IEnumerable<TEntity> entity) => entity.Select(ToDto);

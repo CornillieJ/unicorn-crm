@@ -12,9 +12,9 @@ public abstract class CrudController<TEntity, TDto, TService> : BaseController
     where TEntity : BaseEntity
 {
     protected readonly TService _service;
-    private readonly IBaseMapper<TEntity, TDto> _mapper;
+    private readonly IMapper<TEntity, TDto> _mapper;
 
-    protected CrudController(TService service, IBaseMapper<TEntity, TDto> mapper)
+    protected CrudController(TService service, IMapper<TEntity, TDto> mapper)
     {
         _service = service;
         _mapper = mapper;
