@@ -1,0 +1,41 @@
+﻿using System.Data.Common;
+using Wx1.Unicorn.Api.Pm.Core.Services.Models.ResultModels;
+namespace Wx1.Unicorn.Api.Pm.Core.Helpers;
+
+internal static class ServiceHelper
+{
+    /// <summary>
+    /// Executes an async function and wraps the result in a ResultModel of type T
+    /// This is created to minimize repetitive error catching on all possible issues that can come up
+    /// </summary>
+    /// <param name="func">
+    /// The async Func to execute. Should return a value of type <typeparamref name="T"/>.
+    /// </param>
+    /// <typeparam name="T">
+    /// The type of the result returned by the asynchronous function.
+    /// </typeparam>
+    /// <returns>
+    /// A Task With a ResultModel containing the result of the Func
+    /// </returns>
+    internal static async Task<ResultModel<T>> TryAsync<T>(Func<Task<T>> func)
+    {
+        try
+        {
+            var value = await func();
+            if (value == null) throw new KeyNotFoundException();
+            return ResultModel<T>.Success(value);
+        }
+        catch (KeyNotFoundException keyException)
+        {
+            return ResultModel<T>.NotFound("No Result");
+        }
+        catch (DbException dbException)
+        {
+            return ResultModel<T>.Failure(ErrorType.Database, dbException.Message);
+        }
+        catch (Exception ex)
+        {
+            return ResultModel<T>.Failure(ErrorType.Unknown, ex.Message);
+        }
+    }
+}
