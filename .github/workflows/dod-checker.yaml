@@ -10,20 +10,16 @@ jobs:
     permissions:
       issues: read
       pull-requests: write
-
     steps:
+      # Step 1: Check for a linked issue
       - name: Verify Linked Issue
         uses: nearform-actions/github-action-check-linked-issues@v1.3
         id: check_linked_issues
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
-          comment: true
+          comment: true 
 
-      - name: Debug linked issues
-        run: |
-          echo "Is linked? ${{ steps.check_linked_issues.outputs.is-pull-request-linked-to-issues }}"
-          echo "Linked issues: ${{ steps.check_linked_issues.outputs.linked-issues }}"
-
+      # Step 2: Use the linked issue's checklist
       - name: Check linked issue for completed DoD
         if: steps.check_linked_issues.outputs.is-pull-request-linked-to-issues == 'True'
         uses: mheap/require-checklist-action@v2
