@@ -7,6 +7,9 @@ on:
 jobs:
   enforce-issue-checklist:
     runs-on: ubuntu-latest
+    permissions:
+      issues: read
+      pull-requests: write
     steps:
       # Step 1: Check for a linked issue
       - name: Verify Linked Issue
@@ -14,7 +17,8 @@ jobs:
         id: check_linked_issues
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
-          comment: false # Do not add a comment to the PR if no issue is linked
+          comment: true 
+          loose-matching: true
 
       # Step 2: Use the linked issue's checklist
       - name: Check linked issue for completed DoD
