@@ -7,6 +7,7 @@ using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using Wx1.Unicorn.Api.Pm.Core.Data;
 using Wx1.Unicorn.Api.Pm.Core.Entities;
+using Wx1.Unicorn.Api.Pm.Helpers;
 namespace Wx1.Unicorn.Api.Pm.Extensions;
 
 public static class WebApplicationBuilderExtensions
@@ -108,15 +109,13 @@ public static class WebApplicationBuilderExtensions
     }
 
     /// <summary>
-    /// This is the method where we add our services to the DI container
-    /// This way we keep our program.cs clean
+    /// Register services to the DI container
     /// </summary>
     /// <param name="builder"></param>
     /// <returns>The builder to allow method chaining</returns>
     public static WebApplicationBuilder AddEfServices(this WebApplicationBuilder builder)
     {
-        builder.Services
-            .AddScoped<IAuthenticationService, AuthenticationService>();
+        ServiceRegistration.RegisterServices(builder.Services);
         return builder;
     }
 }
