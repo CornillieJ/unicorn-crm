@@ -62,7 +62,7 @@ public static class WebApplicationBuilderExtensions
         builder.Services.AddSwaggerGen(options => {
             options.SwaggerDoc("v1", new OpenApiInfo
             {
-                Title = "WorkPlace Experience 1 - Unicorn GATEWAY",
+                Title = "WorkPlace Experience 1 - Unicorn - Gateway",
                 Version = "v1",
                 TermsOfService = null,
                 Contact = new OpenApiContact()

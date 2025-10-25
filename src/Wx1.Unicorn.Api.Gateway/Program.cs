@@ -1,5 +1,4 @@
 ﻿using Wx1.Unicorn.Api.Gateway.Extensions;
-using Wx1.Unicorn.Api.Pm.Extensions;
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
@@ -20,7 +19,7 @@ if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();   
     app.UseSwaggerUI(options => {
-        options.SwaggerEndpoint("/swagger/v1/swagger.json", "Unicorn API");
+        options.SwaggerEndpoint("/swagger/v1/swagger.json", "WorkPlace Experience 1 - Unicorn - Gateway");
     });
 }
 
