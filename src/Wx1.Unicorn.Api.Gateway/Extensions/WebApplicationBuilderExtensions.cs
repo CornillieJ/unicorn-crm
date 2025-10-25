@@ -99,7 +99,11 @@ public static class WebApplicationBuilderExtensions
     public static WebApplicationBuilder AddSqlServer(this WebApplicationBuilder builder)
     {
         string connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
-        builder.Services.AddDbContext<ApplicationDbContext>(options => { options.UseSqlServer(connectionString); });
+        builder.Services.AddDbContext<ApplicationDbContext>(options => 
+        {
+            options.UseSqlServer(connectionString,
+            sql => sql.MigrationsAssembly("Wx1.Unicorn.Api.Gateway.Core"));
+        });
         return builder;
     }
 

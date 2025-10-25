@@ -6,12 +6,14 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Data;
 
 public class ApplicationDbContext: IdentityDbContext<ApplicationUser>
 {
+    private const string Schema = "Gateway";
     public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : base(options) { }
 
     // DbSets
     
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        modelBuilder.HasDefaultSchema(Schema);
         //This is just an example, this config is not necessary
         #region ApplicationUser 
         modelBuilder.Entity<ApplicationUser>()
