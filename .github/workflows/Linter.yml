@@ -12,16 +12,6 @@ env:
   # Commit fixes directly to the branch (alternative: pull_request)
   APPLY_FIXES_MODE: commit
 
-  # Disable linters
-  DISABLE_LINTERS: COPYPASTE_JSCPD,REPOSITORY_CHECKOV,SPELL_LYCHEE,REPOSITORY_DEVSKIM
-
-  # Exclude generated/build directories and specific files
-  FILTER_REGEX_EXCLUDE: >
-    (obj|bin|generated|launchSettings\.json)
-
-  # Lint only changed files when possible
-  VALIDATE_ALL_CODEBASE: false
-
 permissions:
   contents: write
   pull-requests: write
