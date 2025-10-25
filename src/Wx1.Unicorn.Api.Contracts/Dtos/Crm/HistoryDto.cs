@@ -1,0 +1,20 @@
+using System;
+
+namespace Wx1.Unicorn.Api.Contracts.Dtos.Crm;
+
+public class HistoryDto
+{
+    public Guid Id { get; set; }
+    public string Title { get; set; }
+    public string Description { get; set; }
+    public string StartDate { get; set; }
+    public string EndDate { get; set; }
+
+    // Navigation
+    public PersonDto Person { get; set; }
+    public HistoryTypeDto HistoryType { get; set; }
+
+    // Ids
+    public Guid PersonId { get; set; }
+    public Guid HistoryTypeId { get; set; }
+}

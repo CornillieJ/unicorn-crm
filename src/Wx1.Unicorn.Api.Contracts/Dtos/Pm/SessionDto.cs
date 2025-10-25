@@ -1,0 +1,11 @@
+using System;
+
+namespace Wx1.Unicorn.Api.Contracts.Dtos.Pm;
+
+public class SessionDto
+{
+    public Guid Id { get; set; }
+    public string Title { get; set; }
+    public SessionTypeDto SessionType { get; set; }
+    public Guid SessionTypeId { get; set; }
+}

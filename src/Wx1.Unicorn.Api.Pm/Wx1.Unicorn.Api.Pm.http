@@ -1,0 +1,6 @@
+@Wx1.Unicorn.Api.Pm_HostAddress = http://localhost:5085
+
+GET {{Wx1.Unicorn.Api.Pm_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

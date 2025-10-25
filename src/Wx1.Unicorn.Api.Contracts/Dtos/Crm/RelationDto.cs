@@ -1,0 +1,14 @@
+using System;
+
+namespace Wx1.Unicorn.Api.Contracts.Dtos.Crm;
+
+public class RelationDto
+{
+    public Guid Id { get; set; }
+
+    public PersonDto Person1 { get; set; }
+    public PersonDto Person2 { get; set; }
+
+    public Guid Person1Id { get; set; }
+    public Guid Person2Id { get; set; }
+}
