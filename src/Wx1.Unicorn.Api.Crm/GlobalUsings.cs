@@ -1,0 +1,9 @@
+﻿global using Wx1.Unicorn.Api.Contracts.Dtos;
+global using Wx1.Unicorn.Api.Contracts.Dtos.Crm;
+global using Wx1.Unicorn.Api.Crm.Core.Entities;
+global using Wx1.Unicorn.Api.Crm.Mappers;
+global using Wx1.Unicorn.Api.Shared.Controllers.Base;
+global using Wx1.Unicorn.Api.Shared.Extensions;
+global using Wx1.Unicorn.Api.Shared.Helpers;
+global using Wx1.Unicorn.Api.Shared.Mappers.Interfaces;
+global using Wx1.Unicorn.Api.Shared.Services;
