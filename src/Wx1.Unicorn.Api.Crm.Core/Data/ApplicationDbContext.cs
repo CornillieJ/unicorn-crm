@@ -175,10 +175,10 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
             .IsRequired();
         modelBuilder.Entity<Person>().Property(p => p.Phone).HasMaxLength(50);
         modelBuilder.Entity<Person>().Property(p => p.Mobile).HasMaxLength(50);
-        modelBuilder.Entity<Person>().Property(d => d.Street).HasMaxLength(200);
-        modelBuilder.Entity<Person>().Property(d => d.Number).HasMaxLength(20);
-        modelBuilder.Entity<Person>().Property(d => d.PostalCode).HasMaxLength(20);
-        modelBuilder.Entity<Person>().Property(d => d.City).HasMaxLength(100);
+        modelBuilder.Entity<Person>().Property(p => p.Street).HasMaxLength(200);
+        modelBuilder.Entity<Person>().Property(p => p.Number).HasMaxLength(20);
+        modelBuilder.Entity<Person>().Property(p => p.PostalCode).HasMaxLength(20);
+        modelBuilder.Entity<Person>().Property(p => p.City).HasMaxLength(100);
         modelBuilder.Entity<Person>().Property(p => p.Website).HasMaxLength(200);
         #endregion Person
 
@@ -202,25 +202,34 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
             .IsRequired();
         #endregion Position
 
+        //#region Relation
+        //modelBuilder.Entity<Relation>()
+        //    .Property(r => r.Person1)
+        //    .IsRequired();
+        //modelBuilder.Entity<Relation>()
+        //    .Property(r => r.Person2)
+        //    .IsRequired();
+        //#endregion
+
         #region Service
         modelBuilder.Entity<Service>()
             .Property(s => s.Name)
             .HasMaxLength(200)
             .IsRequired();
-        modelBuilder.Entity<Person>()
-            .Property(d => d.Street)
+        modelBuilder.Entity<Service>()
+            .Property(s => s.Street)
             .HasMaxLength(200)
             .IsRequired();
-        modelBuilder.Entity<Person>()
-            .Property(d => d.Number)
+        modelBuilder.Entity<Service>()
+            .Property(p => p.Number)
             .HasMaxLength(20)
             .IsRequired();
-        modelBuilder.Entity<Person>()
-            .Property(d => d.PostalCode)
+        modelBuilder.Entity<Service>()
+            .Property(s => s.PostalCode)
             .HasMaxLength(20)
             .IsRequired();
-        modelBuilder.Entity<Person>()
-            .Property(d => d.City)
+        modelBuilder.Entity<Service>()
+            .Property(s => s.City)
             .HasMaxLength(100)
             .IsRequired();
         #endregion Service
