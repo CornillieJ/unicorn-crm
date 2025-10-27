@@ -1,3 +1,4 @@
+using System.ComponentModel.DataAnnotations;
 using Wx1.Unicorn.Api.Shared.Entities.Base;
 
 namespace Wx1.Unicorn.Api.Crm.Core.Entities;
@@ -6,10 +7,23 @@ public class Person : BaseEntity
 {
     public string FirstName { get; set; }
     public string LastName { get; set; }
+
+    [DataType(DataType.EmailAddress)]
     public string Email { get; set; }
+
+    [DataType(DataType.PhoneNumber)]
     public string Phone { get; set; }
+
+    [DataType(DataType.PhoneNumber)]
     public string Mobile { get; set; }
-    public string Address { get; set; }
+    public string Street { get; set; }
+    public string Number { get; set; }
+
+    [DataType(DataType.PostalCode)]
+    public string PostalCode { get; set; }
+    public string City { get; set; }
+
+    [DataType(DataType.Html)]
     public string Website { get; set; }
 
     // Navigation props
