@@ -137,6 +137,11 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
             .Property(i => i.Content)
             .HasMaxLength(2000)
             .IsRequired();
+        modelBuilder.Entity<Insight>()
+            .HasOne(i => i.Person)
+            .WithMany(p => p.Insights)
+            .HasForeignKey(i => i.PersonId)
+            .OnDelete(DeleteBehavior.Restrict);
         #endregion Insight
 
         #region InsightType
