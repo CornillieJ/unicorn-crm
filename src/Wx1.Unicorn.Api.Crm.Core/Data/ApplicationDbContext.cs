@@ -109,6 +109,11 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
             .Property(h => h.Title)
             .HasMaxLength(200)
             .IsRequired();
+        modelBuilder.Entity<History>()
+            .HasOne(h => h.Person)
+            .WithMany(p => p.Histories)
+            .HasForeignKey(h => h.PersonId)
+            .OnDelete(DeleteBehavior.Restrict);
         modelBuilder.Entity<History>().Property(h => h.Description).HasMaxLength(1000);
         modelBuilder.Entity<History>()
             .Property(h => h.StartDate)
