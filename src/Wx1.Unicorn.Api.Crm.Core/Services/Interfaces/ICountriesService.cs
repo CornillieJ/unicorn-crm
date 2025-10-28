@@ -9,7 +9,5 @@ using Wx1.Unicorn.Api.Shared.Services.Models.ResultModels;
 
 namespace Wx1.Unicorn.Api.Crm.Core.Services.Interfaces
 {
-    public interface ICountriesService : IHasCrud<Country>
-    {
-    }
+    public interface ICountriesService : IHasCrud<Country> { }
 }
