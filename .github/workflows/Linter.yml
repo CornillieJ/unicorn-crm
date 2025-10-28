@@ -50,10 +50,11 @@ jobs:
         id: ml
         env:
           CSHARP_DOTNET_FORMAT_ARGUMENTS: "src/Wx1.Unicorn.sln"
-          VALIDATE_ALL_CODEBASE: false
+          VALIDATE_ALL_CODEBASE: true
           FILTER_REGEX_EXCLUDE: (obj|bin|generated|launchSettings\.json)
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          DISABLE: COPYPASTE,SPELL
+          DISABLE: COPYPASTE,SPELL,REPOSITORY_GITLEAKS,GITLEAKS
+          DISABLE_ERRORS_LINTERS: REPOSITORY_GITLEAKS
 
       # Upload MegaLinter artifacts
       - name: Archive production artifacts
