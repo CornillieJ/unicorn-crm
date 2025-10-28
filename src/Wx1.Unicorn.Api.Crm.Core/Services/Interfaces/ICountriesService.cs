@@ -11,7 +11,7 @@ namespace Wx1.Unicorn.Api.Crm.Core.Services.Interfaces
 {
     public interface ICountriesService : IHasCrud<Country>
     {
-        Task<ResultModel<IEnumerable<Service>>> GetServicesByCountyIdAsync(Guid countryId);
+        Task<ResultModel<IEnumerable<Service>>> GetServicesByCountryIdAsync(Guid countryId);
         Task<ResultModel<IEnumerable<Organisation>>> GetOrganisationsByCountryIdAsync(Guid countryId);
         Task<ResultModel<IEnumerable<Person>>> GetPeopleByCountryIdAsync(Guid countryId);
         Task<ResultModel<bool>> IsAbbreviationUniqueAsync(string abbreviation, Guid? ignoreId = null);
