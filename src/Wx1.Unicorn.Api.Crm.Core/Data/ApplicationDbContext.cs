@@ -202,14 +202,22 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
             .IsRequired();
         #endregion Position
 
-        //#region Relation
-        //modelBuilder.Entity<Relation>()
-        //    .Property(r => r.Person1)
-        //    .IsRequired();
-        //modelBuilder.Entity<Relation>()
-        //    .Property(r => r.Person2)
-        //    .IsRequired();
-        //#endregion
+        #region Relation
+        modelBuilder.Entity<Relation>()
+            .HasKey(r => new { r.Person1Id, r.Person2Id });
+        modelBuilder.Entity<Relation>()
+            .HasOne(r => r.Person1)
+            .WithMany(p => p.RelationsAsPerson1)
+            .HasForeignKey(r => r.Person1Id)
+            .OnDelete(DeleteBehavior.Restrict)
+            .IsRequired();
+        modelBuilder.Entity<Relation>()
+            .HasOne(r => r.Person2)
+            .WithMany(p => p.RelationsAsPerson2)
+            .HasForeignKey(r => r.Person2Id)
+            .OnDelete(DeleteBehavior.Restrict)
+            .IsRequired();
+        #endregion
 
         #region Service
         modelBuilder.Entity<Service>()
