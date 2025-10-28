@@ -211,6 +211,11 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
             .WithMany(p => p.PointsOfContact)
             .HasForeignKey(poc => poc.PersonId)
             .OnDelete(DeleteBehavior.Restrict);
+        modelBuilder.Entity<PointOfContact>()
+            .HasOne(poc => poc.Department)
+            .WithMany(d => d.PointsOfContact)
+            .HasForeignKey(poc => poc.DepartmentId)
+            .OnDelete(DeleteBehavior.Restrict);
         modelBuilder.Entity<PointOfContact>().Property(poc => poc.Phone).HasMaxLength(50);
         modelBuilder.Entity<PointOfContact>().Property(poc => poc.Mobile).HasMaxLength(50);
         #endregion PointOfContact
