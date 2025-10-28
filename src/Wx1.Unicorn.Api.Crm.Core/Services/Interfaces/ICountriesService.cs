@@ -11,10 +11,5 @@ namespace Wx1.Unicorn.Api.Crm.Core.Services.Interfaces
 {
     public interface ICountriesService : IHasCrud<Country>
     {
-        //Possibly move this to IHasCrud? as a just checkifunique method that also checks the full country name
-        Task<ResultModel<bool>> IsAbbreviationUniqueAsync(
-            string abbreviation,
-            Guid? ignoreId = null
-        );
     }
 }
