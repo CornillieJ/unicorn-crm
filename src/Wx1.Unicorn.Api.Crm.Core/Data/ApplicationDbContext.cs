@@ -88,6 +88,11 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
             .Property(d => d.DocumentUrl)
             .HasMaxLength(500)
             .IsRequired();
+        modelBuilder.Entity<Document>()
+            .HasOne(d => d.Person)
+            .WithMany(p => p.Documents)
+            .HasForeignKey(d => d.PersonId)
+            .OnDelete(DeleteBehavior.Restrict);
         modelBuilder.Entity<Document>().Property(d => d.Description).HasMaxLength(500);
         #endregion Document
 
