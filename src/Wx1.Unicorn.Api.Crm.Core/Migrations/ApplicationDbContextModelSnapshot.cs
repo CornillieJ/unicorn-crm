@@ -309,7 +309,7 @@ namespace Wx1.Unicorn.Api.Crm.Core.Migrations
                             LockoutEnabled = false,
                             NormalizedEmail = "ADMIN@HOWEST.BE",
                             NormalizedUserName = "ADMIN",
-                            PasswordHash = "AQAAAAIAAYagAAAAEK5dof9NeMXmjSCENfFYHsvATQoG3Ty1AYm0tuPz8WIvO5QBAW3R5iySsf7lMd1bXA==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEITdHChq6lbHlxHrdTVU7art6fJk6+4G5OaV/SmhuruMzoeolU0y3+qT2Cjf3Zuq4g==",
                             PhoneNumberConfirmed = false,
                             SecurityStamp = "MQJ6FFIGKZG6HDXPLT2ZKZ7RY9AK1LMN",
                             TwoFactorEnabled = false,
@@ -925,7 +925,7 @@ namespace Wx1.Unicorn.Api.Crm.Core.Migrations
                     b.HasOne("Wx1.Unicorn.Api.Crm.Core.Entities.Person", "Person")
                         .WithMany("Documents")
                         .HasForeignKey("PersonId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
 
                     b.HasOne("Wx1.Unicorn.Api.Crm.Core.Entities.DocumentType", "Type")
@@ -950,7 +950,7 @@ namespace Wx1.Unicorn.Api.Crm.Core.Migrations
                     b.HasOne("Wx1.Unicorn.Api.Crm.Core.Entities.Person", "Person")
                         .WithMany("Histories")
                         .HasForeignKey("PersonId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
 
                     b.Navigation("HistoryType");
@@ -963,7 +963,7 @@ namespace Wx1.Unicorn.Api.Crm.Core.Migrations
                     b.HasOne("Wx1.Unicorn.Api.Crm.Core.Entities.Person", "Person")
                         .WithMany("Insights")
                         .HasForeignKey("PersonId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
 
                     b.HasOne("Wx1.Unicorn.Api.Crm.Core.Entities.InsightType", "Type")
@@ -999,19 +999,19 @@ namespace Wx1.Unicorn.Api.Crm.Core.Migrations
                     b.HasOne("Wx1.Unicorn.Api.Crm.Core.Entities.ClearanceLevel", "ClearanceLevel")
                         .WithMany("People")
                         .HasForeignKey("ClearanceLevelId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
 
                     b.HasOne("Wx1.Unicorn.Api.Crm.Core.Entities.Country", "Country")
                         .WithMany("People")
                         .HasForeignKey("CountryId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
 
                     b.HasOne("Wx1.Unicorn.Api.Crm.Core.Entities.Department", "Department")
                         .WithMany("People")
                         .HasForeignKey("DepartmentId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
 
                     b.Navigation("ClearanceLevel");
@@ -1026,13 +1026,13 @@ namespace Wx1.Unicorn.Api.Crm.Core.Migrations
                     b.HasOne("Wx1.Unicorn.Api.Crm.Core.Entities.Department", "Department")
                         .WithMany("PointsOfContact")
                         .HasForeignKey("DepartmentId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
 
                     b.HasOne("Wx1.Unicorn.Api.Crm.Core.Entities.Person", "Person")
                         .WithMany("PointsOfContact")
                         .HasForeignKey("PersonId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
 
                     b.Navigation("Department");
@@ -1045,13 +1045,13 @@ namespace Wx1.Unicorn.Api.Crm.Core.Migrations
                     b.HasOne("Wx1.Unicorn.Api.Crm.Core.Entities.Person", "Person1")
                         .WithMany("RelationsAsPerson1")
                         .HasForeignKey("Person1Id")
-                        .OnDelete(DeleteBehavior.Restrict)
+                        .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
 
                     b.HasOne("Wx1.Unicorn.Api.Crm.Core.Entities.Person", "Person2")
                         .WithMany("RelationsAsPerson2")
                         .HasForeignKey("Person2Id")
-                        .OnDelete(DeleteBehavior.Restrict)
+                        .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
 
                     b.Navigation("Person1");

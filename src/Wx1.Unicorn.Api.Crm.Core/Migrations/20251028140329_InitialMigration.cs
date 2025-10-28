@@ -456,22 +456,19 @@ namespace Wx1.Unicorn.Api.Crm.Core.Migrations
                         column: x => x.ClearanceLevelId,
                         principalSchema: "CRM",
                         principalTable: "ClearanceLevels",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
+                        principalColumn: "Id");
                     table.ForeignKey(
                         name: "FK_People_Countries_CountryId",
                         column: x => x.CountryId,
                         principalSchema: "CRM",
                         principalTable: "Countries",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
+                        principalColumn: "Id");
                     table.ForeignKey(
                         name: "FK_People_Departments_DepartmentId",
                         column: x => x.DepartmentId,
                         principalSchema: "CRM",
                         principalTable: "Departments",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
+                        principalColumn: "Id");
                 });
 
             migrationBuilder.CreateTable(
@@ -500,8 +497,7 @@ namespace Wx1.Unicorn.Api.Crm.Core.Migrations
                         column: x => x.PersonId,
                         principalSchema: "CRM",
                         principalTable: "People",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
+                        principalColumn: "Id");
                 });
 
             migrationBuilder.CreateTable(
@@ -532,8 +528,7 @@ namespace Wx1.Unicorn.Api.Crm.Core.Migrations
                         column: x => x.PersonId,
                         principalSchema: "CRM",
                         principalTable: "People",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
+                        principalColumn: "Id");
                 });
 
             migrationBuilder.CreateTable(
@@ -561,8 +556,7 @@ namespace Wx1.Unicorn.Api.Crm.Core.Migrations
                         column: x => x.PersonId,
                         principalSchema: "CRM",
                         principalTable: "People",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
+                        principalColumn: "Id");
                 });
 
             migrationBuilder.CreateTable(
@@ -640,15 +634,13 @@ namespace Wx1.Unicorn.Api.Crm.Core.Migrations
                         column: x => x.DepartmentId,
                         principalSchema: "CRM",
                         principalTable: "Departments",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
+                        principalColumn: "Id");
                     table.ForeignKey(
                         name: "FK_PointsOfContact_People_PersonId",
                         column: x => x.PersonId,
                         principalSchema: "CRM",
                         principalTable: "People",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
+                        principalColumn: "Id");
                 });
 
             migrationBuilder.CreateTable(
@@ -668,22 +660,20 @@ namespace Wx1.Unicorn.Api.Crm.Core.Migrations
                         column: x => x.Person1Id,
                         principalSchema: "CRM",
                         principalTable: "People",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Restrict);
+                        principalColumn: "Id");
                     table.ForeignKey(
                         name: "FK_Relations_People_Person2Id",
                         column: x => x.Person2Id,
                         principalSchema: "CRM",
                         principalTable: "People",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Restrict);
+                        principalColumn: "Id");
                 });
 
             migrationBuilder.InsertData(
                 schema: "CRM",
                 table: "AspNetUsers",
                 columns: new[] { "Id", "AccessFailedCount", "ConcurrencyStamp", "Email", "EmailConfirmed", "LockoutEnabled", "LockoutEnd", "NormalizedEmail", "NormalizedUserName", "PasswordHash", "PhoneNumber", "PhoneNumberConfirmed", "SecurityStamp", "TwoFactorEnabled", "UserName" },
-                values: new object[] { "00000000-0000-0000-0000-000000000001", 0, "6c42ag5f-4df6-4e9e-afd5-98884a8b7c4d", "admin@howest.be", true, false, null, "ADMIN@HOWEST.BE", "ADMIN", "AQAAAAIAAYagAAAAEK5dof9NeMXmjSCENfFYHsvATQoG3Ty1AYm0tuPz8WIvO5QBAW3R5iySsf7lMd1bXA==", null, false, "MQJ6FFIGKZG6HDXPLT2ZKZ7RY9AK1LMN", false, "admin" });
+                values: new object[] { "00000000-0000-0000-0000-000000000001", 0, "6c42ag5f-4df6-4e9e-afd5-98884a8b7c4d", "admin@howest.be", true, false, null, "ADMIN@HOWEST.BE", "ADMIN", "AQAAAAIAAYagAAAAEITdHChq6lbHlxHrdTVU7art6fJk6+4G5OaV/SmhuruMzoeolU0y3+qT2Cjf3Zuq4g==", null, false, "MQJ6FFIGKZG6HDXPLT2ZKZ7RY9AK1LMN", false, "admin" });
 
             migrationBuilder.CreateIndex(
                 name: "IX_AmenityService_ServicesId",
