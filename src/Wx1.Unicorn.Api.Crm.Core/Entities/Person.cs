@@ -30,8 +30,9 @@ public class Person : BaseEntity
     public Department Department { get; set; }
     public Country Country { get; set; }
     public ClearanceLevel ClearanceLevel { get; set; }
-    public ICollection<Relation> RelationsAsPerson1 { get; set; }
-    public ICollection<Relation> RelationsAsPerson2 { get; set; }
+    public ICollection<Relation> Relations { get; set; }
+    //public ICollection<Relation> RelationsAsPerson1 { get; set; }
+    //public ICollection<Relation> RelationsAsPerson2 { get; set; }
     public ICollection<Insight> Insights { get; set; }
     public ICollection<History> Histories { get; set; }
     public ICollection<Position> Positions { get; set; }
