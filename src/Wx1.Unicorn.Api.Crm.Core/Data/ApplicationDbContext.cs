@@ -252,18 +252,18 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
         #region Relation
         modelBuilder.Entity<Relation>()
             .HasKey(r => new { r.Person1Id, r.Person2Id });
-        modelBuilder.Entity<Relation>()
-            .HasOne(r => r.Person1)
-            .WithMany(p => p.RelationsAsPerson1)
-            .HasForeignKey(r => r.Person1Id)
-            .OnDelete(DeleteBehavior.NoAction)
-            .IsRequired();
-        modelBuilder.Entity<Relation>()
-            .HasOne(r => r.Person2)
-            .WithMany(p => p.RelationsAsPerson2)
-            .HasForeignKey(r => r.Person2Id)
-            .OnDelete(DeleteBehavior.NoAction)
-            .IsRequired();
+        //modelBuilder.Entity<Relation>()
+        //    .HasOne(r => r.Person1)
+        //    .WithMany(p => p.RelationsAsPerson1)
+        //    .HasForeignKey(r => r.Person1Id)
+        //    .OnDelete(DeleteBehavior.NoAction)
+        //    .IsRequired();
+        //modelBuilder.Entity<Relation>()
+        //    .HasOne(r => r.Person2)
+        //    .WithMany(p => p.RelationsAsPerson2)
+        //    .HasForeignKey(r => r.Person2Id)
+        //    .OnDelete(DeleteBehavior.NoAction)
+        //    .IsRequired();
         #endregion
 
         #region Service
