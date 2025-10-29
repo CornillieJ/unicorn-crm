@@ -251,8 +251,9 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
         #endregion Position
 
         #region Relation
-        //modelBuilder.Entity<Relation>()
-        //    .HasKey(r => new { r.Person1Id, r.Person2Id });
+        modelBuilder.Entity<Relation>()
+            .HasIndex(r => new { r.Person1Id, r.Person2Id })
+            .IsUnique();
         modelBuilder.Entity<Relation>()
             .HasOne(r => r.Person1)
             .WithMany(p => p.RelationsAsPerson1)
