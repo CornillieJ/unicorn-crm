@@ -227,12 +227,13 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
         modelBuilder.Entity<PointOfContact>()
             .Property(poc => poc.EmailAddress)
             .HasMaxLength(200)
-            .IsRequired();
+            //.IsRequired()
+            ;
         modelBuilder.Entity<PointOfContact>()
             .HasOne(poc => poc.Person)
             .WithMany(p => p.PointsOfContact)
             .HasForeignKey(poc => poc.PersonId)
-            .OnDelete(DeleteBehavior.NoAction);
+            .OnDelete(DeleteBehavior.Restrict);
         modelBuilder.Entity<PointOfContact>()
             .HasOne(poc => poc.Department)
             .WithMany(d => d.PointsOfContact)
@@ -250,20 +251,20 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
         #endregion Position
 
         #region Relation
+        //modelBuilder.Entity<Relation>()
+        //    .HasKey(r => new { r.Person1Id, r.Person2Id });
         modelBuilder.Entity<Relation>()
-            .HasKey(r => new { r.Person1Id, r.Person2Id });
-        //modelBuilder.Entity<Relation>()
-        //    .HasOne(r => r.Person1)
-        //    .WithMany(p => p.RelationsAsPerson1)
-        //    .HasForeignKey(r => r.Person1Id)
-        //    .OnDelete(DeleteBehavior.NoAction)
-        //    .IsRequired();
-        //modelBuilder.Entity<Relation>()
-        //    .HasOne(r => r.Person2)
-        //    .WithMany(p => p.RelationsAsPerson2)
-        //    .HasForeignKey(r => r.Person2Id)
-        //    .OnDelete(DeleteBehavior.NoAction)
-        //    .IsRequired();
+            .HasOne(r => r.Person1)
+            .WithMany(p => p.RelationsAsPerson1)
+            .HasForeignKey(r => r.Person1Id)
+            .OnDelete(DeleteBehavior.Restrict)
+            .IsRequired();
+        modelBuilder.Entity<Relation>()
+            .HasOne(r => r.Person2)
+            .WithMany(p => p.RelationsAsPerson2)
+            .HasForeignKey(r => r.Person2Id)
+            .OnDelete(DeleteBehavior.Restrict)
+            .IsRequired();
         #endregion
 
         #region Service
