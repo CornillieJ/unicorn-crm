@@ -76,11 +76,11 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
             .Property(d => d.Name)
             .HasMaxLength(100)
             .IsRequired();
-        //modelBuilder.Entity<Department>()
-        //    .HasMany(d => d.PointsOfContact)
-        //    .WithOne(poc => poc.Department)
-        //    .HasForeignKey(poc => poc.DepartmentId)
-        //    .OnDelete(DeleteBehavior.NoAction);
+        modelBuilder.Entity<Department>()
+            .HasMany(d => d.PointsOfContact)
+            .WithOne(poc => poc.Department)
+            .HasForeignKey(poc => poc.DepartmentId)
+            .OnDelete(DeleteBehavior.Restrict);
         modelBuilder.Entity<Department>().Property(d => d.Description).HasMaxLength(500);
         modelBuilder.Entity<Department>().Property(d => d.Street).HasMaxLength(200);
         modelBuilder.Entity<Department>().Property(d => d.Number).HasMaxLength(20);
@@ -93,11 +93,11 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
             .Property(d => d.DocumentUrl)
             .HasMaxLength(500)
             .IsRequired();
-        //modelBuilder.Entity<Document>()
-        //    .HasOne(d => d.Person)
-        //    .WithMany(p => p.Documents)
-        //    .HasForeignKey(d => d.PersonId)
-        //    .OnDelete(DeleteBehavior.NoAction);
+        modelBuilder.Entity<Document>()
+            .HasOne(d => d.Person)
+            .WithMany(p => p.Documents)
+            .HasForeignKey(d => d.PersonId)
+            .OnDelete(DeleteBehavior.Restrict);
         modelBuilder.Entity<Document>().Property(d => d.Description).HasMaxLength(500);
         #endregion Document
 
@@ -114,20 +114,17 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
             .Property(h => h.Title)
             .HasMaxLength(200)
             .IsRequired();
-        //modelBuilder.Entity<History>()
-        //    .HasOne(h => h.Person)
-        //    .WithMany(p => p.Histories)
-        //    .HasForeignKey(h => h.PersonId)
-        //    .OnDelete(DeleteBehavior.NoAction);
+        modelBuilder.Entity<History>()
+            .HasOne(h => h.Person)
+            .WithMany(p => p.Histories)
+            .HasForeignKey(h => h.PersonId)
+            .OnDelete(DeleteBehavior.Restrict);
         modelBuilder.Entity<History>().Property(h => h.Description).HasMaxLength(1000);
         modelBuilder.Entity<History>()
             .Property(h => h.StartDate)
-            //.HasMaxLength(50)
             .IsRequired();
         modelBuilder.Entity<History>()
-            .Property(h => h.EndDate)
-            //.HasMaxLength(50)
-            ;
+            .Property(h => h.EndDate);
         #endregion History
 
         #region HistoryType
@@ -143,11 +140,11 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
             .Property(i => i.Content)
             .HasMaxLength(2000)
             .IsRequired();
-        //modelBuilder.Entity<Insight>()
-        //    .HasOne(i => i.Person)
-        //    .WithMany(p => p.Insights)
-        //    .HasForeignKey(i => i.PersonId)
-        //    .OnDelete(DeleteBehavior.NoAction);
+        modelBuilder.Entity<Insight>()
+            .HasOne(i => i.Person)
+            .WithMany(p => p.Insights)
+            .HasForeignKey(i => i.PersonId)
+            .OnDelete(DeleteBehavior.Restrict);
         #endregion Insight
 
         #region InsightType
@@ -192,24 +189,22 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
             .IsRequired();
         modelBuilder.Entity<Person>()
             .Property(p => p.Email)
-            .HasMaxLength(200)
-            //.IsRequired()
-            ;
-        //modelBuilder.Entity<Person>()
-        //    .HasOne(p => p.ClearanceLevel)
-        //    .WithMany(c => c.People)
-        //    .HasForeignKey(p => p.ClearanceLevelId)
-        //    .OnDelete(DeleteBehavior.NoAction);
-        //modelBuilder.Entity<Person>()
-        //    .HasOne(p => p.Country)
-        //    .WithMany(c => c.People)
-        //    .HasForeignKey(p => p.CountryId)
-        //    .OnDelete(DeleteBehavior.NoAction);
-        //modelBuilder.Entity<Person>()
-        //   .HasOne(p => p.Department)
-        //   .WithMany(d => d.People)
-        //   .HasForeignKey(p => p.DepartmentId)
-        //   .OnDelete(DeleteBehavior.NoAction);
+            .HasMaxLength(200);
+        modelBuilder.Entity<Person>()
+            .HasOne(p => p.ClearanceLevel)
+            .WithMany(c => c.People)
+            .HasForeignKey(p => p.ClearanceLevelId)
+            .OnDelete(DeleteBehavior.Restrict);
+        modelBuilder.Entity<Person>()
+            .HasOne(p => p.Country)
+            .WithMany(c => c.People)
+            .HasForeignKey(p => p.CountryId)
+            .OnDelete(DeleteBehavior.Restrict);
+        modelBuilder.Entity<Person>()
+           .HasOne(p => p.Department)
+           .WithMany(d => d.People)
+           .HasForeignKey(p => p.DepartmentId)
+           .OnDelete(DeleteBehavior.Restrict);
         modelBuilder.Entity<Person>().Property(p => p.Phone).HasMaxLength(50);
         modelBuilder.Entity<Person>().Property(p => p.Mobile).HasMaxLength(50);
         modelBuilder.Entity<Person>().Property(p => p.Street).HasMaxLength(200);
@@ -226,9 +221,7 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
             .IsRequired();
         modelBuilder.Entity<PointOfContact>()
             .Property(poc => poc.EmailAddress)
-            .HasMaxLength(200)
-            //.IsRequired()
-            ;
+            .HasMaxLength(200);
         modelBuilder.Entity<PointOfContact>()
             .HasOne(poc => poc.Person)
             .WithMany(p => p.PointsOfContact)
@@ -238,7 +231,7 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
             .HasOne(poc => poc.Department)
             .WithMany(d => d.PointsOfContact)
             .HasForeignKey(poc => poc.DepartmentId)
-            .OnDelete(DeleteBehavior.NoAction);
+            .OnDelete(DeleteBehavior.Restrict);
         modelBuilder.Entity<PointOfContact>().Property(poc => poc.Phone).HasMaxLength(50);
         modelBuilder.Entity<PointOfContact>().Property(poc => poc.Mobile).HasMaxLength(50);
         #endregion PointOfContact
@@ -256,16 +249,28 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
             .IsUnique();
         modelBuilder.Entity<Relation>()
             .HasOne(r => r.Person1)
-            .WithMany(p => p.RelationsAsPerson1)
+            .WithMany(p => p.Relations)
             .HasForeignKey(r => r.Person1Id)
             .OnDelete(DeleteBehavior.Restrict)
             .IsRequired();
         modelBuilder.Entity<Relation>()
             .HasOne(r => r.Person2)
-            .WithMany(p => p.RelationsAsPerson2)
+            .WithMany(p => p.Relations)
             .HasForeignKey(r => r.Person2Id)
             .OnDelete(DeleteBehavior.Restrict)
             .IsRequired();
+        //modelBuilder.Entity<Relation>()
+        //    .HasOne(r => r.Person1)
+        //    .WithMany(p => p.RelationsAsPerson1)
+        //    .HasForeignKey(r => r.Person1Id)
+        //    .OnDelete(DeleteBehavior.Restrict)
+        //    .IsRequired();
+        //modelBuilder.Entity<Relation>()
+        //    .HasOne(r => r.Person2)
+        //    .WithMany(p => p.RelationsAsPerson2)
+        //    .HasForeignKey(r => r.Person2Id)
+        //    .OnDelete(DeleteBehavior.Restrict)
+        //    .IsRequired();
         #endregion
 
         #region Service
