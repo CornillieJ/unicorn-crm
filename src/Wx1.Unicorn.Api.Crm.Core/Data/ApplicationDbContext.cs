@@ -114,11 +114,11 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
             .Property(h => h.Title)
             .HasMaxLength(200)
             .IsRequired();
-        modelBuilder.Entity<History>()
-            .HasOne(h => h.Person)
-            .WithMany(p => p.Histories)
-            .HasForeignKey(h => h.PersonId)
-            .OnDelete(DeleteBehavior.NoAction);
+        //modelBuilder.Entity<History>()
+        //    .HasOne(h => h.Person)
+        //    .WithMany(p => p.Histories)
+        //    .HasForeignKey(h => h.PersonId)
+        //    .OnDelete(DeleteBehavior.NoAction);
         modelBuilder.Entity<History>().Property(h => h.Description).HasMaxLength(1000);
         modelBuilder.Entity<History>()
             .Property(h => h.StartDate)
@@ -143,11 +143,11 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
             .Property(i => i.Content)
             .HasMaxLength(2000)
             .IsRequired();
-        modelBuilder.Entity<Insight>()
-            .HasOne(i => i.Person)
-            .WithMany(p => p.Insights)
-            .HasForeignKey(i => i.PersonId)
-            .OnDelete(DeleteBehavior.NoAction);
+        //modelBuilder.Entity<Insight>()
+        //    .HasOne(i => i.Person)
+        //    .WithMany(p => p.Insights)
+        //    .HasForeignKey(i => i.PersonId)
+        //    .OnDelete(DeleteBehavior.NoAction);
         #endregion Insight
 
         #region InsightType
