@@ -193,22 +193,23 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
         modelBuilder.Entity<Person>()
             .Property(p => p.Email)
             .HasMaxLength(200)
-            .IsRequired();
-        modelBuilder.Entity<Person>()
-            .HasOne(p => p.ClearanceLevel)
-            .WithMany(c => c.People)
-            .HasForeignKey(p => p.ClearanceLevelId)
-            .OnDelete(DeleteBehavior.NoAction);
-        modelBuilder.Entity<Person>()
-            .HasOne(p => p.Country)
-            .WithMany(c => c.People)
-            .HasForeignKey(p => p.CountryId)
-            .OnDelete(DeleteBehavior.NoAction);
-        modelBuilder.Entity<Person>()
-           .HasOne(p => p.Department)
-           .WithMany(d => d.People)
-           .HasForeignKey(p => p.DepartmentId)
-           .OnDelete(DeleteBehavior.NoAction);
+            //.IsRequired()
+            ;
+        //modelBuilder.Entity<Person>()
+        //    .HasOne(p => p.ClearanceLevel)
+        //    .WithMany(c => c.People)
+        //    .HasForeignKey(p => p.ClearanceLevelId)
+        //    .OnDelete(DeleteBehavior.NoAction);
+        //modelBuilder.Entity<Person>()
+        //    .HasOne(p => p.Country)
+        //    .WithMany(c => c.People)
+        //    .HasForeignKey(p => p.CountryId)
+        //    .OnDelete(DeleteBehavior.NoAction);
+        //modelBuilder.Entity<Person>()
+        //   .HasOne(p => p.Department)
+        //   .WithMany(d => d.People)
+        //   .HasForeignKey(p => p.DepartmentId)
+        //   .OnDelete(DeleteBehavior.NoAction);
         modelBuilder.Entity<Person>().Property(p => p.Phone).HasMaxLength(50);
         modelBuilder.Entity<Person>().Property(p => p.Mobile).HasMaxLength(50);
         modelBuilder.Entity<Person>().Property(p => p.Street).HasMaxLength(200);
