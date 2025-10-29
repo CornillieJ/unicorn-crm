@@ -76,11 +76,11 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
             .Property(d => d.Name)
             .HasMaxLength(100)
             .IsRequired();
-        modelBuilder.Entity<Department>()
-            .HasMany(d => d.PointsOfContact)
-            .WithOne(poc => poc.Department)
-            .HasForeignKey(poc => poc.DepartmentId)
-            .OnDelete(DeleteBehavior.NoAction);
+        //modelBuilder.Entity<Department>()
+        //    .HasMany(d => d.PointsOfContact)
+        //    .WithOne(poc => poc.Department)
+        //    .HasForeignKey(poc => poc.DepartmentId)
+        //    .OnDelete(DeleteBehavior.NoAction);
         modelBuilder.Entity<Department>().Property(d => d.Description).HasMaxLength(500);
         modelBuilder.Entity<Department>().Property(d => d.Street).HasMaxLength(200);
         modelBuilder.Entity<Department>().Property(d => d.Number).HasMaxLength(20);
