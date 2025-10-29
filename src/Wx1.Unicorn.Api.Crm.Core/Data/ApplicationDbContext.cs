@@ -271,20 +271,16 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
             .IsRequired();
         modelBuilder.Entity<Service>()
             .Property(s => s.Street)
-            .HasMaxLength(200)
-            .IsRequired();
+            .HasMaxLength(200);
         modelBuilder.Entity<Service>()
             .Property(p => p.Number)
-            .HasMaxLength(20)
-            .IsRequired();
+            .HasMaxLength(20);
         modelBuilder.Entity<Service>()
             .Property(s => s.PostalCode)
-            .HasMaxLength(20)
-            .IsRequired();
+            .HasMaxLength(20);
         modelBuilder.Entity<Service>()
             .Property(s => s.City)
-            .HasMaxLength(100)
-            .IsRequired();
+            .HasMaxLength(100);
         #endregion Service
 
         Seeder.Seed(modelBuilder);

@@ -11,13 +11,13 @@ public static class Seeder
         #region Get data
 
         //Example of seeding, build seeding in separate method
-        IEnumerable<ApplicationUser> users = GetUsers();
+        //IEnumerable<ApplicationUser> users = GetUsers();
 
         #endregion Get data
 
         #region hasData methods
 
-        modelBuilder.Entity<ApplicationUser>().HasData(users);
+        //modelBuilder.Entity<ApplicationUser>().HasData(users);
 
         #endregion hasData methods
     }
