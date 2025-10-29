@@ -122,11 +122,12 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
         modelBuilder.Entity<History>().Property(h => h.Description).HasMaxLength(1000);
         modelBuilder.Entity<History>()
             .Property(h => h.StartDate)
-            .HasMaxLength(50)
+            //.HasMaxLength(50)
             .IsRequired();
         modelBuilder.Entity<History>()
             .Property(h => h.EndDate)
-            .HasMaxLength(50);
+            //.HasMaxLength(50)
+            ;
         #endregion History
 
         #region HistoryType
