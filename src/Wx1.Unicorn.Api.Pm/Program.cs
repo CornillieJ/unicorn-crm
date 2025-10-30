@@ -23,6 +23,7 @@ if (app.Environment.IsDevelopment())
             "/swagger/v1/swagger.json",
             "WorkPlace Experience 1 - Unicorn - Project Management"
         );
+        options.DefaultModelExpandDepth(1); 
     });
 }
 
