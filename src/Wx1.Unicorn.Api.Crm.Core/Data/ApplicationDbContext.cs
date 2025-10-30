@@ -244,9 +244,6 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
         #endregion Position
 
         #region Relation
-        // modelBuilder.Entity<Relation>()
-        //     .HasIndex(r => new { r.Person1Id, r.Person2Id })
-        //     .IsUnique();
         modelBuilder.Entity<Relation>()
             .HasOne(r => r.Person1)
             .WithMany(p => p.RelationsAsPerson1)
@@ -258,19 +255,7 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
             .WithMany(p => p.RelationsAsPerson2)
             .HasForeignKey(r => r.Person2Id)
             .OnDelete(DeleteBehavior.Restrict)
-            .IsRequired();
-        //modelBuilder.Entity<Relation>()
-        //    .HasOne(r => r.Person1)
-        //    .WithMany(p => p.RelationsAsPerson1)
-        //    .HasForeignKey(r => r.Person1Id)
-        //    .OnDelete(DeleteBehavior.Restrict)
-        //    .IsRequired();
-        //modelBuilder.Entity<Relation>()
-        //    .HasOne(r => r.Person2)
-        //    .WithMany(p => p.RelationsAsPerson2)
-        //    .HasForeignKey(r => r.Person2Id)
-        //    .OnDelete(DeleteBehavior.Restrict)
-        //    .IsRequired();
+            .IsRequired();        
         #endregion
 
         #region Service

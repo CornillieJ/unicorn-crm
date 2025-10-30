@@ -4,13 +4,6 @@ using Wx1.Unicorn.Api.Crm.Core.Data;
 
 var builder = WebApplication.CreateBuilder(args);
 
-//Add entity framework database
-//builder.Services.AddDbContext<ApplicationDbContext>(options =>
-//    options.UseSqlServer(
-//        builder.Configuration.GetConnectionString("DefaultConnection"),
-//        b => b.MigrationsAssembly("Wx1.Unicorn.Api.Crm.Core"))
-//);
-
 // Add services to the container.
 builder.AddSqlServer().AddEfServices().AddIdentityWithJwtConfiguration().AddSwaggerWithJwt();
 
