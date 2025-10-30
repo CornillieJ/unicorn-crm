@@ -25,7 +25,7 @@ if (app.Environment.IsDevelopment())
             "/swagger/v1/swagger.json",
             "WorkPlace Experience 1 - Unicorn - Customer Relationship Management"
         );
-        options.DefaultModelExpandDepth(0); 
+        options.DefaultModelExpandDepth(0);
     });
 }
 

@@ -1,5 +1,6 @@
 using Wx1.Unicorn.Api.Crm.Core.Services;
 using Wx1.Unicorn.Api.Crm.Core.Services.Interfaces;
+
 namespace Wx1.Unicorn.Api.Crm.Helpers;
 
 internal static class ServiceRegistration

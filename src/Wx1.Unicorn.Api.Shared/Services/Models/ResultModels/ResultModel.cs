@@ -34,10 +34,8 @@ public class ResultModel<T>
 
     public static ResultModel<T> Success(T data) => new(data);
 
-    public static ResultModel<T> Failure(
-        ErrorType errorType,
-        IEnumerable<string> errors = null
-    ) => new(default, errorType, errors);
+    public static ResultModel<T> Failure(ErrorType errorType, IEnumerable<string> errors = null) =>
+        new(default, errorType, errors);
 
     public static ResultModel<T> Failure(ErrorType errorType, string error = null) =>
         new(default, errorType, error);

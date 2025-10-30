@@ -23,7 +23,7 @@ if (app.Environment.IsDevelopment())
             "/swagger/v1/swagger.json",
             "WorkPlace Experience 1 - Unicorn - Gateway"
         );
-        options.DefaultModelExpandDepth(0); 
+        options.DefaultModelExpandDepth(0);
     });
 }
 
