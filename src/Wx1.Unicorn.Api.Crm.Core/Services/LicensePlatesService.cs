@@ -10,8 +10,15 @@ using Wx1.Unicorn.Api.Shared.Services.Models.Interfaces;
 using Wx1.Unicorn.Api.Shared.Services.Models.ResultModels;
 namespace Wx1.Unicorn.Api.Crm.Core.Services;
 
-//If there are no includes needed we can use BaseServiceWithoutIncludes, this already has GetAll, GetById, Delete, DoesExist and even a GetByIds
-//If there are includes needed we can use the BaseService, this gives Delete and DoesExist because both are just ID based
+/*
+ 
+ By inheriting from the BaseService the following methods are already set up with generics:
+        GetAllAsync, GetByIdAsync, GetByIdsAsync, DeleteAsync, DoesEntityExistAsync
+This baseService has methods that can be overwritten to configure what you want to include in Get methods.
+
+
+(There is also a BaseServiceBareBones that only implements DeleteAsync and DoesEntityExitsAsync)
+*/
 public class LicensePlatesService : BaseService<LicensePlate>, ILicensePlatesService
 {
     private readonly ApplicationDbContext _dbContext;
@@ -20,20 +27,32 @@ public class LicensePlatesService : BaseService<LicensePlate>, ILicensePlatesSer
     {
         _dbContext = dbContext;
     }
+    /*
+     If the property needs includes, you can override this method and specify your includes
+                    This will set the includes for every query
+    */
     protected override IQueryable<LicensePlate> IncludeProperties(IQueryable<LicensePlate> dbSet)
     {
         return dbSet.Include(l=>l.People)
             .Include(l=>l.Departments)
             .AsSplitQuery();
     }
-
+    
+    /*
+    if the includes are different on a getall/getByIds/GetById then you can overwrite these methods separately
+         
+            protected override IQueryable<LicensePlate> IncludePropertiesByOne(IQueryable<LicensePlate> dbSet); //GetById
+            protected override IQueryable<LicensePlate> IncludePropertiesBySome(IQueryable<LicensePlate> dbSet); //GetByIds
+            protected override IQueryable<LicensePlate> IncludePropertiesByAll(IQueryable<LicensePlate> dbSet); //GetAll
+    */
+    
     public async Task<ResultModel<LicensePlate>> CreateNewAsync(ICreateRequestModel requestModel)
     {
-        //cast to specific createrequestModel and return failure if not correct
+        //cast to specific createRequestModel and return failure if not correct
+        //then we can use the newly create createRequestModel, NOT the parameter requestModel
         if (requestModel is not LicensePlateCreateRequestModel createRequestModel)
             return ResultModel<LicensePlate>.Failure(ErrorType.Forbidden, "Invalid request model");
         
-        //from here we can use the createRequestModel we just casted to (NO LONGER the requestModel)
         return await ServiceHelper.TryAsync<LicensePlate>(async () => {
             //get navigation props (will probably have to update the requestModel here)
             var people = await _dbContext.People
@@ -41,6 +60,7 @@ public class LicensePlatesService : BaseService<LicensePlate>, ILicensePlatesSer
             var departments = await _dbContext.Departments
                 .Where(d=>createRequestModel.DepartmentIds.Contains(d.Id)).ToListAsync();
             
+            //create the entity
             var licensePlate = new LicensePlate()
             {
                 Plate = createRequestModel.Plate,
@@ -50,6 +70,7 @@ public class LicensePlatesService : BaseService<LicensePlate>, ILicensePlatesSer
                 Departments = departments??[],
             };
             
+            //Create in db
             var entry = await _dbContext.LicensePlates.AddAsync(licensePlate);
             await _dbContext.SaveChangesAsync();
             return entry.Entity;
@@ -59,27 +80,29 @@ public class LicensePlatesService : BaseService<LicensePlate>, ILicensePlatesSer
     public async Task<ResultModel<LicensePlate>> UpdateAsync(IUpdateRequestModel requestModel)
     {
         //cast to specific UPDATE requestModel and return failure if not correct
+        //then we can use the newly create updateRequestModel, NOT the parameter requestModel
         if (requestModel is not LicensePlateUpdateRequestModel updateRequestModel)
             return ResultModel<LicensePlate>.Failure(ErrorType.Forbidden, "Invalid request model");
         
-        //from here we can use the updateRequestModel we just casted to (NO LONGER the requestModel)
         return await ServiceHelper.TryAsync<LicensePlate>(async () => {
             //get navigation props (might have to update the requestModel here)
             var people = await _dbContext.People
                 .Where(p => updateRequestModel.PeopleIds.Contains(p.Id)).ToListAsync();
+            
             var departments = await _dbContext.Departments
                 .Where(d=>updateRequestModel.DepartmentIds.Contains(d.Id)).ToListAsync();
             
-            var licensePlate = new LicensePlate()
-            {
-                Plate = updateRequestModel.Plate,
-                CreatedAt = DateTime.UtcNow,
-                UpdatedAt = DateTime.UtcNow,
-                People = people??[],
-                Departments = departments??[],
-            };
+            //get the entity 
+            var licensePlate = await _dbContext.LicensePlates.FirstOrDefaultAsync(x=>x.Id == updateRequestModel.Id);
             
-            var entry = await _dbContext.LicensePlates.AddAsync(licensePlate);
+            //overwrite properties
+            licensePlate.Plate = updateRequestModel.Plate;
+            licensePlate.UpdatedAt = DateTime.UtcNow;
+            licensePlate.People = people ?? [];
+            licensePlate.Departments = departments ?? [];
+            
+            //update in db
+            var entry = _dbContext.LicensePlates.Update(licensePlate);
             await _dbContext.SaveChangesAsync();
             return entry.Entity;
         }); 
