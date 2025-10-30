@@ -1,4 +1,6 @@
+using Microsoft.EntityFrameworkCore;
 using Wx1.Unicorn.Api.Crm.Extensions;
+using Wx1.Unicorn.Api.Crm.Core.Data;
 
 var builder = WebApplication.CreateBuilder(args);
 

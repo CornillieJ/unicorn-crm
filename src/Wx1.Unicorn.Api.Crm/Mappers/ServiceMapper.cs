@@ -24,7 +24,10 @@ public class ServiceMapper : IMapper<Service, ServiceDto>
         {
             Id = entity.Id,
             Name = entity.Name,
-            Address = entity.Address,
+            Street = entity.Street,
+            Number = entity.Number,
+            PostalCode = entity.PostalCode,
+            City = entity.City,
             CountryId = entity.CountryId,
             Country = _countryMapper.ToDto(entity.Country),
         };
@@ -38,7 +41,10 @@ public class ServiceMapper : IMapper<Service, ServiceDto>
         return new ServiceCreateRequestModel
         {
             Name = dto.Name,
-            Address = dto.Address,
+            Street = dto.Street,
+            Number = dto.Number,
+            PostalCode = dto.PostalCode,
+            City = dto.City,
             CountryId = dto.CountryId,
         };
     }
@@ -52,7 +58,10 @@ public class ServiceMapper : IMapper<Service, ServiceDto>
         {
             Id = dto.Id,
             Name = dto.Name,
-            Address = dto.Address,
+            Street = dto.Street,
+            Number = dto.Number,
+            PostalCode = dto.PostalCode,
+            City = dto.City,
             CountryId = dto.CountryId,
         };
     }
