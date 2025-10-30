@@ -4,12 +4,14 @@ using Wx1.Unicorn.Api.Shared;
 using Wx1.Unicorn.Api.Shared.Entities.Base;
 using Wx1.Unicorn.Api.Shared.Helpers;
 using Wx1.Unicorn.Api.Shared.Services.Models.ResultModels;
+
 namespace Wx1.Unicorn.Api.Crm.Core.Services.Base;
 
-public class BaseService<T> : BaseServiceBareBones<T> where T: BaseEntity
+public class BaseService<T> : BaseServiceBareBones<T>
+    where T : BaseEntity
 {
-    public BaseService(ApplicationDbContext dbContext, DbSet<T> dbSet) : base(dbContext, dbSet) {}
-    
+    public BaseService(ApplicationDbContext dbContext, DbSet<T> dbSet)
+        : base(dbContext, dbSet) { }
 
     /// <summary>
     /// Base Get ALL method. To update with specific includes, override protected IncludeProperties(IQueryable dbSet)
@@ -18,9 +20,10 @@ public class BaseService<T> : BaseServiceBareBones<T> where T: BaseEntity
     public async Task<ResultModel<IEnumerable<T>>> GetAllAsync()
     {
         return await ServiceHelper.TryAsync<IEnumerable<T>>(async () =>
-            await IncludePropertiesForAll(DbSet).ToListAsync());
+            await IncludePropertiesForAll(DbSet).ToListAsync()
+        );
     }
- 
+
     /// <summary>
     /// Retrieves a single entity by its id
     /// </summary>
@@ -28,11 +31,12 @@ public class BaseService<T> : BaseServiceBareBones<T> where T: BaseEntity
     /// <returns>ResultModel containing the entity if found</returns>
     public async Task<ResultModel<T>> GetByIdAsync(Guid id)
     {
-        return await ServiceHelper.TryAsync<T>(async () => {
-            return await IncludePropertiesForSome(DbSet).FirstOrDefaultAsync(x=>x.Id == id);
+        return await ServiceHelper.TryAsync<T>(async () =>
+        {
+            return await IncludePropertiesForSome(DbSet).FirstOrDefaultAsync(x => x.Id == id);
         });
     }
-   
+
     /// <summary>
     /// Retrieves multiple entities by their ids
     /// </summary>
@@ -42,9 +46,10 @@ public class BaseService<T> : BaseServiceBareBones<T> where T: BaseEntity
     {
         if (ids is null)
             return ResultModel<IEnumerable<T>>.Failure(ErrorType.Validation, "Invalid ids");
-        
+
         return await ServiceHelper.TryAsync<IEnumerable<T>>(async () =>
-            await IncludePropertiesForOne(DbSet).Where(t => ids.Contains(t.Id)).ToListAsync());
+            await IncludePropertiesForOne(DbSet).Where(t => ids.Contains(t.Id)).ToListAsync()
+        );
     }
 
     /// <summary>
@@ -60,6 +65,7 @@ public class BaseService<T> : BaseServiceBareBones<T> where T: BaseEntity
         // By default same as IncludeProperties
         return IncludeProperties(dbSet);
     }
+
     /// <summary>
     /// Override this method to add includes to only GetByIds
     /// Example:
@@ -73,6 +79,7 @@ public class BaseService<T> : BaseServiceBareBones<T> where T: BaseEntity
         // By default same as IncludeProperties
         return IncludeProperties(dbSet);
     }
+
     /// <summary>
     /// Override this method to add includes to only GetById
     /// Example:
@@ -86,9 +93,9 @@ public class BaseService<T> : BaseServiceBareBones<T> where T: BaseEntity
         // By default same as IncludeProperties
         return IncludeProperties(dbSet);
     }
-    
+
     /// <summary>
-    /// Override this method to add includes to GetAll, GetById and GetByIds  
+    /// Override this method to add includes to GetAll, GetById and GetByIds
     /// If you need specific includes instead override: IncludePropertiesForOne / For Some / For All
     /// Example:
     /// return dbSet.Include(x=>x.Documents)

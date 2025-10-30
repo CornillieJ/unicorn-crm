@@ -8,6 +8,7 @@ using Wx1.Unicorn.Api.Crm.Core.Services.Models.RequestModels;
 using Wx1.Unicorn.Api.Shared;
 using Wx1.Unicorn.Api.Shared.Mappers.Interfaces;
 using Wx1.Unicorn.Api.Shared.Services.Models.ResultModels;
+
 namespace Wx1.Unicorn.Api.Crm.Tests.Controllers;
 
 public class LicensePlatesControllerTests
@@ -31,12 +32,12 @@ public class LicensePlatesControllerTests
         var licensePlates = new List<LicensePlate>
         {
             new() { Id = Guid.Parse("09ae5103-853b-4302-a887-f1b7404b2618"), Plate = "ABC-123" },
-            new() { Id = Guid.Parse("1bf5353d-4fa2-41a3-87a6-8aacec9ac01a"), Plate = "DEF-456" }
+            new() { Id = Guid.Parse("1bf5353d-4fa2-41a3-87a6-8aacec9ac01a"), Plate = "DEF-456" },
         };
         var licensePlateDtos = new List<LicensePlateDto>
         {
             new() { Id = licensePlates[0].Id, Plate = "ABC-123" },
-            new() { Id = licensePlates[1].Id, Plate = "DEF-456" }
+            new() { Id = licensePlates[1].Id, Plate = "DEF-456" },
         };
         var resultModel = ResultModel<IEnumerable<LicensePlate>>.Success(licensePlates);
 
@@ -94,7 +95,11 @@ public class LicensePlatesControllerTests
     {
         // Arrange
         var licensePlateDto = new LicensePlateDto { Plate = "ABC-123" };
-        var createdLicensePlate = new LicensePlate { Id = Guid.Parse("28139658-4bff-42dc-9aad-5c66d851c114"), Plate = "ABC-123" };
+        var createdLicensePlate = new LicensePlate
+        {
+            Id = Guid.Parse("28139658-4bff-42dc-9aad-5c66d851c114"),
+            Plate = "ABC-123",
+        };
         var createRequest = new LicensePlateUpdateRequestModel() { Plate = licensePlateDto.Plate };
         var resultModel = ResultModel<LicensePlate>.Success(createdLicensePlate);
 
@@ -113,13 +118,17 @@ public class LicensePlatesControllerTests
         Assert.Equal(createdLicensePlate.Id, (Guid)createdResult.RouteValues["id"]);
         Assert.Equal(licensePlateDto, createdResult.Value);
     }
+
     [Fact]
     public async Task Create_InvalidDto_ReturnsBadRequestResult()
     {
         // Arrange
-        var licensePlateDto = new LicensePlateDto { Plate = "" };// Invalid data
+        var licensePlateDto = new LicensePlateDto { Plate = "" }; // Invalid data
         var createRequest = new LicensePlateUpdateRequestModel() { Plate = licensePlateDto.Plate };
-        var resultModel = ResultModel<LicensePlate>.Failure(ErrorType.Validation, "Invalid license plate data");
+        var resultModel = ResultModel<LicensePlate>.Failure(
+            ErrorType.Validation,
+            "Invalid license plate data"
+        );
 
         _mapperMock.Setup(m => m.ToCreateRequestModel(licensePlateDto)).Returns(createRequest);
         _serviceMock.Setup(s => s.CreateNewAsync(createRequest)).ReturnsAsync(resultModel);
@@ -139,7 +148,11 @@ public class LicensePlatesControllerTests
         // Arrange
         var id = Guid.Parse("cb054d93-85fe-47ea-9a2c-c4554dde258e");
         var licensePlateDto = new LicensePlateDto { Id = id, Plate = "ABC-123" };
-        var updateRequest = new LicensePlateUpdateRequestModel() { Id = licensePlateDto.Id, Plate = licensePlateDto.Plate };
+        var updateRequest = new LicensePlateUpdateRequestModel()
+        {
+            Id = licensePlateDto.Id,
+            Plate = licensePlateDto.Plate,
+        };
         var updatedLicensePlate = new LicensePlate { Id = id, Plate = "ABC-123" };
         var resultModel = ResultModel<LicensePlate>.Success(updatedLicensePlate);
 
@@ -161,7 +174,11 @@ public class LicensePlatesControllerTests
         var id = Guid.Parse("e6f6ea5b-9a42-4c44-8c06-8a0ae091e18b");
         var nonExistantId = Guid.Parse("a831ed97-3962-4934-98b8-0c0f43edcab9");
         var licensePlateDto = new LicensePlateDto { Id = nonExistantId, Plate = "ABC-123" };
-        var updateRequest = new LicensePlateUpdateRequestModel() { Id = nonExistantId, Plate = licensePlateDto.Plate };
+        var updateRequest = new LicensePlateUpdateRequestModel()
+        {
+            Id = nonExistantId,
+            Plate = licensePlateDto.Plate,
+        };
         var resultModel = ResultModel<LicensePlate>.NotFound("License plate not found");
 
         _mapperMock.Setup(m => m.ToUpdateRequestModel(licensePlateDto)).Returns(updateRequest);
@@ -180,8 +197,15 @@ public class LicensePlatesControllerTests
         // Arrange
         var id = Guid.Parse("34ff83fa-a88e-473e-9570-b012eb0737fe");
         var licensePlateDto = new LicensePlateDto { Id = id, Plate = "" };
-        var updateRequest = new LicensePlateUpdateRequestModel() { Id = id, Plate = licensePlateDto.Plate };
-        var resultModel = ResultModel<LicensePlate>.Failure(ErrorType.Validation, "Invalid license plate format");
+        var updateRequest = new LicensePlateUpdateRequestModel()
+        {
+            Id = id,
+            Plate = licensePlateDto.Plate,
+        };
+        var resultModel = ResultModel<LicensePlate>.Failure(
+            ErrorType.Validation,
+            "Invalid license plate format"
+        );
 
         _mapperMock.Setup(m => m.ToUpdateRequestModel(licensePlateDto)).Returns(updateRequest);
         _serviceMock.Setup(s => s.UpdateAsync(updateRequest)).ReturnsAsync(resultModel);
@@ -210,7 +234,6 @@ public class LicensePlatesControllerTests
         Assert.IsType<NoContentResult>(result);
     }
 
-
     [Fact]
     public async Task Delete_NonExistentId_ReturnsNotFoundResult()
     {
@@ -236,8 +259,18 @@ public class LicensePlatesControllerTests
         var id = Guid.Parse("9cb1a15e-933e-4510-9780-f9adf642c4a9");
         var people = new List<Person>
         {
-            new() { Id = Guid.Parse("491db0c2-8399-4fb5-9c53-474a386be405"), FirstName = "John", LastName ="Doe" },
-            new() { Id = Guid.Parse("71d6f608-b148-472c-b010-f7b08ae0107c"), FirstName = "Jane", LastName ="Smith" }
+            new()
+            {
+                Id = Guid.Parse("491db0c2-8399-4fb5-9c53-474a386be405"),
+                FirstName = "John",
+                LastName = "Doe",
+            },
+            new()
+            {
+                Id = Guid.Parse("71d6f608-b148-472c-b010-f7b08ae0107c"),
+                FirstName = "Jane",
+                LastName = "Smith",
+            },
         };
         var licensePlate = new LicensePlate { Id = id, People = people };
         var resultModel = ResultModel<LicensePlate>.Success(licensePlate);
@@ -278,7 +311,7 @@ public class LicensePlatesControllerTests
         var departments = new List<Department>
         {
             new() { Id = Guid.Parse("c747800f-a207-49a9-8c96-513ca1c726bf"), Name = "Sales" },
-            new() { Id = Guid.Parse("14aab94d-a591-4fb4-aa82-cbcd8e6ee7cd"), Name = "IT" }
+            new() { Id = Guid.Parse("14aab94d-a591-4fb4-aa82-cbcd8e6ee7cd"), Name = "IT" },
         };
         var licensePlate = new LicensePlate { Id = id, Departments = departments };
         var resultModel = ResultModel<LicensePlate>.Success(licensePlate);

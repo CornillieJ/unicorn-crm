@@ -3,9 +3,11 @@ using Wx1.Unicorn.Api.Crm.Core.Data;
 using Wx1.Unicorn.Api.Shared.Entities.Base;
 using Wx1.Unicorn.Api.Shared.Helpers;
 using Wx1.Unicorn.Api.Shared.Services.Models.ResultModels;
+
 namespace Wx1.Unicorn.Api.Crm.Core.Services.Base;
 
-public abstract class BaseServiceBareBones<T> where T: BaseEntity
+public abstract class BaseServiceBareBones<T>
+    where T : BaseEntity
 {
     public DbSet<T> DbSet { get; set; }
     protected ApplicationDbContext DbContext { get; }
@@ -20,20 +22,18 @@ public abstract class BaseServiceBareBones<T> where T: BaseEntity
     {
         return await ServiceHelper.TryAsync<bool>(async () =>
         {
-            var result = await DbSet.FirstOrDefaultAsync(x=>x.Id == id);
+            var result = await DbSet.FirstOrDefaultAsync(x => x.Id == id);
             if (result is null)
                 throw new KeyNotFoundException("Invalid book Id");
-            
+
             DbSet.Remove(result);
             await DbContext.SaveChangesAsync();
             return true;
         });
     }
-    
+
     public async Task<ResultModel<bool>> DoesEntityExistAsync(Guid? id)
     {
-        return await ServiceHelper.TryAsync(async () =>
-            await DbSet.AnyAsync(e => e.Id == id));
+        return await ServiceHelper.TryAsync(async () => await DbSet.AnyAsync(e => e.Id == id));
     }
-
 }
