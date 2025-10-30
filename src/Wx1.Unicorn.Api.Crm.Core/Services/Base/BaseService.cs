@@ -18,7 +18,7 @@ public class BaseService<T> : BaseServiceBareBones<T> where T: BaseEntity
     public async Task<ResultModel<IEnumerable<T>>> GetAllAsync()
     {
         return await ServiceHelper.TryAsync<IEnumerable<T>>(async () =>
-            await IncludeProperties(DbSet).ToListAsync());
+            await IncludePropertiesForAll(DbSet).ToListAsync());
     }
  
     /// <summary>
@@ -29,7 +29,7 @@ public class BaseService<T> : BaseServiceBareBones<T> where T: BaseEntity
     public async Task<ResultModel<T>> GetByIdAsync(Guid id)
     {
         return await ServiceHelper.TryAsync<T>(async () => {
-            return await IncludeProperties(DbSet).FirstOrDefaultAsync(x=>x.Id == id);
+            return await IncludePropertiesForSome(DbSet).FirstOrDefaultAsync(x=>x.Id == id);
         });
     }
    
@@ -44,17 +44,58 @@ public class BaseService<T> : BaseServiceBareBones<T> where T: BaseEntity
             return ResultModel<IEnumerable<T>>.Failure(ErrorType.Validation, "Invalid ids");
         
         return await ServiceHelper.TryAsync<IEnumerable<T>>(async () =>
-            await IncludeProperties(DbSet).Where(t => ids.Contains(t.Id)).ToListAsync());
+            await IncludePropertiesForOne(DbSet).Where(t => ids.Contains(t.Id)).ToListAsync());
     }
 
     /// <summary>
-    /// Override this method to add includes (no need for ToListAsync. Just put includes and AsSplitQuery if necessary)
+    /// Override this method to add includes to only GetAll
     /// Example:
     /// return dbSet.Include(x=>x.Documents)
     ///             .AsSplitQuery();
     /// </summary>
     /// <param name="dbSet">This is the base dbSet</param>
-    /// <returns></returns>
+    /// <returns>The new query with includes</returns>
+    protected virtual IQueryable<T> IncludePropertiesForAll(IQueryable<T> dbSet)
+    {
+        // By default same as IncludeProperties
+        return IncludeProperties(dbSet);
+    }
+    /// <summary>
+    /// Override this method to add includes to only GetByIds
+    /// Example:
+    /// return dbSet.Include(x=>x.Documents)
+    ///             .AsSplitQuery();
+    /// </summary>
+    /// <param name="dbSet">This is the base dbSet</param>
+    /// <returns>The new query with includes</returns>
+    protected virtual IQueryable<T> IncludePropertiesForSome(IQueryable<T> dbSet)
+    {
+        // By default same as IncludeProperties
+        return IncludeProperties(dbSet);
+    }
+    /// <summary>
+    /// Override this method to add includes to only GetById
+    /// Example:
+    /// return dbSet.Include(x=>x.Documents)
+    ///             .AsSplitQuery();
+    /// </summary>
+    /// <param name="dbSet">This is the base dbSet</param>
+    /// <returns>The new query with includes</returns>
+    protected virtual IQueryable<T> IncludePropertiesForOne(IQueryable<T> dbSet)
+    {
+        // By default same as IncludeProperties
+        return IncludeProperties(dbSet);
+    }
+    
+    /// <summary>
+    /// Override this method to add includes to GetAll, GetById and GetByIds  
+    /// If you need specific includes instead override: IncludePropertiesForOne / For Some / For All
+    /// Example:
+    /// return dbSet.Include(x=>x.Documents)
+    ///             .AsSplitQuery();
+    /// </summary>
+    /// <param name="dbSet">This is the base dbSet</param>
+    /// <returns>The new query with includes</returns>
     protected virtual IQueryable<T> IncludeProperties(IQueryable<T> dbSet)
     {
         // By default, no includes
