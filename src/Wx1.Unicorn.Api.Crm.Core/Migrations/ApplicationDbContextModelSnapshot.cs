@@ -879,8 +879,8 @@ namespace Wx1.Unicorn.Api.Crm.Core.Migrations
                     b.Property<Guid>("Person2Id")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<Guid?>("PersonId")
-                        .HasColumnType("uniqueidentifier");
+                    //b.Property<Guid?>("PersonId")
+                    //    .HasColumnType("uniqueidentifier");
 
                     b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("datetime2");
@@ -891,7 +891,7 @@ namespace Wx1.Unicorn.Api.Crm.Core.Migrations
 
                     b.HasIndex("Person2Id");
 
-                    b.HasIndex("PersonId");
+                    //b.HasIndex("PersonId");
 
                     b.ToTable("Relations", "CRM");
                 });

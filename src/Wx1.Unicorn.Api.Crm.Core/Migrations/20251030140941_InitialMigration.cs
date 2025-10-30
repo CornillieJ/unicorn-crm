@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace Wx1.Unicorn.Api.Crm.Core.Migrations
 {
     /// <inheritdoc />
-    public partial class Initial : Migration
+    public partial class InitialMigration : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -710,7 +710,7 @@ namespace Wx1.Unicorn.Api.Crm.Core.Migrations
                     Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     Person1Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     Person2Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    PersonId = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
+                    //PersonId = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
                     CreatedAt = table.Column<DateTime>(type: "datetime2", nullable: false),
                     UpdatedAt = table.Column<DateTime>(type: "datetime2", nullable: true),
                     DeletedAt = table.Column<DateTime>(type: "datetime2", nullable: true)
@@ -732,12 +732,12 @@ namespace Wx1.Unicorn.Api.Crm.Core.Migrations
                         principalTable: "People",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Restrict);
-                    table.ForeignKey(
-                        name: "FK_Relations_People_PersonId",
-                        column: x => x.PersonId,
-                        principalSchema: "CRM",
-                        principalTable: "People",
-                        principalColumn: "Id");
+                    //table.ForeignKey(
+                    //    name: "FK_Relations_People_PersonId",
+                    //    column: x => x.PersonId,
+                    //    principalSchema: "CRM",
+                    //    principalTable: "People",
+                    //    principalColumn: "Id");
                 });
 
             migrationBuilder.CreateIndex(
@@ -906,11 +906,11 @@ namespace Wx1.Unicorn.Api.Crm.Core.Migrations
                 table: "Relations",
                 column: "Person2Id");
 
-            migrationBuilder.CreateIndex(
-                name: "IX_Relations_PersonId",
-                schema: "CRM",
-                table: "Relations",
-                column: "PersonId");
+            //migrationBuilder.CreateIndex(
+            //    name: "IX_Relations_PersonId",
+            //    schema: "CRM",
+            //    table: "Relations",
+            //    column: "PersonId");
 
             migrationBuilder.CreateIndex(
                 name: "IX_Services_CountryId",

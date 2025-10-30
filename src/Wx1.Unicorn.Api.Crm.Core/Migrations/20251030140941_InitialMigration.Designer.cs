@@ -12,7 +12,7 @@ using Wx1.Unicorn.Api.Crm.Core.Data;
 namespace Wx1.Unicorn.Api.Crm.Core.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20251030135206_InitialMigration")]
+    [Migration("20251030140941_InitialMigration")]
     partial class InitialMigration
     {
         /// <inheritdoc />
