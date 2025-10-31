@@ -114,7 +114,7 @@ public class LicensePlatesService : BaseService<LicensePlate>, ILicensePlatesSer
             }
             if (departments is not null)
             {
-                licensePlate.Departments?.Clear();                
+                licensePlate.Departments?.Clear();
                 licensePlate.Departments = departments ?? [];
             }
 
