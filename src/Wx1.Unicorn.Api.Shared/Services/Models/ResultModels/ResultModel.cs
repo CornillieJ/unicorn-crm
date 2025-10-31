@@ -7,7 +7,7 @@ public class ResultModel<T>
     public bool IsSuccess => Data is not null && !Errors.Any();
     public ErrorType ErrorType { get; set; }
 
-    internal ResultModel(
+    public ResultModel(
         T data,
         ErrorType errorType = ErrorType.None,
         IEnumerable<string> errors = null
@@ -18,7 +18,7 @@ public class ResultModel<T>
         Errors = errors ?? [];
     }
 
-    internal ResultModel(T data, ErrorType errorType, string error)
+    public ResultModel(T data, ErrorType errorType, string error)
     {
         Data = data;
         ErrorType = errorType;
@@ -32,20 +32,18 @@ public class ResultModel<T>
         return Failure(source.ErrorType, source.Errors);
     }
 
-    internal static ResultModel<T> Success(T data) => new(data);
+    public static ResultModel<T> Success(T data) => new(data);
 
-    internal static ResultModel<T> Failure(
-        ErrorType errorType,
-        IEnumerable<string> errors = null
-    ) => new(default, errorType, errors);
+    public static ResultModel<T> Failure(ErrorType errorType, IEnumerable<string> errors = null) =>
+        new(default, errorType, errors);
 
-    internal static ResultModel<T> Failure(ErrorType errorType, string error = null) =>
+    public static ResultModel<T> Failure(ErrorType errorType, string error = null) =>
         new(default, errorType, error);
 
-    internal static ResultModel<T> NotFound(IEnumerable<string> errors = null) =>
+    public static ResultModel<T> NotFound(IEnumerable<string> errors = null) =>
         new(default, ErrorType.NotFound, errors);
 
-    internal static ResultModel<T> NotFound(string error = null) =>
+    public static ResultModel<T> NotFound(string error = null) =>
         new(default, ErrorType.NotFound, error);
 
     public TResult Match<TResult>(
