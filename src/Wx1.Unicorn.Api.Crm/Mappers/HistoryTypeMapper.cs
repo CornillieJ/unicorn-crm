@@ -1,6 +1,6 @@
 using Wx1.Unicorn.Api.Contracts.Dtos.Crm;
 using Wx1.Unicorn.Api.Crm.Core.Entities;
-using Wx1.Unicorn.Api.Crm.Services.Models.RequestModels;
+using Wx1.Unicorn.Api.Crm.Core.Services.Models.RequestModels;
 using Wx1.Unicorn.Api.Shared.Mappers.Interfaces;
 using Wx1.Unicorn.Api.Shared.Services.Models.Interfaces;
 
