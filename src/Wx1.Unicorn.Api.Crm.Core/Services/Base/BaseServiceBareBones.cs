@@ -24,7 +24,7 @@ public abstract class BaseServiceBareBones<T>
         {
             var result = await DbSet.FirstOrDefaultAsync(x => x.Id == id);
             if (result is null)
-                throw new KeyNotFoundException("Invalid book Id");
+                throw new KeyNotFoundException("Invalid Id");
 
             DbSet.Remove(result);
             await DbContext.SaveChangesAsync();
