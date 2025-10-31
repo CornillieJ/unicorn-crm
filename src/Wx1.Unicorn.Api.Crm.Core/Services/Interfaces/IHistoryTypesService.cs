@@ -8,7 +8,5 @@ using Wx1.Unicorn.Api.Shared.Services.Interfaces;
 
 namespace Wx1.Unicorn.Api.Crm.Core.Services.Interfaces
 {
-    public interface IHistoryTypesService : IHasCrud<HistoryType>
-    {
-    }
+    public interface IHistoryTypesService : IHasCrud<HistoryType> { }
 }
