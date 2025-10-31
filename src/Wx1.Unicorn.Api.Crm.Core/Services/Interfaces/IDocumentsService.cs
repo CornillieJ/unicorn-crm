@@ -13,5 +13,6 @@ namespace Wx1.Unicorn.Api.Crm.Core.Services.Interfaces
     {
         public IDocumentTypesService Types { get;set; }
         Task<ResultModel<IEnumerable<Document>>> GetByTypeIdAsync(Guid typeId);
+        Task<ResultModel<IEnumerable<Document>>> GetByPersonIdAsync(Guid personId);
     }
 }
