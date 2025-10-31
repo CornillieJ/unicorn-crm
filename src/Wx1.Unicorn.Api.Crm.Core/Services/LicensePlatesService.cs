@@ -107,8 +107,16 @@ public class LicensePlatesService : BaseService<LicensePlate>, ILicensePlatesSer
             //overwrite properties
             licensePlate.Plate = updateRequestModel.Plate;
             licensePlate.UpdatedAt = DateTime.UtcNow;
-            licensePlate.People = people ?? [];
-            licensePlate.Departments = departments ?? [];
+            if (people is not null)
+            {
+                licensePlate.People?.Clear();
+                licensePlate.People = people;
+            }
+            if (departments is not null)
+            {
+                licensePlate.Departments?.Clear();                
+                licensePlate.Departments = departments ?? [];
+            }
 
             //update in db
             var entry = _dbContext.LicensePlates.Update(licensePlate);
