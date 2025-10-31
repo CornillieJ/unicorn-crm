@@ -18,7 +18,7 @@ public class ServiceHelper
     /// <returns>
     /// A Task With a ResultModel containing the result of the Func
     /// </returns>
-    internal static async Task<ResultModel<T>> TryAsync<T>(Func<Task<T>> func)
+    public static async Task<ResultModel<T>> TryAsync<T>(Func<Task<T>> func)
     {
         try
         {
