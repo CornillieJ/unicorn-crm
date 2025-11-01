@@ -9,7 +9,12 @@ public class Organisation : BaseEntity
 
     // Navigation props
     public OrganisationType Type { get; set; }
+
+#nullable enable
     public Country? Country { get; set; }
+
+#nullable disable
+
     public ICollection<Department> Departments { get; set; }
 
     // Unshadowed ids

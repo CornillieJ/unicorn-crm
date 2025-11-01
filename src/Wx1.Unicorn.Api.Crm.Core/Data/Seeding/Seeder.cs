@@ -11,7 +11,7 @@ public static class Seeder
         #region Get data
 
         //Example of seeding, build seeding in separate method
-        IEnumerable<ApplicationUser> users = GetUsers();
+        //IEnumerable<ApplicationUser> users = GetUsers();
 
         // Lookups / simple entities
         IEnumerable<Country> countries = GetCountries();
@@ -39,7 +39,7 @@ public static class Seeder
 
         #region hasData methods
 
-        modelBuilder.Entity<ApplicationUser>().HasData(users);
+        //modelBuilder.Entity<ApplicationUser>().HasData(users);
 
         modelBuilder.Entity<Country>().HasData(countries);
         modelBuilder.Entity<OrganisationType>().HasData(organisationTypes);
@@ -534,4 +534,23 @@ public static class Seeder
             new Relation { Id = Guid.Parse("13131313-1313-1313-1313-131313131310"), Person1Id = person4, Person2Id = person5 },
         };
     }
+    //private static IEnumerable<ApplicationUser> GetUsers()
+    //{
+    //    ApplicationUser[] users =
+    //    [
+    //        new ApplicationUser
+    //        {
+    //            Id = "00000000-0000-0000-0000-000000000001",
+    //            Email = "admin@howest.be",
+    //            UserName = "admin",
+    //            EmailConfirmed = true,
+    //            SecurityStamp = "MQJ6FFIGKZG6HDXPLT2ZKZ7RY9AK1LMN",
+    //            ConcurrencyStamp = "6c42ag5f-4df6-4e9e-afd5-98884a8b7c4d",
+    //        },
+    //    ];
+    //    PasswordHasher<ApplicationUser> hasher = new PasswordHasher<ApplicationUser>();
+    //    string hash1 = hasher.HashPassword(users[0], "Test123?");
+    //    users[0].PasswordHash = hash1;
+    //    return users;
+    //}
 }
