@@ -1,5 +1,4 @@
-﻿using Microsoft.AspNetCore.Identity;
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using Wx1.Unicorn.Api.Crm.Core.Entities;
 
 namespace Wx1.Unicorn.Api.Crm.Core.Data.Seeding;
@@ -13,7 +12,6 @@ public static class Seeder
         //Example of seeding, build seeding in separate method
         //IEnumerable<ApplicationUser> users = GetUsers();
 
-        // Lookups / simple entities
         IEnumerable<Country> countries = GetCountries();
         IEnumerable<OrganisationType> organisationTypes = GetOrganisationTypes();
         IEnumerable<ClearanceLevel> clearanceLevels = GetClearanceLevels();
@@ -23,7 +21,6 @@ public static class Seeder
         IEnumerable<Amenity> amenities = GetAmenities();
         IEnumerable<Position> positions = GetPositions();
 
-        // Entities with FKs
         IEnumerable<Organisation> organisations = GetOrganisations(organisationTypes, countries);
         IEnumerable<Service> services = GetServices(countries);
         IEnumerable<Department> departments = GetDepartments(organisations);
@@ -34,6 +31,11 @@ public static class Seeder
         IEnumerable<Insight> insights = GetInsights(people, insightTypes);
         IEnumerable<LicensePlate> licensePlates = GetLicensePlates();
         IEnumerable<Relation> relations = GetRelations(people);
+
+        IEnumerable<Object> AmenitiesServices = GetAmenitesServices();
+        IEnumerable<Object> LicensePlatesPeople = GetLicensePlatesPeople();
+        IEnumerable<Object> DepartementsLicensePlates = GetDepartementsLicensePlates();
+        IEnumerable<Object> PersonPosition = GetPersonPosition();
 
         #endregion Get data
 
@@ -61,27 +63,13 @@ public static class Seeder
         modelBuilder.Entity<LicensePlate>().HasData(licensePlates);
         modelBuilder.Entity<Relation>().HasData(relations);
 
-        #endregion hasData methods
-    }
 
-    private static IEnumerable<ApplicationUser> GetUsers()
-    {
-        ApplicationUser[] users =
-        [
-            new ApplicationUser
-            {
-                Id = "00000000-0000-0000-0000-000000000001",
-                Email = "admin@howest.be",
-                UserName = "admin",
-                EmailConfirmed = true,
-                SecurityStamp = "MQJ6FFIGKZG6HDXPLT2ZKZ7RY9AK1LMN",
-                ConcurrencyStamp = "6c42ag5f-4df6-4e9e-afd5-98884a8b7c4d",
-            },
-        ];
-        PasswordHasher<ApplicationUser> hasher = new PasswordHasher<ApplicationUser>();
-        string hash1 = hasher.HashPassword(users[0], "Test123?");
-        users[0].PasswordHash = hash1;
-        return users;
+        modelBuilder.Entity(nameof(Amenity) + nameof(Service)).HasData(AmenitiesServices);
+        modelBuilder.Entity(nameof(LicensePlate) + nameof(Person)).HasData(LicensePlatesPeople);
+        modelBuilder.Entity(nameof(Department) + nameof(LicensePlate)).HasData(DepartementsLicensePlates);
+        modelBuilder.Entity(nameof(Person) + nameof(Position)).HasData(PersonPosition);
+
+        #endregion hasData methods
     }
 
     private static IEnumerable<Country> GetCountries()
@@ -163,7 +151,6 @@ public static class Seeder
             new Amenity { Id = Guid.Parse("77777777-7777-7777-7777-777777777004"), Name = "Restaurant" },
             new Amenity { Id = Guid.Parse("77777777-7777-7777-7777-777777777005"), Name = "Gym" },
             new Amenity { Id = Guid.Parse("77777777-7777-7777-7777-777777777006"), Name = "Bar" },
-            new Amenity { Id = Guid.Parse("77777777-7777-7777-7777-777777777007"), Name = "Restaurant" },
             new Amenity { Id = Guid.Parse("77777777-7777-7777-7777-777777777008"), Name = "Airco" },
         };
     }
@@ -175,7 +162,7 @@ public static class Seeder
             new Position { Id = Guid.Parse("88888888-8888-8888-8888-888888888001"), Title = "Analist" },
             new Position { Id = Guid.Parse("88888888-8888-8888-8888-888888888002"), Title = "Voorzitter" },
             new Position { Id = Guid.Parse("88888888-8888-8888-8888-888888888003"), Title = "Notulist" },
-            new Position { Id = Guid.Parse("88888888-8888-8888-8888-888888888003"), Title = "Deelnemer" },
+            new Position { Id = Guid.Parse("88888888-8888-8888-8888-888888888004"), Title = "Deelnemer" },
         };
     }
 
@@ -243,10 +230,10 @@ public static class Seeder
 
         return new[]
         {
-            new Service { Id = Guid.Parse("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaa001"), Name = "Radisson Collection Grand Place Brussels", Address = "Wolvengrracht 47, 1000 Brussels", CountryId = beId },
-            new Service { Id = Guid.Parse("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaa002"), Name = "Hotel Le Plaza Brussels", Address = "Adolphe Maxlaan 118, 1000 Brussel", CountryId = beId },
-            new Service { Id = Guid.Parse("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaa003"), Name = "Taxisverts", Address = "Maliestraat 50, 1000 Brussel", CountryId = beId },
-            new Service { Id = Guid.Parse("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaa004"), Name = "Boury", Address = "Rumbeeksesteenweg 300, 8800 Roeselare", CountryId = beId },
+            new Service { Id = Guid.Parse("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaa001"), Name = "Radisson Collection Grand Place Brussels", Street="Wolvengrracht", Number="47", PostalCode="1000", City="Brussels", CountryId = beId },
+            new Service { Id = Guid.Parse("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaa002"), Name = "Hotel Le Plaza Brussels", Street="Adolphe Maxlaan", Number="118", PostalCode="1000", City="Brussels", CountryId = beId },
+            new Service { Id = Guid.Parse("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaa003"), Name = "Taxisverts", Street="Maliestraat", Number="50", PostalCode="1000", City="Brussels", CountryId = beId },
+            new Service { Id = Guid.Parse("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaa004"), Name = "Boury", Street="Rumbeeksesteenweg", Number="300", PostalCode="8800", City="Roeselare", CountryId = beId },
         };
     }
 
@@ -357,10 +344,12 @@ public static class Seeder
                 FirstName = "Niels",
                 LastName = "Vannieuwenborgh",
                 Email = "Niels.VANNIEUWENBORGH@student.howest.be",
-                Phone = "",
                 Mobile = "+32 473 67 35 76",
-                Address = "Edward Blaesstraat 17, 9050 Ledeberg",
-                Website = "",
+                Street = "Edward Blaesstraat",
+                Number = "17",
+                PostalCode = "9050",
+                City = "Ledeberg",
+                Website = "https://www.instagram.com/shifty_hq/",
                 DepartmentId = scienceDepartemnet,
                 CountryId = frId,
                 ClearanceLevelId = sensitive,
@@ -371,10 +360,6 @@ public static class Seeder
                 FirstName = "Jeffrey",
                 LastName = "Cornillie",
                 Email = "Jeffrey.CORNILLIE@student.howest.be",
-                Phone = "",
-                Mobile = "",
-                Address = "",
-                Website = "",
                 DepartmentId = mi6Departemnet,
                 CountryId = vkId,
                 ClearanceLevelId = topSecretPassword,
@@ -385,10 +370,6 @@ public static class Seeder
                 FirstName = "Arne",
                 LastName = "Hallez",
                 Email = "Arne.HALLEZ@student.howest.be",
-                Phone = "",
-                Mobile = "",
-                Address = "",
-                Website = "",
                 DepartmentId = sigintDepartement,
                 CountryId = nlId,
                 ClearanceLevelId = topSecret,
@@ -399,10 +380,6 @@ public static class Seeder
                 FirstName = "Marlies",
                 LastName = "Maenhout",
                 Email = "Marlies.MAENHOUT@student.howest.be",
-                Phone = "",
-                Mobile = "",
-                Address = "",
-                Website = "",
                 DepartmentId = cyberSecurityDepartemnet,
                 CountryId = caId,
                 ClearanceLevelId = secret,
@@ -413,10 +390,6 @@ public static class Seeder
                 FirstName = "Cédric",
                 LastName = "Vanwynsberghe",
                 Email = "Cedric.VANWYNSBERGHE@student.howest.be",
-                Phone = "",
-                Mobile = "",
-                Address = "",
-                Website = "",
                 DepartmentId = alliedDepartemnet,
                 CountryId = beId,
                 ClearanceLevelId = confidential,
@@ -428,8 +401,10 @@ public static class Seeder
                 LastName = "Jansen",
                 Email = "jan.jansen@example.com",
                 Phone = "+32 50 33 32 68",
-                Mobile = "",
-                Address = "Rijselstraat 5, 8200 Brugge",
+                Street = "Rijselstraat",
+                Number = "8",
+                PostalCode = "8200",
+                City = "Brugge",
                 Website = "https://howest.be",
                 DepartmentId = scienceDepartemnet,
                 CountryId = frId,
@@ -454,9 +429,9 @@ public static class Seeder
             new PointOfContact { Id = Guid.Parse("dddddddd-dddd-dddd-dddd-dddddddddd01"), Name = "IT Helpdesk", EmailAddress = "helpdesk@unicorn.gov", Phone = "+32 2 111 22 33", Mobile = "+32 470 11 22 33", DepartmentId = scienceDepartemnet, PersonId = person1 },
             new PointOfContact { Id = Guid.Parse("dddddddd-dddd-dddd-dddd-dddddddddd02"), Name = "HR Support", EmailAddress = "hr@unicorn.corp", Phone = "+31 20 111 22 33", Mobile = "+31 6 11 22 33 44", DepartmentId = sigintDepartement },
             new PointOfContact { Id = Guid.Parse("dddddddd-dddd-dddd-dddd-dddddddddd03"), Name = "Intelligence", EmailAddress = "intel@mi6.gov.uk", DepartmentId = mi6Departemnet, PersonId = person2 },
-            new PointOfContact { Id = Guid.Parse("dddddddd-dddd-dddd-dddd-dddddddddd04"), Name = "HR Support", EmailAddress = "hr@unicorn.corp", DepartmentId = cyberSecurityDepartemnet },
-            new PointOfContact { Id = Guid.Parse("dddddddd-dddd-dddd-dddd-dddddddddd05"), Name = "HR Support", EmailAddress = "hr@unicorn.corp", DepartmentId = antiTerrorismeDepartemnet },
-            new PointOfContact { Id = Guid.Parse("dddddddd-dddd-dddd-dddd-dddddddddd06"), Name = "HR Support", EmailAddress = "hr@unicorn.corp", DepartmentId = alliedDepartemnet },
+            new PointOfContact { Id = Guid.Parse("dddddddd-dddd-dddd-dddd-dddddddddd04"), Name = "HR Support", EmailAddress = "hr@cse.com", DepartmentId = cyberSecurityDepartemnet },
+            new PointOfContact { Id = Guid.Parse("dddddddd-dddd-dddd-dddd-dddddddddd05"), Name = "HR Support", EmailAddress = "hr@dgsi.fr", DepartmentId = antiTerrorismeDepartemnet },
+            new PointOfContact { Id = Guid.Parse("dddddddd-dddd-dddd-dddd-dddddddddd06"), Name = "HR Support", EmailAddress = "hr@allied-dep.nato", DepartmentId = alliedDepartemnet },
         };
     }
 
@@ -477,13 +452,16 @@ public static class Seeder
     {
         Guid person1 = people.First().Id;
         Guid person2 = people.Skip(1).First().Id;
+        Guid person3 = people.Skip(2).First().Id;
         Guid emp = historyTypes.First().Id;
         Guid edu = historyTypes.Skip(1).First().Id;
+        Guid training = historyTypes.Skip(2).First().Id;
 
         return new[]
         {
-            new History { Id = Guid.Parse("ffffffff-ffff-ffff-ffff-ffffffffff01"), Title = "Employment at Unicorn Gov", Description = "Joined IT department", StartDate = "2021-01-01", EndDate = "", PersonId = person1, HistoryTypeId = emp },
-            new History { Id = Guid.Parse("ffffffff-ffff-ffff-ffff-ffffffffff02"), Title = "MSc Computer Science", Description = "Graduated with honors", StartDate = "2018-09-01", EndDate = "2020-06-30", PersonId = person2, HistoryTypeId = edu },
+            new History { Id = Guid.Parse("ffffffff-ffff-ffff-ffff-ffffffffff01"), Title = "Employment at Unicorn Gov", Description = "Joined IT department", StartDate = new DateTime(2021, 01, 01), PersonId = person1, HistoryTypeId = emp },
+            new History { Id = Guid.Parse("ffffffff-ffff-ffff-ffff-ffffffffff02"), Title = "MSC Computer Science", Description = "Graduated with honors", StartDate = new DateTime(2018, 09, 01), EndDate = new DateTime(2020, 06, 30), PersonId = person2, HistoryTypeId = edu },
+            new History { Id = Guid.Parse("ffffffff-ffff-ffff-ffff-ffffffffff02"), Title = "First Aid", Description = "Training for first aid in offices", StartDate = new DateTime(2025, 09, 01), EndDate = new DateTime(2025, 09, 30), PersonId = person3, HistoryTypeId = training },
         };
     }
 
@@ -510,6 +488,7 @@ public static class Seeder
         {
             new LicensePlate { Id = Guid.Parse("12121212-1212-1212-1212-121212121201"), Plate = "1-ABC-123" },
             new LicensePlate { Id = Guid.Parse("12121212-1212-1212-1212-121212121202"), Plate = "2-XYZ-789" },
+            new LicensePlate { Id = Guid.Parse("12121212-1212-1212-1212-121212121203"), Plate = "2-HHA-413" },
         };
     }
 
@@ -534,6 +513,62 @@ public static class Seeder
             new Relation { Id = Guid.Parse("13131313-1313-1313-1313-131313131310"), Person1Id = person4, Person2Id = person5 },
         };
     }
+
+    private static IEnumerable<Object> GetAmenitesServices()
+    {
+        return new[]
+        {
+            new {AmenitiesId = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaa001"), ServicesId = new Guid("77777777-7777-7777-7777-777777777001")},
+            new {AmenitiesId = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaa001"), ServicesId = new Guid("77777777-7777-7777-7777-777777777002")},
+            new {AmenitiesId = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaa001"), ServicesId = new Guid("77777777-7777-7777-7777-777777777003")},
+            new {AmenitiesId = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaa001"), ServicesId = new Guid("77777777-7777-7777-7777-777777777004")},
+            new {AmenitiesId = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaa001"), ServicesId = new Guid("77777777-7777-7777-7777-777777777005")},
+            new {AmenitiesId = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaa001"), ServicesId = new Guid("77777777-7777-7777-7777-777777777006")},
+            new {AmenitiesId = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaa002"), ServicesId = new Guid("77777777-7777-7777-7777-777777777001")},
+            new {AmenitiesId = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaa002"), ServicesId = new Guid("77777777-7777-7777-7777-777777777002")},
+            new {AmenitiesId = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaa002"), ServicesId = new Guid("77777777-7777-7777-7777-777777777003")},
+            new {AmenitiesId = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaa002"), ServicesId = new Guid("77777777-7777-7777-7777-777777777004")},
+            new {AmenitiesId = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaa002"), ServicesId = new Guid("77777777-7777-7777-7777-777777777005")},
+            new {AmenitiesId = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaa002"), ServicesId = new Guid("77777777-7777-7777-7777-777777777006")},
+            new {AmenitiesId = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaa004"), ServicesId = new Guid("77777777-7777-7777-7777-777777777002")},
+            new {AmenitiesId = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaa004"), ServicesId = new Guid("77777777-7777-7777-7777-777777777008")},
+        };
+    }
+
+    private static IEnumerable<object> GetLicensePlatesPeople()
+    {
+        return new[]
+        {
+            new{LicensePlatesId = new Guid("12121212-1212-1212-1212-121212121201"), PeopleId = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc03")},
+            new{LicensePlatesId = new Guid("12121212-1212-1212-1212-121212121202"), PeopleId = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc06")},
+            new{LicensePlatesId = new Guid("12121212-1212-1212-1212-121212121203"), PeopleId = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc01")},
+        };
+    }
+
+    private static IEnumerable<object> GetDepartementsLicensePlates()
+    {
+        return new[]
+        {
+            new{LicensePlatesId = new Guid("12121212-1212-1212-1212-121212121201"), DepartmentsId = new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbb005")},
+            new{LicensePlatesId = new Guid("12121212-1212-1212-1212-121212121202"), DepartmentsId = new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbb001")},
+            new{LicensePlatesId = new Guid("12121212-1212-1212-1212-121212121203"), DepartmentsId = new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbb005")},
+        };
+    }
+
+    private static IEnumerable<object> GetPersonPosition()
+    {
+        return new[]
+        {
+            new {PeopleId = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc01"), PositionsId = new Guid("88888888-8888-8888-8888-888888888003")},
+            new {PeopleId = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc01"), PositionsId = new Guid("88888888-8888-8888-8888-888888888004")},
+            new {PeopleId = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc02"), PositionsId = new Guid("88888888-8888-8888-8888-888888888002")},
+            new {PeopleId = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc03"), PositionsId = new Guid("88888888-8888-8888-8888-888888888001")},
+            new {PeopleId = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc04"), PositionsId = new Guid("88888888-8888-8888-8888-888888888004")},
+            new {PeopleId = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc05"), PositionsId = new Guid("88888888-8888-8888-8888-888888888004")},
+            new {PeopleId = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc06"), PositionsId = new Guid("88888888-8888-8888-8888-888888888004")},
+        };
+    }
+
     //private static IEnumerable<ApplicationUser> GetUsers()
     //{
     //    ApplicationUser[] users =
