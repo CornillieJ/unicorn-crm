@@ -200,10 +200,7 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
             .HasOne(poc => poc.Department)
             .WithMany(p => p.PointsOfContact)
             .OnDelete(DeleteBehavior.NoAction);
-        modelBuilder
-            .Entity<PointOfContact>()
-            .Property(poc => poc.Name)
-            .HasMaxLength(200);
+        modelBuilder.Entity<PointOfContact>().Property(poc => poc.Name).HasMaxLength(200);
         modelBuilder.Entity<PointOfContact>().Property(poc => poc.EmailAddress).HasMaxLength(200);
         modelBuilder.Entity<PointOfContact>().Property(poc => poc.Phone).HasMaxLength(50);
         modelBuilder.Entity<PointOfContact>().Property(poc => poc.Mobile).HasMaxLength(50);

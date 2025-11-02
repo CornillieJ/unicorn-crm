@@ -51,7 +51,7 @@ public static class Seeder
         modelBuilder.Entity<InsightType>().HasData(insightTypes);
         modelBuilder.Entity<Amenity>().HasData(amenities);
         modelBuilder.Entity<Position>().HasData(positions);
-        
+
         modelBuilder.Entity<Organisation>().HasData(organisations);
         modelBuilder.Entity<Service>().HasData(services);
         modelBuilder.Entity<Department>().HasData(departments);
@@ -62,14 +62,14 @@ public static class Seeder
         modelBuilder.Entity<Insight>().HasData(insights);
         modelBuilder.Entity<LicensePlate>().HasData(licensePlates);
         modelBuilder.Entity<Relation>().HasData(relations);
-        
+
         modelBuilder.Entity(nameof(Amenity) + nameof(Service)).HasData(AmenitiesServices);
         modelBuilder.Entity(nameof(LicensePlate) + nameof(Person)).HasData(LicensePlatesPeople);
         modelBuilder
             .Entity(nameof(Department) + nameof(LicensePlate))
             .HasData(DepartementsLicensePlates);
         modelBuilder.Entity(nameof(Person) + nameof(Position)).HasData(PersonPosition);
-        
+
         #endregion hasData methods
     }
 
