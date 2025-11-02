@@ -14,7 +14,8 @@ namespace Wx1.Unicorn.Api.Crm.Core.Services.Interfaces
         IOrganisationTypesService OrganisationTypes { get; }
 
         // Domain-specific operations
-        Task<ResultModel<Department>> GetDepartmentByOrganisationIdAsync(Guid organisationId);
-        Task<ResultModel<IEnumerable<Person>>> GetPeopleByOrganisationIdAsync(Guid organisationId);
+        Task<ResultModel<IEnumerable<Organisation>>> GetOrganisationsByOrganisationTypeIdAsync(
+            Guid organisationTypeId
+        );
     }
 }
