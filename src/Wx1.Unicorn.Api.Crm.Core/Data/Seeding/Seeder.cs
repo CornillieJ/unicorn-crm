@@ -12,6 +12,7 @@ public static class Seeder
 
         //Example of seeding, build seeding in separate method
         IEnumerable<ApplicationUser> users = GetUsers();
+        IEnumerable<IdentityRole> roles = GetRoles();
 
         IEnumerable<Country> countries = GetCountries();
         IEnumerable<OrganisationType> organisationTypes = GetOrganisationTypes();
@@ -43,6 +44,17 @@ public static class Seeder
         #region hasData methods
 
         modelBuilder.Entity<ApplicationUser>().HasData(users);
+        modelBuilder.Entity<IdentityRole>().HasData(roles);
+        modelBuilder.Entity<IdentityUserRole<string>>().HasData(new IdentityUserRole<string>
+        {
+            RoleId = roles.First().Id,
+            UserId = users.First().Id
+        });
+        modelBuilder.Entity<IdentityUserRole<string>>().HasData(new IdentityUserRole<string>
+        {
+            RoleId = roles.Skip(1).First().Id,
+            UserId = users.Skip(1).First().Id
+        });
 
         modelBuilder.Entity<Country>().HasData(countries);
         modelBuilder.Entity<OrganisationType>().HasData(organisationTypes);
@@ -1016,10 +1028,46 @@ public static class Seeder
                 SecurityStamp = "MQJ6FFIGKZG6HDXPLT2ZKZ7RY9AK1LMN",
                 ConcurrencyStamp = "6c42ag5f-4df6-4e9e-afd5-98884a8b7c4d",
             },
+            new ApplicationUser
+            {
+                Id = "00000000-0000-0000-0000-000000000002",
+                Email = "user@howest.be",
+                UserName = "user",
+                EmailConfirmed = true,
+                SecurityStamp = "MQJ6FFIGKZG6HDXPLT2ZKZ7RY9AK1LMN",
+                ConcurrencyStamp = "6c42ag5f-4df6-4e9e-afd5-98884a8b7c4d",
+            },
         ];
+
         PasswordHasher<ApplicationUser> hasher = new PasswordHasher<ApplicationUser>();
         string hash1 = hasher.HashPassword(users[0], "Test123?");
+        string hash2 = hasher.HashPassword(users[1], "Test123?");
         users[0].PasswordHash = hash1;
+        users[1].PasswordHash = hash2;
+
         return users;
+    }
+
+    private static IEnumerable<IdentityRole> GetRoles()
+    {
+        IdentityRole[] roles =
+            [
+                new IdentityRole
+                {
+                    Id = "00000000-0000-0000-0000-000000000001",
+                    Name = "Admin",
+                    NormalizedName = "ADMIN",
+                    ConcurrencyStamp = "eca4c473-c961-471a-a34f-ecc02657d888",
+                },
+                new IdentityRole
+                {
+                    Id = "00000000-0000-0000-0000-000000000002",
+                    Name = "User",
+                    NormalizedName = "USER",
+                    ConcurrencyStamp = "d0ddbe4d-c7f3-4462-87cd-c08897991ebb",
+                }
+            ];
+
+        return roles;
     }
 }

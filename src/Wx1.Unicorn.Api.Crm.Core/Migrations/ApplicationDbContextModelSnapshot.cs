@@ -199,6 +199,22 @@ namespace Wx1.Unicorn.Api.Crm.Core.Migrations
                         .HasFilter("[NormalizedName] IS NOT NULL");
 
                     b.ToTable("AspNetRoles", "CRM");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = "00000000-0000-0000-0000-000000000001",
+                            ConcurrencyStamp = "eca4c473-c961-471a-a34f-ecc02657d888",
+                            Name = "Admin",
+                            NormalizedName = "ADMIN"
+                        },
+                        new
+                        {
+                            Id = "00000000-0000-0000-0000-000000000002",
+                            ConcurrencyStamp = "d0ddbe4d-c7f3-4462-87cd-c08897991ebb",
+                            Name = "User",
+                            NormalizedName = "USER"
+                        });
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
@@ -286,6 +302,18 @@ namespace Wx1.Unicorn.Api.Crm.Core.Migrations
                     b.HasIndex("RoleId");
 
                     b.ToTable("AspNetUserRoles", "CRM");
+
+                    b.HasData(
+                        new
+                        {
+                            UserId = "00000000-0000-0000-0000-000000000001",
+                            RoleId = "00000000-0000-0000-0000-000000000001"
+                        },
+                        new
+                        {
+                            UserId = "00000000-0000-0000-0000-000000000002",
+                            RoleId = "00000000-0000-0000-0000-000000000002"
+                        });
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<string>", b =>
@@ -493,6 +521,40 @@ namespace Wx1.Unicorn.Api.Crm.Core.Migrations
                         .HasFilter("[NormalizedUserName] IS NOT NULL");
 
                     b.ToTable("AspNetUsers", "CRM");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = "00000000-0000-0000-0000-000000000001",
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "6c42ag5f-4df6-4e9e-afd5-98884a8b7c4d",
+                            Email = "admin@howest.be",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            NormalizedEmail = "ADMIN@HOWEST.BE",
+                            NormalizedUserName = "ADMIN",
+                            PasswordHash = "AQAAAAIAAYagAAAAEIzZeW+0EvI5PuD8aBxLd5PDjE6VJTolHTppsTdQnFbtJaCKgXExjvRBEsnKtZlKQw==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "MQJ6FFIGKZG6HDXPLT2ZKZ7RY9AK1LMN",
+                            TwoFactorEnabled = false,
+                            UserName = "admin"
+                        },
+                        new
+                        {
+                            Id = "00000000-0000-0000-0000-000000000002",
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "6c42ag5f-4df6-4e9e-afd5-98884a8b7c4d",
+                            Email = "user@howest.be",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            NormalizedEmail = "USER@HOWEST.BE",
+                            NormalizedUserName = "USER",
+                            PasswordHash = "AQAAAAIAAYagAAAAENzqH4w9q+aqeUP6pmJCaWW5TpEcxtPkVkyQn9XrVXTf87gcef+/fLp/ZiKQmHRUaA==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "MQJ6FFIGKZG6HDXPLT2ZKZ7RY9AK1LMN",
+                            TwoFactorEnabled = false,
+                            UserName = "user"
+                        });
                 });
 
             modelBuilder.Entity("Wx1.Unicorn.Api.Crm.Core.Entities.ClearanceLevel", b =>
