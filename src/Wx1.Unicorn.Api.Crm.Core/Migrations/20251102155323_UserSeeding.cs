@@ -9,7 +9,13 @@ namespace Wx1.Unicorn.Api.Crm.Core.Migrations
     /// <inheritdoc />
     public partial class UserSeeding : Migration
     {
-        private static readonly string[] columns = new[] { "Id", "ConcurrencyStamp", "Name", "NormalizedName" };
+        private static readonly string[] columns = new[]
+        {
+            "Id",
+            "ConcurrencyStamp",
+            "Name",
+            "NormalizedName",
+        };
 
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -98,23 +104,23 @@ namespace Wx1.Unicorn.Api.Crm.Core.Migrations
 
         private static readonly string[] keyColumns = new[] { "RoleId", "UserId" };
         private static readonly string[] columnsArray = new[]
-                {
-                    "Id",
-                    "AccessFailedCount",
-                    "ConcurrencyStamp",
-                    "Email",
-                    "EmailConfirmed",
-                    "LockoutEnabled",
-                    "LockoutEnd",
-                    "NormalizedEmail",
-                    "NormalizedUserName",
-                    "PasswordHash",
-                    "PhoneNumber",
-                    "PhoneNumberConfirmed",
-                    "SecurityStamp",
-                    "TwoFactorEnabled",
-                    "UserName",
-                };
+        {
+            "Id",
+            "AccessFailedCount",
+            "ConcurrencyStamp",
+            "Email",
+            "EmailConfirmed",
+            "LockoutEnabled",
+            "LockoutEnd",
+            "NormalizedEmail",
+            "NormalizedUserName",
+            "PasswordHash",
+            "PhoneNumber",
+            "PhoneNumberConfirmed",
+            "SecurityStamp",
+            "TwoFactorEnabled",
+            "UserName",
+        };
         private static readonly string[] columnsArray0 = new[] { "RoleId", "UserId" };
 
         /// <inheritdoc />
