@@ -203,8 +203,7 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
         modelBuilder
             .Entity<PointOfContact>()
             .Property(poc => poc.Name)
-            .HasMaxLength(200)
-            .IsRequired();
+            .HasMaxLength(200);
         modelBuilder.Entity<PointOfContact>().Property(poc => poc.EmailAddress).HasMaxLength(200);
         modelBuilder.Entity<PointOfContact>().Property(poc => poc.Phone).HasMaxLength(50);
         modelBuilder.Entity<PointOfContact>().Property(poc => poc.Mobile).HasMaxLength(50);
@@ -220,15 +219,13 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
             .HasOne(r => r.Person1)
             .WithMany(p => p.RelationsAsPerson1)
             .HasForeignKey(r => r.Person1Id)
-            .OnDelete(DeleteBehavior.NoAction)
-            .IsRequired();
+            .OnDelete(DeleteBehavior.NoAction);
         modelBuilder
             .Entity<Relation>()
             .HasOne(r => r.Person2)
             .WithMany(p => p.RelationsAsPerson2)
             .HasForeignKey(r => r.Person2Id)
-            .OnDelete(DeleteBehavior.NoAction)
-            .IsRequired();
+            .OnDelete(DeleteBehavior.NoAction);
         #endregion
 
         #region Service

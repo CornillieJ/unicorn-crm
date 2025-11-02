@@ -51,7 +51,7 @@ public static class Seeder
         modelBuilder.Entity<InsightType>().HasData(insightTypes);
         modelBuilder.Entity<Amenity>().HasData(amenities);
         modelBuilder.Entity<Position>().HasData(positions);
-
+        
         modelBuilder.Entity<Organisation>().HasData(organisations);
         modelBuilder.Entity<Service>().HasData(services);
         modelBuilder.Entity<Department>().HasData(departments);
@@ -62,14 +62,14 @@ public static class Seeder
         modelBuilder.Entity<Insight>().HasData(insights);
         modelBuilder.Entity<LicensePlate>().HasData(licensePlates);
         modelBuilder.Entity<Relation>().HasData(relations);
-
+        
         modelBuilder.Entity(nameof(Amenity) + nameof(Service)).HasData(AmenitiesServices);
         modelBuilder.Entity(nameof(LicensePlate) + nameof(Person)).HasData(LicensePlatesPeople);
         modelBuilder
             .Entity(nameof(Department) + nameof(LicensePlate))
             .HasData(DepartementsLicensePlates);
         modelBuilder.Entity(nameof(Person) + nameof(Position)).HasData(PersonPosition);
-
+        
         #endregion hasData methods
     }
 
@@ -509,6 +509,11 @@ public static class Seeder
                 DepartmentId = Guid.Parse("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbb005"),
                 CountryId = Guid.Parse("11111111-1111-1111-1111-111111111004"),
                 ClearanceLevelId = Guid.Parse("33333333-3333-3333-3333-333333333002"),
+                RelationsAsPerson1 = [],
+                RelationsAsPerson2 = [],
+                LicensePlates = [],
+                PointsOfContact = [],
+                Documents = [],
             },
             new Person
             {
@@ -519,6 +524,11 @@ public static class Seeder
                 DepartmentId = Guid.Parse("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbb002"),
                 CountryId = Guid.Parse("11111111-1111-1111-1111-111111111003"),
                 ClearanceLevelId = Guid.Parse("33333333-3333-3333-3333-333333333006"),
+                RelationsAsPerson1 = [],
+                RelationsAsPerson2 = [],
+                LicensePlates = [],
+                PointsOfContact = [],
+                Documents = [],
             },
             new Person
             {
@@ -529,6 +539,11 @@ public static class Seeder
                 DepartmentId = Guid.Parse("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbb001"),
                 CountryId = Guid.Parse("11111111-1111-1111-1111-111111111002"),
                 ClearanceLevelId = Guid.Parse("33333333-3333-3333-3333-333333333005"),
+                RelationsAsPerson1 = [],
+                RelationsAsPerson2 = [],
+                LicensePlates = [],
+                PointsOfContact = [],
+                Documents = [],
             },
             new Person
             {
@@ -539,6 +554,11 @@ public static class Seeder
                 DepartmentId = Guid.Parse("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbb003"),
                 CountryId = Guid.Parse("11111111-1111-1111-1111-111111111005"),
                 ClearanceLevelId = Guid.Parse("33333333-3333-3333-3333-333333333004"),
+                RelationsAsPerson1 = [],
+                RelationsAsPerson2 = [],
+                LicensePlates = [],
+                PointsOfContact = [],
+                Documents = [],
             },
             new Person
             {
@@ -549,6 +569,11 @@ public static class Seeder
                 DepartmentId = Guid.Parse("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbb006"),
                 CountryId = Guid.Parse("11111111-1111-1111-1111-111111111001"),
                 ClearanceLevelId = Guid.Parse("33333333-3333-3333-3333-333333333003"),
+                RelationsAsPerson1 = [],
+                RelationsAsPerson2 = [],
+                LicensePlates = [],
+                PointsOfContact = [],
+                Documents = [],
             },
             new Person
             {
@@ -565,6 +590,11 @@ public static class Seeder
                 DepartmentId = Guid.Parse("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbb005"),
                 CountryId = Guid.Parse("11111111-1111-1111-1111-111111111004"),
                 ClearanceLevelId = Guid.Parse("33333333-3333-3333-3333-333333333001"),
+                RelationsAsPerson1 = [],
+                RelationsAsPerson2 = [],
+                LicensePlates = [],
+                PointsOfContact = [],
+                Documents = [],
             },
         };
     }
