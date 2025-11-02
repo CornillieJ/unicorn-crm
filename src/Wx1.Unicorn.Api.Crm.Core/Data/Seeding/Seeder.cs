@@ -63,10 +63,11 @@ public static class Seeder
         modelBuilder.Entity<LicensePlate>().HasData(licensePlates);
         modelBuilder.Entity<Relation>().HasData(relations);
 
-
         modelBuilder.Entity(nameof(Amenity) + nameof(Service)).HasData(AmenitiesServices);
         modelBuilder.Entity(nameof(LicensePlate) + nameof(Person)).HasData(LicensePlatesPeople);
-        modelBuilder.Entity(nameof(Department) + nameof(LicensePlate)).HasData(DepartementsLicensePlates);
+        modelBuilder
+            .Entity(nameof(Department) + nameof(LicensePlate))
+            .HasData(DepartementsLicensePlates);
         modelBuilder.Entity(nameof(Person) + nameof(Position)).HasData(PersonPosition);
 
         #endregion hasData methods
@@ -76,11 +77,36 @@ public static class Seeder
     {
         return new[]
         {
-            new Country { Id = Guid.Parse("11111111-1111-1111-1111-111111111001"), Name = "België", Abbreviation = "BE" },
-            new Country { Id = Guid.Parse("11111111-1111-1111-1111-111111111002"), Name = "Nederland", Abbreviation = "NL" },
-            new Country { Id = Guid.Parse("11111111-1111-1111-1111-111111111003"), Name = "Verenigd Koninkrijk", Abbreviation = "VK" },
-            new Country { Id = Guid.Parse("11111111-1111-1111-1111-111111111004"), Name = "Frankrijk", Abbreviation = "FR" },
-            new Country { Id = Guid.Parse("11111111-1111-1111-1111-111111111005"), Name = "Canada", Abbreviation = "CA" },
+            new Country
+            {
+                Id = Guid.Parse("11111111-1111-1111-1111-111111111001"),
+                Name = "België",
+                Abbreviation = "BE",
+            },
+            new Country
+            {
+                Id = Guid.Parse("11111111-1111-1111-1111-111111111002"),
+                Name = "Nederland",
+                Abbreviation = "NL",
+            },
+            new Country
+            {
+                Id = Guid.Parse("11111111-1111-1111-1111-111111111003"),
+                Name = "Verenigd Koninkrijk",
+                Abbreviation = "VK",
+            },
+            new Country
+            {
+                Id = Guid.Parse("11111111-1111-1111-1111-111111111004"),
+                Name = "Frankrijk",
+                Abbreviation = "FR",
+            },
+            new Country
+            {
+                Id = Guid.Parse("11111111-1111-1111-1111-111111111005"),
+                Name = "Canada",
+                Abbreviation = "CA",
+            },
         };
     }
 
@@ -88,10 +114,30 @@ public static class Seeder
     {
         return new[]
         {
-            new OrganisationType { Id = Guid.Parse("22222222-2222-2222-2222-222222222001"), Name = "Defensie", Description = "Nationaal defensie/leger" },
-            new OrganisationType { Id = Guid.Parse("22222222-2222-2222-2222-222222222002"), Name = "Inlichtingendienst", Description = "Inlichtingen- en veiligheidsdienst" },
-            new OrganisationType { Id = Guid.Parse("22222222-2222-2222-2222-222222222003"), Name = "Internationale partner", Description = "Buitenlandse partnerorganisatie" },
-            new OrganisationType { Id = Guid.Parse("22222222-2222-2222-2222-222222222004"), Name = "Dienstverlener", Description = "Externe leverancier of contractant" },
+            new OrganisationType
+            {
+                Id = Guid.Parse("22222222-2222-2222-2222-222222222001"),
+                Name = "Defensie",
+                Description = "Nationaal defensie/leger",
+            },
+            new OrganisationType
+            {
+                Id = Guid.Parse("22222222-2222-2222-2222-222222222002"),
+                Name = "Inlichtingendienst",
+                Description = "Inlichtingen- en veiligheidsdienst",
+            },
+            new OrganisationType
+            {
+                Id = Guid.Parse("22222222-2222-2222-2222-222222222003"),
+                Name = "Internationale partner",
+                Description = "Buitenlandse partnerorganisatie",
+            },
+            new OrganisationType
+            {
+                Id = Guid.Parse("22222222-2222-2222-2222-222222222004"),
+                Name = "Dienstverlener",
+                Description = "Externe leverancier of contractant",
+            },
         };
     }
 
@@ -99,12 +145,36 @@ public static class Seeder
     {
         return new[]
         {
-            new ClearanceLevel { Id = Guid.Parse("33333333-3333-3333-3333-333333333001"), Name = "Publiek" },
-            new ClearanceLevel { Id = Guid.Parse("33333333-3333-3333-3333-333333333002"), Name = "Gevoelig - niet geclassificeerd" },
-            new ClearanceLevel { Id = Guid.Parse("33333333-3333-3333-3333-333333333003"), Name = "Vertrouwelijk" },
-            new ClearanceLevel { Id = Guid.Parse("33333333-3333-3333-3333-333333333004"), Name = "Geheim" },
-            new ClearanceLevel { Id = Guid.Parse("33333333-3333-3333-3333-333333333005"), Name = "Zeer geheim" },
-            new ClearanceLevel { Id = Guid.Parse("33333333-3333-3333-3333-333333333006"), Name = "Zeer geheim - Codewoord" },
+            new ClearanceLevel
+            {
+                Id = Guid.Parse("33333333-3333-3333-3333-333333333001"),
+                Name = "Publiek",
+            },
+            new ClearanceLevel
+            {
+                Id = Guid.Parse("33333333-3333-3333-3333-333333333002"),
+                Name = "Gevoelig - niet geclassificeerd",
+            },
+            new ClearanceLevel
+            {
+                Id = Guid.Parse("33333333-3333-3333-3333-333333333003"),
+                Name = "Vertrouwelijk",
+            },
+            new ClearanceLevel
+            {
+                Id = Guid.Parse("33333333-3333-3333-3333-333333333004"),
+                Name = "Geheim",
+            },
+            new ClearanceLevel
+            {
+                Id = Guid.Parse("33333333-3333-3333-3333-333333333005"),
+                Name = "Zeer geheim",
+            },
+            new ClearanceLevel
+            {
+                Id = Guid.Parse("33333333-3333-3333-3333-333333333006"),
+                Name = "Zeer geheim - Codewoord",
+            },
         };
     }
 
@@ -112,11 +182,36 @@ public static class Seeder
     {
         return new[]
         {
-            new DocumentType { Id = Guid.Parse("44444444-4444-4444-4444-444444444001"), Name = "Passport", Description = "Passport" },
-            new DocumentType { Id = Guid.Parse("44444444-4444-4444-4444-444444444002"), Name = "Identiteitskaart", Description = "Identiteitskaart" },
-            new DocumentType { Id = Guid.Parse("44444444-4444-4444-4444-444444444003"), Name = "Rijbewijs", Description = "Rijbewijs" },
-            new DocumentType { Id = Guid.Parse("44444444-4444-4444-4444-444444444004"), Name = "Certificaat van veiligheidsmachtiging", Description = "Bewijs van veiligheidsmachtiging" },
-            new DocumentType { Id = Guid.Parse("44444444-4444-4444-4444-444444444005"), Name = "Werknemers contract", Description = "Contract" },
+            new DocumentType
+            {
+                Id = Guid.Parse("44444444-4444-4444-4444-444444444001"),
+                Name = "Passport",
+                Description = "Passport",
+            },
+            new DocumentType
+            {
+                Id = Guid.Parse("44444444-4444-4444-4444-444444444002"),
+                Name = "Identiteitskaart",
+                Description = "Identiteitskaart",
+            },
+            new DocumentType
+            {
+                Id = Guid.Parse("44444444-4444-4444-4444-444444444003"),
+                Name = "Rijbewijs",
+                Description = "Rijbewijs",
+            },
+            new DocumentType
+            {
+                Id = Guid.Parse("44444444-4444-4444-4444-444444444004"),
+                Name = "Certificaat van veiligheidsmachtiging",
+                Description = "Bewijs van veiligheidsmachtiging",
+            },
+            new DocumentType
+            {
+                Id = Guid.Parse("44444444-4444-4444-4444-444444444005"),
+                Name = "Werknemers contract",
+                Description = "Contract",
+            },
         };
     }
 
@@ -124,9 +219,24 @@ public static class Seeder
     {
         return new[]
         {
-            new HistoryType { Id = Guid.Parse("55555555-5555-5555-5555-555555555001"), Name = "Cirriculum vitae", Description = "overzicht van vorige werkervaringen" },
-            new HistoryType { Id = Guid.Parse("55555555-5555-5555-5555-555555555002"), Name = "Diploma", Description = "Diploma van de gevolgde opleiding" },
-            new HistoryType { Id = Guid.Parse("55555555-5555-5555-5555-555555555003"), Name = "Training", Description = "Bewijs van de gevolgde training" },
+            new HistoryType
+            {
+                Id = Guid.Parse("55555555-5555-5555-5555-555555555001"),
+                Name = "Cirriculum vitae",
+                Description = "overzicht van vorige werkervaringen",
+            },
+            new HistoryType
+            {
+                Id = Guid.Parse("55555555-5555-5555-5555-555555555002"),
+                Name = "Diploma",
+                Description = "Diploma van de gevolgde opleiding",
+            },
+            new HistoryType
+            {
+                Id = Guid.Parse("55555555-5555-5555-5555-555555555003"),
+                Name = "Training",
+                Description = "Bewijs van de gevolgde training",
+            },
         };
     }
 
@@ -134,10 +244,30 @@ public static class Seeder
     {
         return new[]
         {
-            new InsightType { Id = Guid.Parse("66666666-6666-6666-6666-666666666001"), Name = "Notitie", Description = "Algemene notitie" },
-            new InsightType { Id = Guid.Parse("66666666-6666-6666-6666-666666666002"), Name = "Risico", Description = "Risico gerelateerde informatie" },
-            new InsightType { Id = Guid.Parse("66666666-6666-6666-6666-666666666003"), Name = "Voorkeur", Description = "Voorkeuren" },
-            new InsightType { Id = Guid.Parse("66666666-6666-6666-6666-666666666004"), Name = "Allergie", Description = "Allergieën" },
+            new InsightType
+            {
+                Id = Guid.Parse("66666666-6666-6666-6666-666666666001"),
+                Name = "Notitie",
+                Description = "Algemene notitie",
+            },
+            new InsightType
+            {
+                Id = Guid.Parse("66666666-6666-6666-6666-666666666002"),
+                Name = "Risico",
+                Description = "Risico gerelateerde informatie",
+            },
+            new InsightType
+            {
+                Id = Guid.Parse("66666666-6666-6666-6666-666666666003"),
+                Name = "Voorkeur",
+                Description = "Voorkeuren",
+            },
+            new InsightType
+            {
+                Id = Guid.Parse("66666666-6666-6666-6666-666666666004"),
+                Name = "Allergie",
+                Description = "Allergieën",
+            },
         };
     }
 
@@ -146,9 +276,21 @@ public static class Seeder
         return new[]
         {
             new Amenity { Id = Guid.Parse("77777777-7777-7777-7777-777777777001"), Name = "Wi-Fi" },
-            new Amenity { Id = Guid.Parse("77777777-7777-7777-7777-777777777002"), Name = "Parking" },
-            new Amenity { Id = Guid.Parse("77777777-7777-7777-7777-777777777003"), Name = "Ontbijt" },
-            new Amenity { Id = Guid.Parse("77777777-7777-7777-7777-777777777004"), Name = "Restaurant" },
+            new Amenity
+            {
+                Id = Guid.Parse("77777777-7777-7777-7777-777777777002"),
+                Name = "Parking",
+            },
+            new Amenity
+            {
+                Id = Guid.Parse("77777777-7777-7777-7777-777777777003"),
+                Name = "Ontbijt",
+            },
+            new Amenity
+            {
+                Id = Guid.Parse("77777777-7777-7777-7777-777777777004"),
+                Name = "Restaurant",
+            },
             new Amenity { Id = Guid.Parse("77777777-7777-7777-7777-777777777005"), Name = "Gym" },
             new Amenity { Id = Guid.Parse("77777777-7777-7777-7777-777777777006"), Name = "Bar" },
             new Amenity { Id = Guid.Parse("77777777-7777-7777-7777-777777777008"), Name = "Airco" },
@@ -159,10 +301,26 @@ public static class Seeder
     {
         return new[]
         {
-            new Position { Id = Guid.Parse("88888888-8888-8888-8888-888888888001"), Title = "Analist" },
-            new Position { Id = Guid.Parse("88888888-8888-8888-8888-888888888002"), Title = "Voorzitter" },
-            new Position { Id = Guid.Parse("88888888-8888-8888-8888-888888888003"), Title = "Notulist" },
-            new Position { Id = Guid.Parse("88888888-8888-8888-8888-888888888004"), Title = "Deelnemer" },
+            new Position
+            {
+                Id = Guid.Parse("88888888-8888-8888-8888-888888888001"),
+                Title = "Analist",
+            },
+            new Position
+            {
+                Id = Guid.Parse("88888888-8888-8888-8888-888888888002"),
+                Title = "Voorzitter",
+            },
+            new Position
+            {
+                Id = Guid.Parse("88888888-8888-8888-8888-888888888003"),
+                Title = "Notulist",
+            },
+            new Position
+            {
+                Id = Guid.Parse("88888888-8888-8888-8888-888888888004"),
+                Title = "Deelnemer",
+            },
         };
     }
 
@@ -216,10 +374,46 @@ public static class Seeder
     {
         return new[]
         {
-            new Service { Id = Guid.Parse("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaa001"), Name = "Radisson Collection Grand Place Brussels", Street="Wolvengrracht", Number="47", PostalCode="1000", City="Brussels", CountryId = Guid.Parse("11111111-1111-1111-1111-111111111001") },
-            new Service { Id = Guid.Parse("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaa002"), Name = "Hotel Le Plaza Brussels", Street="Adolphe Maxlaan", Number="118", PostalCode="1000", City="Brussels", CountryId = Guid.Parse("11111111-1111-1111-1111-111111111001") },
-            new Service { Id = Guid.Parse("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaa003"), Name = "Taxisverts", Street="Maliestraat", Number="50", PostalCode="1000", City="Brussels", CountryId = Guid.Parse("11111111-1111-1111-1111-111111111001") },
-            new Service { Id = Guid.Parse("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaa004"), Name = "Boury", Street="Rumbeeksesteenweg", Number="300", PostalCode="8800", City="Roeselare", CountryId = Guid.Parse("11111111-1111-1111-1111-111111111001") },
+            new Service
+            {
+                Id = Guid.Parse("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaa001"),
+                Name = "Radisson Collection Grand Place Brussels",
+                Street = "Wolvengrracht",
+                Number = "47",
+                PostalCode = "1000",
+                City = "Brussels",
+                CountryId = Guid.Parse("11111111-1111-1111-1111-111111111001"),
+            },
+            new Service
+            {
+                Id = Guid.Parse("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaa002"),
+                Name = "Hotel Le Plaza Brussels",
+                Street = "Adolphe Maxlaan",
+                Number = "118",
+                PostalCode = "1000",
+                City = "Brussels",
+                CountryId = Guid.Parse("11111111-1111-1111-1111-111111111001"),
+            },
+            new Service
+            {
+                Id = Guid.Parse("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaa003"),
+                Name = "Taxisverts",
+                Street = "Maliestraat",
+                Number = "50",
+                PostalCode = "1000",
+                City = "Brussels",
+                CountryId = Guid.Parse("11111111-1111-1111-1111-111111111001"),
+            },
+            new Service
+            {
+                Id = Guid.Parse("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaa004"),
+                Name = "Boury",
+                Street = "Rumbeeksesteenweg",
+                Number = "300",
+                PostalCode = "8800",
+                City = "Roeselare",
+                CountryId = Guid.Parse("11111111-1111-1111-1111-111111111001"),
+            },
         };
     }
 
@@ -379,12 +573,54 @@ public static class Seeder
     {
         return new[]
         {
-            new PointOfContact { Id = Guid.Parse("dddddddd-dddd-dddd-dddd-dddddddddd01"), Name = "IT Helpdesk", EmailAddress = "helpdesk@unicorn.gov", Phone = "+32 2 111 22 33", Mobile = "+32 470 11 22 33", DepartmentId = Guid.Parse("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbb005"), PersonId = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc01") },
-            new PointOfContact { Id = Guid.Parse("dddddddd-dddd-dddd-dddd-dddddddddd02"), Name = "HR Support", EmailAddress = "hr@unicorn.corp", Phone = "+31 20 111 22 33", Mobile = "+31 6 11 22 33 44", DepartmentId = Guid.Parse("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbb001") },
-            new PointOfContact { Id = Guid.Parse("dddddddd-dddd-dddd-dddd-dddddddddd03"), Name = "Intelligence", EmailAddress = "intel@mi6.gov.uk", DepartmentId = Guid.Parse("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbb002"), PersonId = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc02") },
-            new PointOfContact { Id = Guid.Parse("dddddddd-dddd-dddd-dddd-dddddddddd04"), Name = "HR Support", EmailAddress = "hr@cse.com", DepartmentId = Guid.Parse("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbb003") },
-            new PointOfContact { Id = Guid.Parse("dddddddd-dddd-dddd-dddd-dddddddddd05"), Name = "HR Support", EmailAddress = "hr@dgsi.fr", DepartmentId = Guid.Parse("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbb004") },
-            new PointOfContact { Id = Guid.Parse("dddddddd-dddd-dddd-dddd-dddddddddd06"), Name = "HR Support", EmailAddress = "hr@allied-dep.nato", DepartmentId = Guid.Parse("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbb006") },
+            new PointOfContact
+            {
+                Id = Guid.Parse("dddddddd-dddd-dddd-dddd-dddddddddd01"),
+                Name = "IT Helpdesk",
+                EmailAddress = "helpdesk@unicorn.gov",
+                Phone = "+32 2 111 22 33",
+                Mobile = "+32 470 11 22 33",
+                DepartmentId = Guid.Parse("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbb005"),
+                PersonId = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc01"),
+            },
+            new PointOfContact
+            {
+                Id = Guid.Parse("dddddddd-dddd-dddd-dddd-dddddddddd02"),
+                Name = "HR Support",
+                EmailAddress = "hr@unicorn.corp",
+                Phone = "+31 20 111 22 33",
+                Mobile = "+31 6 11 22 33 44",
+                DepartmentId = Guid.Parse("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbb001"),
+            },
+            new PointOfContact
+            {
+                Id = Guid.Parse("dddddddd-dddd-dddd-dddd-dddddddddd03"),
+                Name = "Intelligence",
+                EmailAddress = "intel@mi6.gov.uk",
+                DepartmentId = Guid.Parse("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbb002"),
+                PersonId = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc02"),
+            },
+            new PointOfContact
+            {
+                Id = Guid.Parse("dddddddd-dddd-dddd-dddd-dddddddddd04"),
+                Name = "HR Support",
+                EmailAddress = "hr@cse.com",
+                DepartmentId = Guid.Parse("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbb003"),
+            },
+            new PointOfContact
+            {
+                Id = Guid.Parse("dddddddd-dddd-dddd-dddd-dddddddddd05"),
+                Name = "HR Support",
+                EmailAddress = "hr@dgsi.fr",
+                DepartmentId = Guid.Parse("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbb004"),
+            },
+            new PointOfContact
+            {
+                Id = Guid.Parse("dddddddd-dddd-dddd-dddd-dddddddddd06"),
+                Name = "HR Support",
+                EmailAddress = "hr@allied-dep.nato",
+                DepartmentId = Guid.Parse("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbb006"),
+            },
         };
     }
 
@@ -392,8 +628,24 @@ public static class Seeder
     {
         return new[]
         {
-            new Document { Id = Guid.Parse("eeeeeeee-eeee-eeee-eeee-eeeeeeeeee01"), DocumentUrl = "https://upload.wikimedia.org/wikipedia/commons/9/90/Belgian_Passport_2008_cover.jpg", Description = "Niels his passport", PersonId = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc01"), TypeId = Guid.Parse("44444444-4444-4444-4444-444444444001") },
-            new Document { Id = Guid.Parse("eeeeeeee-eeee-eeee-eeee-eeeeeeeeee02"), DocumentUrl = "https://m.media-amazon.com/images/I/61GpRdshKCL._AC_UF894,1000_QL80_.jpg", Description = "Niels his ID card", PersonId = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc01"), TypeId = Guid.Parse("44444444-4444-4444-4444-444444444002") },
+            new Document
+            {
+                Id = Guid.Parse("eeeeeeee-eeee-eeee-eeee-eeeeeeeeee01"),
+                DocumentUrl =
+                    "https://upload.wikimedia.org/wikipedia/commons/9/90/Belgian_Passport_2008_cover.jpg",
+                Description = "Niels his passport",
+                PersonId = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc01"),
+                TypeId = Guid.Parse("44444444-4444-4444-4444-444444444001"),
+            },
+            new Document
+            {
+                Id = Guid.Parse("eeeeeeee-eeee-eeee-eeee-eeeeeeeeee02"),
+                DocumentUrl =
+                    "https://m.media-amazon.com/images/I/61GpRdshKCL._AC_UF894,1000_QL80_.jpg",
+                Description = "Niels his ID card",
+                PersonId = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc01"),
+                TypeId = Guid.Parse("44444444-4444-4444-4444-444444444002"),
+            },
         };
     }
 
@@ -401,9 +653,35 @@ public static class Seeder
     {
         return new[]
         {
-            new History { Id = Guid.Parse("ffffffff-ffff-ffff-ffff-ffffffffff01"), Title = "Employment at Unicorn Gov", Description = "Joined IT department", StartDate = new DateTime(2021, 01, 01), PersonId = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc01"), HistoryTypeId = Guid.Parse("55555555-5555-5555-5555-555555555001") },
-            new History { Id = Guid.Parse("ffffffff-ffff-ffff-ffff-ffffffffff02"), Title = "MSC Computer Science", Description = "Graduated with honors", StartDate = new DateTime(2018, 09, 01), EndDate = new DateTime(2020, 06, 30), PersonId = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc02"), HistoryTypeId = Guid.Parse("55555555-5555-5555-5555-555555555002") },
-            new History { Id = Guid.Parse("ffffffff-ffff-ffff-ffff-ffffffffff03"), Title = "First Aid", Description = "Training for first aid in offices", StartDate = new DateTime(2025, 09, 01), EndDate = new DateTime(2025, 09, 30), PersonId = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc03"), HistoryTypeId = Guid.Parse("55555555-5555-5555-5555-555555555003") },
+            new History
+            {
+                Id = Guid.Parse("ffffffff-ffff-ffff-ffff-ffffffffff01"),
+                Title = "Employment at Unicorn Gov",
+                Description = "Joined IT department",
+                StartDate = new DateTime(2021, 01, 01),
+                PersonId = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc01"),
+                HistoryTypeId = Guid.Parse("55555555-5555-5555-5555-555555555001"),
+            },
+            new History
+            {
+                Id = Guid.Parse("ffffffff-ffff-ffff-ffff-ffffffffff02"),
+                Title = "MSC Computer Science",
+                Description = "Graduated with honors",
+                StartDate = new DateTime(2018, 09, 01),
+                EndDate = new DateTime(2020, 06, 30),
+                PersonId = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc02"),
+                HistoryTypeId = Guid.Parse("55555555-5555-5555-5555-555555555002"),
+            },
+            new History
+            {
+                Id = Guid.Parse("ffffffff-ffff-ffff-ffff-ffffffffff03"),
+                Title = "First Aid",
+                Description = "Training for first aid in offices",
+                StartDate = new DateTime(2025, 09, 01),
+                EndDate = new DateTime(2025, 09, 30),
+                PersonId = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc03"),
+                HistoryTypeId = Guid.Parse("55555555-5555-5555-5555-555555555003"),
+            },
         };
     }
 
@@ -411,10 +689,34 @@ public static class Seeder
     {
         return new[]
         {
-            new Insight { Id = Guid.Parse("10101010-1010-1010-1010-101010101001"), Content = "Werk ervaring", PersonId = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc01"), TypeId = Guid.Parse("66666666-6666-6666-6666-666666666001") },
-            new Insight { Id = Guid.Parse("10101010-1010-1010-1010-101010101002"), Content = "Behaald diploma industrieel ingenieur bouwkunde", PersonId = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc01"), TypeId = Guid.Parse("66666666-6666-6666-6666-666666666002") },
-            new Insight { Id = Guid.Parse("10101010-1010-1010-1010-101010101003"), Content = "Werk ervaring", PersonId = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc02"), TypeId = Guid.Parse("66666666-6666-6666-6666-666666666001") },
-            new Insight { Id = Guid.Parse("10101010-1010-1010-1010-101010101004"), Content = "Certificaat van de gevolgde opleiding cybersecurity", PersonId = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc02"), TypeId = Guid.Parse("66666666-6666-6666-6666-666666666003") },
+            new Insight
+            {
+                Id = Guid.Parse("10101010-1010-1010-1010-101010101001"),
+                Content = "Werk ervaring",
+                PersonId = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc01"),
+                TypeId = Guid.Parse("66666666-6666-6666-6666-666666666001"),
+            },
+            new Insight
+            {
+                Id = Guid.Parse("10101010-1010-1010-1010-101010101002"),
+                Content = "Behaald diploma industrieel ingenieur bouwkunde",
+                PersonId = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc01"),
+                TypeId = Guid.Parse("66666666-6666-6666-6666-666666666002"),
+            },
+            new Insight
+            {
+                Id = Guid.Parse("10101010-1010-1010-1010-101010101003"),
+                Content = "Werk ervaring",
+                PersonId = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc02"),
+                TypeId = Guid.Parse("66666666-6666-6666-6666-666666666001"),
+            },
+            new Insight
+            {
+                Id = Guid.Parse("10101010-1010-1010-1010-101010101004"),
+                Content = "Certificaat van de gevolgde opleiding cybersecurity",
+                PersonId = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc02"),
+                TypeId = Guid.Parse("66666666-6666-6666-6666-666666666003"),
+            },
         };
     }
 
@@ -422,9 +724,21 @@ public static class Seeder
     {
         return new[]
         {
-            new LicensePlate { Id = Guid.Parse("12121212-1212-1212-1212-121212121201"), Plate = "1-ABC-123" },
-            new LicensePlate { Id = Guid.Parse("12121212-1212-1212-1212-121212121202"), Plate = "2-XYZ-789" },
-            new LicensePlate { Id = Guid.Parse("12121212-1212-1212-1212-121212121203"), Plate = "2-HHA-413" },
+            new LicensePlate
+            {
+                Id = Guid.Parse("12121212-1212-1212-1212-121212121201"),
+                Plate = "1-ABC-123",
+            },
+            new LicensePlate
+            {
+                Id = Guid.Parse("12121212-1212-1212-1212-121212121202"),
+                Plate = "2-XYZ-789",
+            },
+            new LicensePlate
+            {
+                Id = Guid.Parse("12121212-1212-1212-1212-121212121203"),
+                Plate = "2-HHA-413",
+            },
         };
     }
 
@@ -432,16 +746,66 @@ public static class Seeder
     {
         return new[]
         {
-            new Relation { Id = Guid.Parse("13131313-1313-1313-1313-131313131301"), Person1Id = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc01"), Person2Id = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc02") },
-            new Relation { Id = Guid.Parse("13131313-1313-1313-1313-131313131302"), Person1Id = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc01"), Person2Id = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc03") },
-            new Relation { Id = Guid.Parse("13131313-1313-1313-1313-131313131303"), Person1Id = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc01"), Person2Id = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc04") },
-            new Relation { Id = Guid.Parse("13131313-1313-1313-1313-131313131304"), Person1Id = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc01"), Person2Id = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc05") },
-            new Relation { Id = Guid.Parse("13131313-1313-1313-1313-131313131305"), Person1Id = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc02"), Person2Id = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc03") },
-            new Relation { Id = Guid.Parse("13131313-1313-1313-1313-131313131306"), Person1Id = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc02"), Person2Id = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc04") },
-            new Relation { Id = Guid.Parse("13131313-1313-1313-1313-131313131307"), Person1Id = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc02"), Person2Id = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc05") },
-            new Relation { Id = Guid.Parse("13131313-1313-1313-1313-131313131308"), Person1Id = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc03"), Person2Id = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc04") },
-            new Relation { Id = Guid.Parse("13131313-1313-1313-1313-131313131309"), Person1Id = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc03"), Person2Id = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc05") },
-            new Relation { Id = Guid.Parse("13131313-1313-1313-1313-131313131310"), Person1Id = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc04"), Person2Id = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc05") },
+            new Relation
+            {
+                Id = Guid.Parse("13131313-1313-1313-1313-131313131301"),
+                Person1Id = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc01"),
+                Person2Id = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc02"),
+            },
+            new Relation
+            {
+                Id = Guid.Parse("13131313-1313-1313-1313-131313131302"),
+                Person1Id = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc01"),
+                Person2Id = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc03"),
+            },
+            new Relation
+            {
+                Id = Guid.Parse("13131313-1313-1313-1313-131313131303"),
+                Person1Id = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc01"),
+                Person2Id = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc04"),
+            },
+            new Relation
+            {
+                Id = Guid.Parse("13131313-1313-1313-1313-131313131304"),
+                Person1Id = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc01"),
+                Person2Id = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc05"),
+            },
+            new Relation
+            {
+                Id = Guid.Parse("13131313-1313-1313-1313-131313131305"),
+                Person1Id = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc02"),
+                Person2Id = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc03"),
+            },
+            new Relation
+            {
+                Id = Guid.Parse("13131313-1313-1313-1313-131313131306"),
+                Person1Id = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc02"),
+                Person2Id = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc04"),
+            },
+            new Relation
+            {
+                Id = Guid.Parse("13131313-1313-1313-1313-131313131307"),
+                Person1Id = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc02"),
+                Person2Id = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc05"),
+            },
+            new Relation
+            {
+                Id = Guid.Parse("13131313-1313-1313-1313-131313131308"),
+                Person1Id = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc03"),
+                Person2Id = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc04"),
+            },
+            new Relation
+            {
+                Id = Guid.Parse("13131313-1313-1313-1313-131313131309"),
+                Person1Id = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc03"),
+                Person2Id = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc05"),
+            },
+            new Relation
+            {
+                Id = Guid.Parse("13131313-1313-1313-1313-131313131310"),
+                Person1Id = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc04"),
+                Person2Id = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc05"),
+            },
         };
     }
 
@@ -449,20 +813,76 @@ public static class Seeder
     {
         return new[]
         {
-            new {ServicesId = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaa001"), AmenitiesId  = new Guid("77777777-7777-7777-7777-777777777001")},
-            new {ServicesId = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaa001"), AmenitiesId  = new Guid("77777777-7777-7777-7777-777777777002")},
-            new {ServicesId = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaa001"), AmenitiesId = new Guid("77777777-7777-7777-7777-777777777003")},
-            new {ServicesId = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaa001"), AmenitiesId = new Guid("77777777-7777-7777-7777-777777777004")},
-            new {ServicesId = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaa001"), AmenitiesId = new Guid("77777777-7777-7777-7777-777777777005")},
-            new {ServicesId = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaa001"), AmenitiesId = new Guid("77777777-7777-7777-7777-777777777006")},
-            new {ServicesId = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaa002"), AmenitiesId = new Guid("77777777-7777-7777-7777-777777777001")},
-            new {ServicesId = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaa002"), AmenitiesId = new Guid("77777777-7777-7777-7777-777777777002")},
-            new {ServicesId = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaa002"), AmenitiesId = new Guid("77777777-7777-7777-7777-777777777003")},
-            new {ServicesId = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaa002"), AmenitiesId = new Guid("77777777-7777-7777-7777-777777777004")},
-            new {ServicesId = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaa002"), AmenitiesId = new Guid("77777777-7777-7777-7777-777777777005")},
-            new {ServicesId = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaa002"), AmenitiesId = new Guid("77777777-7777-7777-7777-777777777006")},
-            new {ServicesId = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaa004"), AmenitiesId = new Guid("77777777-7777-7777-7777-777777777002")},
-            new {ServicesId = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaa004"), AmenitiesId = new Guid("77777777-7777-7777-7777-777777777008")},
+            new
+            {
+                ServicesId = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaa001"),
+                AmenitiesId = new Guid("77777777-7777-7777-7777-777777777001"),
+            },
+            new
+            {
+                ServicesId = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaa001"),
+                AmenitiesId = new Guid("77777777-7777-7777-7777-777777777002"),
+            },
+            new
+            {
+                ServicesId = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaa001"),
+                AmenitiesId = new Guid("77777777-7777-7777-7777-777777777003"),
+            },
+            new
+            {
+                ServicesId = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaa001"),
+                AmenitiesId = new Guid("77777777-7777-7777-7777-777777777004"),
+            },
+            new
+            {
+                ServicesId = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaa001"),
+                AmenitiesId = new Guid("77777777-7777-7777-7777-777777777005"),
+            },
+            new
+            {
+                ServicesId = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaa001"),
+                AmenitiesId = new Guid("77777777-7777-7777-7777-777777777006"),
+            },
+            new
+            {
+                ServicesId = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaa002"),
+                AmenitiesId = new Guid("77777777-7777-7777-7777-777777777001"),
+            },
+            new
+            {
+                ServicesId = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaa002"),
+                AmenitiesId = new Guid("77777777-7777-7777-7777-777777777002"),
+            },
+            new
+            {
+                ServicesId = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaa002"),
+                AmenitiesId = new Guid("77777777-7777-7777-7777-777777777003"),
+            },
+            new
+            {
+                ServicesId = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaa002"),
+                AmenitiesId = new Guid("77777777-7777-7777-7777-777777777004"),
+            },
+            new
+            {
+                ServicesId = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaa002"),
+                AmenitiesId = new Guid("77777777-7777-7777-7777-777777777005"),
+            },
+            new
+            {
+                ServicesId = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaa002"),
+                AmenitiesId = new Guid("77777777-7777-7777-7777-777777777006"),
+            },
+            new
+            {
+                ServicesId = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaa004"),
+                AmenitiesId = new Guid("77777777-7777-7777-7777-777777777002"),
+            },
+            new
+            {
+                ServicesId = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaa004"),
+                AmenitiesId = new Guid("77777777-7777-7777-7777-777777777008"),
+            },
         };
     }
 
@@ -470,9 +890,21 @@ public static class Seeder
     {
         return new[]
         {
-            new{LicensePlatesId = new Guid("12121212-1212-1212-1212-121212121201"), PeopleId = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc03")},
-            new{LicensePlatesId = new Guid("12121212-1212-1212-1212-121212121202"), PeopleId = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc06")},
-            new{LicensePlatesId = new Guid("12121212-1212-1212-1212-121212121203"), PeopleId = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc01")},
+            new
+            {
+                LicensePlatesId = new Guid("12121212-1212-1212-1212-121212121201"),
+                PeopleId = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc03"),
+            },
+            new
+            {
+                LicensePlatesId = new Guid("12121212-1212-1212-1212-121212121202"),
+                PeopleId = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc06"),
+            },
+            new
+            {
+                LicensePlatesId = new Guid("12121212-1212-1212-1212-121212121203"),
+                PeopleId = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc01"),
+            },
         };
     }
 
@@ -480,9 +912,21 @@ public static class Seeder
     {
         return new[]
         {
-            new{LicensePlatesId = new Guid("12121212-1212-1212-1212-121212121201"), DepartmentsId = new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbb005")},
-            new{LicensePlatesId = new Guid("12121212-1212-1212-1212-121212121202"), DepartmentsId = new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbb001")},
-            new{LicensePlatesId = new Guid("12121212-1212-1212-1212-121212121203"), DepartmentsId = new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbb005")},
+            new
+            {
+                LicensePlatesId = new Guid("12121212-1212-1212-1212-121212121201"),
+                DepartmentsId = new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbb005"),
+            },
+            new
+            {
+                LicensePlatesId = new Guid("12121212-1212-1212-1212-121212121202"),
+                DepartmentsId = new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbb001"),
+            },
+            new
+            {
+                LicensePlatesId = new Guid("12121212-1212-1212-1212-121212121203"),
+                DepartmentsId = new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbb005"),
+            },
         };
     }
 
@@ -490,13 +934,41 @@ public static class Seeder
     {
         return new[]
         {
-            new {PeopleId = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc01"), PositionsId = new Guid("88888888-8888-8888-8888-888888888003")},
-            new {PeopleId = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc01"), PositionsId = new Guid("88888888-8888-8888-8888-888888888004")},
-            new {PeopleId = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc02"), PositionsId = new Guid("88888888-8888-8888-8888-888888888002")},
-            new {PeopleId = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc03"), PositionsId = new Guid("88888888-8888-8888-8888-888888888001")},
-            new {PeopleId = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc04"), PositionsId = new Guid("88888888-8888-8888-8888-888888888004")},
-            new {PeopleId = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc05"), PositionsId = new Guid("88888888-8888-8888-8888-888888888004")},
-            new {PeopleId = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc06"), PositionsId = new Guid("88888888-8888-8888-8888-888888888004")},
+            new
+            {
+                PeopleId = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc01"),
+                PositionsId = new Guid("88888888-8888-8888-8888-888888888003"),
+            },
+            new
+            {
+                PeopleId = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc01"),
+                PositionsId = new Guid("88888888-8888-8888-8888-888888888004"),
+            },
+            new
+            {
+                PeopleId = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc02"),
+                PositionsId = new Guid("88888888-8888-8888-8888-888888888002"),
+            },
+            new
+            {
+                PeopleId = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc03"),
+                PositionsId = new Guid("88888888-8888-8888-8888-888888888001"),
+            },
+            new
+            {
+                PeopleId = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc04"),
+                PositionsId = new Guid("88888888-8888-8888-8888-888888888004"),
+            },
+            new
+            {
+                PeopleId = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc05"),
+                PositionsId = new Guid("88888888-8888-8888-8888-888888888004"),
+            },
+            new
+            {
+                PeopleId = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc06"),
+                PositionsId = new Guid("88888888-8888-8888-8888-888888888004"),
+            },
         };
     }
 
