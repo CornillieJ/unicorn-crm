@@ -45,16 +45,24 @@ public static class Seeder
 
         modelBuilder.Entity<ApplicationUser>().HasData(users);
         modelBuilder.Entity<IdentityRole>().HasData(roles);
-        modelBuilder.Entity<IdentityUserRole<string>>().HasData(new IdentityUserRole<string>
-        {
-            RoleId = roles.First().Id,
-            UserId = users.First().Id
-        });
-        modelBuilder.Entity<IdentityUserRole<string>>().HasData(new IdentityUserRole<string>
-        {
-            RoleId = roles.Skip(1).First().Id,
-            UserId = users.Skip(1).First().Id
-        });
+        modelBuilder
+            .Entity<IdentityUserRole<string>>()
+            .HasData(
+                new IdentityUserRole<string>
+                {
+                    RoleId = roles.First().Id,
+                    UserId = users.First().Id,
+                }
+            );
+        modelBuilder
+            .Entity<IdentityUserRole<string>>()
+            .HasData(
+                new IdentityUserRole<string>
+                {
+                    RoleId = roles.Skip(1).First().Id,
+                    UserId = users.Skip(1).First().Id,
+                }
+            );
 
         modelBuilder.Entity<Country>().HasData(countries);
         modelBuilder.Entity<OrganisationType>().HasData(organisationTypes);
@@ -1154,22 +1162,22 @@ public static class Seeder
     private static IEnumerable<IdentityRole> GetRoles()
     {
         IdentityRole[] roles =
-            [
-                new IdentityRole
-                {
-                    Id = "00000000-0000-0000-0000-000000000001",
-                    Name = "Admin",
-                    NormalizedName = "ADMIN",
-                    ConcurrencyStamp = "eca4c473-c961-471a-a34f-ecc02657d888",
-                },
-                new IdentityRole
-                {
-                    Id = "00000000-0000-0000-0000-000000000002",
-                    Name = "User",
-                    NormalizedName = "USER",
-                    ConcurrencyStamp = "d0ddbe4d-c7f3-4462-87cd-c08897991ebb",
-                }
-            ];
+        [
+            new IdentityRole
+            {
+                Id = "00000000-0000-0000-0000-000000000001",
+                Name = "Admin",
+                NormalizedName = "ADMIN",
+                ConcurrencyStamp = "eca4c473-c961-471a-a34f-ecc02657d888",
+            },
+            new IdentityRole
+            {
+                Id = "00000000-0000-0000-0000-000000000002",
+                Name = "User",
+                NormalizedName = "USER",
+                ConcurrencyStamp = "d0ddbe4d-c7f3-4462-87cd-c08897991ebb",
+            },
+        ];
 
         return roles;
     }
