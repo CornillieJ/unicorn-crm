@@ -326,8 +326,8 @@ public static class Seeder
             new Amenity
             {
                 Id = Guid.Parse("77777777-7777-7777-7777-777777777001"),
-                Name = "Wi-Fi" ,
-                CreatedAt = DateTime.UtcNow
+                Name = "Wi-Fi",
+                CreatedAt = DateTime.UtcNow,
             },
             new Amenity
             {
