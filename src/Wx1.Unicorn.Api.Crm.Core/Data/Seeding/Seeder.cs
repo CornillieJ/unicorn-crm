@@ -95,30 +95,35 @@ public static class Seeder
                 Id = Guid.Parse("11111111-1111-1111-1111-111111111001"),
                 Name = "België",
                 Abbreviation = "BE",
+                CreatedAt = DateTime.UtcNow,
             },
             new Country
             {
                 Id = Guid.Parse("11111111-1111-1111-1111-111111111002"),
                 Name = "Nederland",
                 Abbreviation = "NL",
+                CreatedAt = DateTime.UtcNow,
             },
             new Country
             {
                 Id = Guid.Parse("11111111-1111-1111-1111-111111111003"),
                 Name = "Verenigd Koninkrijk",
                 Abbreviation = "VK",
+                CreatedAt = DateTime.UtcNow,
             },
             new Country
             {
                 Id = Guid.Parse("11111111-1111-1111-1111-111111111004"),
                 Name = "Frankrijk",
                 Abbreviation = "FR",
+                CreatedAt = DateTime.UtcNow,
             },
             new Country
             {
                 Id = Guid.Parse("11111111-1111-1111-1111-111111111005"),
                 Name = "Canada",
                 Abbreviation = "CA",
+                CreatedAt = DateTime.UtcNow,
             },
         };
     }
@@ -132,24 +137,28 @@ public static class Seeder
                 Id = Guid.Parse("22222222-2222-2222-2222-222222222001"),
                 Name = "Defensie",
                 Description = "Nationaal defensie/leger",
+                CreatedAt = DateTime.UtcNow,
             },
             new OrganisationType
             {
                 Id = Guid.Parse("22222222-2222-2222-2222-222222222002"),
                 Name = "Inlichtingendienst",
                 Description = "Inlichtingen- en veiligheidsdienst",
+                CreatedAt = DateTime.UtcNow,
             },
             new OrganisationType
             {
                 Id = Guid.Parse("22222222-2222-2222-2222-222222222003"),
                 Name = "Internationale partner",
                 Description = "Buitenlandse partnerorganisatie",
+                CreatedAt = DateTime.UtcNow,
             },
             new OrganisationType
             {
                 Id = Guid.Parse("22222222-2222-2222-2222-222222222004"),
                 Name = "Dienstverlener",
                 Description = "Externe leverancier of contractant",
+                CreatedAt = DateTime.UtcNow,
             },
         };
     }
@@ -162,31 +171,37 @@ public static class Seeder
             {
                 Id = Guid.Parse("33333333-3333-3333-3333-333333333001"),
                 Name = "Publiek",
+                CreatedAt = DateTime.UtcNow,
             },
             new ClearanceLevel
             {
                 Id = Guid.Parse("33333333-3333-3333-3333-333333333002"),
                 Name = "Gevoelig - niet geclassificeerd",
+                CreatedAt = DateTime.UtcNow,
             },
             new ClearanceLevel
             {
                 Id = Guid.Parse("33333333-3333-3333-3333-333333333003"),
                 Name = "Vertrouwelijk",
+                CreatedAt = DateTime.UtcNow,
             },
             new ClearanceLevel
             {
                 Id = Guid.Parse("33333333-3333-3333-3333-333333333004"),
                 Name = "Geheim",
+                CreatedAt = DateTime.UtcNow,
             },
             new ClearanceLevel
             {
                 Id = Guid.Parse("33333333-3333-3333-3333-333333333005"),
                 Name = "Zeer geheim",
+                CreatedAt = DateTime.UtcNow,
             },
             new ClearanceLevel
             {
                 Id = Guid.Parse("33333333-3333-3333-3333-333333333006"),
                 Name = "Zeer geheim - Codewoord",
+                CreatedAt = DateTime.UtcNow,
             },
         };
     }
@@ -200,30 +215,35 @@ public static class Seeder
                 Id = Guid.Parse("44444444-4444-4444-4444-444444444001"),
                 Name = "Passport",
                 Description = "Passport",
+                CreatedAt = DateTime.UtcNow,
             },
             new DocumentType
             {
                 Id = Guid.Parse("44444444-4444-4444-4444-444444444002"),
                 Name = "Identiteitskaart",
                 Description = "Identiteitskaart",
+                CreatedAt = DateTime.UtcNow,
             },
             new DocumentType
             {
                 Id = Guid.Parse("44444444-4444-4444-4444-444444444003"),
                 Name = "Rijbewijs",
                 Description = "Rijbewijs",
+                CreatedAt = DateTime.UtcNow,
             },
             new DocumentType
             {
                 Id = Guid.Parse("44444444-4444-4444-4444-444444444004"),
                 Name = "Certificaat van veiligheidsmachtiging",
                 Description = "Bewijs van veiligheidsmachtiging",
+                CreatedAt = DateTime.UtcNow,
             },
             new DocumentType
             {
                 Id = Guid.Parse("44444444-4444-4444-4444-444444444005"),
                 Name = "Werknemers contract",
                 Description = "Contract",
+                CreatedAt = DateTime.UtcNow,
             },
         };
     }
@@ -237,18 +257,21 @@ public static class Seeder
                 Id = Guid.Parse("55555555-5555-5555-5555-555555555001"),
                 Name = "Cirriculum vitae",
                 Description = "overzicht van vorige werkervaringen",
+                CreatedAt = DateTime.UtcNow,
             },
             new HistoryType
             {
                 Id = Guid.Parse("55555555-5555-5555-5555-555555555002"),
                 Name = "Diploma",
                 Description = "Diploma van de gevolgde opleiding",
+                CreatedAt = DateTime.UtcNow,
             },
             new HistoryType
             {
                 Id = Guid.Parse("55555555-5555-5555-5555-555555555003"),
                 Name = "Training",
                 Description = "Bewijs van de gevolgde training",
+                CreatedAt = DateTime.UtcNow,
             },
         };
     }
@@ -262,24 +285,28 @@ public static class Seeder
                 Id = Guid.Parse("66666666-6666-6666-6666-666666666001"),
                 Name = "Notitie",
                 Description = "Algemene notitie",
+                CreatedAt = DateTime.UtcNow,
             },
             new InsightType
             {
                 Id = Guid.Parse("66666666-6666-6666-6666-666666666002"),
                 Name = "Risico",
                 Description = "Risico gerelateerde informatie",
+                CreatedAt = DateTime.UtcNow,
             },
             new InsightType
             {
                 Id = Guid.Parse("66666666-6666-6666-6666-666666666003"),
                 Name = "Voorkeur",
                 Description = "Voorkeuren",
+                CreatedAt = DateTime.UtcNow,
             },
             new InsightType
             {
                 Id = Guid.Parse("66666666-6666-6666-6666-666666666004"),
                 Name = "Allergie",
                 Description = "Allergieën",
+                CreatedAt = DateTime.UtcNow,
             },
         };
     }
@@ -288,25 +315,48 @@ public static class Seeder
     {
         return new[]
         {
-            new Amenity { Id = Guid.Parse("77777777-7777-7777-7777-777777777001"), Name = "Wi-Fi" },
+            new Amenity
+            {
+                Id = Guid.Parse("77777777-7777-7777-7777-777777777001"),
+                Name = "Wi-Fi" ,
+                CreatedAt = DateTime.UtcNow
+            },
             new Amenity
             {
                 Id = Guid.Parse("77777777-7777-7777-7777-777777777002"),
                 Name = "Parking",
+                CreatedAt = DateTime.UtcNow,
             },
             new Amenity
             {
                 Id = Guid.Parse("77777777-7777-7777-7777-777777777003"),
                 Name = "Ontbijt",
+                CreatedAt = DateTime.UtcNow,
             },
             new Amenity
             {
                 Id = Guid.Parse("77777777-7777-7777-7777-777777777004"),
                 Name = "Restaurant",
+                CreatedAt = DateTime.UtcNow,
             },
-            new Amenity { Id = Guid.Parse("77777777-7777-7777-7777-777777777005"), Name = "Gym" },
-            new Amenity { Id = Guid.Parse("77777777-7777-7777-7777-777777777006"), Name = "Bar" },
-            new Amenity { Id = Guid.Parse("77777777-7777-7777-7777-777777777008"), Name = "Airco" },
+            new Amenity
+            {
+                Id = Guid.Parse("77777777-7777-7777-7777-777777777005"),
+                Name = "Gym",
+                CreatedAt = DateTime.UtcNow,
+            },
+            new Amenity
+            {
+                Id = Guid.Parse("77777777-7777-7777-7777-777777777006"),
+                Name = "Bar",
+                CreatedAt = DateTime.UtcNow,
+            },
+            new Amenity
+            {
+                Id = Guid.Parse("77777777-7777-7777-7777-777777777008"),
+                Name = "Airco",
+                CreatedAt = DateTime.UtcNow,
+            },
         };
     }
 
@@ -318,21 +368,25 @@ public static class Seeder
             {
                 Id = Guid.Parse("88888888-8888-8888-8888-888888888001"),
                 Title = "Analist",
+                CreatedAt = DateTime.UtcNow,
             },
             new Position
             {
                 Id = Guid.Parse("88888888-8888-8888-8888-888888888002"),
                 Title = "Voorzitter",
+                CreatedAt = DateTime.UtcNow,
             },
             new Position
             {
                 Id = Guid.Parse("88888888-8888-8888-8888-888888888003"),
                 Title = "Notulist",
+                CreatedAt = DateTime.UtcNow,
             },
             new Position
             {
                 Id = Guid.Parse("88888888-8888-8888-8888-888888888004"),
                 Title = "Deelnemer",
+                CreatedAt = DateTime.UtcNow,
             },
         };
     }
@@ -348,6 +402,7 @@ public static class Seeder
                 Description = "Britse buitenlandse inlichtingendienst",
                 TypeId = Guid.Parse("22222222-2222-2222-2222-222222222002"),
                 CountryId = Guid.Parse("11111111-1111-1111-1111-111111111002"),
+                CreatedAt = DateTime.UtcNow,
             },
             new Organisation
             {
@@ -356,6 +411,7 @@ public static class Seeder
                 Description = "Canadese signals intelligence en cyber-defensie",
                 TypeId = Guid.Parse("22222222-2222-2222-2222-222222222002"),
                 CountryId = Guid.Parse("11111111-1111-1111-1111-111111111005"),
+                CreatedAt = DateTime.UtcNow,
             },
             new Organisation
             {
@@ -364,6 +420,7 @@ public static class Seeder
                 Description = "Franse binnenlandse veiligheidsdienst",
                 TypeId = Guid.Parse("22222222-2222-2222-2222-222222222001"),
                 CountryId = Guid.Parse("11111111-1111-1111-1111-111111111004"),
+                CreatedAt = DateTime.UtcNow,
             },
             new Organisation
             {
@@ -372,6 +429,7 @@ public static class Seeder
                 Description = "Nederlandse militaire inlichtingen- en veiligheidsdienst",
                 TypeId = Guid.Parse("22222222-2222-2222-2222-222222222002"),
                 CountryId = Guid.Parse("11111111-1111-1111-1111-111111111002"),
+                CreatedAt = DateTime.UtcNow,
             },
             new Organisation
             {
@@ -379,6 +437,7 @@ public static class Seeder
                 Name = "NATO",
                 Description = "Internationaal liaisonkantoor voor coördinatie met NAVO-partners",
                 TypeId = Guid.Parse("22222222-2222-2222-2222-222222222003"),
+                CreatedAt = DateTime.UtcNow,
             },
         };
     }
@@ -396,6 +455,7 @@ public static class Seeder
                 PostalCode = "1000",
                 City = "Brussels",
                 CountryId = Guid.Parse("11111111-1111-1111-1111-111111111001"),
+                CreatedAt = DateTime.UtcNow,
             },
             new Service
             {
@@ -406,6 +466,7 @@ public static class Seeder
                 PostalCode = "1000",
                 City = "Brussels",
                 CountryId = Guid.Parse("11111111-1111-1111-1111-111111111001"),
+                CreatedAt = DateTime.UtcNow,
             },
             new Service
             {
@@ -416,6 +477,7 @@ public static class Seeder
                 PostalCode = "1000",
                 City = "Brussels",
                 CountryId = Guid.Parse("11111111-1111-1111-1111-111111111001"),
+                CreatedAt = DateTime.UtcNow,
             },
             new Service
             {
@@ -426,6 +488,7 @@ public static class Seeder
                 PostalCode = "8800",
                 City = "Roeselare",
                 CountryId = Guid.Parse("11111111-1111-1111-1111-111111111001"),
+                CreatedAt = DateTime.UtcNow,
             },
         };
     }
@@ -444,6 +507,7 @@ public static class Seeder
                 PostalCode = "2511",
                 City = "Den Haag",
                 OrganisationId = Guid.Parse("99999999-9999-9999-9999-999999999004"),
+                CreatedAt = DateTime.UtcNow,
             },
             new Department
             {
@@ -455,6 +519,7 @@ public static class Seeder
                 PostalCode = "SW1V 2",
                 City = "London",
                 OrganisationId = Guid.Parse("99999999-9999-9999-9999-999999999001"),
+                CreatedAt = DateTime.UtcNow,
             },
             new Department
             {
@@ -466,6 +531,7 @@ public static class Seeder
                 PostalCode = "K1K 0A0",
                 City = "Ottawa",
                 OrganisationId = Guid.Parse("99999999-9999-9999-9999-999999999002"),
+                CreatedAt = DateTime.UtcNow,
             },
             new Department
             {
@@ -477,6 +543,7 @@ public static class Seeder
                 PostalCode = "75008",
                 City = "Parijs",
                 OrganisationId = Guid.Parse("99999999-9999-9999-9999-999999999003"),
+                CreatedAt = DateTime.UtcNow,
             },
             new Department
             {
@@ -488,6 +555,7 @@ public static class Seeder
                 PostalCode = "F92201",
                 City = "Neuilly-sur-Seine",
                 OrganisationId = Guid.Parse("99999999-9999-9999-9999-999999999005"),
+                CreatedAt = DateTime.UtcNow,
             },
             new Department
             {
@@ -499,6 +567,7 @@ public static class Seeder
                 PostalCode = "7010",
                 City = "Casteau",
                 OrganisationId = Guid.Parse("99999999-9999-9999-9999-999999999005"),
+                CreatedAt = DateTime.UtcNow,
             },
         };
     }
@@ -527,6 +596,7 @@ public static class Seeder
                 LicensePlates = [],
                 PointsOfContact = [],
                 Documents = [],
+                CreatedAt = DateTime.UtcNow,
             },
             new Person
             {
@@ -542,6 +612,7 @@ public static class Seeder
                 LicensePlates = [],
                 PointsOfContact = [],
                 Documents = [],
+                CreatedAt = DateTime.UtcNow,
             },
             new Person
             {
@@ -557,6 +628,7 @@ public static class Seeder
                 LicensePlates = [],
                 PointsOfContact = [],
                 Documents = [],
+                CreatedAt = DateTime.UtcNow,
             },
             new Person
             {
@@ -572,6 +644,7 @@ public static class Seeder
                 LicensePlates = [],
                 PointsOfContact = [],
                 Documents = [],
+                CreatedAt = DateTime.UtcNow,
             },
             new Person
             {
@@ -587,6 +660,7 @@ public static class Seeder
                 LicensePlates = [],
                 PointsOfContact = [],
                 Documents = [],
+                CreatedAt = DateTime.UtcNow,
             },
             new Person
             {
@@ -608,6 +682,7 @@ public static class Seeder
                 LicensePlates = [],
                 PointsOfContact = [],
                 Documents = [],
+                CreatedAt = DateTime.UtcNow,
             },
         };
     }
@@ -625,6 +700,7 @@ public static class Seeder
                 Mobile = "+32 470 11 22 33",
                 DepartmentId = Guid.Parse("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbb005"),
                 PersonId = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc01"),
+                CreatedAt = DateTime.UtcNow,
             },
             new PointOfContact
             {
@@ -634,6 +710,7 @@ public static class Seeder
                 Phone = "+31 20 111 22 33",
                 Mobile = "+31 6 11 22 33 44",
                 DepartmentId = Guid.Parse("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbb001"),
+                CreatedAt = DateTime.UtcNow,
             },
             new PointOfContact
             {
@@ -642,6 +719,7 @@ public static class Seeder
                 EmailAddress = "intel@mi6.gov.uk",
                 DepartmentId = Guid.Parse("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbb002"),
                 PersonId = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc02"),
+                CreatedAt = DateTime.UtcNow,
             },
             new PointOfContact
             {
@@ -649,6 +727,7 @@ public static class Seeder
                 Name = "HR Support",
                 EmailAddress = "hr@cse.com",
                 DepartmentId = Guid.Parse("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbb003"),
+                CreatedAt = DateTime.UtcNow,
             },
             new PointOfContact
             {
@@ -656,6 +735,7 @@ public static class Seeder
                 Name = "HR Support",
                 EmailAddress = "hr@dgsi.fr",
                 DepartmentId = Guid.Parse("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbb004"),
+                CreatedAt = DateTime.UtcNow,
             },
             new PointOfContact
             {
@@ -663,6 +743,7 @@ public static class Seeder
                 Name = "HR Support",
                 EmailAddress = "hr@allied-dep.nato",
                 DepartmentId = Guid.Parse("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbb006"),
+                CreatedAt = DateTime.UtcNow,
             },
         };
     }
@@ -679,6 +760,7 @@ public static class Seeder
                 Description = "Niels his passport",
                 PersonId = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc01"),
                 TypeId = Guid.Parse("44444444-4444-4444-4444-444444444001"),
+                CreatedAt = DateTime.UtcNow,
             },
             new Document
             {
@@ -688,6 +770,7 @@ public static class Seeder
                 Description = "Niels his ID card",
                 PersonId = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc01"),
                 TypeId = Guid.Parse("44444444-4444-4444-4444-444444444002"),
+                CreatedAt = DateTime.UtcNow,
             },
         };
     }
@@ -704,6 +787,7 @@ public static class Seeder
                 StartDate = new DateTime(2021, 01, 01),
                 PersonId = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc01"),
                 HistoryTypeId = Guid.Parse("55555555-5555-5555-5555-555555555001"),
+                CreatedAt = DateTime.UtcNow,
             },
             new History
             {
@@ -714,6 +798,7 @@ public static class Seeder
                 EndDate = new DateTime(2020, 06, 30),
                 PersonId = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc02"),
                 HistoryTypeId = Guid.Parse("55555555-5555-5555-5555-555555555002"),
+                CreatedAt = DateTime.UtcNow,
             },
             new History
             {
@@ -724,6 +809,7 @@ public static class Seeder
                 EndDate = new DateTime(2025, 09, 30),
                 PersonId = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc03"),
                 HistoryTypeId = Guid.Parse("55555555-5555-5555-5555-555555555003"),
+                CreatedAt = DateTime.UtcNow,
             },
         };
     }
@@ -738,6 +824,7 @@ public static class Seeder
                 Content = "Werk ervaring",
                 PersonId = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc01"),
                 TypeId = Guid.Parse("66666666-6666-6666-6666-666666666001"),
+                CreatedAt = DateTime.UtcNow,
             },
             new Insight
             {
@@ -745,6 +832,7 @@ public static class Seeder
                 Content = "Behaald diploma industrieel ingenieur bouwkunde",
                 PersonId = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc01"),
                 TypeId = Guid.Parse("66666666-6666-6666-6666-666666666002"),
+                CreatedAt = DateTime.UtcNow,
             },
             new Insight
             {
@@ -752,6 +840,7 @@ public static class Seeder
                 Content = "Werk ervaring",
                 PersonId = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc02"),
                 TypeId = Guid.Parse("66666666-6666-6666-6666-666666666001"),
+                CreatedAt = DateTime.UtcNow,
             },
             new Insight
             {
@@ -759,6 +848,7 @@ public static class Seeder
                 Content = "Certificaat van de gevolgde opleiding cybersecurity",
                 PersonId = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc02"),
                 TypeId = Guid.Parse("66666666-6666-6666-6666-666666666003"),
+                CreatedAt = DateTime.UtcNow,
             },
         };
     }
@@ -771,16 +861,19 @@ public static class Seeder
             {
                 Id = Guid.Parse("12121212-1212-1212-1212-121212121201"),
                 Plate = "1-ABC-123",
+                CreatedAt = DateTime.UtcNow,
             },
             new LicensePlate
             {
                 Id = Guid.Parse("12121212-1212-1212-1212-121212121202"),
                 Plate = "2-XYZ-789",
+                CreatedAt = DateTime.UtcNow,
             },
             new LicensePlate
             {
                 Id = Guid.Parse("12121212-1212-1212-1212-121212121203"),
                 Plate = "2-HHA-413",
+                CreatedAt = DateTime.UtcNow,
             },
         };
     }
@@ -794,60 +887,70 @@ public static class Seeder
                 Id = Guid.Parse("13131313-1313-1313-1313-131313131301"),
                 Person1Id = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc01"),
                 Person2Id = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc02"),
+                CreatedAt = DateTime.UtcNow,
             },
             new Relation
             {
                 Id = Guid.Parse("13131313-1313-1313-1313-131313131302"),
                 Person1Id = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc01"),
                 Person2Id = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc03"),
+                CreatedAt = DateTime.UtcNow,
             },
             new Relation
             {
                 Id = Guid.Parse("13131313-1313-1313-1313-131313131303"),
                 Person1Id = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc01"),
                 Person2Id = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc04"),
+                CreatedAt = DateTime.UtcNow,
             },
             new Relation
             {
                 Id = Guid.Parse("13131313-1313-1313-1313-131313131304"),
                 Person1Id = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc01"),
                 Person2Id = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc05"),
+                CreatedAt = DateTime.UtcNow,
             },
             new Relation
             {
                 Id = Guid.Parse("13131313-1313-1313-1313-131313131305"),
                 Person1Id = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc02"),
                 Person2Id = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc03"),
+                CreatedAt = DateTime.UtcNow,
             },
             new Relation
             {
                 Id = Guid.Parse("13131313-1313-1313-1313-131313131306"),
                 Person1Id = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc02"),
                 Person2Id = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc04"),
+                CreatedAt = DateTime.UtcNow,
             },
             new Relation
             {
                 Id = Guid.Parse("13131313-1313-1313-1313-131313131307"),
                 Person1Id = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc02"),
                 Person2Id = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc05"),
+                CreatedAt = DateTime.UtcNow,
             },
             new Relation
             {
                 Id = Guid.Parse("13131313-1313-1313-1313-131313131308"),
                 Person1Id = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc03"),
                 Person2Id = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc04"),
+                CreatedAt = DateTime.UtcNow,
             },
             new Relation
             {
                 Id = Guid.Parse("13131313-1313-1313-1313-131313131309"),
                 Person1Id = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc03"),
                 Person2Id = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc05"),
+                CreatedAt = DateTime.UtcNow,
             },
             new Relation
             {
                 Id = Guid.Parse("13131313-1313-1313-1313-131313131310"),
                 Person1Id = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc04"),
                 Person2Id = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc05"),
+                CreatedAt = DateTime.UtcNow,
             },
         };
     }
