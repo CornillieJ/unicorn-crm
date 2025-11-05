@@ -29,12 +29,14 @@ public class LicensePlatesControllerTests
         _mapperMock = new Mock<IMapper<LicensePlate, LicensePlateDto>>();
         _personMapperMock = new Mock<IMapper<Person, PersonDto>>();
         _departmentMapperMock = new Mock<IMapper<Department, DepartmentDto>>();
-        _controller = new LicensePlatesController(_serviceMock.Object, 
-                                            _peopleServiceMock.Object, 
-                                            _departmentServiceMock.Object, 
-                                            _mapperMock.Object, 
-                                            _personMapperMock.Object, 
-                                            _departmentMapperMock.Object);
+        _controller = new LicensePlatesController(
+            _serviceMock.Object,
+            _peopleServiceMock.Object,
+            _departmentServiceMock.Object,
+            _mapperMock.Object,
+            _personMapperMock.Object,
+            _departmentMapperMock.Object
+        );
     }
 
     #region Get
@@ -152,15 +154,17 @@ public class LicensePlatesControllerTests
         // Assert
         Assert.IsType<BadRequestObjectResult>(result);
     }
-    
-    
+
     [Fact]
     public async Task Create_LicensePlateAlreadyExists_ReturnsConflictResult()
     {
         // Arrange
         var licensePlateDto = new LicensePlateDto { Plate = "abc123" };
         var createRequest = new LicensePlateUpdateRequestModel() { Plate = licensePlateDto.Plate };
-        var resultModel = ResultModel<LicensePlate>.Failure(ErrorType.Conflict, "License plate already exists");
+        var resultModel = ResultModel<LicensePlate>.Failure(
+            ErrorType.Conflict,
+            "License plate already exists"
+        );
 
         _mapperMock.Setup(m => m.ToCreateRequestModel(licensePlateDto)).Returns(createRequest);
         _serviceMock.Setup(s => s.CreateNewAsync(createRequest)).ReturnsAsync(resultModel);
@@ -179,10 +183,32 @@ public class LicensePlatesControllerTests
     {
         // Arrange
         var id = Guid.Parse("cb054d93-85fe-47ea-9a2c-c4554dde258e");
-        var licensePlateDto = new LicensePlateDto { Id = id, Plate = "ABC-123", Departments = [], People = [], };
-        var updateRequest = new LicensePlateUpdateRequestModel() { Id = licensePlateDto.Id, Plate = licensePlateDto.Plate, };
-        var updatedLicensePlate = new LicensePlate { Id = id, Plate = licensePlateDto.Plate, Departments = [], People = [] };
-        var updatedLicensePlateDto = new LicensePlateDto { Id = id, Plate = updatedLicensePlate.Plate, Departments = [], People = [] };
+        var licensePlateDto = new LicensePlateDto
+        {
+            Id = id,
+            Plate = "ABC-123",
+            Departments = [],
+            People = [],
+        };
+        var updateRequest = new LicensePlateUpdateRequestModel()
+        {
+            Id = licensePlateDto.Id,
+            Plate = licensePlateDto.Plate,
+        };
+        var updatedLicensePlate = new LicensePlate
+        {
+            Id = id,
+            Plate = licensePlateDto.Plate,
+            Departments = [],
+            People = [],
+        };
+        var updatedLicensePlateDto = new LicensePlateDto
+        {
+            Id = id,
+            Plate = updatedLicensePlate.Plate,
+            Departments = [],
+            People = [],
+        };
         var resultModel = ResultModel<LicensePlate>.Success(updatedLicensePlate);
 
         _mapperMock.Setup(m => m.ToUpdateRequestModel(licensePlateDto)).Returns(updateRequest);
@@ -196,15 +222,23 @@ public class LicensePlatesControllerTests
         var okResult = Assert.IsType<OkObjectResult>(result);
         Assert.Equal(updatedLicensePlateDto, okResult.Value);
     }
+
     [Fact]
     public async Task Update_LicensePlateAlreadyExists_ReturnsConflictResult()
     {
         // Arrange
         var id = Guid.Parse("cb054d93-85fe-47ea-9a2c-c4554dde258e");
         var licensePlateDto = new LicensePlateDto { Id = id, Plate = "ABC-123" };
-        var updateRequest = new LicensePlateUpdateRequestModel() { Id = licensePlateDto.Id, Plate = licensePlateDto.Plate };
-        
-        var resultModel = ResultModel<LicensePlate>.Failure(ErrorType.Conflict, "License plate already exists");
+        var updateRequest = new LicensePlateUpdateRequestModel()
+        {
+            Id = licensePlateDto.Id,
+            Plate = licensePlateDto.Plate,
+        };
+
+        var resultModel = ResultModel<LicensePlate>.Failure(
+            ErrorType.Conflict,
+            "License plate already exists"
+        );
 
         _mapperMock.Setup(m => m.ToUpdateRequestModel(licensePlateDto)).Returns(updateRequest);
         _serviceMock.Setup(s => s.UpdateAsync(updateRequest)).ReturnsAsync(resultModel);
@@ -215,6 +249,7 @@ public class LicensePlatesControllerTests
         // Assert
         Assert.IsType<ConflictObjectResult>(result);
     }
+
     [Fact]
     public async Task Update_NonExistentId_ReturnsNotFoundResult()
     {
@@ -307,13 +342,33 @@ public class LicensePlatesControllerTests
         var id = Guid.Parse("9cb1a15e-933e-4510-9780-f9adf642c4a9");
         var people = new List<Person>
         {
-            new() { Id = Guid.Parse("491db0c2-8399-4fb5-9c53-474a386be405"), FirstName = "John", LastName = "Doe", },
-            new() { Id = Guid.Parse("71d6f608-b148-472c-b010-f7b08ae0107c"), FirstName = "Jane", LastName = "Smith", },
+            new()
+            {
+                Id = Guid.Parse("491db0c2-8399-4fb5-9c53-474a386be405"),
+                FirstName = "John",
+                LastName = "Doe",
+            },
+            new()
+            {
+                Id = Guid.Parse("71d6f608-b148-472c-b010-f7b08ae0107c"),
+                FirstName = "Jane",
+                LastName = "Smith",
+            },
         };
         var peopleDtos = new List<PersonDto>
         {
-            new() { Id = Guid.Parse("491db0c2-8399-4fb5-9c53-474a386be405"), FirstName = "John", LastName = "Doe", },
-            new() { Id = Guid.Parse("71d6f608-b148-472c-b010-f7b08ae0107c"), FirstName = "Jane", LastName = "Smith", },
+            new()
+            {
+                Id = Guid.Parse("491db0c2-8399-4fb5-9c53-474a386be405"),
+                FirstName = "John",
+                LastName = "Doe",
+            },
+            new()
+            {
+                Id = Guid.Parse("71d6f608-b148-472c-b010-f7b08ae0107c"),
+                FirstName = "Jane",
+                LastName = "Smith",
+            },
         };
         IEnumerable<Guid> peopleIds = [people[0].Id, people[1].Id];
         var licensePlate = new LicensePlate { Id = id, People = people };
@@ -370,7 +425,9 @@ public class LicensePlatesControllerTests
         var departmentsResultModel = ResultModel<IEnumerable<Department>>.Success(departments);
 
         _serviceMock.Setup(s => s.GetByIdAsync(id)).ReturnsAsync(resultModel);
-        _departmentServiceMock.Setup(d => d.GetByIdsAsync(departmentIds)).ReturnsAsync(departmentsResultModel);
+        _departmentServiceMock
+            .Setup(d => d.GetByIdsAsync(departmentIds))
+            .ReturnsAsync(departmentsResultModel);
         _departmentMapperMock.Setup(m => m.ToDto(departments)).Returns(departmentDtos);
 
         // Act
