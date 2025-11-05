@@ -26,10 +26,15 @@ namespace Wx1.Unicorn.Api.Crm.Core.Services
         //    return dbSet.Include(ot => ot.Organisations).AsSplitQuery();
         //}
 
-        public async Task<ResultModel<OrganisationType>> CreateNewAsync(ICreateRequestModel requestModel)
+        public async Task<ResultModel<OrganisationType>> CreateNewAsync(
+            ICreateRequestModel requestModel
+        )
         {
             if (requestModel is not OrganisationTypeCreateRequestModel createRequestModel)
-                return ResultModel<OrganisationType>.Failure(ErrorType.Forbidden, "Invalid request model");
+                return ResultModel<OrganisationType>.Failure(
+                    ErrorType.Forbidden,
+                    "Invalid request model"
+                );
 
             return await ServiceHelper.TryAsync<OrganisationType>(async () =>
             {
@@ -49,18 +54,28 @@ namespace Wx1.Unicorn.Api.Crm.Core.Services
             });
         }
 
-        public async Task<ResultModel<OrganisationType>> UpdateAsync(IUpdateRequestModel requestModel)
+        public async Task<ResultModel<OrganisationType>> UpdateAsync(
+            IUpdateRequestModel requestModel
+        )
         {
             if (requestModel is not OrganisationTypeUpdateRequestModel updateRequestModel)
-                return ResultModel<OrganisationType>.Failure(ErrorType.Forbidden, "Invalid request model");
+                return ResultModel<OrganisationType>.Failure(
+                    ErrorType.Forbidden,
+                    "Invalid request model"
+                );
 
             if (!(this.DoesEntityExistAsync(updateRequestModel.Id)).Result.Data)
-                return ResultModel<OrganisationType>.Failure(ErrorType.NotFound, "OrganisationType not found");
+                return ResultModel<OrganisationType>.Failure(
+                    ErrorType.NotFound,
+                    "OrganisationType not found"
+                );
 
             return await ServiceHelper.TryAsync<OrganisationType>(async () =>
             {
                 //get the entity
-                var organisationType = await _dbContext.OrganisationTypes.FirstOrDefaultAsync(ot => ot.Id == updateRequestModel.Id);
+                var organisationType = await _dbContext.OrganisationTypes.FirstOrDefaultAsync(ot =>
+                    ot.Id == updateRequestModel.Id
+                );
 
                 //overwrite properties
                 organisationType.Name = updateRequestModel.Name;
