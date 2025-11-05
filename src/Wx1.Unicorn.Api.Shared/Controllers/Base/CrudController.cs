@@ -25,7 +25,7 @@ public abstract class CrudController<TEntity, TDto, TService> : BaseController
     public virtual async Task<IActionResult> GetAll()
     {
         var result = await Service.GetAllAsync();
-        return result.ToActionResult(this, items => Ok(_mapper.ToDto((IEnumerable<TEntity>)items)));
+        return result.ToActionResult(this, items => Ok(_mapper.ToDto(items)));
     }
 
     [HttpGet("{id:guid}")]
