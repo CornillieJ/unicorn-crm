@@ -18,6 +18,8 @@ public class LicensePlatesControllerTests
     private readonly LicensePlatesController _controller;
     private readonly Mock<IPeopleService> _peopleServiceMock;
     private readonly Mock<IDepartmentsService> _departmentServiceMock;
+    private readonly Mock<IMapper<Person, PersonDto>> _personMapperMock;
+    private readonly Mock<IMapper<Department, DepartmentDto>> _departmentMapperMock;
 
     public LicensePlatesControllerTests()
     {
@@ -25,7 +27,14 @@ public class LicensePlatesControllerTests
         _peopleServiceMock = new Mock<IPeopleService>();
         _departmentServiceMock = new Mock<IDepartmentsService>();
         _mapperMock = new Mock<IMapper<LicensePlate, LicensePlateDto>>();
-        _controller = new LicensePlatesController(_serviceMock.Object, _peopleServiceMock.Object, _departmentServiceMock.Object, _mapperMock.Object);
+        _personMapperMock = new Mock<IMapper<Person, PersonDto>>();
+        _departmentMapperMock = new Mock<IMapper<Department, DepartmentDto>>();
+        _controller = new LicensePlatesController(_serviceMock.Object, 
+                                            _peopleServiceMock.Object, 
+                                            _departmentServiceMock.Object, 
+                                            _mapperMock.Object, 
+                                            _personMapperMock.Object, 
+                                            _departmentMapperMock.Object);
     }
 
     #region Get
@@ -158,9 +167,11 @@ public class LicensePlatesControllerTests
             Plate = licensePlateDto.Plate,
         };
         var updatedLicensePlate = new LicensePlate { Id = id, Plate = "ABC-123" };
+        var updatedLicensePlateDto = new LicensePlateDto { Id = id, Plate = "ABC-123" };
         var resultModel = ResultModel<LicensePlate>.Success(updatedLicensePlate);
 
         _mapperMock.Setup(m => m.ToUpdateRequestModel(licensePlateDto)).Returns(updateRequest);
+        _mapperMock.Setup(m => m.ToDto(updatedLicensePlate)).Returns(updatedLicensePlateDto);
         _serviceMock.Setup(s => s.UpdateAsync(updateRequest)).ReturnsAsync(resultModel);
 
         // Act
@@ -168,7 +179,7 @@ public class LicensePlatesControllerTests
 
         // Assert
         var okResult = Assert.IsType<OkObjectResult>(result);
-        Assert.Equal(updatedLicensePlate, okResult.Value);
+        Assert.Equal(updatedLicensePlateDto, okResult.Value);
     }
 
     [Fact]
@@ -263,18 +274,13 @@ public class LicensePlatesControllerTests
         var id = Guid.Parse("9cb1a15e-933e-4510-9780-f9adf642c4a9");
         var people = new List<Person>
         {
-            new()
-            {
-                Id = Guid.Parse("491db0c2-8399-4fb5-9c53-474a386be405"),
-                FirstName = "John",
-                LastName = "Doe",
-            },
-            new()
-            {
-                Id = Guid.Parse("71d6f608-b148-472c-b010-f7b08ae0107c"),
-                FirstName = "Jane",
-                LastName = "Smith",
-            },
+            new() { Id = Guid.Parse("491db0c2-8399-4fb5-9c53-474a386be405"), FirstName = "John", LastName = "Doe", },
+            new() { Id = Guid.Parse("71d6f608-b148-472c-b010-f7b08ae0107c"), FirstName = "Jane", LastName = "Smith", },
+        };
+        var peopleDtos = new List<PersonDto>
+        {
+            new() { Id = Guid.Parse("491db0c2-8399-4fb5-9c53-474a386be405"), FirstName = "John", LastName = "Doe", },
+            new() { Id = Guid.Parse("71d6f608-b148-472c-b010-f7b08ae0107c"), FirstName = "Jane", LastName = "Smith", },
         };
         IEnumerable<Guid> peopleIds = [people[0].Id, people[1].Id];
         var licensePlate = new LicensePlate { Id = id, People = people };
@@ -283,13 +289,14 @@ public class LicensePlatesControllerTests
 
         _serviceMock.Setup(s => s.GetByIdAsync(id)).ReturnsAsync(resultModel);
         _peopleServiceMock.Setup(p => p.GetByIdsAsync(peopleIds)).ReturnsAsync(peopleResultModel);
+        _personMapperMock.Setup(m => m.ToDto(people)).Returns(peopleDtos);
 
         // Act
         var result = await _controller.GetPeopleWithLicensePlate(id);
 
         // Assert
         var okResult = Assert.IsType<OkObjectResult>(result);
-        Assert.Equal(people, okResult.Value);
+        Assert.Equal(peopleDtos, okResult.Value);
     }
 
     [Fact]
@@ -319,6 +326,11 @@ public class LicensePlatesControllerTests
             new() { Id = Guid.Parse("c747800f-a207-49a9-8c96-513ca1c726bf"), Name = "Sales" },
             new() { Id = Guid.Parse("14aab94d-a591-4fb4-aa82-cbcd8e6ee7cd"), Name = "IT" },
         };
+        var departmentDtos = new List<DepartmentDto>
+        {
+            new() { Id = Guid.Parse("c747800f-a207-49a9-8c96-513ca1c726bf"), Name = "Sales" },
+            new() { Id = Guid.Parse("14aab94d-a591-4fb4-aa82-cbcd8e6ee7cd"), Name = "IT" },
+        };
         IEnumerable<Guid> departmentIds = [departments[0].Id, departments[1].Id];
         var licensePlate = new LicensePlate { Id = id, Departments = departments };
         var resultModel = ResultModel<LicensePlate>.Success(licensePlate);
@@ -326,13 +338,14 @@ public class LicensePlatesControllerTests
 
         _serviceMock.Setup(s => s.GetByIdAsync(id)).ReturnsAsync(resultModel);
         _departmentServiceMock.Setup(d => d.GetByIdsAsync(departmentIds).ReturnsAsync(departmentsResultModel));
+        _departmentMapperMock.Setup(m => m.ToDto(departments)).Returns(departmentDtos);
 
         // Act
         var result = await _controller.GetDepartmentsWithLicensePlate(id);
 
         // Assert
         var okResult = Assert.IsType<OkObjectResult>(result);
-        Assert.Equal(departments, okResult.Value);
+        Assert.Equal(departmentDtos, okResult.Value);
     }
 
     [Fact]
