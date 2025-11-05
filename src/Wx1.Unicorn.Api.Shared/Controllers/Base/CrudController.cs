@@ -53,7 +53,7 @@ public abstract class CrudController<TEntity, TDto, TService> : BaseController
     public virtual async Task<IActionResult> Update(Guid id, [FromBody] TDto dto)
     {
         var result = await Service.UpdateAsync(Mapper.ToUpdateRequestModel(dto));
-        return result.ToActionResult(this, updated => Ok(updated));
+        return result.ToActionResult(this, updated => Ok(Mapper.ToDto(updated)));
     }
 
     [HttpDelete("{id:guid}")]
