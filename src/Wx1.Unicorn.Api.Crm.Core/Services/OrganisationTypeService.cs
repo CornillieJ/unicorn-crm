@@ -21,10 +21,10 @@ namespace Wx1.Unicorn.Api.Crm.Core.Services
             _dbContext = dbContext;
         }
 
-        protected override IQueryable<OrganisationType> IncludeProperties(IQueryable<OrganisationType> dbSet)
-        {
-            return dbSet.Include(ot => ot.Organisations).AsSplitQuery();
-        }
+        //protected override IQueryable<OrganisationType> IncludeProperties(IQueryable<OrganisationType> dbSet)
+        //{
+        //    return dbSet.Include(ot => ot.Organisations).AsSplitQuery();
+        //}
 
         public async Task<ResultModel<OrganisationType>> CreateNewAsync(ICreateRequestModel requestModel)
         {

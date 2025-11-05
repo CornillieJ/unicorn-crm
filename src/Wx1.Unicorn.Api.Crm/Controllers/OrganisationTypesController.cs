@@ -6,8 +6,7 @@ namespace Wx1.Unicorn.Api.Crm.Controllers
     {
         public OrganisationTypesController(
             IOrganisationTypesService service,
-            IMapper<OrganisationType,
-            OrganisationTypeDto> mapper)
+            IMapper<OrganisationType, OrganisationTypeDto> mapper)
             : base(service, mapper) { }
     }
 }
