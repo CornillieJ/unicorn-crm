@@ -10,6 +10,6 @@ namespace Wx1.Unicorn.Api.Crm.Core.Services.Interfaces
 {
     public interface IHistoriesService : IHasCrud<History>
     {
-        public IHistoryTypesService HistoryTypes {get; set;}
+        public IHistoryTypesService HistoryTypes { get; set; }
     }
 }
