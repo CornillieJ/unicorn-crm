@@ -8,16 +8,22 @@ public class LicensePlatesController
 {
     private readonly IPeopleService _peopleService;
     private readonly IDepartmentsService _departmentsService;
+    private readonly IMapper<Person, PersonDto> _personMapper;
+    private readonly IMapper<Department, DepartmentDto> _departmentMapper;
     public LicensePlatesController(
         ILicensePlatesService service,
         IPeopleService peopleService,
         IDepartmentsService departmentsService,
-        IMapper<LicensePlate, LicensePlateDto> mapper
+        IMapper<LicensePlate, LicensePlateDto> mapper,
+        IMapper<Person, PersonDto> personMapper,
+        IMapper<Department, DepartmentDto> departmentMapper
     )
         : base(service, mapper)
     {
         _peopleService = peopleService;
         _departmentsService = departmentsService;
+        _personMapper = personMapper;
+        _departmentMapper = departmentMapper;
     }
 
     [HttpGet("{id:guid}/People")]
@@ -29,7 +35,7 @@ public class LicensePlatesController
         
         var peopleIds = licensePlateResult.Data.People.Select(p => p.Id);
         var peopleResult = await _peopleService.GetByIdsAsync(peopleIds);
-        return peopleResult.ToActionResult(this, Ok);
+        return peopleResult.ToActionResult(this, p=> Ok(_personMapper.ToDto(p)));
     }
 
     [HttpGet("{id:guid}/Departments")]
@@ -41,6 +47,6 @@ public class LicensePlatesController
         
         var departmentIds = licensePlateResult.Data.Departments.Select(d => d.Id);
         var departmentResult = await _departmentsService.GetByIdsAsync(departmentIds);
-        return departmentResult.ToActionResult(this, Ok);
+        return departmentResult.ToActionResult(this, d => Ok(_departmentMapper.ToDto(d)));
     }
 }
