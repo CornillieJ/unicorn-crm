@@ -16,12 +16,16 @@ public class LicensePlatesControllerTests
     private readonly Mock<ILicensePlatesService> _serviceMock;
     private readonly Mock<IMapper<LicensePlate, LicensePlateDto>> _mapperMock;
     private readonly LicensePlatesController _controller;
+    private readonly Mock<IPeopleService> _peopleServiceMock;
+    private readonly Mock<IDepartmentsService> _departmentServiceMock;
 
     public LicensePlatesControllerTests()
     {
         _serviceMock = new Mock<ILicensePlatesService>();
+        _peopleServiceMock = new Mock<IPeopleService>();
+        _departmentServiceMock = new Mock<IDepartmentsService>();
         _mapperMock = new Mock<IMapper<LicensePlate, LicensePlateDto>>();
-        _controller = new LicensePlatesController(_serviceMock.Object, _mapperMock.Object);
+        _controller = new LicensePlatesController(_serviceMock.Object, _peopleServiceMock.Object, _departmentServiceMock.Object, _mapperMock.Object);
     }
 
     #region Get
@@ -272,10 +276,13 @@ public class LicensePlatesControllerTests
                 LastName = "Smith",
             },
         };
+        IEnumerable<Guid> peopleIds = [people[0].Id, people[1].Id];
         var licensePlate = new LicensePlate { Id = id, People = people };
         var resultModel = ResultModel<LicensePlate>.Success(licensePlate);
+        var peopleResultModel = ResultModel<IEnumerable<Person>>.Success(people);
 
         _serviceMock.Setup(s => s.GetByIdAsync(id)).ReturnsAsync(resultModel);
+        _peopleServiceMock.Setup(p => p.GetByIdsAsync(peopleIds)).ReturnsAsync(peopleResultModel);
 
         // Act
         var result = await _controller.GetPeopleWithLicensePlate(id);
@@ -293,7 +300,6 @@ public class LicensePlatesControllerTests
         var resultModel = ResultModel<LicensePlate>.NotFound("License plate not found");
 
         _serviceMock.Setup(s => s.GetByIdAsync(id)).ReturnsAsync(resultModel);
-
         // Act
         var result = await _controller.GetPeopleWithLicensePlate(id);
 
@@ -313,10 +319,13 @@ public class LicensePlatesControllerTests
             new() { Id = Guid.Parse("c747800f-a207-49a9-8c96-513ca1c726bf"), Name = "Sales" },
             new() { Id = Guid.Parse("14aab94d-a591-4fb4-aa82-cbcd8e6ee7cd"), Name = "IT" },
         };
+        IEnumerable<Guid> departmentIds = [departments[0].Id, departments[1].Id];
         var licensePlate = new LicensePlate { Id = id, Departments = departments };
         var resultModel = ResultModel<LicensePlate>.Success(licensePlate);
+        var departmentsResultModel = ResultModel<IEnumerable<Department>>.Success(departments);
 
         _serviceMock.Setup(s => s.GetByIdAsync(id)).ReturnsAsync(resultModel);
+        _departmentServiceMock.Setup(d => d.GetByIdsAsync(departmentIds).ReturnsAsync(departmentsResultModel));
 
         // Act
         var result = await _controller.GetDepartmentsWithLicensePlate(id);
