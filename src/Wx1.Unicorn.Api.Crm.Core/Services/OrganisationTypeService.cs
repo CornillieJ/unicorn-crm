@@ -49,9 +49,29 @@ namespace Wx1.Unicorn.Api.Crm.Core.Services
             });
         }
 
-        public Task<ResultModel<OrganisationType>> UpdateAsync(IUpdateRequestModel requestModel)
+        public async Task<ResultModel<OrganisationType>> UpdateAsync(IUpdateRequestModel requestModel)
         {
-            throw new NotImplementedException();
+            if (requestModel is not OrganisationTypeUpdateRequestModel updateRequestModel)
+                return ResultModel<OrganisationType>.Failure(ErrorType.Forbidden, "Invalid request model");
+
+            if (!(this.DoesEntityExistAsync(updateRequestModel.Id)).Result.Data)
+                return ResultModel<OrganisationType>.Failure(ErrorType.NotFound, "OrganisationType not found");
+
+            return await ServiceHelper.TryAsync<OrganisationType>(async () =>
+            {
+                //get the entity
+                var organisationType = await _dbContext.OrganisationTypes.FirstOrDefaultAsync(ot => ot.Id == updateRequestModel.Id);
+
+                //overwrite properties
+                organisationType.Name = updateRequestModel.Name;
+                organisationType.Description = updateRequestModel.Description;
+                organisationType.UpdatedAt = DateTime.UtcNow;
+
+                //update in db
+                var entry = _dbContext.OrganisationTypes.Update(organisationType);
+                await _dbContext.SaveChangesAsync();
+                return entry.Entity;
+            });
         }
     }
 }
