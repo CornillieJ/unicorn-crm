@@ -6,23 +6,41 @@ namespace Wx1.Unicorn.Api.Crm.Controllers;
 public class LicensePlatesController
     : CrudController<LicensePlate, LicensePlateDto, ILicensePlatesService>
 {
+    private readonly IPeopleService _peopleService;
+    private readonly IDepartmentsService _departmentsService;
     public LicensePlatesController(
         ILicensePlatesService service,
+        IPeopleService peopleService,
+        IDepartmentsService departmentsService,
         IMapper<LicensePlate, LicensePlateDto> mapper
     )
-        : base(service, mapper) { }
+        : base(service, mapper)
+    {
+        _peopleService = peopleService;
+        _departmentsService = departmentsService;
+    }
 
     [HttpGet("{id:guid}/People")]
     public async Task<IActionResult> GetPeopleWithLicensePlate(Guid id)
     {
         var licensePlateResult = await Service.GetByIdAsync(id);
-        return licensePlateResult.ToActionResult(this, lp => Ok(lp.People));
+        if (!licensePlateResult.IsSuccess)
+            return licensePlateResult.ToActionResult(this, Ok);
+        
+        var peopleIds = licensePlateResult.Data.People.Select(p => p.Id);
+        var peopleResult = await _peopleService.GetByIdsAsync(peopleIds);
+        return peopleResult.ToActionResult(this, Ok);
     }
 
     [HttpGet("{id:guid}/Departments")]
     public async Task<IActionResult> GetDepartmentsWithLicensePlate(Guid id)
     {
         var licensePlateResult = await Service.GetByIdAsync(id);
-        return licensePlateResult.ToActionResult(this, lp => Ok(lp.Departments));
+        if (!licensePlateResult.IsSuccess)
+            return licensePlateResult.ToActionResult(this, Ok);
+        
+        var departmentIds = licensePlateResult.Data.Departments.Select(d => d.Id);
+        var departmentResult = await _departmentsService.GetByIdsAsync(departmentIds);
+        return departmentResult.ToActionResult(this, Ok);
     }
 }
