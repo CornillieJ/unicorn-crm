@@ -9,11 +9,10 @@ namespace Wx1.Unicorn.Api.Crm.Controllers
         private readonly IMapper<Organisation, OrganisationDto> _organisationMapper;
 
         public OrganisationTypesController(
-            IOrganisationTypesService service,
             IMapper<OrganisationType, OrganisationTypeDto> mapper,
             IOrganisationsService organisationsService,
             IMapper<Organisation, OrganisationDto> organisationMapper)
-            : base(service, mapper)
+            : base(organisationsService.OrganisationTypes, mapper)
         {
             _organisationsService = organisationsService;
             _organisationMapper = organisationMapper;
