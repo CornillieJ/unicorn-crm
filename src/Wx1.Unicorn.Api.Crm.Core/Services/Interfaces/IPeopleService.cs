@@ -10,6 +10,6 @@ namespace Wx1.Unicorn.Api.Crm.Core.Services.Interfaces
         public IInsightsService Insights { get; set; }
         public IDocumentsService Documents { get; set; }
         public IHistoriesService Histories { get; set; }
-        public IClearanceLevelsService ClearanceLevels { get; set; }
+        public IClearanceLevelService ClearanceLevels { get; set; }
     }
 }
