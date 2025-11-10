@@ -12,12 +12,12 @@ public abstract class CrudController<TEntity, TDto, TService> : BaseController
     where TEntity : BaseEntity
 {
     protected readonly TService Service;
-    private readonly IMapper<TEntity, TDto> _mapper;
+    protected readonly IMapper<TEntity, TDto> Mapper;
 
     protected CrudController(TService service, IMapper<TEntity, TDto> mapper)
     {
         Service = service;
-        _mapper = mapper;
+        Mapper = mapper;
     }
 
     [HttpGet]
@@ -25,7 +25,7 @@ public abstract class CrudController<TEntity, TDto, TService> : BaseController
     public virtual async Task<IActionResult> GetAll()
     {
         var result = await Service.GetAllAsync();
-        return result.ToActionResult(this, items => Ok(_mapper.ToDto((IEnumerable<TEntity>)items)));
+        return result.ToActionResult(this, items => Ok(Mapper.ToDto(items)));
     }
 
     [HttpGet("{id:guid}")]
@@ -33,18 +33,18 @@ public abstract class CrudController<TEntity, TDto, TService> : BaseController
     public virtual async Task<IActionResult> GetById(Guid id)
     {
         var result = await Service.GetByIdAsync(id);
-        return result.ToActionResult(this, item => Ok(_mapper.ToDto(item)));
+        return result.ToActionResult(this, item => Ok(Mapper.ToDto(item)));
     }
 
     [HttpPost]
     [ProducesResponseType(StatusCodes.Status201Created)]
     public virtual async Task<IActionResult> Create([FromBody] TDto dto)
     {
-        var result = await Service.CreateNewAsync(_mapper.ToCreateRequestModel(dto));
+        var result = await Service.CreateNewAsync(Mapper.ToCreateRequestModel(dto));
         return result.ToActionResult(
             this,
             created =>
-                CreatedAtAction(nameof(GetById), new { id = created.Id }, _mapper.ToDto(created))
+                CreatedAtAction(nameof(GetById), new { id = created.Id }, Mapper.ToDto(created))
         );
     }
 
@@ -52,8 +52,8 @@ public abstract class CrudController<TEntity, TDto, TService> : BaseController
     [ProducesResponseType(StatusCodes.Status200OK)]
     public virtual async Task<IActionResult> Update(Guid id, [FromBody] TDto dto)
     {
-        var result = await Service.UpdateAsync(_mapper.ToUpdateRequestModel(dto));
-        return result.ToActionResult(this, updated => Ok(updated));
+        var result = await Service.UpdateAsync(Mapper.ToUpdateRequestModel(dto));
+        return result.ToActionResult(this, updated => Ok(Mapper.ToDto(updated)));
     }
 
     [HttpDelete("{id:guid}")]
