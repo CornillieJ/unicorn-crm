@@ -54,6 +54,12 @@ public class LicensePlatesService : BaseService<LicensePlate>, ILicensePlatesSer
         if (requestModel is not LicensePlateCreateRequestModel createRequestModel)
             return ResultModel<LicensePlate>.Failure(ErrorType.Forbidden, "Invalid request model");
 
+        if (DoesEntityAlreadyExist(createRequestModel))
+            return ResultModel<LicensePlate>.Failure(
+                ErrorType.Conflict,
+                "License plate already exists"
+            );
+
         return await ServiceHelper.TryAsync<LicensePlate>(async () =>
         {
             //get navigation props (will probably have to update the requestModel here)
@@ -87,6 +93,12 @@ public class LicensePlatesService : BaseService<LicensePlate>, ILicensePlatesSer
         //then we can use the newly create updateRequestModel, NOT the parameter requestModel
         if (requestModel is not LicensePlateUpdateRequestModel updateRequestModel)
             return ResultModel<LicensePlate>.Failure(ErrorType.Forbidden, "Invalid request model");
+
+        if (DoesEntityAlreadyExist(updateRequestModel))
+            return ResultModel<LicensePlate>.Failure(
+                ErrorType.Conflict,
+                "License plate already exists"
+            );
 
         return await ServiceHelper.TryAsync<LicensePlate>(async () =>
         {
@@ -123,5 +135,15 @@ public class LicensePlatesService : BaseService<LicensePlate>, ILicensePlatesSer
             await _dbContext.SaveChangesAsync();
             return entry.Entity;
         });
+    }
+
+    private bool DoesEntityAlreadyExist(LicensePlateCreateRequestModel requestModel)
+    {
+        if (requestModel is LicensePlateUpdateRequestModel updateRequestModel)
+            return _dbContext.LicensePlates.Any(x =>
+                x.Plate == updateRequestModel.Plate && x.Id != updateRequestModel.Id
+            );
+
+        return _dbContext.LicensePlates.Any(x => x.Plate == requestModel.Plate);
     }
 }
