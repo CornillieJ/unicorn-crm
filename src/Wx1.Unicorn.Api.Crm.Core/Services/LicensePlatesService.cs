@@ -54,7 +54,7 @@ public class LicensePlatesService : BaseService<LicensePlate>, ILicensePlatesSer
         if (requestModel is not LicensePlateCreateRequestModel createRequestModel)
             return ResultModel<LicensePlate>.Failure(ErrorType.Forbidden, "Invalid request model");
 
-        if (!IsEntityUnique(createRequestModel))
+        if (DoesEntityAlreadyExist(createRequestModel))
             return ResultModel<LicensePlate>.Failure(
                 ErrorType.Conflict,
                 "License plate already exists"
@@ -94,7 +94,7 @@ public class LicensePlatesService : BaseService<LicensePlate>, ILicensePlatesSer
         if (requestModel is not LicensePlateUpdateRequestModel updateRequestModel)
             return ResultModel<LicensePlate>.Failure(ErrorType.Forbidden, "Invalid request model");
 
-        if (!IsEntityUnique(updateRequestModel))
+        if (DoesEntityAlreadyExist(updateRequestModel))
             return ResultModel<LicensePlate>.Failure(
                 ErrorType.Conflict,
                 "License plate already exists"
@@ -137,7 +137,7 @@ public class LicensePlatesService : BaseService<LicensePlate>, ILicensePlatesSer
         });
     }
 
-    private bool IsEntityUnique(LicensePlateCreateRequestModel requestModel)
+    private bool DoesEntityAlreadyExist(LicensePlateCreateRequestModel requestModel)
     {
         if (requestModel is LicensePlateUpdateRequestModel updateRequestModel)
             return _dbContext.LicensePlates.Any(x =>
