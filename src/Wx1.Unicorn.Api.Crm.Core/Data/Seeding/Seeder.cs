@@ -34,10 +34,10 @@ public static class Seeder
         IEnumerable<LicensePlate> licensePlates = GetLicensePlates();
         IEnumerable<Relation> relations = GetRelations();
 
-        IEnumerable<Object> AmenitiesServices = GetAmenitesServices();
-        IEnumerable<Object> LicensePlatesPeople = GetLicensePlatesPeople();
-        IEnumerable<Object> DepartementsLicensePlates = GetDepartementsLicensePlates();
-        IEnumerable<Object> PersonPosition = GetPersonPosition();
+        IEnumerable<Object> amenitiesServices = GetAmenitesServices();
+        IEnumerable<Object> licensePlatesPeople = GetLicensePlatesPeople();
+        IEnumerable<Object> departementsLicensePlates = GetDepartementsLicensePlates();
+        IEnumerable<Object> personPosition = GetPersonPosition();
 
         #endregion Get data
 
@@ -84,12 +84,12 @@ public static class Seeder
         modelBuilder.Entity<LicensePlate>().HasData(licensePlates);
         modelBuilder.Entity<Relation>().HasData(relations);
 
-        modelBuilder.Entity(nameof(Amenity) + nameof(Service)).HasData(AmenitiesServices);
-        modelBuilder.Entity(nameof(LicensePlate) + nameof(Person)).HasData(LicensePlatesPeople);
+        modelBuilder.Entity(nameof(Amenity) + nameof(Service)).HasData(amenitiesServices);
+        modelBuilder.Entity(nameof(LicensePlate) + nameof(Person)).HasData(licensePlatesPeople);
         modelBuilder
             .Entity(nameof(Department) + nameof(LicensePlate))
-            .HasData(DepartementsLicensePlates);
-        modelBuilder.Entity(nameof(Person) + nameof(Position)).HasData(PersonPosition);
+            .HasData(departementsLicensePlates);
+        modelBuilder.Entity(nameof(Person) + nameof(Position)).HasData(personPosition);
 
         #endregion hasData methods
     }
