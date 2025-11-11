@@ -12,9 +12,9 @@ public class PointOfContactDto
 
     // Navigation
     public DepartmentDto Department { get; set; }
-    public PersonDto Person { get; set; }
+    public PersonDto? Person { get; set; }
 
     // Ids
     public Guid DepartmentId { get; set; }
-    public Guid PersonId { get; set; }
+    public Guid? PersonId { get; set; }
 }

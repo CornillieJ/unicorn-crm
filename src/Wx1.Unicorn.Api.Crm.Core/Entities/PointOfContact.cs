@@ -18,9 +18,9 @@ public class PointOfContact : BaseEntity
 
     // Navigation props
     public Department Department { get; set; }
-    public Person Person { get; set; }
+    public Person? Person { get; set; }
 
     // Unshadowed ids
     public Guid DepartmentId { get; set; }
-    public Guid PersonId { get; set; }
+    public Guid? PersonId { get; set; }
 }
