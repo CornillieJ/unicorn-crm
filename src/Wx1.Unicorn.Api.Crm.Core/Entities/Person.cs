@@ -31,7 +31,7 @@ public class Person : BaseEntity
     public Country Country { get; set; }
     public ClearanceLevel ClearanceLevel { get; set; }
     public ICollection<Relation> Relations =>
-        RelationsAsPerson1.Concat(RelationsAsPerson2).ToList();
+        RelationsAsPerson1?.Concat(RelationsAsPerson2)?.ToList();
     public ICollection<Relation> RelationsAsPerson1 { get; set; }
     public ICollection<Relation> RelationsAsPerson2 { get; set; }
     public ICollection<Insight> Insights { get; set; }

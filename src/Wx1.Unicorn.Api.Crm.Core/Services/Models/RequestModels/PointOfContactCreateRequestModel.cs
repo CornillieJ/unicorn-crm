@@ -9,5 +9,5 @@ public class PointOfContactCreateRequestModel : ICreateRequestModel
     public string Phone { get; set; }
     public string Mobile { get; set; }
     public Guid DepartmentId { get; set; }
-    public Guid PersonId { get; set; }
+    public Guid? PersonId { get; set; }
 }
