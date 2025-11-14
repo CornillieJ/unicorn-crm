@@ -765,6 +765,8 @@ public static class Seeder
                 Id = Guid.Parse("eeeeeeee-eeee-eeee-eeee-eeeeeeeeee01"),
                 DocumentUrl =
                     "https://upload.wikimedia.org/wikipedia/commons/9/90/Belgian_Passport_2008_cover.jpg",
+                Name = "Passport",
+                ContentType =  "image/jpeg",
                 Description = "Niels his passport",
                 PersonId = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc01"),
                 TypeId = Guid.Parse("44444444-4444-4444-4444-444444444001"),
@@ -775,6 +777,8 @@ public static class Seeder
                 Id = Guid.Parse("eeeeeeee-eeee-eeee-eeee-eeeeeeeeee02"),
                 DocumentUrl =
                     "https://m.media-amazon.com/images/I/61GpRdshKCL._AC_UF894,1000_QL80_.jpg",
+                Name = "id-card",
+                ContentType =  "image/jpeg",
                 Description = "Niels his ID card",
                 PersonId = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc01"),
                 TypeId = Guid.Parse("44444444-4444-4444-4444-444444444002"),
