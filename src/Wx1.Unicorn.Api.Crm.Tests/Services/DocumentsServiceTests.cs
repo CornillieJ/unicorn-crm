@@ -35,13 +35,12 @@ public class DocumentsServiceTests
                 FirstName = "First 1",
                 LastName = "Last 1",
             },
-
             new()
             {
                 Id = Guid.NewGuid(),
                 FirstName = "First 2",
                 LastName = "Last 2",
-            }
+            },
         ];
 
         _documentTypes =
@@ -50,15 +49,14 @@ public class DocumentsServiceTests
             {
                 Id = Guid.NewGuid(),
                 Name = "cv",
-                Description = "Curriculum Vitae"
+                Description = "Curriculum Vitae",
             },
-
             new()
             {
                 Id = Guid.NewGuid(),
                 Name = "Diploma",
-                Description = "Officiele diplomas"
-            }
+                Description = "Officiele diplomas",
+            },
         ];
 
         _documents =
@@ -73,9 +71,8 @@ public class DocumentsServiceTests
                 PersonId = _people[0].Id,
                 TypeId = _documentTypes[0].Id,
                 CreatedAt = DateTime.UtcNow.AddDays(-30),
-                UpdatedAt = DateTime.UtcNow.AddDays(-30)
+                UpdatedAt = DateTime.UtcNow.AddDays(-30),
             },
-
             new()
             {
                 Id = Guid.NewGuid(),
@@ -86,9 +83,8 @@ public class DocumentsServiceTests
                 PersonId = _people[0].Id,
                 TypeId = _documentTypes[1].Id,
                 CreatedAt = DateTime.UtcNow.AddDays(-15),
-                UpdatedAt = DateTime.UtcNow.AddDays(-15)
+                UpdatedAt = DateTime.UtcNow.AddDays(-15),
             },
-
             new()
             {
                 Id = Guid.NewGuid(),
@@ -99,8 +95,8 @@ public class DocumentsServiceTests
                 PersonId = _people[1].Id,
                 TypeId = _documentTypes[1].Id,
                 CreatedAt = DateTime.UtcNow,
-                UpdatedAt = DateTime.UtcNow
-            }
+                UpdatedAt = DateTime.UtcNow,
+            },
         ];
 
         _dbContext.People.AddRange(_people);
@@ -183,7 +179,7 @@ public class DocumentsServiceTests
         {
             Id = Guid.NewGuid(),
             FirstName = "No",
-            LastName = "Documents"
+            LastName = "Documents",
         };
         _dbContext.People.Add(personWithNoDocuments);
         await _dbContext.SaveChangesAsync();
@@ -273,7 +269,7 @@ public class DocumentsServiceTests
             DocumentUrl = "documents/new_cv.pdf",
             ContentType = "application/pdf",
             PersonId = _people[1].Id,
-            TypeId = _documentTypes[0].Id
+            TypeId = _documentTypes[0].Id,
         };
 
         // Act
@@ -302,7 +298,7 @@ public class DocumentsServiceTests
             DocumentUrl = "documents/invalid.pdf",
             ContentType = "application/pdf",
             PersonId = Guid.NewGuid(),
-            TypeId = _documentTypes[0].Id
+            TypeId = _documentTypes[0].Id,
         };
 
         // Act
@@ -324,7 +320,7 @@ public class DocumentsServiceTests
             DocumentUrl = "documents/invalid_type.pdf",
             ContentType = "application/pdf",
             PersonId = _people[0].Id,
-            TypeId = Guid.NewGuid() // Invalid type ID
+            TypeId = Guid.NewGuid(), // Invalid type ID
         };
 
         // Act
@@ -350,7 +346,7 @@ public class DocumentsServiceTests
             PersonId = _people[1].Id, // Change person
             TypeId = _documentTypes[1].Id, // Change type
             DocumentUrl = documentToUpdate.DocumentUrl,
-            ContentType = documentToUpdate.ContentType
+            ContentType = documentToUpdate.ContentType,
         };
 
         // Act
@@ -381,7 +377,7 @@ public class DocumentsServiceTests
             PersonId = _people[0].Id,
             TypeId = _documentTypes[0].Id,
             DocumentUrl = "documents/non_existent.pdf",
-            ContentType = "application/pdf"
+            ContentType = "application/pdf",
         };
 
         // Act

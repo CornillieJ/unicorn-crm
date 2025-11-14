@@ -28,7 +28,7 @@ public class DocumentMapper : IMapper<Document, DocumentDto>
         return new DocumentDto
         {
             Id = entity.Id,
-            ContentType =  entity.ContentType,
+            ContentType = entity.ContentType,
             Name = entity.Name,
             Description = entity.Description,
             PersonId = entity.PersonId,

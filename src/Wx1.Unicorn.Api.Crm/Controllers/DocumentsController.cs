@@ -16,8 +16,13 @@ public class DocumentsController : BaseController
     private readonly IMapper<Person, PersonDto> _personMapper;
     private readonly IMapper<DocumentType, DocumentTypeDto> _documentTypeMapper;
 
-    public DocumentsController(IPeopleService peopleService, IFileService fileService, 
-        IMapper<Document, DocumentDto> mapper, IMapper<Person, PersonDto> personMapper, IMapper<DocumentType, DocumentTypeDto> documentTypeMapper)
+    public DocumentsController(
+        IPeopleService peopleService,
+        IFileService fileService,
+        IMapper<Document, DocumentDto> mapper,
+        IMapper<Person, PersonDto> personMapper,
+        IMapper<DocumentType, DocumentTypeDto> documentTypeMapper
+    )
     {
         _service = peopleService.Documents;
         _fileService = fileService;
@@ -73,7 +78,6 @@ public class DocumentsController : BaseController
         return result.ToActionResult(this, _ => NoContent());
     }
 
-
     [HttpGet("{id:guid}/download")]
     public async Task<IActionResult> DownloadDocument(Guid id)
     {
@@ -87,21 +91,31 @@ public class DocumentsController : BaseController
         //Get the stream
         var streamResult = await _fileService.GetReadOnlyStreamAsync(document.DocumentUrl);
 
-        return streamResult.ToActionResult(this, (stream) => File(stream, document.ContentType, document.Name));
+        return streamResult.ToActionResult(
+            this,
+            (stream) => File(stream, document.ContentType, document.Name)
+        );
     }
 
     [HttpPost("Upload")]
     public async Task<IActionResult> UploadDocument([FromForm] DocumentUploadDto dto)
     {
         //Save file and get the data
-        var saveResult = await _fileService.SaveFileAndGetRequestModelAsync(dto.DocumentDto, dto.File.OpenReadStream());
+        var saveResult = await _fileService.SaveFileAndGetRequestModelAsync(
+            dto.DocumentDto,
+            dto.File.OpenReadStream()
+        );
         if (!saveResult.IsSuccess)
             return saveResult.ToActionResult(this, _ => NoContent());
 
         //Save to db if file saved
         var dbResult = await _service.CreateNewAsync(saveResult.Data);
 
-        return dbResult.ToActionResult(this, created => CreatedAtAction(nameof(GetById), new { id = created.Id }, _mapper.ToDto(created)));
+        return dbResult.ToActionResult(
+            this,
+            created =>
+                CreatedAtAction(nameof(GetById), new { id = created.Id }, _mapper.ToDto(created))
+        );
     }
     #endregion Endpoints with file management
 

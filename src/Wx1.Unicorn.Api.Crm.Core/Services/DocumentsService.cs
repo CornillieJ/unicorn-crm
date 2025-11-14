@@ -17,7 +17,10 @@ public class DocumentsService : BaseService<Document>, IDocumentsService
     private readonly ApplicationDbContext _dbContext;
     public IDocumentTypesService Types { get; set; }
 
-    public DocumentsService(ApplicationDbContext dbContext, IDocumentTypesService documentTypesService)
+    public DocumentsService(
+        ApplicationDbContext dbContext,
+        IDocumentTypesService documentTypesService
+    )
         : base(dbContext, dbContext.Documents)
     {
         _dbContext = dbContext;
@@ -26,10 +29,7 @@ public class DocumentsService : BaseService<Document>, IDocumentsService
 
     protected override IQueryable<Document> IncludeProperties(IQueryable<Document> dbSet)
     {
-        return dbSet
-            .Include(d => d.Person)
-            .Include(d => d.Type)
-            .AsSplitQuery();
+        return dbSet.Include(d => d.Person).Include(d => d.Type).AsSplitQuery();
     }
 
     public async Task<ResultModel<Document>> CreateNewAsync(ICreateRequestModel requestModel)
@@ -70,8 +70,8 @@ public class DocumentsService : BaseService<Document>, IDocumentsService
 
         return await ServiceHelper.TryAsync<Document>(async () =>
         {
-            var document = await _dbContext.Documents
-                .Include(d => d.Person)
+            var document = await _dbContext
+                .Documents.Include(d => d.Person)
                 .Include(d => d.Type)
                 .FirstOrDefaultAsync(d => d.Id == updateRequestModel.Id);
 
@@ -100,26 +100,31 @@ public class DocumentsService : BaseService<Document>, IDocumentsService
     public async Task<ResultModel<IEnumerable<Document>>> GetByTypeIdAsync(Guid typeId)
     {
         return await ServiceHelper.TryAsync<IEnumerable<Document>>(async () =>
-            await _dbContext.Documents
-                .Where(d => d.TypeId == typeId)
+            await _dbContext
+                .Documents.Where(d => d.TypeId == typeId)
                 .Include(d => d.Person)
-                .Include(d=>d.Type)
+                .Include(d => d.Type)
                 .ToListAsync()
         );
     }
 
-    public async Task<ResultModel<IEnumerable<Document>>> GetByTypeIdsAsync(IEnumerable<Guid> typeIds)
+    public async Task<ResultModel<IEnumerable<Document>>> GetByTypeIdsAsync(
+        IEnumerable<Guid> typeIds
+    )
     {
         var ids = typeIds as Guid[] ?? typeIds.ToArray();
-        
+
         if (ids.Length == 0)
-            return ResultModel<IEnumerable<Document>>.Failure(ErrorType.Validation, "Type IDs cannot be empty");
+            return ResultModel<IEnumerable<Document>>.Failure(
+                ErrorType.Validation,
+                "Type IDs cannot be empty"
+            );
 
         return await ServiceHelper.TryAsync<IEnumerable<Document>>(async () =>
-            await _dbContext.Documents
-                .Where(d => ids.Contains(d.TypeId))
+            await _dbContext
+                .Documents.Where(d => ids.Contains(d.TypeId))
                 .Include(d => d.Person)
-                .Include(d=>d.Type)
+                .Include(d => d.Type)
                 .ToListAsync()
         );
     }
@@ -127,9 +132,7 @@ public class DocumentsService : BaseService<Document>, IDocumentsService
     public async Task<ResultModel<IEnumerable<Document>>> GetByPersonIdAsync(Guid personId)
     {
         return await ServiceHelper.TryAsync<IEnumerable<Document>>(async () =>
-            await _dbContext.Documents
-                .Where(d => d.PersonId == personId)
-                .ToListAsync()
+            await _dbContext.Documents.Where(d => d.PersonId == personId).ToListAsync()
         );
     }
 }

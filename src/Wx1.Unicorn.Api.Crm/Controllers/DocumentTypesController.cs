@@ -1,16 +1,20 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Wx1.Unicorn.Api.Crm.Core.Services;
 using Wx1.Unicorn.Api.Crm.Core.Services.Interfaces;
+
 namespace Wx1.Unicorn.Api.Crm.Controllers;
 
-public class DocumentTypesController : CrudController<DocumentType, DocumentTypeDto, IDocumentTypesService>
+public class DocumentTypesController
+    : CrudController<DocumentType, DocumentTypeDto, IDocumentTypesService>
 {
     private readonly IDocumentsService _documentsService;
     private readonly IMapper<Document, DocumentDto> _documentMapper;
+
     public DocumentTypesController(
         IDocumentsService documentsService,
         IMapper<DocumentType, DocumentTypeDto> mapper,
-        IMapper<Document, DocumentDto> documentMapper)
+        IMapper<Document, DocumentDto> documentMapper
+    )
         : base(documentsService.Types, mapper)
     {
         _documentsService = documentsService;

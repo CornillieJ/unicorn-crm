@@ -1,5 +1,6 @@
 ﻿using Wx1.Unicorn.Api.Crm.Core.Services.Models.RequestModels;
 using Wx1.Unicorn.Api.Shared.Services.Models.ResultModels;
+
 namespace Wx1.Unicorn.Api.Crm.Services.Interfaces;
 
 public interface IFileService
@@ -10,7 +11,10 @@ public interface IFileService
     /// <param name="documentDto">Dto containing document info</param>
     /// <param name="content">Stream of the file content to save.</param>
     /// <returns>Task representing the async operation.</returns>
-    Task<ResultModel<DocumentCreateRequestModel>> SaveFileAndGetRequestModelAsync(DocumentDto documentDto, Stream content);
+    Task<ResultModel<DocumentCreateRequestModel>> SaveFileAndGetRequestModelAsync(
+        DocumentDto documentDto,
+        Stream content
+    );
 
     /// <summary>
     /// Gets a read-only stream for a file at the specified relative path.

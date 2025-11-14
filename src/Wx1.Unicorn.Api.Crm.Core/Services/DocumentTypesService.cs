@@ -15,7 +15,7 @@ public class DocumentTypesService : BaseService<DocumentType>, IDocumentTypesSer
 {
     private readonly ApplicationDbContext _dbContext;
 
-    public DocumentTypesService(ApplicationDbContext dbContext) 
+    public DocumentTypesService(ApplicationDbContext dbContext)
         : base(dbContext, dbContext.DocumentTypes)
     {
         _dbContext = dbContext;
@@ -40,7 +40,7 @@ public class DocumentTypesService : BaseService<DocumentType>, IDocumentTypesSer
                 Name = createModel.Name.Trim(),
                 Description = createModel.Description?.Trim(),
                 CreatedAt = DateTime.UtcNow,
-                UpdatedAt = DateTime.UtcNow
+                UpdatedAt = DateTime.UtcNow,
             };
 
             var entry = await _dbContext.DocumentTypes.AddAsync(documentType);
@@ -55,11 +55,12 @@ public class DocumentTypesService : BaseService<DocumentType>, IDocumentTypesSer
             return ResultModel<DocumentType>.Failure(ErrorType.Validation, "Invalid request model");
         if (await DoesEntityAlreadyExistAsync(updateModel))
             return ResultModel<DocumentType>.Failure(ErrorType.Validation, "Name already exists");
-        
+
         return await ServiceHelper.TryAsync<DocumentType>(async () =>
         {
-            var documentType = await _dbContext.DocumentTypes
-                .FirstOrDefaultAsync(dt => dt.Id == updateModel.Id);
+            var documentType = await _dbContext.DocumentTypes.FirstOrDefaultAsync(dt =>
+                dt.Id == updateModel.Id
+            );
 
             if (documentType == null)
                 throw new KeyNotFoundException("Document type not found");
@@ -74,14 +75,15 @@ public class DocumentTypesService : BaseService<DocumentType>, IDocumentTypesSer
         });
     }
 
-    private async Task<bool> DoesEntityAlreadyExistAsync(DocumentTypeCreateRequestModel requestModel)
+    private async Task<bool> DoesEntityAlreadyExistAsync(
+        DocumentTypeCreateRequestModel requestModel
+    )
     {
-        string name =  requestModel.Name?.Trim()??string.Empty;
-        
+        string name = requestModel.Name?.Trim() ?? string.Empty;
+
         if (requestModel is DocumentTypeUpdateRequestModel updateRequestModel)
             return await _dbContext.DocumentTypes.AnyAsync(x =>
-                x.Name == name
-                && x.Id != updateRequestModel.Id
+                x.Name == name && x.Id != updateRequestModel.Id
             );
 
         return await _dbContext.DocumentTypes.AnyAsync(x => x.Name == name);

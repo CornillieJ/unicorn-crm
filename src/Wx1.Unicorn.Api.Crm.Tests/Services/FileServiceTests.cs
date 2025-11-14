@@ -36,14 +36,18 @@ public class FileServiceTests : IDisposable
         _fileService = new FileService(mockMapper.Object, fileSystem);
 
         // Setup mock mapper to return a DocumentCreateRequestModel
-        mockMapper.Setup(m => m.ToCreateRequestModel(It.IsAny<DocumentDto>()))
-            .Returns((DocumentDto dto) => new DocumentCreateRequestModel
-            {
-                Name = dto.Name,
-                Description = dto.Description,
-                PersonId = dto.PersonId,
-                TypeId = dto.TypeId
-            });
+        mockMapper
+            .Setup(m => m.ToCreateRequestModel(It.IsAny<DocumentDto>()))
+            .Returns(
+                (DocumentDto dto) =>
+                    new DocumentCreateRequestModel
+                    {
+                        Name = dto.Name,
+                        Description = dto.Description,
+                        PersonId = dto.PersonId,
+                        TypeId = dto.TypeId,
+                    }
+            );
     }
 
     public void Dispose()
@@ -74,7 +78,7 @@ public class FileServiceTests : IDisposable
             Name = "Test Document",
             Description = "Test Description",
             PersonId = Guid.NewGuid(),
-            TypeId = Guid.NewGuid()
+            TypeId = Guid.NewGuid(),
         };
 
         // Create a PDF file in memory (PDF header: %PDF-1.4)
@@ -231,5 +235,4 @@ public class FileServiceTests : IDisposable
     }
 
     #endregion
-
 }

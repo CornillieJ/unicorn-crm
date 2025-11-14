@@ -33,7 +33,7 @@ public class DocumentTypesServiceTests : IDisposable
                 Name = "CV",
                 Description = "Curriculum Vitae",
                 CreatedAt = DateTime.UtcNow.AddDays(-30),
-                UpdatedAt = DateTime.UtcNow.AddDays(-30)
+                UpdatedAt = DateTime.UtcNow.AddDays(-30),
             },
             new()
             {
@@ -41,7 +41,7 @@ public class DocumentTypesServiceTests : IDisposable
                 Name = "Diploma",
                 Description = "Officieel diploma",
                 CreatedAt = DateTime.UtcNow.AddDays(-15),
-                UpdatedAt = DateTime.UtcNow.AddDays(-15)
+                UpdatedAt = DateTime.UtcNow.AddDays(-15),
             },
             new()
             {
@@ -49,8 +49,8 @@ public class DocumentTypesServiceTests : IDisposable
                 Name = "ID-kaart",
                 Description = "Kopie identiteitskaart",
                 CreatedAt = DateTime.UtcNow,
-                UpdatedAt = DateTime.UtcNow
-            }
+                UpdatedAt = DateTime.UtcNow,
+            },
         };
 
         _dbContext.DocumentTypes.AddRange(_testDocumentTypes);
@@ -111,7 +111,7 @@ public class DocumentTypesServiceTests : IDisposable
         var newType = new DocumentTypeCreateRequestModel
         {
             Name = "Contract",
-            Description = "Arbeidsovereenkomst"
+            Description = "Arbeidsovereenkomst",
         };
 
         // Act
@@ -139,7 +139,7 @@ public class DocumentTypesServiceTests : IDisposable
         var duplicateType = new DocumentTypeCreateRequestModel
         {
             Name = "CV", // Already exists
-            Description = "Duplicate CV"
+            Description = "Duplicate CV",
         };
 
         // Act
@@ -159,7 +159,7 @@ public class DocumentTypesServiceTests : IDisposable
         {
             Id = typeToUpdate.Id,
             Name = "Updated CV",
-            Description = "Updated description"
+            Description = "Updated description",
         };
 
         // Act
@@ -185,7 +185,7 @@ public class DocumentTypesServiceTests : IDisposable
         {
             Id = typeToUpdate.Id,
             Name = "Diploma", // Already exists
-            Description = typeToUpdate.Description
+            Description = typeToUpdate.Description,
         };
 
         // Act

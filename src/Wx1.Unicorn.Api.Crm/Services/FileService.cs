@@ -22,12 +22,18 @@ public class FileService : IFileService
         if (!Directory.Exists(_documentDirectory))
             Directory.CreateDirectory(_documentDirectory);
     }
-    
-    public async Task<ResultModel<DocumentCreateRequestModel>> SaveFileAndGetRequestModelAsync(DocumentDto documentDto, Stream content)
+
+    public async Task<ResultModel<DocumentCreateRequestModel>> SaveFileAndGetRequestModelAsync(
+        DocumentDto documentDto,
+        Stream content
+    )
     {
         if (documentDto == null || content == null || content.Length == 0)
-            return ResultModel<DocumentCreateRequestModel>.Failure(ErrorType.Validation, "Document invalid");
-        
+            return ResultModel<DocumentCreateRequestModel>.Failure(
+                ErrorType.Validation,
+                "Document invalid"
+            );
+
         try
         {
             // Reset stream position in case it was read before
@@ -35,16 +41,18 @@ public class FileService : IFileService
                 content.Position = 0;
 
             if (!await FileTypeValidator.IsTypeRecognizableAsync(content))
-                return ResultModel<DocumentCreateRequestModel>.Failure(ErrorType.Validation, "File type not recognized");
+                return ResultModel<DocumentCreateRequestModel>.Failure(
+                    ErrorType.Validation,
+                    "File type not recognized"
+                );
 
             IFileType fileType = await FileTypeValidator.GetFileTypeAsync(content);
             string extension = fileType.Extension;
-            
+
             // Create unique file name
             string fileName = $"{Guid.NewGuid()}.{extension}";
             string relativePath = Path.Combine(DocumentRoot, fileName);
             string fullPath = Path.Combine(_documentDirectory, fileName);
-
 
             // Save file
             await using (var fileStream = _fileSystem.Create(fullPath))
@@ -52,7 +60,8 @@ public class FileService : IFileService
                 await content.CopyToAsync(fileStream);
             }
 
-            var requestModel = _mapper.ToCreateRequestModel(documentDto) as DocumentCreateRequestModel;
+            var requestModel =
+                _mapper.ToCreateRequestModel(documentDto) as DocumentCreateRequestModel;
             requestModel!.DocumentUrl = relativePath;
             requestModel.ContentType = fileType.MimeType;
 
@@ -60,7 +69,10 @@ public class FileService : IFileService
         }
         catch (Exception ex)
         {
-            return ResultModel<DocumentCreateRequestModel>.Failure(ErrorType.Internal, "An error occurred while saving the file");
+            return ResultModel<DocumentCreateRequestModel>.Failure(
+                ErrorType.Internal,
+                "An error occurred while saving the file"
+            );
         }
     }
 
@@ -69,7 +81,7 @@ public class FileService : IFileService
         string fullPath = GetFullPath(relativePath);
         if (string.IsNullOrWhiteSpace(relativePath) || !_fileSystem.Exists(fullPath))
             return ResultModel<Stream>.Failure(ErrorType.NotFound, "File not found");
-        
+
         try
         {
             var memoryStream = new MemoryStream();
@@ -83,7 +95,10 @@ public class FileService : IFileService
         }
         catch (Exception ex)
         {
-            return ResultModel<Stream>.Failure(ErrorType.Internal, "An error occurred while reading the file");
+            return ResultModel<Stream>.Failure(
+                ErrorType.Internal,
+                "An error occurred while reading the file"
+            );
         }
     }
 
@@ -92,7 +107,7 @@ public class FileService : IFileService
         string fullPath = GetFullPath(relativePath);
         if (string.IsNullOrWhiteSpace(relativePath) || !_fileSystem.Exists(fullPath))
             return ResultModel<bool>.Failure(ErrorType.NotFound, "File not found");
-        
+
         try
         {
             _fileSystem.Delete(fullPath);
@@ -100,13 +115,18 @@ public class FileService : IFileService
         }
         catch (Exception ex)
         {
-            return ResultModel<bool>.Failure(ErrorType.Internal, "An error occurred while deleting the file");
+            return ResultModel<bool>.Failure(
+                ErrorType.Internal,
+                "An error occurred while deleting the file"
+            );
         }
     }
-    
-    private string GetFullPath(string relativePath)
+
+    private static string GetFullPath(string relativePath)
     {
-        return Path.Combine(Directory.GetCurrentDirectory(), relativePath?.TrimStart('/','\\')??string.Empty);
+        return Path.Combine(
+            Directory.GetCurrentDirectory(),
+            relativePath?.TrimStart('/', '\\') ?? string.Empty
+        );
     }
-    
 }
