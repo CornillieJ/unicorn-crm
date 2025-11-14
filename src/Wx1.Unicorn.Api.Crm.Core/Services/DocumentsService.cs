@@ -86,6 +86,7 @@ public class DocumentsService : BaseService<Document>, IDocumentsService
 
             //only change metadata here, not the file itself, responsibility of fileService
             document.Description = updateRequestModel.Description;
+            document.Name = updateRequestModel.Name;
             document.PersonId = person.Id;
             document.TypeId = documentType.Id;
             document.UpdatedAt = DateTime.UtcNow;
