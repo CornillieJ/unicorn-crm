@@ -28,7 +28,8 @@ public class DocumentMapper : IMapper<Document, DocumentDto>
         return new DocumentDto
         {
             Id = entity.Id,
-            DocumentUrl = entity.DocumentUrl,
+            ContentType =  entity.ContentType,
+            Name = entity.Name,
             Description = entity.Description,
             PersonId = entity.PersonId,
             TypeId = entity.TypeId,
@@ -44,7 +45,8 @@ public class DocumentMapper : IMapper<Document, DocumentDto>
 
         return new DocumentCreateRequestModel
         {
-            DocumentUrl = dto.DocumentUrl,
+            //Not url and contentType (from fileService)
+            Name = dto.Name,
             Description = dto.Description,
             PersonId = dto.PersonId,
             TypeId = dto.TypeId,
@@ -59,7 +61,7 @@ public class DocumentMapper : IMapper<Document, DocumentDto>
         return new DocumentUpdateRequestModel
         {
             Id = dto.Id,
-            DocumentUrl = dto.DocumentUrl,
+            Name = dto.Name,
             Description = dto.Description,
             PersonId = dto.PersonId,
             TypeId = dto.TypeId,
