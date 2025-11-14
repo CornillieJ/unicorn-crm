@@ -80,10 +80,10 @@ public class DocumentTypesService : BaseService<DocumentType>, IDocumentTypesSer
         
         if (requestModel is DocumentTypeUpdateRequestModel updateRequestModel)
             return await _dbContext.DocumentTypes.AnyAsync(x =>
-                x.Name.Equals(name, StringComparison.InvariantCultureIgnoreCase) 
+                x.Name == name
                 && x.Id != updateRequestModel.Id
             );
 
-        return await _dbContext.DocumentTypes.AnyAsync(x => x.Name.Equals(name, StringComparison.InvariantCultureIgnoreCase));
+        return await _dbContext.DocumentTypes.AnyAsync(x => x.Name == name);
     }
 }
