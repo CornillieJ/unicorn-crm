@@ -26,9 +26,24 @@ public class RelationsServiceTests
         // Setup test data
         _people = new List<Person>
         {
-            new() { Id = Guid.NewGuid(), FirstName = "First 1", LastName = "Last 1" },
-            new() { Id = Guid.NewGuid(), FirstName = "First 2", LastName = "Last 2" },
-            new() { Id = Guid.NewGuid(), FirstName = "First 3", LastName = "Last 3" }
+            new()
+            {
+                Id = Guid.NewGuid(),
+                FirstName = "First 1",
+                LastName = "Last 1",
+            },
+            new()
+            {
+                Id = Guid.NewGuid(),
+                FirstName = "First 2",
+                LastName = "Last 2",
+            },
+            new()
+            {
+                Id = Guid.NewGuid(),
+                FirstName = "First 3",
+                LastName = "Last 3",
+            },
         };
 
         _relations = new List<Relation>
@@ -44,7 +59,7 @@ public class RelationsServiceTests
                 Id = Guid.NewGuid(),
                 Person1 = _people[1],
                 Person2 = _people[2],
-            }
+            },
         };
 
         _dbContext.People.AddRange(_people);
@@ -60,9 +75,9 @@ public class RelationsServiceTests
     {
         // Act
         var result = await _service.GetAllAsync();
-        var person1Id =  _people[0].Id;
-        var person2Id =  _people[1].Id;
-        var person3Id =  _people[2].Id;
+        var person1Id = _people[0].Id;
+        var person2Id = _people[1].Id;
+        var person3Id = _people[2].Id;
 
         // Assert
         Assert.True(result.IsSuccess);
@@ -103,7 +118,7 @@ public class RelationsServiceTests
         Assert.Equal(ErrorType.NotFound, result.ErrorType);
     }
     #endregion Get By Id
-    
+
 
     #region Get All Relations Between People
     [Fact]
@@ -123,8 +138,8 @@ public class RelationsServiceTests
         Assert.Single(relations);
         var relation = relations[0];
         Assert.True(
-            (relation.Person1Id == person1Id && relation.Person2Id == person2Id) ||
-            (relation.Person1Id == person2Id && relation.Person2Id == person1Id)
+            (relation.Person1Id == person1Id && relation.Person2Id == person2Id)
+                || (relation.Person1Id == person2Id && relation.Person2Id == person1Id)
         );
     }
 
@@ -136,7 +151,10 @@ public class RelationsServiceTests
         var nonExistentPersonId = Guid.NewGuid();
 
         // Act
-        var result = await _service.GetAllRelationsBetweenPeopleAsync(person1Id, nonExistentPersonId);
+        var result = await _service.GetAllRelationsBetweenPeopleAsync(
+            person1Id,
+            nonExistentPersonId
+        );
 
         // Assert
         Assert.True(result.IsSuccess);
@@ -175,15 +193,14 @@ public class RelationsServiceTests
         // Assert
         Assert.True(result1.IsSuccess);
         Assert.True(result2.IsSuccess);
-        
+
         Assert.Single(relations1);
         Assert.Single(relations2);
         Assert.Equal(relations1[0].Id, relations2[0].Id);
     }
     #endregion Get All Relations Between People
-    
-    
-    
+
+
     #region Create New
     [Fact]
     public async Task CreateNewAsync_WithValidData_CreatesRelation()
@@ -202,11 +219,12 @@ public class RelationsServiceTests
         Assert.True(result.IsSuccess);
         Assert.Equal(_people[0].Id, result.Data.Person1Id);
         Assert.Equal(_people[2].Id, result.Data.Person2Id);
-        
+
         // Verify the relation was added to the database
-        var relationInDb = await _dbContext.Relations
-            .FirstOrDefaultAsync(r=>r.Id == result.Data.Id);
-        
+        var relationInDb = await _dbContext.Relations.FirstOrDefaultAsync(r =>
+            r.Id == result.Data.Id
+        );
+
         Assert.NotNull(relationInDb);
     }
 
@@ -217,7 +235,7 @@ public class RelationsServiceTests
         var duplicateRelation = new RelationCreateRequestModel
         {
             Person1Id = _relations[0].Person1Id,
-            Person2Id = _relations[0].Person2Id
+            Person2Id = _relations[0].Person2Id,
         };
 
         // Act
@@ -225,11 +243,12 @@ public class RelationsServiceTests
 
         // Assert
         Assert.True(result.IsSuccess);
-        
+
         // Verify the relation was added to the database
-        var relationInDb = await _dbContext.Relations
-            .FirstOrDefaultAsync(r=>r.Id == result.Data.Id);
-        
+        var relationInDb = await _dbContext.Relations.FirstOrDefaultAsync(r =>
+            r.Id == result.Data.Id
+        );
+
         Assert.NotNull(relationInDb);
     }
 
@@ -250,7 +269,7 @@ public class RelationsServiceTests
         Assert.Equal(ErrorType.NotFound, result.ErrorType);
     }
     #endregion Create New
-   
+
     #region Update
     [Fact]
     public async Task UpdateAsync_WithValidData_UpdatesRelation()
@@ -263,7 +282,7 @@ public class RelationsServiceTests
         {
             Id = relation.Id,
             Person1Id = newPerson1Id,
-            Person2Id = newPerson2Id
+            Person2Id = newPerson2Id,
         };
 
         // Act
@@ -273,7 +292,7 @@ public class RelationsServiceTests
         Assert.True(result.IsSuccess);
         Assert.Equal(newPerson1Id, result.Data.Person1Id);
         Assert.Equal(newPerson2Id, result.Data.Person2Id);
-        
+
         // Verify the update in the database
         var updatedRelation = await _dbContext.Relations.FindAsync(relation.Id);
         Assert.NotNull(updatedRelation);
@@ -293,15 +312,15 @@ public class RelationsServiceTests
             Person2Id = _people[2].Id,
         };
         var createResult = await _service.CreateNewAsync(newRelation);
-        var createdRelation = await  _dbContext.Relations.FindAsync(createResult.Data.Id);
+        var createdRelation = await _dbContext.Relations.FindAsync(createResult.Data.Id);
 
         // Act
         var result = await _service.DeleteAsync(createResult.Data.Id);
-        
+
         // Assert
         Assert.NotNull(createdRelation); // Verify the relation exists in the db
         Assert.True(result.IsSuccess);
-        
+
         // Verify the relation was removed from the db
         var deletedRelation = await _dbContext.Relations.FindAsync(createResult.Data.Id);
         Assert.Null(deletedRelation);
@@ -321,5 +340,4 @@ public class RelationsServiceTests
         Assert.Equal(ErrorType.NotFound, result.ErrorType);
     }
     #endregion Delete
-
 }

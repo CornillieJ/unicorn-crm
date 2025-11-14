@@ -15,7 +15,8 @@ public class RelationsController : CrudController<Relation, RelationDto, IRelati
         IPeopleService peopleService,
         IMapper<Relation, RelationDto> mapper,
         IMapper<Person, PersonDto> personMapper
-    ) : base(peopleService.Relations, mapper)
+    )
+        : base(peopleService.Relations, mapper)
     {
         _peopleService = peopleService;
         _personMapper = personMapper;
@@ -25,7 +26,7 @@ public class RelationsController : CrudController<Relation, RelationDto, IRelati
     public async Task<IActionResult> GetRelationBetweenPeople(Guid person1Id, Guid person2Id)
     {
         var result = await Service.GetAllRelationsBetweenPeopleAsync(person1Id, person2Id);
-        
+
         return result.ToActionResult(this, Ok);
     }
 }

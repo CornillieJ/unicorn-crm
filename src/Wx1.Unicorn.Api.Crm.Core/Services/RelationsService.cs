@@ -23,10 +23,7 @@ public class RelationsService : BaseService<Relation>, IRelationsService
 
     protected override IQueryable<Relation> IncludeProperties(IQueryable<Relation> dbSet)
     {
-        return dbSet
-            .Include(r => r.Person1)
-            .Include(r => r.Person2)
-            .AsSplitQuery();
+        return dbSet.Include(r => r.Person1).Include(r => r.Person2).AsSplitQuery();
     }
 
     public async Task<ResultModel<Relation>> CreateNewAsync(ICreateRequestModel requestModel)
@@ -65,8 +62,8 @@ public class RelationsService : BaseService<Relation>, IRelationsService
 
         return await ServiceHelper.TryAsync<Relation>(async () =>
         {
-            var relation = await _dbContext.Relations
-                .Include(r => r.Person1)
+            var relation = await _dbContext
+                .Relations.Include(r => r.Person1)
                 .Include(r => r.Person2)
                 .FirstOrDefaultAsync(r => r.Id == updateRequestModel.Id);
 
@@ -90,14 +87,20 @@ public class RelationsService : BaseService<Relation>, IRelationsService
             return entry.Entity;
         });
     }
-    public async Task<ResultModel<IEnumerable<Relation>>> GetAllRelationsBetweenPeopleAsync(Guid person1Id, Guid person2Id)
+
+    public async Task<ResultModel<IEnumerable<Relation>>> GetAllRelationsBetweenPeopleAsync(
+        Guid person1Id,
+        Guid person2Id
+    )
     {
         return await ServiceHelper.TryAsync<IEnumerable<Relation>>(async () =>
         {
             return await IncludePropertiesForAll(DbSet)
-                .Where(r=>r.Person1Id == person1Id && r.Person2Id == person2Id
-                || r.Person1Id==person2Id && r.Person2Id == person1Id)
+                .Where(r =>
+                    r.Person1Id == person1Id && r.Person2Id == person2Id
+                    || r.Person1Id == person2Id && r.Person2Id == person1Id
+                )
                 .ToListAsync();
-        }); 
+        });
     }
 }
