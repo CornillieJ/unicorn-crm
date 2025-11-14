@@ -90,13 +90,14 @@ public class RelationsService : BaseService<Relation>, IRelationsService
             return entry.Entity;
         });
     }
-    public async Task<ResultModel<Relation>> GetAllRelationsBetweenPeopleAsync(Guid person1Id, Guid person2Id)
+    public async Task<ResultModel<IEnumerable<Relation>>> GetAllRelationsBetweenPeopleAsync(Guid person1Id, Guid person2Id)
     {
-        return await ServiceHelper.TryAsync<Relation>(async () =>
+        return await ServiceHelper.TryAsync<IEnumerable<Relation>>(async () =>
         {
             return await IncludePropertiesForAll(DbSet)
-                .FirstOrDefaultAsync(r=>r.Person1Id == person1Id && r.Person2Id == person2Id
-                || r.Person1Id==person2Id && r.Person2Id == person1Id);
+                .Where(r=>r.Person1Id == person1Id && r.Person2Id == person2Id
+                || r.Person1Id==person2Id && r.Person2Id == person1Id)
+                .ToListAsync();
         }); 
     }
 }

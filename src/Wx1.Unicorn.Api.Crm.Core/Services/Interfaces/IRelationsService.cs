@@ -10,5 +10,5 @@ using Wx1.Unicorn.Api.Shared.Services.Models.ResultModels;
 namespace Wx1.Unicorn.Api.Crm.Core.Services.Interfaces;
 public interface IRelationsService : IHasCrud<Relation>
 {
-    public Task<ResultModel<Relation>> GetAllRelationsBetweenPeopleAsync(Guid person1Id, Guid person2Id);
+    public Task<ResultModel<IEnumerable<Relation>>> GetAllRelationsBetweenPeopleAsync(Guid person1Id, Guid person2Id);
 }
