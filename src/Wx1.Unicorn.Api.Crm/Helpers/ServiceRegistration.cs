@@ -22,6 +22,7 @@ internal static class ServiceRegistration
         services.AddScoped<IFileSystem, FileSystem>();
         services.AddScoped<IFileService, FileService>();
         services.AddScoped<IDocumentsService, DocumentsService>();
+        services.AddScoped<IDocumentTypesService, DocumentTypesService>();
         
     }
 
