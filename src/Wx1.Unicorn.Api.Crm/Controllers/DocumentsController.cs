@@ -106,7 +106,7 @@ public class DocumentsController : BaseController
     #endregion Endpoints with file management
 
     #region Subendpoints
-    [HttpGet("/by-types/")]
+    [HttpGet("by-types/")]
     public async Task<IActionResult> GetDocumentByTypeIds([FromQuery] Guid[] typeIds)
     {
         var result = await _service.GetByTypeIdsAsync(typeIds);
