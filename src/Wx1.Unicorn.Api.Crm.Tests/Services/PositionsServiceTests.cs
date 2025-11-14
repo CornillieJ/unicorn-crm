@@ -64,7 +64,7 @@ public class PositionsServiceTests
         _service = new PositionsService(_dbContext);
     }
 
-    #region GetAllAsync
+    #region Get All
     [Fact]
     public async Task GetAllAsync_ReturnsAllPositions()
     {
@@ -78,9 +78,9 @@ public class PositionsServiceTests
         Assert.Contains(positions, p => p.Title == "Notulist");
         Assert.Contains(positions, p => p.Title == "Security Specialist");
     }
-    #endregion
+    #endregion Get All
 
-    #region GetByIdAsync
+    #region Get By Id
     [Fact]
     public async Task GetByIdAsync_WithValidId_ReturnsPosition()
     {
@@ -94,7 +94,20 @@ public class PositionsServiceTests
         Assert.True(result.IsSuccess);
         Assert.Equal("Notulist", result.Data.Title);
     }
+    [Fact]
+    public async Task GetByIdAsync_WithValidId_IncludesPeople()
+    {
+        // Arrange
+        var positionId = _positions[0].Id;
+        var people = _positions[0].People;
 
+        // Act
+        var result = await _service.GetByIdAsync(positionId);
+
+        // Assert
+        Assert.True(result.IsSuccess);
+        Assert.Equal(people, result.Data.People);
+    }
     [Fact]
     public async Task GetByIdAsync_WithInvalidId_ReturnsNotFound()
     {
@@ -108,9 +121,9 @@ public class PositionsServiceTests
         Assert.False(result.IsSuccess);
         Assert.Equal(ErrorType.NotFound, result.ErrorType);
     }
-    #endregion
+    #endregion Get By Id
 
-    #region CreateNewAsync
+    #region Create
     [Fact]
     public async Task CreateNewAsync_WithValidData_CreatesPosition()
     {
@@ -142,9 +155,9 @@ public class PositionsServiceTests
         Assert.False(result.IsSuccess);
         Assert.Equal(ErrorType.Conflict, result.ErrorType);
     }
-    #endregion
+    #endregion Create
 
-    #region UpdateAsync
+    #region Update
     [Fact]
     public async Task UpdateAsync_WithValidData_UpdatesPosition()
     {
@@ -192,9 +205,9 @@ public class PositionsServiceTests
         Assert.False(result.IsSuccess);
         Assert.Equal(ErrorType.NotFound, result.ErrorType);
     }
-    #endregion
+    #endregion Update
 
-    #region DeleteAsync
+    #region Delete
     [Fact]
     public async Task DeleteAsync_WithValidId_DeletesPosition()
     {
@@ -226,5 +239,5 @@ public class PositionsServiceTests
         Assert.False(result.IsSuccess);
         Assert.Equal(ErrorType.NotFound, result.ErrorType);
     }
-    #endregion
+    #endregion Delete
 }
