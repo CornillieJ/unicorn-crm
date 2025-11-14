@@ -1,0 +1,134 @@
+using Microsoft.AspNetCore.Mvc;
+using Wx1.Unicorn.Api.Crm.Core.Services.Interfaces;
+using Wx1.Unicorn.Api.Crm.Services.Interfaces;
+using Wx1.Unicorn.Api.Shared.Mappers.Interfaces;
+
+namespace Wx1.Unicorn.Api.Crm.Controllers;
+
+[ApiController]
+[Route("api/[controller]")]
+public class DocumentsController : BaseController
+{
+    private readonly IDocumentsService _service;
+    private readonly IPeopleService _peopleService;
+    private readonly IFileService _fileService;
+    private readonly IMapper<Document, DocumentDto> _mapper;
+    private readonly IMapper<Person, PersonDto> _personMapper;
+    private readonly IMapper<DocumentType, DocumentTypeDto> _documentTypeMapper;
+
+    public DocumentsController(
+        IPeopleService peopleService,
+        IFileService fileService,
+        IMapper<Document, DocumentDto> mapper,
+        IMapper<Person, PersonDto> personMapper,
+        IMapper<DocumentType, DocumentTypeDto> documentTypeMapper)
+    {
+        _service =  peopleService.Documents;
+        _fileService = fileService;
+        _peopleService = peopleService;
+        _personMapper = personMapper;
+        _documentTypeMapper = documentTypeMapper;
+        _mapper = mapper;
+    }
+    
+    
+    [HttpGet]
+    [ProducesResponseType(StatusCodes.Status200OK)]
+    public virtual async Task<IActionResult> GetAll()
+    {
+        var result = await _service.GetAllAsync();
+        return result.ToActionResult(this, items => Ok(_mapper.ToDto(items)));
+    }
+
+    [HttpGet("{id:guid}")]
+    [ProducesResponseType(StatusCodes.Status200OK)]
+    public virtual async Task<IActionResult> GetById(Guid id)
+    {
+        var result = await _service.GetByIdAsync(id);
+        return result.ToActionResult(this, item => Ok(_mapper.ToDto(item)));
+    }
+
+    [HttpPut]
+    [ProducesResponseType(StatusCodes.Status200OK)]
+    public virtual async Task<IActionResult> Update([FromBody] DocumentDto dto)
+    {
+        var result = await _service.UpdateAsync(_mapper.ToUpdateRequestModel(dto));
+        return result.ToActionResult(this, updated => Ok(_mapper.ToDto(updated)));
+    }
+
+    [HttpDelete("{id:guid}")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    public virtual async Task<IActionResult> Delete(Guid id)
+    {
+        //Get doc
+        var documentResult = await _service.GetByIdAsync(id);
+        if (!documentResult.IsSuccess)
+            return documentResult.ToActionResult(this, Ok);
+
+        //Try to delete from files
+        var fileResult = _fileService.DeleteFile(documentResult.Data.DocumentUrl);
+        if (!fileResult.IsSuccess)
+            return fileResult.ToActionResult(this, _ => NoContent());
+        
+        //Delete from DB
+        var result = await _service.DeleteAsync(id);
+        return result.ToActionResult(this, _ => NoContent());
+    }
+    
+    
+    
+    [HttpGet("/by-types/")]
+    public async Task<IActionResult> GetDocumentByTypeIds([FromQuery]Guid[] typeIds)
+    {
+        var result = await _service.GetByTypeIdsAsync(typeIds);
+        return result.ToActionResult(this, p => Ok(p.Select(_mapper.ToDto)));
+    }
+    
+    [HttpGet("{id:guid}/person")]
+    public async Task<IActionResult> GetPersonWhoOwnsDocument(Guid id)
+    {
+        var documentResult = await _service.GetByIdAsync(id);
+        if (!documentResult.IsSuccess)
+            return documentResult.ToActionResult(this, Ok);
+
+        var personResult = await _peopleService.GetByIdAsync(documentResult.Data.PersonId);
+        return personResult.ToActionResult(this, p => Ok(_personMapper.ToDto(p)));
+    }
+
+    [HttpGet("{id:guid}/type")]
+    public async Task<IActionResult> GetDocumentType(Guid id)
+    {
+        var documentResult = await _service.GetByIdAsync(id);
+        if (!documentResult.IsSuccess)
+            return documentResult.ToActionResult(this, Ok);
+
+        var typeResult = await _service.Types.GetByIdAsync(documentResult.Data.TypeId);
+        return typeResult.ToActionResult(this, t => Ok(_documentTypeMapper.ToDto(t)));
+    }
+
+    [HttpGet("{id:guid}/download")]
+    public async Task<IActionResult> DownloadDocument(Guid id)
+    {
+        //get the document info
+        var result = await _service.GetByIdAsync(id);
+        if (!result.IsSuccess)
+            return result.ToActionResult(this, Ok);
+        
+        var document = result.Data;
+                
+        var streamResult= await _fileService.GetReadOnlyStreamAsync(document.DocumentUrl);
+        return streamResult.ToActionResult(this, (stream) => File(stream, document.ContentType, document.Name));
+    }
+
+    [HttpPost("Upload")]
+    public async Task<IActionResult> UploadDocument([FromForm] DocumentUploadDto dto)
+    {
+        var saveResult = await _fileService.SaveFileAndGetRequestModelAsync(dto.DocumentDto, dto.File.OpenReadStream());
+        if  (!saveResult.IsSuccess)
+            return saveResult.ToActionResult(this, Ok);
+        
+        var dbResult = await _service.CreateNewAsync(saveResult.Data);
+        
+        return dbResult.ToActionResult(this, created => CreatedAtAction(nameof(GetById), new { id = created.Id }, _mapper.ToDto(created))); 
+    }
+}
