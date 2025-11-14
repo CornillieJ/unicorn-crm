@@ -163,18 +163,18 @@ public class PositionsServiceTests
     {
         // Arrange
         var position = _positions[0];
-        var updateModel = new PositionUpdateRequestModel { Id = position.Id, Title = "Senior Notulist" };
+        var updateModel = new PositionUpdateRequestModel { Id = position.Id, Title = "New Position" };
 
         // Act
         var result = await _service.UpdateAsync(updateModel);
 
         // Assert
         Assert.True(result.IsSuccess);
-        Assert.Equal("Senior Notulist", result.Data.Title);
+        Assert.Equal("New Position", result.Data.Title);
         
         // Verify the update in the database
         var updatedPosition = await _dbContext.Positions.FindAsync(position.Id);
-        Assert.Equal("Senior Notulist", updatedPosition?.Title);
+        Assert.Equal("New Position", updatedPosition?.Title);
     }
 
     [Fact]
