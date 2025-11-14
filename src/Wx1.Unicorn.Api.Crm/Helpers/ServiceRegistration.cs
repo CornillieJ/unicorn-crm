@@ -14,9 +14,10 @@ internal static class ServiceRegistration
     internal static void RegisterServices(IServiceCollection services)
     {
         // Register services
-        // services.AddScoped<IAuthenticationService, AuthenticationService>();
         RegisterMappers(services);
+        services.AddScoped<IPeopleService, PeopleService>();
         services.AddScoped<ILicensePlatesService, LicensePlatesService>();
+        services.AddScoped<IPositionsService, PositionsService>();
     }
 
     /// <summary>
