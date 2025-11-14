@@ -42,7 +42,7 @@ public class Person : BaseEntity
     public ICollection<PointOfContact> PointsOfContact { get; set; }
 
     // Unshadowed Ids
-    public Guid DepartmentId { get; set; }
-    public Guid CountryId { get; set; }
-    public Guid ClearanceLevelId { get; set; }
+    public Guid? DepartmentId { get; set; }
+    public Guid? CountryId { get; set; }
+    public Guid? ClearanceLevelId { get; set; }
 }
