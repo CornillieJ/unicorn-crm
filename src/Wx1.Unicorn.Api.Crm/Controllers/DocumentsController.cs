@@ -80,7 +80,7 @@ public class DocumentsController : BaseController
         //Get the doc info
         var result = await _service.GetByIdAsync(id);
         if (!result.IsSuccess)
-            return result.ToActionResult(this, Ok);
+            return result.ToActionResult(this, _ => NoContent());
 
         var document = result.Data;
 
@@ -96,7 +96,7 @@ public class DocumentsController : BaseController
         //Save file and get the data
         var saveResult = await _fileService.SaveFileAndGetRequestModelAsync(dto.DocumentDto, dto.File.OpenReadStream());
         if (!saveResult.IsSuccess)
-            return saveResult.ToActionResult(this, Ok);
+            return saveResult.ToActionResult(this, _ => NoContent());
 
         //Save to db if file saved
         var dbResult = await _service.CreateNewAsync(saveResult.Data);
@@ -118,7 +118,7 @@ public class DocumentsController : BaseController
     {
         var documentResult = await _service.GetByIdAsync(id);
         if (!documentResult.IsSuccess)
-            return documentResult.ToActionResult(this, Ok);
+            return documentResult.ToActionResult(this, _ => NoContent());
 
         var personResult = await _peopleService.GetByIdAsync(documentResult.Data.PersonId);
         return personResult.ToActionResult(this, p => Ok(_personMapper.ToDto(p)));
@@ -129,7 +129,7 @@ public class DocumentsController : BaseController
     {
         var documentResult = await _service.GetByIdAsync(id);
         if (!documentResult.IsSuccess)
-            return documentResult.ToActionResult(this, Ok);
+            return documentResult.ToActionResult(this, _ => NoContent());
 
         var typeResult = await _service.Types.GetByIdAsync(documentResult.Data.TypeId);
         return typeResult.ToActionResult(this, t => Ok(_documentTypeMapper.ToDto(t)));
