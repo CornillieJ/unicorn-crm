@@ -216,7 +216,7 @@ public class LicensePlatesControllerTests
         _serviceMock.Setup(s => s.UpdateAsync(updateRequest)).ReturnsAsync(resultModel);
 
         // Act
-        var result = await _controller.Update(id, licensePlateDto);
+        var result = await _controller.Update(licensePlateDto);
 
         // Assert
         var okResult = Assert.IsType<OkObjectResult>(result);
@@ -244,7 +244,7 @@ public class LicensePlatesControllerTests
         _serviceMock.Setup(s => s.UpdateAsync(updateRequest)).ReturnsAsync(resultModel);
 
         // Act
-        var result = await _controller.Update(id, licensePlateDto);
+        var result = await _controller.Update(licensePlateDto);
 
         // Assert
         Assert.IsType<ConflictObjectResult>(result);
@@ -268,7 +268,7 @@ public class LicensePlatesControllerTests
         _serviceMock.Setup(s => s.UpdateAsync(updateRequest)).ReturnsAsync(resultModel);
 
         // Act
-        var result = await _controller.Update(id, licensePlateDto);
+        var result = await _controller.Update(licensePlateDto);
 
         // Assert
         Assert.IsType<NotFoundResult>(result);
@@ -294,7 +294,7 @@ public class LicensePlatesControllerTests
         _serviceMock.Setup(s => s.UpdateAsync(updateRequest)).ReturnsAsync(resultModel);
 
         // Act
-        var result = await _controller.Update(id, licensePlateDto);
+        var result = await _controller.Update(licensePlateDto);
 
         // Assert
         Assert.IsType<BadRequestObjectResult>(result);
