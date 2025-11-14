@@ -10,12 +10,14 @@ namespace Wx1.Unicorn.Api.Crm.Services;
 public class FileService : IFileService
 {
     private readonly IMapper<Document, DocumentDto> _mapper;
+    private readonly IFileSystem _fileSystem;
     private const string DocumentRoot = "wwwRoot/Documents";
     private readonly string _documentDirectory;
 
-    public FileService(IMapper<Document, DocumentDto> mapper)
+    public FileService(IMapper<Document, DocumentDto> mapper, IFileSystem fileSystem)
     {
         _mapper = mapper;
+        _fileSystem = fileSystem;
         _documentDirectory = Path.Combine(Directory.GetCurrentDirectory(), DocumentRoot);
         if (!Directory.Exists(_documentDirectory))
             Directory.CreateDirectory(_documentDirectory);
@@ -45,7 +47,7 @@ public class FileService : IFileService
 
 
             // Save file
-            await using (var fileStream = File.Create(fullPath))
+            await using (var fileStream = _fileSystem.Create(fullPath))
             {
                 await content.CopyToAsync(fileStream);
             }
@@ -65,13 +67,13 @@ public class FileService : IFileService
     public async Task<ResultModel<Stream>> GetReadOnlyStreamAsync(string relativePath)
     {
         string fullPath = GetFullPath(relativePath);
-        if (string.IsNullOrWhiteSpace(relativePath) || !File.Exists(fullPath))
+        if (string.IsNullOrWhiteSpace(relativePath) || !_fileSystem.Exists(fullPath))
             return ResultModel<Stream>.Failure(ErrorType.NotFound, "File not found");
         
         try
         {
             var memoryStream = new MemoryStream();
-            await using (var fileStream = File.OpenRead(fullPath))
+            await using (var fileStream = _fileSystem.OpenRead(fullPath))
             {
                 await fileStream.CopyToAsync(memoryStream);
             }
@@ -88,12 +90,12 @@ public class FileService : IFileService
     public ResultModel<bool> DeleteFile(string relativePath)
     {
         string fullPath = GetFullPath(relativePath);
-        if (string.IsNullOrWhiteSpace(relativePath) || !File.Exists(fullPath))
+        if (string.IsNullOrWhiteSpace(relativePath) || !_fileSystem.Exists(fullPath))
             return ResultModel<bool>.Failure(ErrorType.NotFound, "File not found");
         
         try
         {
-            File.Delete(fullPath);
+            _fileSystem.Delete(fullPath);
             return ResultModel<bool>.Success(true);
         }
         catch (Exception ex)
