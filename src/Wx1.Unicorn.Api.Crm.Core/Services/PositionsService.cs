@@ -43,7 +43,7 @@ public class PositionsService : BaseService<Position>, IPositionsService
             {
                 Title = createRequestModel.Title,
                 CreatedAt = DateTime.UtcNow,
-                UpdatedAt = DateTime.UtcNow
+                UpdatedAt = DateTime.UtcNow,
             };
 
             var entry = await _dbContext.Positions.AddAsync(position);
@@ -62,11 +62,12 @@ public class PositionsService : BaseService<Position>, IPositionsService
                 ErrorType.Conflict,
                 "A position with this title already exists"
             );
-        
+
         return await ServiceHelper.TryAsync<Position>(async () =>
         {
-            var position = await _dbContext.Positions
-                .FirstOrDefaultAsync(x => x.Id == updateRequestModel.Id);
+            var position = await _dbContext.Positions.FirstOrDefaultAsync(x =>
+                x.Id == updateRequestModel.Id
+            );
 
             if (position == null)
                 throw new KeyNotFoundException();

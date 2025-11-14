@@ -19,7 +19,8 @@ public class PeopleService : BaseService<Person>, IPeopleService
     public IHistoriesService Histories { get; set; }
     public IClearanceLevelService ClearanceLevels { get; set; }
 
-    public PeopleService(ApplicationDbContext dbContext, IPositionsService positionsService) : base(dbContext, dbContext.People)
+    public PeopleService(ApplicationDbContext dbContext, IPositionsService positionsService)
+        : base(dbContext, dbContext.People)
     {
         _dbContext = dbContext;
         Positions = positionsService;
@@ -38,6 +39,7 @@ public class PeopleService : BaseService<Person>, IPeopleService
             .Include(p => p.ClearanceLevel)
             .AsSplitQuery();
     }
+
     protected override IQueryable<Person> IncludePropertiesForOne(IQueryable<Person> dbSet)
     {
         //includes for a getbyid
@@ -48,7 +50,7 @@ public class PeopleService : BaseService<Person>, IPeopleService
             .Include(p => p.RelationsAsPerson2)
             .ThenInclude(p => p.Person1)
             .Include(p => p.Insights)
-            .ThenInclude(i=>i.Type)
+            .ThenInclude(i => i.Type)
             .Include(p => p.Documents)
             .Include(p => p.Histories)
             .ThenInclude(h => h.HistoryType)

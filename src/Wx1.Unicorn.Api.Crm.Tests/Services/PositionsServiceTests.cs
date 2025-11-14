@@ -29,29 +29,29 @@ public class PositionsServiceTests
             {
                 Id = Guid.NewGuid(),
                 FirstName = "FirstName",
-                LastName = "LastName"
+                LastName = "LastName",
             },
             new()
             {
                 Id = Guid.NewGuid(),
                 FirstName = "FirstName 2",
-                LastName = "LastName 2"
-            }
+                LastName = "LastName 2",
+            },
         };
 
         _positions = new List<Position>
         {
-            new() 
+            new()
             {
                 Id = Guid.Parse("672a4ca5-b2a7-43ef-a97c-df104b185051"),
                 Title = "Notulist",
-                People = new List<Person> { people[0], people[1] }
+                People = new List<Person> { people[0], people[1] },
             },
             new()
             {
                 Id = Guid.Parse("75378667-821d-47ba-80c8-a355aef8cb02"),
                 Title = "Security Specialist",
-                People = new List<Person> { people[0] }
+                People = new List<Person> { people[0] },
             },
         };
 
@@ -94,6 +94,7 @@ public class PositionsServiceTests
         Assert.True(result.IsSuccess);
         Assert.Equal("Notulist", result.Data.Title);
     }
+
     [Fact]
     public async Task GetByIdAsync_WithValidId_IncludesPeople()
     {
@@ -108,6 +109,7 @@ public class PositionsServiceTests
         Assert.True(result.IsSuccess);
         Assert.Equal(people, result.Data.People);
     }
+
     [Fact]
     public async Task GetByIdAsync_WithInvalidId_ReturnsNotFound()
     {
@@ -136,7 +138,7 @@ public class PositionsServiceTests
         // Assert
         Assert.True(result.IsSuccess);
         Assert.Equal("Tester", result.Data.Title);
-        
+
         // Verify the position was added to the database
         var positionInDb = await _dbContext.Positions.FirstOrDefaultAsync(p => p.Title == "Tester");
         Assert.NotNull(positionInDb);
@@ -163,7 +165,11 @@ public class PositionsServiceTests
     {
         // Arrange
         var position = _positions[0];
-        var updateModel = new PositionUpdateRequestModel { Id = position.Id, Title = "New Position" };
+        var updateModel = new PositionUpdateRequestModel
+        {
+            Id = position.Id,
+            Title = "New Position",
+        };
 
         // Act
         var result = await _service.UpdateAsync(updateModel);
@@ -171,7 +177,7 @@ public class PositionsServiceTests
         // Assert
         Assert.True(result.IsSuccess);
         Assert.Equal("New Position", result.Data.Title);
-        
+
         // Verify the update in the database
         var updatedPosition = await _dbContext.Positions.FindAsync(position.Id);
         Assert.Equal("New Position", updatedPosition?.Title);
@@ -182,7 +188,11 @@ public class PositionsServiceTests
     {
         // Arrange
         var position = _positions[0];
-        var updateModel = new PositionUpdateRequestModel { Id = position.Id, Title = "Security Specialist" };
+        var updateModel = new PositionUpdateRequestModel
+        {
+            Id = position.Id,
+            Title = "Security Specialist",
+        };
 
         // Act
         var result = await _service.UpdateAsync(updateModel);
@@ -197,7 +207,11 @@ public class PositionsServiceTests
     {
         // Arrange
         var nonExistentId = Guid.NewGuid();
-        var updateModel = new PositionUpdateRequestModel { Id = nonExistentId, Title = "New Title" };
+        var updateModel = new PositionUpdateRequestModel
+        {
+            Id = nonExistentId,
+            Title = "New Title",
+        };
 
         // Act
         var result = await _service.UpdateAsync(updateModel);
@@ -220,7 +234,7 @@ public class PositionsServiceTests
 
         // Assert
         Assert.True(result.IsSuccess);
-        
+
         // Verify the position was removed from the database
         var deletedPosition = await _dbContext.Positions.FindAsync(positionId);
         Assert.Null(deletedPosition);
