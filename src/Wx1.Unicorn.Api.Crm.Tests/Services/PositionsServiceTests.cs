@@ -15,14 +15,14 @@ public class PositionsServiceTests
 
     public PositionsServiceTests()
     {
-        // Setup in-memory database
+        //Setup inMemory db
         var options = new DbContextOptionsBuilder<ApplicationDbContext>()
             .UseInMemoryDatabase(databaseName: Guid.NewGuid().ToString())
             .Options;
 
         _dbContext = new ApplicationDbContext(options);
 
-        // Setup test data
+        //Setup test data
         var people = new List<Person>
         {
             new()
@@ -55,12 +55,12 @@ public class PositionsServiceTests
             },
         };
 
-        // Add test data to in-memory database
+        //Add test data to inMemory db
         _dbContext.People.AddRange(people);
         _dbContext.Positions.AddRange(_positions);
         _dbContext.SaveChanges();
 
-        // Create service instance with real DbContext
+        //Create service
         _service = new PositionsService(_dbContext);
     }
 
