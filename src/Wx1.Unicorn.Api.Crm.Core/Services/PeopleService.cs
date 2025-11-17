@@ -1,12 +1,12 @@
+using Microsoft.EntityFrameworkCore;
 using Wx1.Unicorn.Api.Crm.Core.Data;
 using Wx1.Unicorn.Api.Crm.Core.Entities;
 using Wx1.Unicorn.Api.Crm.Core.Services.Base;
 using Wx1.Unicorn.Api.Crm.Core.Services.Interfaces;
-using Microsoft.EntityFrameworkCore;
 using Wx1.Unicorn.Api.Shared;
+using Wx1.Unicorn.Api.Shared.Services.Interfaces;
 using Wx1.Unicorn.Api.Shared.Services.Models.Interfaces;
 using Wx1.Unicorn.Api.Shared.Services.Models.ResultModels;
-using Wx1.Unicorn.Api.Shared.Services.Interfaces;
 
 namespace Wx1.Unicorn.Api.Crm.Core.Services;
 
@@ -19,8 +19,11 @@ public class PeopleService : BaseService<Person>, IPeopleService
     public IHistoriesService Histories { get; set; }
     public IClearanceLevelService ClearanceLevels { get; set; }
 
-    public PeopleService(ApplicationDbContext dbContext, IPositionsService positionsService,
-    IRelationsService relations)
+    public PeopleService(
+        ApplicationDbContext dbContext,
+        IPositionsService positionsService,
+        IRelationsService relations
+    )
         : base(dbContext, dbContext.People)
     {
         Positions = positionsService;
