@@ -19,6 +19,7 @@ internal static class ServiceRegistration
         services.AddScoped<ILicensePlatesService, LicensePlatesService>();
         services.AddScoped<IRelationsService, RelationsService>();
         services.AddScoped<IPositionsService, PositionsService>();
+        services.AddScoped<ICountriesService, CountriesService>();
     }
 
     /// <summary>

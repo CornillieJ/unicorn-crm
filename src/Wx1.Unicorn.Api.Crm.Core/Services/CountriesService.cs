@@ -17,7 +17,7 @@ using Wx1.Unicorn.Api.Shared.Services.Models.ResultModels;
 
 namespace Wx1.Unicorn.Api.Crm.Core.Services
 {
-    internal class CountriesService : BaseService<Country> , ICountriesService
+    public class CountriesService : BaseService<Country> , ICountriesService
     {
         private readonly ApplicationDbContext _dbContext;
 
