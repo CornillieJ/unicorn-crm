@@ -79,21 +79,6 @@ namespace Wx1.Unicorn.Api.Crm.Core.Services
             });
         }
 
-        Task<ResultModel<IEnumerable<Country>>> IHasCrud<Country>.GetAllAsync()
-        {
-            throw new NotImplementedException();
-        }
-
-        Task<ResultModel<Country>> IHasCrud<Country>.GetByIdAsync(Guid id)
-        {
-            throw new NotImplementedException();
-        }
-
-        Task<ResultModel<IEnumerable<Country>>> IHasCrud<Country>.GetByIdsAsync(IEnumerable<Guid> id)
-        {
-            throw new NotImplementedException();
-        }
-
         private bool DoesEntityAlreadyExist(CountryCreateRequestModel requestModel)
         {
             if (requestModel is CountryUpdateRequestModel updateRequestModel)
