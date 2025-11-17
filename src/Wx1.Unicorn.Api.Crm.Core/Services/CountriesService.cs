@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Microsoft.EntityFrameworkCore;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -52,9 +53,30 @@ namespace Wx1.Unicorn.Api.Crm.Core.Services
             });
         }
 
-        public Task<ResultModel<Country>> UpdateAsync(IUpdateRequestModel requestModel)
+        public async Task<ResultModel<Country>> UpdateAsync(IUpdateRequestModel requestModel)
         {
-            throw new NotImplementedException();
+            if (requestModel is not CountryUpdateRequestModel updateRequestModel)
+                return ResultModel<Country>.Failure(ErrorType.Forbidden, "Invalid Request Model");
+            if (DoesEntityAlreadyExist(updateRequestModel))
+                return ResultModel<Country>.Failure(
+                    ErrorType.Conflict,
+                    "A country with this name already exists"
+                );
+
+            return await ServiceHelper.TryAsync<Country>(async () =>
+            {
+                var country = await _dbContext.Countries.FirstOrDefaultAsync(x =>
+                    x.Id == updateRequestModel.Id
+                );
+
+                country.Name = updateRequestModel.Name;
+                country.Abbreviation = updateRequestModel.Abbreviation;
+                country.UpdatedAt = DateTime.UtcNow;
+
+                var entry = _dbContext.Countries.Update(country);
+                await _dbContext.SaveChangesAsync();
+                return entry.Entity;
+            });
         }
 
         Task<ResultModel<IEnumerable<Country>>> IHasCrud<Country>.GetAllAsync()
