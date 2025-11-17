@@ -19,6 +19,7 @@ public class ServiceDto
     // Navigation
     [SwaggerIgnore]
     public CountryDto Country { get; set; }
+
     [SwaggerIgnore]
     public ICollection<AmenityDto> Amenities { get; set; }
 

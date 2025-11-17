@@ -24,22 +24,31 @@ public class PersonDto
     // Navigation
     [SwaggerIgnore]
     public DepartmentDto Department { get; set; }
+
     [SwaggerIgnore]
     public CountryDto Country { get; set; }
+
     [SwaggerIgnore]
     public ClearanceLevelDto ClearanceLevel { get; set; }
+
     [SwaggerIgnore]
     public IEnumerable<RelationDto> Relations { get; set; }
+
     [SwaggerIgnore]
     public IEnumerable<InsightDto> Insights { get; set; }
+
     [SwaggerIgnore]
     public IEnumerable<HistoryDto> Histories { get; set; }
+
     [SwaggerIgnore]
     public IEnumerable<PositionDto> Positions { get; set; }
+
     [SwaggerIgnore]
     public IEnumerable<DocumentDto> Documents { get; set; }
+
     [SwaggerIgnore]
     public IEnumerable<LicensePlateDto> LicensePlates { get; set; }
+
     [SwaggerIgnore]
     public IEnumerable<PointOfContactDto> PointsOfContact { get; set; }
 

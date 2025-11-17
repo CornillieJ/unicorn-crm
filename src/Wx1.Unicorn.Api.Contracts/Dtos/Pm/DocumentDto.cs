@@ -11,8 +11,10 @@ public class DocumentDto
 
     [SwaggerIgnore]
     public DocumentTypeDto Type { get; set; }
+
     [SwaggerIgnore]
     public ICollection<ProjectDto> Projects { get; set; }
+
     [SwaggerIgnore]
     public ICollection<MeetingDto> Meetings { get; set; }
 

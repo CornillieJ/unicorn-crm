@@ -22,10 +22,11 @@ public class FileService : IFileService
         if (!Directory.Exists(_documentDirectory))
             Directory.CreateDirectory(_documentDirectory);
     }
+
     public bool IsExternalUrl(string path)
     {
-        return Uri.TryCreate(path, UriKind.Absolute, out var uri) 
-               && (uri.Scheme == Uri.UriSchemeHttp || uri.Scheme == Uri.UriSchemeHttps);
+        return Uri.TryCreate(path, UriKind.Absolute, out var uri)
+            && (uri.Scheme == Uri.UriSchemeHttp || uri.Scheme == Uri.UriSchemeHttps);
     }
 
     public async Task<ResultModel<DocumentCreateRequestModel>> SaveFileAndGetRequestModelAsync(
@@ -126,6 +127,7 @@ public class FileService : IFileService
             );
         }
     }
+
     public async Task<ResultModel<Stream>> GetStreamFromWebAsync(string url)
     {
         try
@@ -144,19 +146,15 @@ public class FileService : IFileService
         }
         catch
         {
-            return ResultModel<Stream>.Failure(
-            ErrorType.Internal,
-            "Could not fetch remote image"
-            );
+            return ResultModel<Stream>.Failure(ErrorType.Internal, "Could not fetch remote image");
         }
     }
 
     private static string GetFullPath(string relativePath)
     {
         return Path.Combine(
-        Directory.GetCurrentDirectory(),
-        relativePath?.TrimStart('/', '\\') ?? string.Empty
+            Directory.GetCurrentDirectory(),
+            relativePath?.TrimStart('/', '\\') ?? string.Empty
         );
     }
-
 }

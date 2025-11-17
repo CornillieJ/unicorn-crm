@@ -10,6 +10,7 @@ public class LicensePlateDto
     // Navigation
     [SwaggerIgnore]
     public IEnumerable<DepartmentDto> Departments { get; set; }
+
     [SwaggerIgnore]
     public IEnumerable<PersonDto> People { get; set; }
 }

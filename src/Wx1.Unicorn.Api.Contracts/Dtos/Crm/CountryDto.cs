@@ -13,8 +13,10 @@ public class CountryDto
     // Navigation
     [SwaggerIgnore]
     public ICollection<ServiceDto> Services { get; set; }
+
     [SwaggerIgnore]
     public ICollection<OrganisationDto> Organisations { get; set; }
+
     [SwaggerIgnore]
     public ICollection<PersonDto> People { get; set; }
 }

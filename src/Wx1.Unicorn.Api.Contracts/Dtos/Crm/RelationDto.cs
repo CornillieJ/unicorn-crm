@@ -9,6 +9,7 @@ public class RelationDto
 
     [SwaggerIgnore]
     public PersonDto Person1 { get; set; }
+
     [SwaggerIgnore]
     public PersonDto Person2 { get; set; }
 

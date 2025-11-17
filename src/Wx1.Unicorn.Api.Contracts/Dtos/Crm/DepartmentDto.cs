@@ -19,10 +19,13 @@ public class DepartmentDto
     // Navigation
     [SwaggerIgnore]
     public OrganisationDto Organisation { get; set; }
+
     [SwaggerIgnore]
     public ICollection<PointOfContactDto> PointsOfContact { get; set; }
+
     [SwaggerIgnore]
     public ICollection<PersonDto> People { get; set; }
+
     [SwaggerIgnore]
     public ICollection<LicensePlateDto> LicensePlates { get; set; }
 }

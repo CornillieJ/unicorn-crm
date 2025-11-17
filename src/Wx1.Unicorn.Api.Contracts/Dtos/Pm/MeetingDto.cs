@@ -12,22 +12,31 @@ public class MeetingDto
 
     [SwaggerIgnore]
     public MeetingTypeDto MeetingType { get; set; }
+
     [SwaggerIgnore]
     public EventDto Event { get; set; }
+
     [SwaggerIgnore]
     public MeetingRoomDto MeetingRoom { get; set; }
+
     [SwaggerIgnore]
     public SecurityLevelDto SecurityLevel { get; set; }
+
     [SwaggerIgnore]
     public ClassificationLevelDto ClassificationLevel { get; set; }
+
     [SwaggerIgnore]
     public ICollection<SessionDto> Sessions { get; set; }
+
     [SwaggerIgnore]
     public ICollection<TopicDto> Topics { get; set; }
+
     [SwaggerIgnore]
     public ICollection<DocumentDto> Documents { get; set; }
+
     [SwaggerIgnore]
     public RequestStatusDto RequestStatus { get; set; }
+
     [SwaggerIgnore]
     public ProgressStatusDto ProgressStatus { get; set; }
 

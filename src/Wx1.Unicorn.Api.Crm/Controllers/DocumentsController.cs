@@ -91,7 +91,7 @@ public class DocumentsController : BaseController
 
         //Get the stream
         ResultModel<Stream> streamResult;
-        
+
         if (_fileService.IsExternalUrl(document.DocumentUrl))
             streamResult = await _fileService.GetStreamFromWebAsync(document.DocumentUrl);
         else

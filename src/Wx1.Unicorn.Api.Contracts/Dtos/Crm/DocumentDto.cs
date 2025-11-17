@@ -12,6 +12,7 @@ public class DocumentDto
     // Navigation props
     [SwaggerIgnore]
     public PersonDto Person { get; set; }
+
     [SwaggerIgnore]
     public DocumentTypeDto Type { get; set; }
 

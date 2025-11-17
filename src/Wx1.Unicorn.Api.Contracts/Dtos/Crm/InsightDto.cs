@@ -11,6 +11,7 @@ public class InsightDto
     // Navigation
     [SwaggerIgnore]
     public PersonDto Person { get; set; }
+
     [SwaggerIgnore]
     public InsightTypeDto Type { get; set; }
 

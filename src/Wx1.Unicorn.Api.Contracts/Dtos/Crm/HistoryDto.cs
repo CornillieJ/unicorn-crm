@@ -14,6 +14,7 @@ public class HistoryDto
     // Navigation
     [SwaggerIgnore]
     public PersonDto Person { get; set; }
+
     [SwaggerIgnore]
     public HistoryTypeDto HistoryType { get; set; }
 

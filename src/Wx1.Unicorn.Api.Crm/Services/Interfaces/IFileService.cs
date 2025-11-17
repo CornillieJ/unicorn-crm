@@ -15,18 +15,21 @@ public interface IFileService
         DocumentDto documentDto,
         Stream content
     );
+
     /// <summary>
     /// Checks if the path is an external url
     /// </summary>
     /// <param name="path">path as stored in db</param>
     /// <returns>true if external url</returns>
     bool IsExternalUrl(string path);
+
     /// <summary>
     /// Gets a stream from a web url
     /// </summary>
     /// <param name="url">Url that points to the resource</param>
     /// <returns>Stream for reading the file content</returns>
     public Task<ResultModel<Stream>> GetStreamFromWebAsync(string url);
+
     /// <summary>
     /// Gets a read-only stream for a file at the specified relative path.
     /// </summary>

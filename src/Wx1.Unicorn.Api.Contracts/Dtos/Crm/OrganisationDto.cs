@@ -13,8 +13,10 @@ public class OrganisationDto
     // Navigation
     [SwaggerIgnore]
     public OrganisationTypeDto Type { get; set; }
+
     [SwaggerIgnore]
     public CountryDto Country { get; set; }
+
     [SwaggerIgnore]
     public ICollection<DepartmentDto> Departments { get; set; }
 
