@@ -1,4 +1,5 @@
 using System;
+using Swashbuckle.AspNetCore.Annotations;
 
 namespace Wx1.Unicorn.Api.Contracts.Dtos.Crm;
 
@@ -11,7 +12,9 @@ public class PointOfContactDto
     public string Mobile { get; set; }
 
     // Navigation
+    [SwaggerIgnore]
     public DepartmentDto Department { get; set; }
+    [SwaggerIgnore]
     public PersonDto? Person { get; set; }
 
     // Ids

@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 using Wx1.Unicorn.Api.Crm.Core.Services.Interfaces;
 using Wx1.Unicorn.Api.Crm.Services.Interfaces;
 using Wx1.Unicorn.Api.Shared.Mappers.Interfaces;
+using Wx1.Unicorn.Api.Shared.Services.Models.ResultModels;
 
 namespace Wx1.Unicorn.Api.Crm.Controllers;
 
@@ -89,7 +90,12 @@ public class DocumentsController : BaseController
         var document = result.Data;
 
         //Get the stream
-        var streamResult = await _fileService.GetReadOnlyStreamAsync(document.DocumentUrl);
+        ResultModel<Stream> streamResult;
+        
+        if (_fileService.IsExternalUrl(document.DocumentUrl))
+            streamResult = await _fileService.GetStreamFromWebAsync(document.DocumentUrl);
+        else
+            streamResult = await _fileService.GetReadOnlyStreamAsync(document.DocumentUrl);
 
         return streamResult.ToActionResult(
             this,
