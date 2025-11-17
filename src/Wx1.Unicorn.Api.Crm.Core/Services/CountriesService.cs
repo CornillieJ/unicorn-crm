@@ -76,6 +76,8 @@ namespace Wx1.Unicorn.Api.Crm.Core.Services
                 var country = await _dbContext.Countries.FirstOrDefaultAsync(x =>
                     x.Id == updateRequestModel.Id
                 );
+                if (country is null)
+                    throw new KeyNotFoundException("Country not found");
 
                 country.Name = updateRequestModel.Name;
                 country.Abbreviation = updateRequestModel.Abbreviation;
@@ -91,7 +93,7 @@ namespace Wx1.Unicorn.Api.Crm.Core.Services
         {
             if (requestModel is CountryUpdateRequestModel updateRequestModel)
                 return _dbContext.Countries.Any(x =>
-                    x.Name == updateRequestModel.Name && x.Id != updateRequestModel.Id
+                    x.Name == updateRequestModel.Name && x.Abbreviation == updateRequestModel.Abbreviation && x.Id != updateRequestModel.Id
                 );
 
             return _dbContext.Countries.Any(x => x.Name == requestModel.Name);
