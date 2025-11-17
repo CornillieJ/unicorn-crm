@@ -26,9 +26,30 @@ namespace Wx1.Unicorn.Api.Crm.Core.Services
             _dbContext = dbContext;
         }
 
-        public Task<ResultModel<Country>> CreateNewAsync(ICreateRequestModel requestModel)
+        public async Task<ResultModel<Country>> CreateNewAsync(ICreateRequestModel requestModel)
         {
-            throw new NotImplementedException();
+            if (requestModel is not CountryCreateRequestModel createRequestModel)
+                return ResultModel<Country>.Failure(ErrorType.Forbidden, "Invalid Request Model");
+            
+            if (DoesEntityAlreadyExist(createRequestModel))
+                return ResultModel<Country>.Failure(
+                    ErrorType.Conflict,
+                    "A country with this name already exists"
+                );
+
+            return await ServiceHelper.TryAsync<Country>(async () =>
+            {
+                var country = new Country()
+                {
+                    Name = createRequestModel.Name,
+                    Abbreviation = createRequestModel.Abbreviation,
+                    CreatedAt = DateTime.UtcNow,
+                    UpdatedAt = DateTime.UtcNow,
+                };
+                var entry = await _dbContext.Countries.AddAsync(country);
+                await _dbContext.SaveChangesAsync();
+                return entry.Entity;
+            });
         }
 
         public Task<ResultModel<Country>> UpdateAsync(IUpdateRequestModel requestModel)
