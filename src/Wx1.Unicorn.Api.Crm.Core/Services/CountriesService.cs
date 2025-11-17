@@ -1,9 +1,9 @@
-﻿using Microsoft.EntityFrameworkCore;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Microsoft.EntityFrameworkCore;
 using Wx1.Unicorn.Api.Crm.Core.Data;
 using Wx1.Unicorn.Api.Crm.Core.Entities;
 using Wx1.Unicorn.Api.Crm.Core.Services.Base;
@@ -17,7 +17,7 @@ using Wx1.Unicorn.Api.Shared.Services.Models.ResultModels;
 
 namespace Wx1.Unicorn.Api.Crm.Core.Services
 {
-    public class CountriesService : BaseService<Country> , ICountriesService
+    public class CountriesService : BaseService<Country>, ICountriesService
     {
         private readonly ApplicationDbContext _dbContext;
 
@@ -29,17 +29,18 @@ namespace Wx1.Unicorn.Api.Crm.Core.Services
 
         protected override IQueryable<Country> IncludeProperties(IQueryable<Country> dbSet)
         {
-            return dbSet.Include(x => x.Organisations)
-                        .Include(x => x.Services)
-                        .Include(x => x.People)
-                        .AsSplitQuery();
+            return dbSet
+                .Include(x => x.Organisations)
+                .Include(x => x.Services)
+                .Include(x => x.People)
+                .AsSplitQuery();
         }
 
         public async Task<ResultModel<Country>> CreateNewAsync(ICreateRequestModel requestModel)
         {
             if (requestModel is not CountryCreateRequestModel createRequestModel)
                 return ResultModel<Country>.Failure(ErrorType.Forbidden, "Invalid Request Model");
-            
+
             if (DoesEntityAlreadyExist(createRequestModel))
                 return ResultModel<Country>.Failure(
                     ErrorType.Conflict,
@@ -93,7 +94,9 @@ namespace Wx1.Unicorn.Api.Crm.Core.Services
         {
             if (requestModel is CountryUpdateRequestModel updateRequestModel)
                 return _dbContext.Countries.Any(x =>
-                    x.Name == updateRequestModel.Name && x.Abbreviation == updateRequestModel.Abbreviation && x.Id != updateRequestModel.Id
+                    x.Name == updateRequestModel.Name
+                    && x.Abbreviation == updateRequestModel.Abbreviation
+                    && x.Id != updateRequestModel.Id
                 );
 
             return _dbContext.Countries.Any(x => x.Name == requestModel.Name);

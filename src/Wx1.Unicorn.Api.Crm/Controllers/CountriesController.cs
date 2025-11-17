@@ -6,14 +6,7 @@ namespace Wx1.Unicorn.Api.Crm.Controllers
 {
     public class CountriesController : CrudController<Country, CountryDto, ICountriesService>
     {
-        public CountriesController(
-            ICountriesService service,
-            IMapper<Country, CountryDto> mapper
-        )
-            : base(service, mapper)
-        {
-        }
-
-
+        public CountriesController(ICountriesService service, IMapper<Country, CountryDto> mapper)
+            : base(service, mapper) { }
     }
 }
