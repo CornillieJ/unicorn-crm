@@ -15,11 +15,11 @@ using Wx1.Unicorn.Api.Shared.Services.Models.ResultModels;
 
 namespace Wx1.Unicorn.Api.Crm.Core.Services
 {
-public class HistoryTypesService : BaseService<HistoryType>, IHistoryTypesService
-{
+    public class HistoryTypesService : BaseService<HistoryType>, IHistoryTypesService
+    {
         private readonly ApplicationDbContext _dbContext;
 
-    public HistoryTypesService(ApplicationDbContext dbContext)
+        public HistoryTypesService(ApplicationDbContext dbContext)
             : base(dbContext, dbContext.HistoryTypes)
         {
             _dbContext = dbContext;
@@ -27,32 +27,37 @@ public class HistoryTypesService : BaseService<HistoryType>, IHistoryTypesServic
 
         public async Task<ResultModel<HistoryType>> CreateNewAsync(ICreateRequestModel requestModel)
         {
-            if (requestModel is not HistoryTypeCreateRequestModel createRequestModel)
-                return ResultModel<HistoryType>.Failure(ErrorType.Forbidden, "Invalid request model");
+            return null;
+            //if (requestModel is not HistoryTypeCreateRequestModel createRequestModel)
+            //    return ResultModel<HistoryType>.Failure(ErrorType.Forbidden, "Invalid request model");
 
-            return await ServiceHelper.TryAsync<HistoryType>(async () =>
-            {
-                //get navigation props (will probably have to update the requestModel here)
-                var histories = await _dbContext
-                    .Histories.Where(h => createRequestModel.HistoryTypeId.Contains(h.Id))
-                    .ToListAsync();
+            //return await ServiceHelper.TryAsync<HistoryType>(async () =>
+            //{
+            //    //get navigation props (will probably have to update the requestModel here)
+            //    var histories = await _dbContext
+            //        .Histories.Where(h => createRequestModel.HistoryTypeId.Contains(h.Id))
+            //        .ToListAsync();
 
-    {
-                    Name = createRequestModel.Name,
-                    Description = createRequestModel.Description,
-                    CreatedAt = DateTime.UtcNow,
-                    UpdatedAt = DateTime.UtcNow,
-                    Histories = histories ?? []
-                };
+            //    //create the entity
+            //    var historyType = new HistoryType()
+            //    {
+            //        Name = createRequestModel.Name,
+            //        Description = createRequestModel.Description,
+            //        CreatedAt = DateTime.UtcNow,
+            //        UpdatedAt = DateTime.UtcNow,
+            //        Histories = histories ?? []
+            //    };
 
-                //Create in db
-                var entry = await _dbContext.HistoryTypes.AddAsync(historyType);
-                await _dbContext.SaveChangesAsync();
-                return entry.Entity;
-            });
-    }
+            //    //Create in db
+            //    var entry = await _dbContext.HistoryTypes.AddAsync(historyType);
+            //    await _dbContext.SaveChangesAsync();
+            //    return entry.Entity;
+            //});
+        }
 
-        throw new NotImplementedException();
-}
+        public Task<ResultModel<HistoryType>> UpdateAsync(IUpdateRequestModel requestModel)
+        {
+            throw new NotImplementedException();
+        }
     }
 }
