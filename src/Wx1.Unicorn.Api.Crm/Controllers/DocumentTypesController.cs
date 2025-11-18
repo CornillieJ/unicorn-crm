@@ -1,4 +1,6 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using MapsterMapper;
+using Microsoft.AspNetCore.Mvc;
+using Wx1.Unicorn.Api.Crm.Controllers.Base;
 using Wx1.Unicorn.Api.Crm.Core.Services;
 using Wx1.Unicorn.Api.Crm.Core.Services.Interfaces;
 
@@ -8,17 +10,11 @@ public class DocumentTypesController
     : CrudController<DocumentType, DocumentTypeDto, IDocumentTypesService>
 {
     private readonly IDocumentsService _documentsService;
-    private readonly IMapper<Document, DocumentDto> _documentMapper;
 
-    public DocumentTypesController(
-        IDocumentsService documentsService,
-        IMapper<DocumentType, DocumentTypeDto> mapper,
-        IMapper<Document, DocumentDto> documentMapper
-    )
+    public DocumentTypesController(IDocumentsService documentsService, IMapper mapper)
         : base(documentsService.Types, mapper)
     {
         _documentsService = documentsService;
-        _documentMapper = documentMapper;
     }
 
     [HttpGet("{id:guid}/Documents")]
@@ -26,6 +22,9 @@ public class DocumentTypesController
     public async Task<IActionResult> GetDocumentsWithType(Guid id)
     {
         var documentsResult = await _documentsService.GetByTypeIdAsync(id);
-        return documentsResult.ToActionResult(this, d => Ok(d.Select(_documentMapper.ToDto)));
+        return documentsResult.ToActionResult(
+            this,
+            d => Ok(Mapper.Map<IEnumerable<Document>, IEnumerable<DocumentDto>>(d))
+        );
     }
 }

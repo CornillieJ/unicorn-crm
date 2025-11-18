@@ -2,7 +2,7 @@ using Swashbuckle.AspNetCore.Annotations;
 
 namespace Wx1.Unicorn.Api.Contracts.Dtos.Crm;
 
-public class LicensePlateDto
+public class LicensePlateDto : IDto
 {
     public Guid Id { get; set; }
     public string Plate { get; set; }
