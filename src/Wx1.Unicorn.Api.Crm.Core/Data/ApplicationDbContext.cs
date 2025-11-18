@@ -76,6 +76,8 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
         #region Document
         modelBuilder.Entity<Document>().Property(d => d.DocumentUrl).HasMaxLength(500).IsRequired();
         modelBuilder.Entity<Document>().Property(d => d.Description).HasMaxLength(500);
+        modelBuilder.Entity<Document>().Property(d => d.Name).HasMaxLength(100);
+        modelBuilder.Entity<Document>().Property(d => d.ContentType).HasMaxLength(100);
         #endregion Document
 
         #region DocumentType

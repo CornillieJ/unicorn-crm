@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Swashbuckle.AspNetCore.Annotations;
 
 namespace Wx1.Unicorn.Api.Contracts.Dtos.Crm;
 
@@ -10,5 +11,6 @@ public class OrganisationTypeDto
     public string Description { get; set; }
 
     // Navigation
+    [SwaggerIgnore]
     public ICollection<OrganisationDto> Organisations { get; set; }
 }

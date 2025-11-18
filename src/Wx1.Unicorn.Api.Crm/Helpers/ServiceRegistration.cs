@@ -1,5 +1,7 @@
 using Wx1.Unicorn.Api.Crm.Core.Services;
 using Wx1.Unicorn.Api.Crm.Core.Services.Interfaces;
+using Wx1.Unicorn.Api.Crm.Services;
+using Wx1.Unicorn.Api.Crm.Services.Interfaces;
 
 namespace Wx1.Unicorn.Api.Crm.Helpers;
 
@@ -17,6 +19,10 @@ internal static class ServiceRegistration
         RegisterMappers(services);
         services.AddScoped<IPeopleService, PeopleService>();
         services.AddScoped<ILicensePlatesService, LicensePlatesService>();
+        services.AddScoped<IFileSystem, FileSystem>();
+        services.AddScoped<IFileService, FileService>();
+        services.AddScoped<IDocumentsService, DocumentsService>();
+        services.AddScoped<IDocumentTypesService, DocumentTypesService>();
         services.AddScoped<IRelationsService, RelationsService>();
         services.AddScoped<IPositionsService, PositionsService>();
     }

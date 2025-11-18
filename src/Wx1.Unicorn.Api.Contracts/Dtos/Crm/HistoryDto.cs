@@ -1,4 +1,5 @@
 using System;
+using Swashbuckle.AspNetCore.Annotations;
 
 namespace Wx1.Unicorn.Api.Contracts.Dtos.Crm;
 
@@ -11,7 +12,10 @@ public class HistoryDto
     public DateTime EndDate { get; set; }
 
     // Navigation
+    [SwaggerIgnore]
     public PersonDto Person { get; set; }
+
+    [SwaggerIgnore]
     public HistoryTypeDto HistoryType { get; set; }
 
     // Ids
