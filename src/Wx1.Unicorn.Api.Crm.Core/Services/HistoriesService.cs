@@ -1,3 +1,4 @@
+using Microsoft.EntityFrameworkCore;
 using Wx1.Unicorn.Api.Crm.Core.Data;
 using Wx1.Unicorn.Api.Crm.Core.Entities;
 using Wx1.Unicorn.Api.Crm.Core.Services.Base;
@@ -9,6 +10,7 @@ namespace Wx1.Unicorn.Api.Crm.Core.Services;
 
 public class HistoriesService : BaseService<History>, IHistoriesService
 {
+    private readonly ApplicationDbContext _dbContext;
     public IHistoryTypesService HistoryTypes { get; set; }
 
     public HistoriesService(ApplicationDbContext dbContext, IHistoryTypesService historyTypes)
@@ -19,7 +21,7 @@ public class HistoriesService : BaseService<History>, IHistoriesService
 
     protected override IQueryable<History> IncludeProperties(IQueryable<History> dbSet)
     {
-        return dbSet;
+        return dbSet.Include(h => h.Person).Include(h => h.HistoryType).AsSplitQuery();
     }
 
     public Task<ResultModel<History>> CreateNewAsync(ICreateRequestModel requestModel) =>
