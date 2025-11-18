@@ -58,6 +58,46 @@ public class HistoriesService : BaseService<History>, IHistoriesService
         });
     }
 
-    public Task<ResultModel<History>> UpdateAsync(IUpdateRequestModel requestModel) =>
-        throw new NotImplementedException();
+    public async Task<ResultModel<History>> UpdateAsync(IUpdateRequestModel requestModel)
+    {
+        if (requestModel is not HistoryUpdateRequestModel updateRequestModel)
+            return ResultModel<History>.Failure(ErrorType.Forbidden, "Invalid request model");
+
+        return await ServiceHelper.TryAsync<History>(async () =>
+        {
+            var history = await _dbContext
+                .Histories.Include(d => d.Person)
+                .Include(d => d.HistoryTypeId)
+                .FirstOrDefaultAsync(d => d.Id == updateRequestModel.Id);
+
+            if (history == null)
+                throw new KeyNotFoundException("History not found");
+
+            var person = await _dbContext.People.FindAsync(updateRequestModel.PersonId);
+            var historyType = await _dbContext.HistoryTypes.FindAsync(updateRequestModel.HistoryTypeId);
+
+            if (person == null || historyType == null)
+                throw new KeyNotFoundException("Person or HistoryType not found");
+
+            //only change metadata here, not the file itself, responsibility of fileService
+            history.Description = updateRequestModel.Description;
+            history.Title = updateRequestModel.Title;
+            history.StartDate = updateRequestModel.StartDate;
+            history.EndDate = updateRequestModel.EndDate;
+            history.PersonId = person.Id;
+            history.HistoryTypeId = historyType.Id;
+            history.UpdatedAt = DateTime.UtcNow;
+
+            _dbContext.Histories.Update(history);
+            await _dbContext.SaveChangesAsync();
+            return history;
+        });
+    }
+
+    public async Task<ResultModel<IEnumerable<History>>> GetByPersonIdAsync(Guid personId)
+    {
+        return await ServiceHelper.TryAsync<IEnumerable<History>>(async () =>
+            await _dbContext.Histories.Where(h => h.PersonId == personId).ToListAsync()
+        );
+    }
 }
