@@ -186,7 +186,6 @@ public static class ToRequestModelExtensions
 
         return new DocumentCreateRequestModel
         {
-            DocumentUrl = dto.DocumentUrl,
             Description = dto.Description,
             PersonId = dto.PersonId,
             TypeId = dto.TypeId,
@@ -201,13 +200,12 @@ public static class ToRequestModelExtensions
         return new DocumentUpdateRequestModel
         {
             Id = dto.Id,
-            DocumentUrl = dto.DocumentUrl,
             Description = dto.Description,
             PersonId = dto.PersonId,
             TypeId = dto.TypeId,
         };
     }
-
+    
     // DocumentTypeDto
     public static ICreateRequestModel ToCreateRequestModel(this DocumentTypeDto dto)
     {

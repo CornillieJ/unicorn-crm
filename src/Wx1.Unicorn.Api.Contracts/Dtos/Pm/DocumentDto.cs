@@ -9,8 +9,13 @@ public class DocumentDto: IDto
     public string DocumentUrl { get; set; }
     public string Description { get; set; }
 
+    [SwaggerIgnore]
     public DocumentTypeDto Type { get; set; }
+
+    [SwaggerIgnore]
     public ICollection<ProjectDto> Projects { get; set; }
+
+    [SwaggerIgnore]
     public ICollection<MeetingDto> Meetings { get; set; }
 
     public Guid TypeId { get; set; }

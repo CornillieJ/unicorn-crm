@@ -11,7 +11,6 @@ builder.Services.AddControllers();
 
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen();
 
 var app = builder.Build();
 
@@ -25,7 +24,6 @@ if (app.Environment.IsDevelopment())
             "/swagger/v1/swagger.json",
             "WorkPlace Experience 1 - Unicorn - Customer Relationship Management"
         );
-        options.DefaultModelExpandDepth(0);
     });
 }
 

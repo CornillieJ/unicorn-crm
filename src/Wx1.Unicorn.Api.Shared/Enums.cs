@@ -10,4 +10,5 @@ public enum ErrorType
     Conflict,
     Database,
     Unknown,
+    Internal,
 }

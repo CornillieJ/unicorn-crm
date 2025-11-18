@@ -6,6 +6,8 @@ public class SessionDto: IDto
 {
     public Guid Id { get; set; }
     public string Title { get; set; }
+
+    [SwaggerIgnore]
     public SessionTypeDto SessionType { get; set; }
     public Guid SessionTypeId { get; set; }
 }

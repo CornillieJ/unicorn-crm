@@ -47,9 +47,9 @@ public abstract class CrudController<TEntity, TDto, TService> : BaseController
         );
     }
 
-    [HttpPut("{id:guid}")]
+    [HttpPut]
     [ProducesResponseType(StatusCodes.Status200OK)]
-    public virtual async Task<IActionResult> Update(Guid id, [FromBody] TDto dto)
+    public virtual async Task<IActionResult> Update([FromBody] TDto dto)
     {
         var result = await Service.UpdateAsync(dto.ToUpdateRequestModel());
         return result.ToActionResult(this, updated => Ok(Mapper.Map<TDto>(updated)));
