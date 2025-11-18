@@ -11,11 +11,8 @@ namespace Wx1.Unicorn.Api.Crm.Core.Services.Interfaces
 {
     public interface IOrganisationsService : IHasCrud<Organisation>
     {
-        IOrganisationTypesService OrganisationTypes { get; }
+        IOrganisationTypesService Types { get; }
 
-        // Domain-specific operations
-        Task<ResultModel<IEnumerable<Organisation>>> GetOrganisationsByOrganisationTypeIdAsync(
-            Guid organisationTypeId
-        );
+        Task<ResultModel<IEnumerable<Organisation>>> GetOrganisationsByOrganisationTypeIdAsync(Guid organisationTypeId);
     }
 }
