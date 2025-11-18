@@ -19,7 +19,7 @@ public class RelationsController : CrudController<Relation, RelationDto, IRelati
     }
 
     [HttpGet("between/{person1Id:guid}/{person2Id:guid}")]
-    public async Task<IActionResult> GetRelationBetweenPeople(Guid person1Id, Guid person2Id)
+    public async Task<IActionResult> GetRelationsBetweenPeople(Guid person1Id, Guid person2Id)
     {
         var result = await Service.GetAllRelationsBetweenPeopleAsync(person1Id, person2Id);
 
