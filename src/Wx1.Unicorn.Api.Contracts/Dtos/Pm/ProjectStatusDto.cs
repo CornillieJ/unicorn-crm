@@ -2,7 +2,7 @@ using System;
 
 namespace Wx1.Unicorn.Api.Contracts.Dtos.Pm;
 
-public class ProjectStatusDto
+public class ProjectStatusDto: IDto
 {
     public Guid Id { get; set; }
     public string Name { get; set; }

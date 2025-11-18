@@ -2,7 +2,7 @@ using System;
 
 namespace Wx1.Unicorn.Api.Contracts.Dtos.Crm;
 
-public class HistoryDto
+public class HistoryDto: IDto
 {
     public Guid Id { get; set; }
     public string Title { get; set; }

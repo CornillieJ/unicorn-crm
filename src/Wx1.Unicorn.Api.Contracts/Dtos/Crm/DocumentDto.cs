@@ -2,7 +2,7 @@ using System;
 
 namespace Wx1.Unicorn.Api.Contracts.Dtos.Crm;
 
-public class DocumentDto
+public class DocumentDto: IDto
 {
     public Guid Id { get; set; }
     public string DocumentUrl { get; set; }

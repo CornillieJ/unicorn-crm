@@ -2,7 +2,7 @@ using System;
 
 namespace Wx1.Unicorn.Api.Contracts.Dtos.Crm;
 
-public class InsightDto
+public class InsightDto: IDto
 {
     public Guid Id { get; set; }
     public string Content { get; set; }
