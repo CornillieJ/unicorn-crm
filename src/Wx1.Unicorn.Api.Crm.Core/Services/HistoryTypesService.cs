@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using Microsoft.EntityFrameworkCore;
 using Wx1.Unicorn.Api.Crm.Core.Data;
 using Wx1.Unicorn.Api.Crm.Core.Entities;
 using Wx1.Unicorn.Api.Crm.Core.Services.Base;
@@ -25,39 +21,51 @@ namespace Wx1.Unicorn.Api.Crm.Core.Services
             _dbContext = dbContext;
         }
 
+        protected override IQueryable<HistoryType> IncludeProperties(IQueryable<HistoryType> dbSet)
+        {
+            return dbSet.Include(t => t.Histories);
+        }
+
         public async Task<ResultModel<HistoryType>> CreateNewAsync(ICreateRequestModel requestModel)
         {
-            return null;
-            //if (requestModel is not HistoryTypeCreateRequestModel createRequestModel)
-            //    return ResultModel<HistoryType>.Failure(ErrorType.Forbidden, "Invalid request model");
+            if (requestModel is not HistoryTypeCreateRequestModel createModel)
+                return ResultModel<HistoryType>.Failure(ErrorType.Validation, "Invalid request model");
+            if (await DoesEntityAlreadyExistAsync(createModel))
+                return ResultModel<HistoryType>.Failure(ErrorType.Validation, "Name already exists");
 
-            //return await ServiceHelper.TryAsync<HistoryType>(async () =>
-            //{
-            //    //get navigation props (will probably have to update the requestModel here)
-            //    var histories = await _dbContext
-            //        .Histories.Where(h => createRequestModel.HistoryTypeId.Contains(h.Id))
-            //        .ToListAsync();
+            return await ServiceHelper.TryAsync<HistoryType>(async () =>
+            {
+                var historyType = new HistoryType
+                {
+                    Name = createModel.Name.Trim(),
+                    Description = createModel.Description?.Trim(),
+                    CreatedAt = DateTime.UtcNow,
+                    UpdatedAt = DateTime.UtcNow,
+                };
 
-            //    //create the entity
-            //    var historyType = new HistoryType()
-            //    {
-            //        Name = createRequestModel.Name,
-            //        Description = createRequestModel.Description,
-            //        CreatedAt = DateTime.UtcNow,
-            //        UpdatedAt = DateTime.UtcNow,
-            //        Histories = histories ?? []
-            //    };
-
-            //    //Create in db
-            //    var entry = await _dbContext.HistoryTypes.AddAsync(historyType);
-            //    await _dbContext.SaveChangesAsync();
-            //    return entry.Entity;
-            //});
+                var entry = await _dbContext.HistoryTypes.AddAsync(historyType);
+                await _dbContext.SaveChangesAsync();
+                return entry.Entity;
+            });
         }
 
         public Task<ResultModel<HistoryType>> UpdateAsync(IUpdateRequestModel requestModel)
         {
             throw new NotImplementedException();
+        }
+
+        private async Task<bool> DoesEntityAlreadyExistAsync(
+        HistoryTypeCreateRequestModel requestModel
+    )
+        {
+            string name = requestModel.Name?.Trim() ?? string.Empty;
+
+            if (requestModel is HistoryTypeUpdateRequestModel updateRequestModel)
+                return await _dbContext.HistoryTypes.AnyAsync(x =>
+                    x.Name == name && x.Id != updateRequestModel.Id
+                );
+
+            return await _dbContext.HistoryTypes.AnyAsync(x => x.Name == name);
         }
     }
 }
