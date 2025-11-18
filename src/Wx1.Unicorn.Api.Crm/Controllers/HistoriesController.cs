@@ -10,22 +10,18 @@ namespace Wx1.Unicorn.Api.Crm.Controllers
     {
         private readonly IHistoriesService _service;
         private readonly IPeopleService _peopleService;
-        private readonly IFileService _fileService;
         private readonly IMapper<History, HistoryDto> _mapper;
         private readonly IMapper<Person, PersonDto> _personMapper;
-        private readonly IMapper<HistoryType, HistoryTypeDto> _historyTypeMapper;
 
         public HistoriesController(
             IPeopleService peopleService,
             IMapper<History, HistoryDto> mapper,
-            IMapper<Person, PersonDto> personMapper,
-            IMapper<HistoryType, HistoryTypeDto> historyTypeMapper
+            IMapper<Person, PersonDto> personMapper
         )
         {
             _service = peopleService.Histories;
             _peopleService = peopleService;
             _personMapper = personMapper;
-            _historyTypeMapper = historyTypeMapper;
             _mapper = mapper;
         }
 
@@ -68,5 +64,12 @@ namespace Wx1.Unicorn.Api.Crm.Controllers
             return result.ToActionResult(this, _ => NoContent());
         }
         #endregion Normal endpoints
+
+        [HttpGet("by-person/{personId:guid}")]
+        public async Task<IActionResult> GetHistoriesByPerson(Guid personId)
+        {
+            var historiesResult = await _service.GetByPersonIdAsync(personId);
+            return historiesResult.ToActionResult(this, items => Ok(_mapper.ToDto(items)));
+        }
     }
 }
