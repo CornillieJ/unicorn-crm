@@ -4,6 +4,7 @@ using Wx1.Unicorn.Api.Crm.Core.Entities;
 using Wx1.Unicorn.Api.Crm.Core.Services.Base;
 using Wx1.Unicorn.Api.Crm.Core.Services.Interfaces;
 using Wx1.Unicorn.Api.Shared;
+using Wx1.Unicorn.Api.Shared.Services.Interfaces;
 using Wx1.Unicorn.Api.Shared.Services.Models.Interfaces;
 using Wx1.Unicorn.Api.Shared.Services.Models.ResultModels;
 
@@ -11,7 +12,6 @@ namespace Wx1.Unicorn.Api.Crm.Core.Services;
 
 public class PeopleService : BaseService<Person>, IPeopleService
 {
-    private readonly ApplicationDbContext _dbContext;
     public IPositionsService Positions { get; set; }
     public IRelationsService Relations { get; set; }
     public IInsightsService Insights { get; set; }
@@ -19,11 +19,17 @@ public class PeopleService : BaseService<Person>, IPeopleService
     public IHistoriesService Histories { get; set; }
     public IClearanceLevelService ClearanceLevels { get; set; }
 
-    public PeopleService(ApplicationDbContext dbContext, IPositionsService positionsService)
+    public PeopleService(
+        ApplicationDbContext dbContext,
+        IPositionsService positions,
+        IRelationsService relations,
+        IDocumentsService documents
+    )
         : base(dbContext, dbContext.People)
     {
-        _dbContext = dbContext;
-        Positions = positionsService;
+        Positions = positions;
+        Relations = relations;
+        Documents = documents;
     }
 
     protected override IQueryable<Person> IncludeProperties(IQueryable<Person> dbSet)

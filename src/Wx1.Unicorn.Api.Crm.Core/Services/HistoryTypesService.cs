@@ -15,11 +15,11 @@ using Wx1.Unicorn.Api.Shared.Services.Models.ResultModels;
 
 namespace Wx1.Unicorn.Api.Crm.Core.Services
 {
-    public class HistoryTypesService : BaseService<HistoryType>, IHistoryTypesService
-    {
+public class HistoryTypesService : BaseService<HistoryType>, IHistoryTypesService
+{
         private readonly ApplicationDbContext _dbContext;
 
-        public HistoryTypesService(ApplicationDbContext dbContext)
+    public HistoryTypesService(ApplicationDbContext dbContext)
             : base(dbContext, dbContext.HistoryTypes)
         {
             _dbContext = dbContext;
@@ -37,9 +37,7 @@ namespace Wx1.Unicorn.Api.Crm.Core.Services
                     .Histories.Where(h => createRequestModel.HistoryTypeId.Contains(h.Id))
                     .ToListAsync();
 
-                //create the entity
-                var historyType = new HistoryType()
-                {
+    {
                     Name = createRequestModel.Name,
                     Description = createRequestModel.Description,
                     CreatedAt = DateTime.UtcNow,
@@ -52,11 +50,9 @@ namespace Wx1.Unicorn.Api.Crm.Core.Services
                 await _dbContext.SaveChangesAsync();
                 return entry.Entity;
             });
-        }
+    }
 
-        public Task<ResultModel<HistoryType>> UpdateAsync(IUpdateRequestModel requestModel)
-        {
-            throw new NotImplementedException();
-        }
+        throw new NotImplementedException();
+}
     }
 }

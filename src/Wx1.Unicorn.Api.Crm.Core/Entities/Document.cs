@@ -4,7 +4,9 @@ namespace Wx1.Unicorn.Api.Crm.Core.Entities;
 
 public class Document : BaseEntity
 {
+    public string Name { get; set; }
     public string DocumentUrl { get; set; }
+    public string ContentType { get; set; }
     public string Description { get; set; }
 
     // Navigation props

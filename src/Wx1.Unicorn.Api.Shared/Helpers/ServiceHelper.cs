@@ -29,7 +29,10 @@ public class ServiceHelper
         }
         catch (KeyNotFoundException keyException)
         {
-            return ResultModel<T>.NotFound("No Result");
+            if (string.IsNullOrWhiteSpace(keyException.Message))
+                return ResultModel<T>.NotFound("No Result");
+
+            return ResultModel<T>.NotFound(keyException.Message);
         }
         catch (DbException dbException)
         {
