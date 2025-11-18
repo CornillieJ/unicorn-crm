@@ -9,18 +9,7 @@ namespace Wx1.Unicorn.Api.Crm.Mappers;
 
 public class OrganisationMapper : BaseMapper<Organisation, OrganisationDto>
 {
-    private readonly IMapper<OrganisationType, OrganisationTypeDto> _organisationTypeMapper;
-    private readonly IMapper<Country, CountryDto> _countryMapper;
-
-    public OrganisationMapper(
-        IMapper mapper,
-        IMapper<OrganisationType, OrganisationTypeDto> organisationTypeMapper,
-        IMapper<Country, CountryDto> countryMapper
-    ) : base(mapper)
-    {
-        _organisationTypeMapper = organisationTypeMapper;
-        _countryMapper = countryMapper;
-    }
+    public OrganisationMapper(IMapper mapper) : base(mapper) {}
 
     public override ICreateRequestModel ToCreateRequestModel(OrganisationDto dto)
     {
