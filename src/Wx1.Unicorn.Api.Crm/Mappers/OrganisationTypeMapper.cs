@@ -3,25 +3,17 @@ using Wx1.Unicorn.Api.Crm.Core.Entities;
 using Wx1.Unicorn.Api.Crm.Core.Services.Models.RequestModels;
 using Wx1.Unicorn.Api.Shared.Mappers.Interfaces;
 using Wx1.Unicorn.Api.Shared.Services.Models.Interfaces;
+using MapsterMapper;
 
 namespace Wx1.Unicorn.Api.Crm.Mappers;
 
-public class OrganisationTypeMapper : IMapper<OrganisationType, OrganisationTypeDto>
+public class OrganisationTypeMapper : BaseMapper<OrganisationType, OrganisationTypeDto>
 {
-    public OrganisationTypeDto ToDto(OrganisationType entity)
+    public OrganisationTypeMapper(IMapper mapper) : base(mapper)
     {
-        if (entity == null)
-            return null;
-
-        return new OrganisationTypeDto
-        {
-            Id = entity.Id,
-            Name = entity.Name,
-            Description = entity.Description,
-        };
     }
 
-    public ICreateRequestModel ToCreateRequestModel(OrganisationTypeDto dto)
+    public override ICreateRequestModel ToCreateRequestModel(OrganisationTypeDto dto)
     {
         if (dto == null)
             return null;
@@ -33,7 +25,7 @@ public class OrganisationTypeMapper : IMapper<OrganisationType, OrganisationType
         };
     }
 
-    public IUpdateRequestModel ToUpdateRequestModel(OrganisationTypeDto dto)
+    public override IUpdateRequestModel ToUpdateRequestModel(OrganisationTypeDto dto)
     {
         if (dto == null)
             return null;

@@ -3,25 +3,17 @@ using Wx1.Unicorn.Api.Crm.Core.Entities;
 using Wx1.Unicorn.Api.Crm.Core.Services.Models.RequestModels;
 using Wx1.Unicorn.Api.Shared.Mappers.Interfaces;
 using Wx1.Unicorn.Api.Shared.Services.Models.Interfaces;
+using MapsterMapper;
 
 namespace Wx1.Unicorn.Api.Crm.Mappers;
 
-public class DocumentTypeMapper : IMapper<DocumentType, DocumentTypeDto>
+public class DocumentTypeMapper : BaseMapper<DocumentType, DocumentTypeDto>
 {
-    public DocumentTypeDto ToDto(DocumentType entity)
+    public DocumentTypeMapper(IMapper mapper) : base(mapper)
     {
-        if (entity == null)
-            return null;
-
-        return new DocumentTypeDto
-        {
-            Id = entity.Id,
-            Name = entity.Name,
-            Description = entity.Description,
-        };
     }
 
-    public ICreateRequestModel ToCreateRequestModel(DocumentTypeDto dto)
+    public override ICreateRequestModel ToCreateRequestModel(DocumentTypeDto dto)
     {
         if (dto == null)
             return null;
@@ -33,7 +25,7 @@ public class DocumentTypeMapper : IMapper<DocumentType, DocumentTypeDto>
         };
     }
 
-    public IUpdateRequestModel ToUpdateRequestModel(DocumentTypeDto dto)
+    public override IUpdateRequestModel ToUpdateRequestModel(DocumentTypeDto dto)
     {
         if (dto == null)
             return null;

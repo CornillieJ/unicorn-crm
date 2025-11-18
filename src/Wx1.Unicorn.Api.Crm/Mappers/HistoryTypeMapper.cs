@@ -3,25 +3,17 @@ using Wx1.Unicorn.Api.Crm.Core.Entities;
 using Wx1.Unicorn.Api.Crm.Core.Services.Models.RequestModels;
 using Wx1.Unicorn.Api.Shared.Mappers.Interfaces;
 using Wx1.Unicorn.Api.Shared.Services.Models.Interfaces;
+using MapsterMapper;
 
 namespace Wx1.Unicorn.Api.Crm.Mappers;
 
-public class HistoryTypeMapper : IMapper<HistoryType, HistoryTypeDto>
+public class HistoryTypeMapper : BaseMapper<HistoryType, HistoryTypeDto>
 {
-    public HistoryTypeDto ToDto(HistoryType entity)
+    public HistoryTypeMapper(IMapper mapper) : base(mapper)
     {
-        if (entity == null)
-            return null;
-
-        return new HistoryTypeDto
-        {
-            Id = entity.Id,
-            Name = entity.Name,
-            Description = entity.Description,
-        };
     }
 
-    public ICreateRequestModel ToCreateRequestModel(HistoryTypeDto dto)
+    public override ICreateRequestModel ToCreateRequestModel(HistoryTypeDto dto)
     {
         if (dto == null)
             return null;
@@ -29,7 +21,7 @@ public class HistoryTypeMapper : IMapper<HistoryType, HistoryTypeDto>
         return new HistoryTypeCreateRequestModel { Name = dto.Name, Description = dto.Description };
     }
 
-    public IUpdateRequestModel ToUpdateRequestModel(HistoryTypeDto dto)
+    public override IUpdateRequestModel ToUpdateRequestModel(HistoryTypeDto dto)
     {
         if (dto == null)
             return null;

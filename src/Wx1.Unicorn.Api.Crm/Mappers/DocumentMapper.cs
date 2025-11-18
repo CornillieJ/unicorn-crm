@@ -3,41 +3,26 @@ using Wx1.Unicorn.Api.Crm.Core.Entities;
 using Wx1.Unicorn.Api.Crm.Core.Services.Models.RequestModels;
 using Wx1.Unicorn.Api.Shared.Mappers.Interfaces;
 using Wx1.Unicorn.Api.Shared.Services.Models.Interfaces;
+using MapsterMapper;
 
 namespace Wx1.Unicorn.Api.Crm.Mappers;
 
-public class DocumentMapper : IMapper<Document, DocumentDto>
+public class DocumentMapper : BaseMapper<Document, DocumentDto>
 {
     private readonly IMapper<Person, PersonDto> _personMapper;
     private readonly IMapper<DocumentType, DocumentTypeDto> _documentTypeMapper;
 
     public DocumentMapper(
+        IMapper mapper,
         IMapper<Person, PersonDto> personMapper,
         IMapper<DocumentType, DocumentTypeDto> documentTypeMapper
-    )
+    ) : base(mapper)
     {
         _personMapper = personMapper;
         _documentTypeMapper = documentTypeMapper;
     }
 
-    public DocumentDto ToDto(Document entity)
-    {
-        if (entity == null)
-            return null;
-
-        return new DocumentDto
-        {
-            Id = entity.Id,
-            DocumentUrl = entity.DocumentUrl,
-            Description = entity.Description,
-            PersonId = entity.PersonId,
-            TypeId = entity.TypeId,
-            Person = _personMapper.ToDto(entity.Person),
-            Type = _documentTypeMapper.ToDto(entity.Type),
-        };
-    }
-
-    public ICreateRequestModel ToCreateRequestModel(DocumentDto dto)
+    public override ICreateRequestModel ToCreateRequestModel(DocumentDto dto)
     {
         if (dto == null)
             return null;
@@ -51,7 +36,7 @@ public class DocumentMapper : IMapper<Document, DocumentDto>
         };
     }
 
-    public IUpdateRequestModel ToUpdateRequestModel(DocumentDto dto)
+    public override IUpdateRequestModel ToUpdateRequestModel(DocumentDto dto)
     {
         if (dto == null)
             return null;

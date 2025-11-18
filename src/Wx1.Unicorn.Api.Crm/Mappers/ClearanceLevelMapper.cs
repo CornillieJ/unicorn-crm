@@ -3,20 +3,17 @@ using Wx1.Unicorn.Api.Crm.Core.Entities;
 using Wx1.Unicorn.Api.Crm.Core.Services.Models.RequestModels;
 using Wx1.Unicorn.Api.Shared.Mappers.Interfaces;
 using Wx1.Unicorn.Api.Shared.Services.Models.Interfaces;
+using MapsterMapper;
 
 namespace Wx1.Unicorn.Api.Crm.Mappers;
 
-public class ClearanceLevelMapper : IMapper<ClearanceLevel, ClearanceLevelDto>
+public class ClearanceLevelMapper : BaseMapper<ClearanceLevel, ClearanceLevelDto>
 {
-    public ClearanceLevelDto ToDto(ClearanceLevel entity)
+    public ClearanceLevelMapper(IMapper mapper) : base(mapper)
     {
-        if (entity == null)
-            return null;
-
-        return new ClearanceLevelDto { Id = entity.Id, Name = entity.Name };
     }
 
-    public ICreateRequestModel ToCreateRequestModel(ClearanceLevelDto dto)
+    public override ICreateRequestModel ToCreateRequestModel(ClearanceLevelDto dto)
     {
         if (dto == null)
             return null;
@@ -24,7 +21,7 @@ public class ClearanceLevelMapper : IMapper<ClearanceLevel, ClearanceLevelDto>
         return new ClearanceLevelCreateRequestModel { Name = dto.Name };
     }
 
-    public IUpdateRequestModel ToUpdateRequestModel(ClearanceLevelDto dto)
+    public override IUpdateRequestModel ToUpdateRequestModel(ClearanceLevelDto dto)
     {
         if (dto == null)
             return null;

@@ -3,25 +3,17 @@ using Wx1.Unicorn.Api.Crm.Core.Entities;
 using Wx1.Unicorn.Api.Crm.Core.Services.Models.RequestModels;
 using Wx1.Unicorn.Api.Shared.Mappers.Interfaces;
 using Wx1.Unicorn.Api.Shared.Services.Models.Interfaces;
+using MapsterMapper;
 
 namespace Wx1.Unicorn.Api.Crm.Mappers;
 
-public class CountryMapper : IMapper<Country, CountryDto>
+public class CountryMapper : BaseMapper<Country, CountryDto>
 {
-    public CountryDto ToDto(Country entity)
+    public CountryMapper(IMapper mapper) : base(mapper)
     {
-        if (entity == null)
-            return null;
-
-        return new CountryDto
-        {
-            Id = entity.Id,
-            Name = entity.Name,
-            Abbreviation = entity.Abbreviation,
-        };
     }
 
-    public ICreateRequestModel ToCreateRequestModel(CountryDto dto)
+    public override ICreateRequestModel ToCreateRequestModel(CountryDto dto)
     {
         if (dto == null)
             return null;
@@ -29,7 +21,7 @@ public class CountryMapper : IMapper<Country, CountryDto>
         return new CountryCreateRequestModel { Name = dto.Name, Abbreviation = dto.Abbreviation };
     }
 
-    public IUpdateRequestModel ToUpdateRequestModel(CountryDto dto)
+    public override IUpdateRequestModel ToUpdateRequestModel(CountryDto dto)
     {
         if (dto == null)
             return null;

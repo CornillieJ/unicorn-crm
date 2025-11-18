@@ -3,54 +3,29 @@ using Wx1.Unicorn.Api.Crm.Core.Entities;
 using Wx1.Unicorn.Api.Crm.Core.Services.Models.RequestModels;
 using Wx1.Unicorn.Api.Shared.Mappers.Interfaces;
 using Wx1.Unicorn.Api.Shared.Services.Models.Interfaces;
+using MapsterMapper;
 
 namespace Wx1.Unicorn.Api.Crm.Mappers;
 
-public class PersonMapper : IMapper<Person, PersonDto>
+public class PersonMapper : BaseMapper<Person, PersonDto>
 {
     private readonly IMapper<Department, DepartmentDto> _departmentMapper;
     private readonly IMapper<Country, CountryDto> _countryMapper;
     private readonly IMapper<ClearanceLevel, ClearanceLevelDto> _clearanceLevelMapper;
 
     public PersonMapper(
+        IMapper mapper,
         IMapper<Department, DepartmentDto> departmentMapper,
         IMapper<Country, CountryDto> countryMapper,
         IMapper<ClearanceLevel, ClearanceLevelDto> clearanceLevelMapper
-    )
+    ) : base(mapper)
     {
         _departmentMapper = departmentMapper;
         _countryMapper = countryMapper;
         _clearanceLevelMapper = clearanceLevelMapper;
     }
 
-    public PersonDto ToDto(Person entity)
-    {
-        if (entity == null)
-            return null;
-
-        return new PersonDto
-        {
-            Id = entity.Id,
-            FirstName = entity.FirstName,
-            LastName = entity.LastName,
-            Email = entity.Email,
-            Phone = entity.Phone,
-            Mobile = entity.Mobile,
-            Street = entity.Street,
-            Number = entity.Number,
-            PostalCode = entity.PostalCode,
-            City = entity.City,
-            Website = entity.Website,
-            DepartmentId = entity.DepartmentId ?? Guid.Empty,
-            CountryId = entity.CountryId ?? Guid.Empty,
-            ClearanceLevelId = entity.ClearanceLevelId ?? Guid.Empty,
-            Department = _departmentMapper.ToDto(entity.Department),
-            Country = _countryMapper.ToDto(entity.Country),
-            ClearanceLevel = _clearanceLevelMapper.ToDto(entity.ClearanceLevel),
-        };
-    }
-
-    public ICreateRequestModel ToCreateRequestModel(PersonDto dto)
+    public override ICreateRequestModel ToCreateRequestModel(PersonDto dto)
     {
         if (dto == null)
             return null;
@@ -73,7 +48,7 @@ public class PersonMapper : IMapper<Person, PersonDto>
         };
     }
 
-    public IUpdateRequestModel ToUpdateRequestModel(PersonDto dto)
+    public override IUpdateRequestModel ToUpdateRequestModel(PersonDto dto)
     {
         if (dto == null)
             return null;

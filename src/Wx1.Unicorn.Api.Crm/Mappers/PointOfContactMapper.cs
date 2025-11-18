@@ -3,18 +3,20 @@ using Wx1.Unicorn.Api.Crm.Core.Entities;
 using Wx1.Unicorn.Api.Crm.Core.Services.Models.RequestModels;
 using Wx1.Unicorn.Api.Shared.Mappers.Interfaces;
 using Wx1.Unicorn.Api.Shared.Services.Models.Interfaces;
+using MapsterMapper;
 
 namespace Wx1.Unicorn.Api.Crm.Mappers;
 
-public class PointOfContactMapper : IMapper<PointOfContact, PointOfContactDto>
+public class PointOfContactMapper : BaseMapper<PointOfContact, PointOfContactDto>
 {
     private readonly IMapper<Department, DepartmentDto> _departmentMapper;
     private readonly IMapper<Person, PersonDto> _personMapper;
 
     public PointOfContactMapper(
+        IMapper mapper,
         IMapper<Department, DepartmentDto> departmentMapper,
         IMapper<Person, PersonDto> personMapper
-    )
+    ) : base(mapper)
     {
         _departmentMapper = departmentMapper;
         _personMapper = personMapper;
@@ -39,7 +41,7 @@ public class PointOfContactMapper : IMapper<PointOfContact, PointOfContactDto>
         };
     }
 
-    public ICreateRequestModel ToCreateRequestModel(PointOfContactDto dto)
+    public override ICreateRequestModel ToCreateRequestModel(PointOfContactDto dto)
     {
         if (dto == null)
             return null;
@@ -55,7 +57,7 @@ public class PointOfContactMapper : IMapper<PointOfContact, PointOfContactDto>
         };
     }
 
-    public IUpdateRequestModel ToUpdateRequestModel(PointOfContactDto dto)
+    public override IUpdateRequestModel ToUpdateRequestModel(PointOfContactDto dto)
     {
         if (dto == null)
             return null;

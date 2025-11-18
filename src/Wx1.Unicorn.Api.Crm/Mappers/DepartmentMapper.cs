@@ -3,38 +3,16 @@ using Wx1.Unicorn.Api.Crm.Core.Entities;
 using Wx1.Unicorn.Api.Crm.Core.Services.Models.RequestModels;
 using Wx1.Unicorn.Api.Shared.Mappers.Interfaces;
 using Wx1.Unicorn.Api.Shared.Services.Models.Interfaces;
+using MapsterMapper;
 
 namespace Wx1.Unicorn.Api.Crm.Mappers;
 
-public class DepartmentMapper : IMapper<Department, DepartmentDto>
+public class DepartmentMapper : BaseMapper<Department, DepartmentDto>
 {
-    private readonly IMapper<Organisation, OrganisationDto> _organisationMapper;
 
-    public DepartmentMapper(IMapper<Organisation, OrganisationDto> organisationMapper)
-    {
-        _organisationMapper = organisationMapper;
-    }
+    public DepartmentMapper(IMapper mapper) : base(mapper) {}
 
-    public DepartmentDto ToDto(Department entity)
-    {
-        if (entity == null)
-            return null;
-
-        return new DepartmentDto
-        {
-            Id = entity.Id,
-            Name = entity.Name,
-            Description = entity.Description,
-            Street = entity.Street,
-            Number = entity.Number,
-            PostalCode = entity.PostalCode,
-            City = entity.City,
-            OrganisationId = entity.OrganisationId,
-            Organisation = _organisationMapper.ToDto(entity.Organisation),
-        };
-    }
-
-    public ICreateRequestModel ToCreateRequestModel(DepartmentDto dto)
+    public override ICreateRequestModel ToCreateRequestModel(DepartmentDto dto)
     {
         if (dto == null)
             return null;
@@ -51,7 +29,7 @@ public class DepartmentMapper : IMapper<Department, DepartmentDto>
         };
     }
 
-    public IUpdateRequestModel ToUpdateRequestModel(DepartmentDto dto)
+    public override IUpdateRequestModel ToUpdateRequestModel(DepartmentDto dto)
     {
         if (dto == null)
             return null;

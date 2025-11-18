@@ -3,20 +3,17 @@ using Wx1.Unicorn.Api.Crm.Core.Entities;
 using Wx1.Unicorn.Api.Crm.Core.Services.Models.RequestModels;
 using Wx1.Unicorn.Api.Shared.Mappers.Interfaces;
 using Wx1.Unicorn.Api.Shared.Services.Models.Interfaces;
+using MapsterMapper;
 
 namespace Wx1.Unicorn.Api.Crm.Mappers;
 
-public class LicensePlateMapper : IMapper<LicensePlate, LicensePlateDto>
+public class LicensePlateMapper : BaseMapper<LicensePlate, LicensePlateDto>
 {
-    public LicensePlateDto ToDto(LicensePlate entity)
+    public LicensePlateMapper(IMapper mapper) : base(mapper)
     {
-        if (entity == null)
-            return null;
-
-        return new LicensePlateDto { Id = entity.Id, Plate = entity.Plate };
     }
 
-    public ICreateRequestModel ToCreateRequestModel(LicensePlateDto dto)
+    public override ICreateRequestModel ToCreateRequestModel(LicensePlateDto dto)
     {
         if (dto == null)
             return null;
@@ -24,7 +21,7 @@ public class LicensePlateMapper : IMapper<LicensePlate, LicensePlateDto>
         return new LicensePlateCreateRequestModel { Plate = dto.Plate };
     }
 
-    public IUpdateRequestModel ToUpdateRequestModel(LicensePlateDto dto)
+    public override IUpdateRequestModel ToUpdateRequestModel(LicensePlateDto dto)
     {
         if (dto == null)
             return null;

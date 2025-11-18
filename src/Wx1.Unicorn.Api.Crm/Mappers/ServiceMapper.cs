@@ -3,14 +3,18 @@ using Wx1.Unicorn.Api.Crm.Core.Entities;
 using Wx1.Unicorn.Api.Crm.Core.Services.Models.RequestModels;
 using Wx1.Unicorn.Api.Shared.Mappers.Interfaces;
 using Wx1.Unicorn.Api.Shared.Services.Models.Interfaces;
+using MapsterMapper;
 
 namespace Wx1.Unicorn.Api.Crm.Mappers;
 
-public class ServiceMapper : IMapper<Service, ServiceDto>
+public class ServiceMapper : BaseMapper<Service, ServiceDto>
 {
     private readonly IMapper<Country, CountryDto> _countryMapper;
 
-    public ServiceMapper(IMapper<Country, CountryDto> countryMapper)
+    public ServiceMapper(
+        IMapper mapper,
+        IMapper<Country, CountryDto> countryMapper
+    ) : base(mapper)
     {
         _countryMapper = countryMapper;
     }
@@ -33,7 +37,7 @@ public class ServiceMapper : IMapper<Service, ServiceDto>
         };
     }
 
-    public ICreateRequestModel ToCreateRequestModel(ServiceDto dto)
+    public override ICreateRequestModel ToCreateRequestModel(ServiceDto dto)
     {
         if (dto == null)
             return null;
@@ -49,7 +53,7 @@ public class ServiceMapper : IMapper<Service, ServiceDto>
         };
     }
 
-    public IUpdateRequestModel ToUpdateRequestModel(ServiceDto dto)
+    public override IUpdateRequestModel ToUpdateRequestModel(ServiceDto dto)
     {
         if (dto == null)
             return null;

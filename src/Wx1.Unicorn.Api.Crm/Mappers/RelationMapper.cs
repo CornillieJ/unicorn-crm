@@ -3,14 +3,18 @@ using Wx1.Unicorn.Api.Crm.Core.Entities;
 using Wx1.Unicorn.Api.Crm.Core.Services.Models.RequestModels;
 using Wx1.Unicorn.Api.Shared.Mappers.Interfaces;
 using Wx1.Unicorn.Api.Shared.Services.Models.Interfaces;
+using MapsterMapper;
 
 namespace Wx1.Unicorn.Api.Crm.Mappers;
 
-public class RelationMapper : IMapper<Relation, RelationDto>
+public class RelationMapper : BaseMapper<Relation, RelationDto>
 {
     private readonly IMapper<Person, PersonDto> _personMapper;
 
-    public RelationMapper(IMapper<Person, PersonDto> personMapper)
+    public RelationMapper(
+        IMapper mapper,
+        IMapper<Person, PersonDto> personMapper
+    ) : base(mapper)
     {
         _personMapper = personMapper;
     }
@@ -30,7 +34,7 @@ public class RelationMapper : IMapper<Relation, RelationDto>
         };
     }
 
-    public ICreateRequestModel ToCreateRequestModel(RelationDto dto)
+    public override ICreateRequestModel ToCreateRequestModel(RelationDto dto)
     {
         if (dto == null)
             return null;
@@ -42,7 +46,7 @@ public class RelationMapper : IMapper<Relation, RelationDto>
         };
     }
 
-    public IUpdateRequestModel ToUpdateRequestModel(RelationDto dto)
+    public override IUpdateRequestModel ToUpdateRequestModel(RelationDto dto)
     {
         if (dto == null)
             return null;
