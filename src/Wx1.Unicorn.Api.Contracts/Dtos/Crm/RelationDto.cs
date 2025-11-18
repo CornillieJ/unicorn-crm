@@ -3,7 +3,7 @@ using Swashbuckle.AspNetCore.Annotations;
 
 namespace Wx1.Unicorn.Api.Contracts.Dtos.Crm;
 
-public class RelationDto: IDto
+public class RelationDto : IDto
 {
     public Guid Id { get; set; }
 

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 namespace Wx1.Unicorn.Api.Contracts.Dtos.Pm;
 
-public class DocumentDto: IDto
+public class DocumentDto : IDto
 {
     public Guid Id { get; set; }
     public string DocumentUrl { get; set; }

@@ -16,7 +16,7 @@ internal static class ServiceRegistration
     {
         // Register services
         RegisterMappers(services);
-        
+
         // Register services
         services.AddScoped<ILicensePlatesService, LicensePlatesService>();
         services.AddScoped<IClearanceLevelService, ClearanceLevelsService>();

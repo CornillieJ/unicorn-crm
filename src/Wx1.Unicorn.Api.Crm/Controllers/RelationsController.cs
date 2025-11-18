@@ -23,6 +23,9 @@ public class RelationsController : CrudController<Relation, RelationDto, IRelati
     {
         var result = await Service.GetAllRelationsBetweenPeopleAsync(person1Id, person2Id);
 
-        return result.ToActionResult(this, relations => Ok(Mapper.Map<IEnumerable<Relation>, IEnumerable<RelationDto>>(relations)));
+        return result.ToActionResult(
+            this,
+            relations => Ok(Mapper.Map<IEnumerable<Relation>, IEnumerable<RelationDto>>(relations))
+        );
     }
 }

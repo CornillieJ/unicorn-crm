@@ -5,7 +5,7 @@ using Swashbuckle.AspNetCore.Annotations;
 
 namespace Wx1.Unicorn.Api.Contracts.Dtos.Crm;
 
-public class ServiceDto: IDto
+public class ServiceDto : IDto
 {
     public Guid Id { get; set; }
     public string Name { get; set; }

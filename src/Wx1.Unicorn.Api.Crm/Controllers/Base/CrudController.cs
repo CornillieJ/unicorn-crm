@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using Wx1.Unicorn.Api.Crm.Extensions;
 using Wx1.Unicorn.Api.Shared.Entities.Base;
 using Wx1.Unicorn.Api.Shared.Services.Interfaces;
+
 namespace Wx1.Unicorn.Api.Crm.Controllers.Base;
 
 public abstract class CrudController<TEntity, TDto, TService> : BaseController
@@ -24,7 +25,10 @@ public abstract class CrudController<TEntity, TDto, TService> : BaseController
     public virtual async Task<IActionResult> GetAll()
     {
         var result = await Service.GetAllAsync();
-        return result.ToActionResult(this, items => Ok(Mapper.Map<IEnumerable<TEntity>,IEnumerable<TDto>>(items)));
+        return result.ToActionResult(
+            this,
+            items => Ok(Mapper.Map<IEnumerable<TEntity>, IEnumerable<TDto>>(items))
+        );
     }
 
     [HttpGet("{id:guid}")]
@@ -32,7 +36,7 @@ public abstract class CrudController<TEntity, TDto, TService> : BaseController
     public virtual async Task<IActionResult> GetById(Guid id)
     {
         var result = await Service.GetByIdAsync(id);
-        return result.ToActionResult(this, item => Ok(Mapper.Map<TEntity,TDto>(item)));
+        return result.ToActionResult(this, item => Ok(Mapper.Map<TEntity, TDto>(item)));
     }
 
     [HttpPost]

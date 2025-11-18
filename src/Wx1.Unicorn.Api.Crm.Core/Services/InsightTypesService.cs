@@ -9,13 +9,17 @@ namespace Wx1.Unicorn.Api.Crm.Core.Services;
 
 public class InsightTypesService : BaseService<InsightType>, IInsightTypesService
 {
-    public InsightTypesService(ApplicationDbContext dbContext) : base(dbContext, dbContext.InsightTypes) {}
-    
+    public InsightTypesService(ApplicationDbContext dbContext)
+        : base(dbContext, dbContext.InsightTypes) { }
+
     protected override IQueryable<InsightType> IncludeProperties(IQueryable<InsightType> dbSet)
     {
         return dbSet;
     }
-    
-    public Task<ResultModel<InsightType>> CreateNewAsync(ICreateRequestModel requestModel) => throw new NotImplementedException();
-    public Task<ResultModel<InsightType>> UpdateAsync(IUpdateRequestModel requestModel) => throw new NotImplementedException();
+
+    public Task<ResultModel<InsightType>> CreateNewAsync(ICreateRequestModel requestModel) =>
+        throw new NotImplementedException();
+
+    public Task<ResultModel<InsightType>> UpdateAsync(IUpdateRequestModel requestModel) =>
+        throw new NotImplementedException();
 }

@@ -9,7 +9,8 @@ public static class ToRequestModelExtensions
 {
     public static ICreateRequestModel ToCreateRequestModel(this IDto dto)
     {
-        if (dto == null) return null;
+        if (dto == null)
+            return null;
 
         return dto switch
         {
@@ -32,12 +33,16 @@ public static class ToRequestModelExtensions
             PositionDto p => p.ToCreateRequestModel(),
             RelationDto r => r.ToCreateRequestModel(),
             ServiceDto s => s.ToCreateRequestModel(),
-            _ => throw new NotImplementedException($"Mapping not implemented for {dto.GetType().Name}")
-        }; 
+            _ => throw new NotImplementedException(
+                $"Mapping not implemented for {dto.GetType().Name}"
+            ),
+        };
     }
+
     public static IUpdateRequestModel ToUpdateRequestModel(this IDto dto)
     {
-        if (dto == null) return null;
+        if (dto == null)
+            return null;
 
         return dto switch
         {
@@ -60,10 +65,11 @@ public static class ToRequestModelExtensions
             PositionDto p => p.ToUpdateRequestModel(),
             RelationDto r => r.ToUpdateRequestModel(),
             ServiceDto s => s.ToUpdateRequestModel(),
-            _ => throw new NotImplementedException($"Mapping not implemented for {dto.GetType().Name}")
-        }; 
+            _ => throw new NotImplementedException(
+                $"Mapping not implemented for {dto.GetType().Name}"
+            ),
+        };
     }
-    
 
     // AmenityDto
     public static ICreateRequestModel ToCreateRequestModel(this AmenityDto dto)
@@ -71,14 +77,15 @@ public static class ToRequestModelExtensions
         if (dto == null)
             return null;
 
-        return new AmenityCreateRequestModel { Name = dto.Name }; 
+        return new AmenityCreateRequestModel { Name = dto.Name };
     }
+
     public static IUpdateRequestModel ToUpdateRequestModel(this AmenityDto dto)
     {
         if (dto == null)
             return null;
 
-        return new AmenityUpdateRequestModel { Id = dto.Id, Name = dto.Name }; 
+        return new AmenityUpdateRequestModel { Id = dto.Id, Name = dto.Name };
     }
 
     // ApplicationUserDto
@@ -205,7 +212,7 @@ public static class ToRequestModelExtensions
             TypeId = dto.TypeId,
         };
     }
-    
+
     // DocumentTypeDto
     public static ICreateRequestModel ToCreateRequestModel(this DocumentTypeDto dto)
     {

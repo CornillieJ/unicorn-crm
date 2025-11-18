@@ -9,13 +9,19 @@ namespace Wx1.Unicorn.Api.Crm.Core.Services;
 
 public class OrganisationTypesService : BaseService<OrganisationType>, IOrganisationTypesService
 {
-    public OrganisationTypesService(ApplicationDbContext dbContext) : base(dbContext, dbContext.OrganisationTypes) {}
-    
-    protected override IQueryable<OrganisationType> IncludeProperties(IQueryable<OrganisationType> dbSet)
+    public OrganisationTypesService(ApplicationDbContext dbContext)
+        : base(dbContext, dbContext.OrganisationTypes) { }
+
+    protected override IQueryable<OrganisationType> IncludeProperties(
+        IQueryable<OrganisationType> dbSet
+    )
     {
         return dbSet;
     }
-    
-    public Task<ResultModel<OrganisationType>> CreateNewAsync(ICreateRequestModel requestModel) => throw new NotImplementedException();
-    public Task<ResultModel<OrganisationType>> UpdateAsync(IUpdateRequestModel requestModel) => throw new NotImplementedException();
+
+    public Task<ResultModel<OrganisationType>> CreateNewAsync(ICreateRequestModel requestModel) =>
+        throw new NotImplementedException();
+
+    public Task<ResultModel<OrganisationType>> UpdateAsync(IUpdateRequestModel requestModel) =>
+        throw new NotImplementedException();
 }

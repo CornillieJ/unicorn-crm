@@ -5,12 +5,18 @@ using Wx1.Unicorn.Api.Crm.Core.Services.Interfaces;
 
 namespace Wx1.Unicorn.Api.Crm.Controllers;
 
-public class LicensePlatesController : CrudController<LicensePlate, LicensePlateDto, ILicensePlatesService>
+public class LicensePlatesController
+    : CrudController<LicensePlate, LicensePlateDto, ILicensePlatesService>
 {
     private readonly IPeopleService _peopleService;
     private readonly IDepartmentsService _departmentsService;
 
-    public LicensePlatesController(ILicensePlatesService service, IPeopleService peopleService, IDepartmentsService departmentsService, IMapper mapper)
+    public LicensePlatesController(
+        ILicensePlatesService service,
+        IPeopleService peopleService,
+        IDepartmentsService departmentsService,
+        IMapper mapper
+    )
         : base(service, mapper)
     {
         _peopleService = peopleService;
@@ -26,7 +32,10 @@ public class LicensePlatesController : CrudController<LicensePlate, LicensePlate
 
         var peopleIds = licensePlateResult.Data.People.Select(p => p.Id);
         var peopleResult = await _peopleService.GetByIdsAsync(peopleIds);
-        return peopleResult.ToActionResult(this, p => Ok(Mapper.Map<IEnumerable<Person>, IEnumerable<PersonDto>>(p)));
+        return peopleResult.ToActionResult(
+            this,
+            p => Ok(Mapper.Map<IEnumerable<Person>, IEnumerable<PersonDto>>(p))
+        );
     }
 
     [HttpGet("{id:guid}/Departments")]
@@ -38,6 +47,9 @@ public class LicensePlatesController : CrudController<LicensePlate, LicensePlate
 
         var departmentIds = licensePlateResult.Data.Departments.Select(d => d.Id);
         var departmentResult = await _departmentsService.GetByIdsAsync(departmentIds);
-        return departmentResult.ToActionResult(this, d => Ok(Mapper.Map<IEnumerable<Department>, IEnumerable<DepartmentDto>>(d)));
+        return departmentResult.ToActionResult(
+            this,
+            d => Ok(Mapper.Map<IEnumerable<Department>, IEnumerable<DepartmentDto>>(d))
+        );
     }
 }

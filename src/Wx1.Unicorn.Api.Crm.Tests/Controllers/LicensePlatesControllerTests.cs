@@ -51,7 +51,11 @@ public class LicensePlatesControllerTests
         var resultModel = ResultModel<IEnumerable<LicensePlate>>.Success(licensePlates);
 
         _serviceMock.Setup(s => s.GetAllAsync()).ReturnsAsync(resultModel);
-        _mapperMock.Setup(m => m.Map<IEnumerable<LicensePlate>, IEnumerable<LicensePlateDto>>(licensePlates)).Returns(licensePlateDtos);
+        _mapperMock
+            .Setup(m =>
+                m.Map<IEnumerable<LicensePlate>, IEnumerable<LicensePlateDto>>(licensePlates)
+            )
+            .Returns(licensePlateDtos);
 
         // Act
         var result = await _controller.GetAll();
@@ -71,7 +75,9 @@ public class LicensePlatesControllerTests
         var resultModel = ResultModel<LicensePlate>.Success(licensePlate);
 
         _serviceMock.Setup(s => s.GetByIdAsync(id)).ReturnsAsync(resultModel);
-        _mapperMock.Setup(m => m.Map<LicensePlate, LicensePlateDto>(licensePlate)).Returns(licensePlateDto);
+        _mapperMock
+            .Setup(m => m.Map<LicensePlate, LicensePlateDto>(licensePlate))
+            .Returns(licensePlateDto);
 
         // Act
         var result = await _controller.GetById(id);
@@ -110,10 +116,18 @@ public class LicensePlatesControllerTests
             Plate = "ABC-123",
         };
         var resultModel = ResultModel<LicensePlate>.Success(createdLicensePlate);
-        var mappedLicensePlateDto = new LicensePlateDto { Id = createdLicensePlate.Id, Plate = createdLicensePlate.Plate };
+        var mappedLicensePlateDto = new LicensePlateDto
+        {
+            Id = createdLicensePlate.Id,
+            Plate = createdLicensePlate.Plate,
+        };
 
-        _serviceMock.Setup(s => s.CreateNewAsync(It.IsAny<LicensePlateCreateRequestModel>())).ReturnsAsync(resultModel);
-        _mapperMock.Setup(m => m.Map<LicensePlateDto>(createdLicensePlate)).Returns(mappedLicensePlateDto);
+        _serviceMock
+            .Setup(s => s.CreateNewAsync(It.IsAny<LicensePlateCreateRequestModel>()))
+            .ReturnsAsync(resultModel);
+        _mapperMock
+            .Setup(m => m.Map<LicensePlateDto>(createdLicensePlate))
+            .Returns(mappedLicensePlateDto);
 
         // Act
         var result = await _controller.Create(licensePlateDto);
@@ -137,7 +151,9 @@ public class LicensePlatesControllerTests
             "Invalid license plate data"
         );
 
-        _serviceMock.Setup(s => s.CreateNewAsync(It.IsAny<LicensePlateCreateRequestModel>())).ReturnsAsync(resultModel);
+        _serviceMock
+            .Setup(s => s.CreateNewAsync(It.IsAny<LicensePlateCreateRequestModel>()))
+            .ReturnsAsync(resultModel);
 
         // Act
         var result = await _controller.Create(licensePlateDto);
@@ -156,7 +172,9 @@ public class LicensePlatesControllerTests
             "License plate already exists"
         );
 
-        _serviceMock.Setup(s => s.CreateNewAsync(It.IsAny<LicensePlateCreateRequestModel>())).ReturnsAsync(resultModel);
+        _serviceMock
+            .Setup(s => s.CreateNewAsync(It.IsAny<LicensePlateCreateRequestModel>()))
+            .ReturnsAsync(resultModel);
 
         // Act
         var result = await _controller.Create(licensePlateDto);
@@ -195,8 +213,12 @@ public class LicensePlatesControllerTests
         };
         var resultModel = ResultModel<LicensePlate>.Success(updatedLicensePlate);
 
-        _serviceMock.Setup(s => s.UpdateAsync(It.IsAny<LicensePlateUpdateRequestModel>())).ReturnsAsync(resultModel);
-        _mapperMock.Setup(m => m.Map<LicensePlateDto>(updatedLicensePlate)).Returns(updatedLicensePlateDto);
+        _serviceMock
+            .Setup(s => s.UpdateAsync(It.IsAny<LicensePlateUpdateRequestModel>()))
+            .ReturnsAsync(resultModel);
+        _mapperMock
+            .Setup(m => m.Map<LicensePlateDto>(updatedLicensePlate))
+            .Returns(updatedLicensePlateDto);
 
         // Act
         var result = await _controller.Update(licensePlateDto);
@@ -218,7 +240,9 @@ public class LicensePlatesControllerTests
             "License plate already exists"
         );
 
-        _serviceMock.Setup(s => s.UpdateAsync(It.IsAny<LicensePlateUpdateRequestModel>())).ReturnsAsync(resultModel);
+        _serviceMock
+            .Setup(s => s.UpdateAsync(It.IsAny<LicensePlateUpdateRequestModel>()))
+            .ReturnsAsync(resultModel);
 
         // Act
         var result = await _controller.Update(licensePlateDto);
@@ -236,7 +260,9 @@ public class LicensePlatesControllerTests
         var licensePlateDto = new LicensePlateDto { Id = nonExistantId, Plate = "ABC-123" };
         var resultModel = ResultModel<LicensePlate>.NotFound("License plate not found");
 
-        _serviceMock.Setup(s => s.UpdateAsync(It.IsAny<LicensePlateUpdateRequestModel>())).ReturnsAsync(resultModel);
+        _serviceMock
+            .Setup(s => s.UpdateAsync(It.IsAny<LicensePlateUpdateRequestModel>()))
+            .ReturnsAsync(resultModel);
 
         // Act
         var result = await _controller.Update(licensePlateDto);
@@ -256,7 +282,9 @@ public class LicensePlatesControllerTests
             "Invalid license plate format"
         );
 
-        _serviceMock.Setup(s => s.UpdateAsync(It.IsAny<LicensePlateUpdateRequestModel>())).ReturnsAsync(resultModel);
+        _serviceMock
+            .Setup(s => s.UpdateAsync(It.IsAny<LicensePlateUpdateRequestModel>()))
+            .ReturnsAsync(resultModel);
 
         // Act
         var result = await _controller.Update(licensePlateDto);
@@ -342,7 +370,9 @@ public class LicensePlatesControllerTests
 
         _serviceMock.Setup(s => s.GetByIdAsync(id)).ReturnsAsync(resultModel);
         _peopleServiceMock.Setup(p => p.GetByIdsAsync(peopleIds)).ReturnsAsync(peopleResultModel);
-        _mapperMock.Setup(m => m.Map<IEnumerable<Person>, IEnumerable<PersonDto>>(people)).Returns(peopleDtos);
+        _mapperMock
+            .Setup(m => m.Map<IEnumerable<Person>, IEnumerable<PersonDto>>(people))
+            .Returns(peopleDtos);
 
         // Act
         var result = await _controller.GetPeopleWithLicensePlate(id);
@@ -393,7 +423,9 @@ public class LicensePlatesControllerTests
         _departmentServiceMock
             .Setup(d => d.GetByIdsAsync(departmentIds))
             .ReturnsAsync(departmentsResultModel);
-        _mapperMock.Setup(m => m.Map<IEnumerable<Department>, IEnumerable<DepartmentDto>>(departments)).Returns(departmentDtos);
+        _mapperMock
+            .Setup(m => m.Map<IEnumerable<Department>, IEnumerable<DepartmentDto>>(departments))
+            .Returns(departmentDtos);
 
         // Act
         var result = await _controller.GetDepartmentsWithLicensePlate(id);

@@ -6,7 +6,8 @@ using Wx1.Unicorn.Api.Crm.Core.Services.Interfaces;
 
 namespace Wx1.Unicorn.Api.Crm.Controllers;
 
-public class DocumentTypesController : CrudController<DocumentType, DocumentTypeDto, IDocumentTypesService>
+public class DocumentTypesController
+    : CrudController<DocumentType, DocumentTypeDto, IDocumentTypesService>
 {
     private readonly IDocumentsService _documentsService;
 
@@ -21,6 +22,9 @@ public class DocumentTypesController : CrudController<DocumentType, DocumentType
     public async Task<IActionResult> GetDocumentsWithType(Guid id)
     {
         var documentsResult = await _documentsService.GetByTypeIdAsync(id);
-        return documentsResult.ToActionResult(this, d => Ok(Mapper.Map<IEnumerable<Document>, IEnumerable<DocumentDto>>(d)));
+        return documentsResult.ToActionResult(
+            this,
+            d => Ok(Mapper.Map<IEnumerable<Document>, IEnumerable<DocumentDto>>(d))
+        );
     }
 }

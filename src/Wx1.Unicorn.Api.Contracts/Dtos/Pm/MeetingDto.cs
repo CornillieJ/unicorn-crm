@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 namespace Wx1.Unicorn.Api.Contracts.Dtos.Pm;
 
-public class MeetingDto: IDto
+public class MeetingDto : IDto
 {
     public Guid Id { get; set; }
     public DateTime StartDate { get; set; }

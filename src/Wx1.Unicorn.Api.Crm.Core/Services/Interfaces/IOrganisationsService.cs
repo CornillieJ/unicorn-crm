@@ -13,6 +13,8 @@ namespace Wx1.Unicorn.Api.Crm.Core.Services.Interfaces
     {
         IOrganisationTypesService Types { get; }
 
-        Task<ResultModel<IEnumerable<Organisation>>> GetOrganisationsByOrganisationTypeIdAsync(Guid organisationTypeId);
+        Task<ResultModel<IEnumerable<Organisation>>> GetOrganisationsByOrganisationTypeIdAsync(
+            Guid organisationTypeId
+        );
     }
 }

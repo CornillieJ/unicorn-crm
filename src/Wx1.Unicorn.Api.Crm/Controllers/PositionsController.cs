@@ -13,7 +13,8 @@ public class PositionsController : CrudController<Position, PositionDto, IPositi
 {
     private readonly IPeopleService _peopleService;
 
-    public PositionsController(IPeopleService peopleService, IMapper mapper) : base(peopleService.Positions, mapper)
+    public PositionsController(IPeopleService peopleService, IMapper mapper)
+        : base(peopleService.Positions, mapper)
     {
         _peopleService = peopleService;
     }
@@ -29,6 +30,9 @@ public class PositionsController : CrudController<Position, PositionDto, IPositi
 
         var peopleResult = await _peopleService.GetByIdsAsync(peopleIds);
 
-        return peopleResult.ToActionResult(this, p => Ok(Mapper.Map<IEnumerable<Person>, IEnumerable<PersonDto>>(p)));
+        return peopleResult.ToActionResult(
+            this,
+            p => Ok(Mapper.Map<IEnumerable<Person>, IEnumerable<PersonDto>>(p))
+        );
     }
 }
