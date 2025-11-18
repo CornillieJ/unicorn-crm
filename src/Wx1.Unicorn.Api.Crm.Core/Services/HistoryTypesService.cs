@@ -49,9 +49,30 @@ namespace Wx1.Unicorn.Api.Crm.Core.Services
             });
         }
 
-        public Task<ResultModel<HistoryType>> UpdateAsync(IUpdateRequestModel requestModel)
+        public async Task<ResultModel<HistoryType>> UpdateAsync(IUpdateRequestModel requestModel)
         {
-            throw new NotImplementedException();
+            if (requestModel is not HistoryTypeUpdateRequestModel updateModel)
+                return ResultModel<HistoryType>.Failure(ErrorType.Validation, "Invalid request model");
+            if (await DoesEntityAlreadyExistAsync(updateModel))
+                return ResultModel<HistoryType>.Failure(ErrorType.Validation, "Name already exists");
+
+            return await ServiceHelper.TryAsync<HistoryType>(async () =>
+            {
+                var historyType = await _dbContext.HistoryTypes.FirstOrDefaultAsync(dt =>
+                    dt.Id == updateModel.Id
+                );
+
+                if (historyType == null)
+                    throw new KeyNotFoundException("History type not found");
+
+                historyType.Name = updateModel.Name.Trim();
+                historyType.Description = updateModel.Description?.Trim();
+                historyType.UpdatedAt = DateTime.UtcNow;
+
+                _dbContext.HistoryTypes.Update(historyType);
+                await _dbContext.SaveChangesAsync();
+                return historyType;
+            });
         }
 
         private async Task<bool> DoesEntityAlreadyExistAsync(
