@@ -1,3 +1,4 @@
+using Mapster;
 using Wx1.Unicorn.Api.Crm.Core.Services;
 using Wx1.Unicorn.Api.Crm.Core.Services.Interfaces;
 
@@ -14,11 +15,28 @@ internal static class ServiceRegistration
     internal static void RegisterServices(IServiceCollection services)
     {
         // Register services
+        MappingConfig.RegisterMappings();
+        services.AddMapster();
         RegisterMappers(services);
-        services.AddScoped<IPeopleService, PeopleService>();
+        
+        // Register services
         services.AddScoped<ILicensePlatesService, LicensePlatesService>();
-        services.AddScoped<IRelationsService, RelationsService>();
+        services.AddScoped<IClearanceLevelService, ClearanceLevelsService>();
+        services.AddScoped<ICountriesService, CountriesService>();
+        services.AddScoped<IDepartmentsService, DepartmentsService>();
+        services.AddScoped<IDocumentTypesService, DocumentTypesService>();
+        services.AddScoped<IDocumentsService, DocumentsService>();
+        services.AddScoped<IHistoriesService, HistoriesService>();
+        services.AddScoped<IHistoryTypesService, HistoryTypesService>();
+        services.AddScoped<IInsightsService, InsightsService>();
+        services.AddScoped<IInsightTypesService, InsightTypesService>();
+        services.AddScoped<IOrganisationsService, OrganisationsService>();
+        services.AddScoped<IOrganisationTypesService, OrganisationTypesService>();
+        services.AddScoped<IPeopleService, PeopleService>();
+        services.AddScoped<IPointsOfContactService, PointsOfContactService>();
         services.AddScoped<IPositionsService, PositionsService>();
+        services.AddScoped<IRelationsService, RelationsService>();
+        services.AddScoped<IServicesService, ServicesService>();
     }
 
     /// <summary>
