@@ -17,14 +17,12 @@ namespace Wx1.Unicorn.Api.Crm.Controllers
 
         public HistoriesController(
             IPeopleService peopleService,
-            IFileService fileService,
             IMapper<History, HistoryDto> mapper,
             IMapper<Person, PersonDto> personMapper,
             IMapper<HistoryType, HistoryTypeDto> historyTypeMapper
         )
         {
             _service = peopleService.Histories;
-            _fileService = fileService;
             _peopleService = peopleService;
             _personMapper = personMapper;
             _historyTypeMapper = historyTypeMapper;
@@ -54,6 +52,20 @@ namespace Wx1.Unicorn.Api.Crm.Controllers
         {
             var result = await _service.UpdateAsync(_mapper.ToUpdateRequestModel(dto));
             return result.ToActionResult(this, updated => Ok(_mapper.ToDto(updated)));
+        }
+
+        [HttpDelete("{id:guid}")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        public virtual async Task<IActionResult> Delete(Guid id)
+        {
+            //Get history
+            var historyResult = await _service.GetByIdAsync(id);
+            if (!historyResult.IsSuccess)
+                return historyResult.ToActionResult(this, Ok);
+
+            //Delete from DB
+            var result = await _service.DeleteAsync(id);
+            return result.ToActionResult(this, _ => NoContent());
         }
         #endregion Normal endpoints
     }
