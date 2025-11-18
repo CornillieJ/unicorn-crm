@@ -8,9 +8,62 @@ namespace Wx1.Unicorn.Api.Crm.Extensions;
 public static class ToRequestModelExtensions
 {
     public static ICreateRequestModel ToCreateRequestModel(this IDto dto)
-    { return null; }
+    {
+        if (dto == null) return null;
+
+        return dto switch
+        {
+            AmenityDto a => a.ToCreateRequestModel(),
+            ApplicationUserDto a => a.ToCreateRequestModel(),
+            ClearanceLevelDto c => c.ToCreateRequestModel(),
+            CountryDto c => c.ToCreateRequestModel(),
+            DepartmentDto d => d.ToCreateRequestModel(),
+            DocumentDto d => d.ToCreateRequestModel(),
+            DocumentTypeDto d => d.ToCreateRequestModel(),
+            HistoryDto h => h.ToCreateRequestModel(),
+            HistoryTypeDto h => h.ToCreateRequestModel(),
+            InsightDto i => i.ToCreateRequestModel(),
+            InsightTypeDto i => i.ToCreateRequestModel(),
+            LicensePlateDto l => l.ToCreateRequestModel(),
+            OrganisationDto o => o.ToCreateRequestModel(),
+            OrganisationTypeDto o => o.ToCreateRequestModel(),
+            PersonDto p => p.ToCreateRequestModel(),
+            PointOfContactDto p => p.ToCreateRequestModel(),
+            PositionDto p => p.ToCreateRequestModel(),
+            RelationDto r => r.ToCreateRequestModel(),
+            ServiceDto s => s.ToCreateRequestModel(),
+            _ => throw new NotImplementedException($"Mapping not implemented for {dto.GetType().Name}")
+        }; 
+    }
     public static IUpdateRequestModel ToUpdateRequestModel(this IDto dto)
-    { return null; }
+    {
+        if (dto == null) return null;
+
+        return dto switch
+        {
+            AmenityDto a => a.ToUpdateRequestModel(),
+            ApplicationUserDto a => a.ToUpdateRequestModel(),
+            ClearanceLevelDto c => c.ToUpdateRequestModel(),
+            CountryDto c => c.ToUpdateRequestModel(),
+            DepartmentDto d => d.ToUpdateRequestModel(),
+            DocumentDto d => d.ToUpdateRequestModel(),
+            DocumentTypeDto d => d.ToUpdateRequestModel(),
+            HistoryDto h => h.ToUpdateRequestModel(),
+            HistoryTypeDto h => h.ToUpdateRequestModel(),
+            InsightDto i => i.ToUpdateRequestModel(),
+            InsightTypeDto i => i.ToUpdateRequestModel(),
+            LicensePlateDto l => l.ToUpdateRequestModel(),
+            OrganisationDto o => o.ToUpdateRequestModel(),
+            OrganisationTypeDto o => o.ToUpdateRequestModel(),
+            PersonDto p => p.ToUpdateRequestModel(),
+            PointOfContactDto p => p.ToUpdateRequestModel(),
+            PositionDto p => p.ToUpdateRequestModel(),
+            RelationDto r => r.ToUpdateRequestModel(),
+            ServiceDto s => s.ToUpdateRequestModel(),
+            _ => throw new NotImplementedException($"Mapping not implemented for {dto.GetType().Name}")
+        }; 
+    }
+    
 
     // AmenityDto
     public static ICreateRequestModel ToCreateRequestModel(this AmenityDto dto)
