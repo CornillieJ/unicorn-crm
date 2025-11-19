@@ -1,12 +1,14 @@
-﻿using Microsoft.AspNetCore.Http;
+﻿using MapsterMapper;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Wx1.Unicorn.Api.Crm.Controllers.Base;
 using Wx1.Unicorn.Api.Crm.Core.Services.Interfaces;
 
 namespace Wx1.Unicorn.Api.Crm.Controllers
 {
     public class CountriesController : CrudController<Country, CountryDto, ICountriesService>
     {
-        public CountriesController(ICountriesService service, IMapper<Country, CountryDto> mapper)
+        public CountriesController(ICountriesService service, IMapper mapper)
             : base(service, mapper) { }
     }
 }
