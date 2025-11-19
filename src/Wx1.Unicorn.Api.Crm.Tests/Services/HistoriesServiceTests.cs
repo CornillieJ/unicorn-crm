@@ -316,7 +316,7 @@ namespace Wx1.Unicorn.Api.Crm.Tests.Services
 
         #region Delete
         [Fact]
-        public async Task DeleteAsync_WithValidId_Deletes<History>()
+        public async Task DeleteAsync_WithValidId_DeletesHistory()
         {
             // Arrange
             var historyToDelete = _histories[0];
