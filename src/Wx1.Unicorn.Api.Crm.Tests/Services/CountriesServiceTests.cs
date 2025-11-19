@@ -46,5 +46,22 @@ namespace Wx1.Unicorn.Api.Crm.Tests.Services
             //Create service
             _service = new CountriesService(_dbContext);
         }
+
+        #region Get All
+        [Fact]
+        public async Task GetAllCountries_ReturnsAllCountries()
+        {
+            // Act
+            var result = await _service.GetAllAsync();
+            // Assert
+            Assert.True(result.IsSuccess);
+            var countries = result.Data;
+            Assert.Equal(_countries.Count, countries.Count());
+            foreach (var country in countries)
+            {
+                Assert.Contains(_countries, c => c.Id == country.Id && c.Name == country.Name && c.Abbreviation == country.Abbreviation);
+            }
+        }
+        #endregion
     }
 }
