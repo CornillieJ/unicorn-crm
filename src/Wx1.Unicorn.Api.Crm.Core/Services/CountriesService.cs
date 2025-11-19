@@ -1,9 +1,9 @@
-﻿using Microsoft.EntityFrameworkCore;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Microsoft.EntityFrameworkCore;
 using Wx1.Unicorn.Api.Crm.Core.Data;
 using Wx1.Unicorn.Api.Crm.Core.Entities;
 using Wx1.Unicorn.Api.Crm.Core.Services.Base;
@@ -20,31 +20,33 @@ namespace Wx1.Unicorn.Api.Crm.Core.Services;
 public class CountriesService : BaseService<Country>, ICountriesService
 {
     private readonly ApplicationDbContext _dbContext;
+
     public CountriesService(ApplicationDbContext dbContext)
-        : base(dbContext, dbContext.Countries) 
+        : base(dbContext, dbContext.Countries)
     {
         _dbContext = dbContext;
     }
 
     protected override IQueryable<Country> IncludeProperties(IQueryable<Country> dbSet)
     {
-        return dbSet.Include(x => x.Organisations)
-                    .Include(x => x.Services)
-                    .Include(x => x.People)
-                    .AsSplitQuery();
+        return dbSet
+            .Include(x => x.Organisations)
+            .Include(x => x.Services)
+            .Include(x => x.People)
+            .AsSplitQuery();
     }
 
     public async Task<ResultModel<Country>> CreateNewAsync(ICreateRequestModel requestModel)
     {
         if (requestModel is not CountryCreateRequestModel createRequestModel)
             return ResultModel<Country>.Failure(ErrorType.Forbidden, "Invalid Request Model");
-            
+
         if (DoesEntityAlreadyExist(createRequestModel))
             return ResultModel<Country>.Failure(
                 ErrorType.Conflict,
                 "A country with this name already exists"
             );
-        if(CheckAbreviatonLength(createRequestModel.Abbreviation))
+        if (CheckAbreviatonLength(createRequestModel.Abbreviation))
             return ResultModel<Country>.Failure(
                 ErrorType.Validation,
                 "Abbreviation length cannot exceed 3 characters"
@@ -102,15 +104,18 @@ public class CountriesService : BaseService<Country>, ICountriesService
     {
         if (requestModel is CountryUpdateRequestModel updateRequestModel)
             return _dbContext.Countries.Any(x =>
-                x.Name == updateRequestModel.Name || x.Abbreviation == updateRequestModel.Abbreviation && x.Id != updateRequestModel.Id
+                x.Name == updateRequestModel.Name
+                || x.Abbreviation == updateRequestModel.Abbreviation
+                    && x.Id != updateRequestModel.Id
             );
 
-        return _dbContext.Countries.Any(x => x.Name == requestModel.Name || x.Abbreviation == requestModel.Abbreviation);
+        return _dbContext.Countries.Any(x =>
+            x.Name == requestModel.Name || x.Abbreviation == requestModel.Abbreviation
+        );
     }
 
-    private bool CheckAbreviatonLength(string abbreviation)
+    private static bool CheckAbreviatonLength(string abbreviation)
     {
         return abbreviation.Length > 3;
     }
-
 }

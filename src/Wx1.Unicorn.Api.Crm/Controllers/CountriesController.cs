@@ -11,12 +11,14 @@ namespace Wx1.Unicorn.Api.Crm.Controllers
         private readonly IPeopleService _peopleService;
         private readonly IOrganisationsService _organisationsService;
         private readonly IServicesService _servicesService;
+
         public CountriesController(
             ICountriesService service,
             IPeopleService peopleService,
             IOrganisationsService organisationsService,
             IServicesService servicesService,
-            IMapper mapper)
+            IMapper mapper
+        )
             : base(service, mapper)
         {
             _peopleService = peopleService;

@@ -1,9 +1,9 @@
-﻿using Microsoft.EntityFrameworkCore;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Microsoft.EntityFrameworkCore;
 using Wx1.Unicorn.Api.Crm.Core.Data;
 using Wx1.Unicorn.Api.Crm.Core.Entities;
 using Wx1.Unicorn.Api.Crm.Core.Services;
@@ -37,13 +37,13 @@ namespace Wx1.Unicorn.Api.Crm.Tests.Services
                     LastName = "Doe",
                     CountryId = Guid.Parse("a1b2c3d4-e5f6-4789-90ab-cdef12345678"),
                 },
-                new ()
+                new()
                 {
                     Id = Guid.NewGuid(),
                     FirstName = "Jane",
                     LastName = "Smith",
                     CountryId = Guid.Parse("b2c3d4e5-f678-490a-bcde-f1234567890a"),
-                }
+                },
             };
 
             var organisations = new List<Organisation>
@@ -59,7 +59,7 @@ namespace Wx1.Unicorn.Api.Crm.Tests.Services
                     Id = Guid.NewGuid(),
                     Name = "Org 2",
                     CountryId = Guid.Parse("b2c3d4e5-f678-490a-bcde-f1234567890a"),
-                }
+                },
             };
 
             var services = new List<Service>
@@ -75,7 +75,7 @@ namespace Wx1.Unicorn.Api.Crm.Tests.Services
                     Id = Guid.NewGuid(),
                     Name = "Service 2",
                     CountryId = Guid.Parse("b2c3d4e5-f678-490a-bcde-f1234567890a"),
-                }
+                },
             };
 
             _countries = new List<Country>
@@ -118,7 +118,13 @@ namespace Wx1.Unicorn.Api.Crm.Tests.Services
             Assert.Equal(_countries.Count, countries.Count());
             foreach (var country in countries)
             {
-                Assert.Contains(_countries, c => c.Id == country.Id && c.Name == country.Name && c.Abbreviation == country.Abbreviation);
+                Assert.Contains(
+                    _countries,
+                    c =>
+                        c.Id == country.Id
+                        && c.Name == country.Name
+                        && c.Abbreviation == country.Abbreviation
+                );
             }
         }
         #endregion
@@ -177,7 +183,7 @@ namespace Wx1.Unicorn.Api.Crm.Tests.Services
             var newCountry = new CountryCreateRequestModel
             {
                 Name = "Newland",
-                Abbreviation = "NL"
+                Abbreviation = "NL",
             };
             // Act
             var result = await _service.CreateNewAsync(newCountry);
@@ -197,7 +203,7 @@ namespace Wx1.Unicorn.Api.Crm.Tests.Services
             var duplicateCountry = new CountryCreateRequestModel
             {
                 Name = "Testland",
-                Abbreviation = "TL2"
+                Abbreviation = "TL2",
             };
             // Act
             var result = await _service.CreateNewAsync(duplicateCountry);
@@ -213,7 +219,7 @@ namespace Wx1.Unicorn.Api.Crm.Tests.Services
             var duplicateCountry = new CountryCreateRequestModel
             {
                 Name = "Anotherland",
-                Abbreviation = "TL"
+                Abbreviation = "TL",
             };
             // Act
             var result = await _service.CreateNewAsync(duplicateCountry);
@@ -229,7 +235,7 @@ namespace Wx1.Unicorn.Api.Crm.Tests.Services
             var invalidCountry = new CountryCreateRequestModel
             {
                 Name = "LongAbbreviationLand",
-                Abbreviation = "LONG"
+                Abbreviation = "LONG",
             };
             // Act
             var result = await _service.CreateNewAsync(invalidCountry);
@@ -251,7 +257,7 @@ namespace Wx1.Unicorn.Api.Crm.Tests.Services
             {
                 Id = country.Id,
                 Name = "Updatedland",
-                Abbreviation = "UL"
+                Abbreviation = "UL",
             };
             // Act
             var result = await _service.UpdateAsync(updateModel);
@@ -275,7 +281,7 @@ namespace Wx1.Unicorn.Api.Crm.Tests.Services
             {
                 Id = country.Id,
                 Name = duplicateCountry.Name,
-                Abbreviation = "UL"
+                Abbreviation = "UL",
             };
             // Act
             var result = await _service.UpdateAsync(updateModel);
@@ -294,7 +300,7 @@ namespace Wx1.Unicorn.Api.Crm.Tests.Services
             {
                 Id = country.Id,
                 Name = "Updatedland",
-                Abbreviation = duplicateCountry.Abbreviation
+                Abbreviation = duplicateCountry.Abbreviation,
             };
             // Act
             var result = await _service.UpdateAsync(updateModel);
@@ -312,7 +318,7 @@ namespace Wx1.Unicorn.Api.Crm.Tests.Services
             {
                 Id = country.Id,
                 Name = "Updatedland",
-                Abbreviation = "LONG"
+                Abbreviation = "LONG",
             };
             // Act
             var result = await _service.UpdateAsync(updateModel);
@@ -329,7 +335,7 @@ namespace Wx1.Unicorn.Api.Crm.Tests.Services
             {
                 Id = Guid.NewGuid(),
                 Name = "NonExistland",
-                Abbreviation = "NEL"
+                Abbreviation = "NEL",
             };
             // Act
             var result = await _service.UpdateAsync(updateModel);
