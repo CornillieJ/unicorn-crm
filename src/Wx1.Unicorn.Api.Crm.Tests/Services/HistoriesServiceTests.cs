@@ -215,9 +215,9 @@ namespace Wx1.Unicorn.Api.Crm.Tests.Services
             Assert.Equal(_historyTypes[0].Id, result.Data.HistoryTypeId);
 
             // Verify in database
-            var historyInDb = await _dbContext.Documents.FindAsync(result.Data.Id);
+            var historyInDb = await _dbContext.Histories.FindAsync(result.Data.Id);
             Assert.NotNull(historyInDb);
-            Assert.Equal("opleiding_new", historyInDb.Name);
+            Assert.Equal("opleiding_new", historyInDb.Title);
         }
 
         [Fact]

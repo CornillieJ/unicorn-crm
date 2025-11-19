@@ -19,6 +19,7 @@ public class HistoriesService : BaseService<History>, IHistoriesService
     public HistoriesService(ApplicationDbContext dbContext, IHistoryTypesService historyTypes)
         : base(dbContext, dbContext.Histories)
     {
+        _dbContext = dbContext;
         HistoryTypes = historyTypes;
     }
 
