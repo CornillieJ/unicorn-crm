@@ -28,10 +28,10 @@ public class CountriesService : BaseService<Country>, ICountriesService
 
     protected override IQueryable<Country> IncludeProperties(IQueryable<Country> dbSet)
     {
-            return dbSet.Include(x => x.Organisations)
-                        .Include(x => x.Services)
-                        .Include(x => x.People)
-                        .AsSplitQuery();
+        return dbSet.Include(x => x.Organisations)
+                    .Include(x => x.Services)
+                    .Include(x => x.People)
+                    .AsSplitQuery();
     }
 
     public async Task<ResultModel<Country>> CreateNewAsync(ICreateRequestModel requestModel)
