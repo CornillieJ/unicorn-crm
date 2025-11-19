@@ -102,10 +102,10 @@ public class CountriesService : BaseService<Country>, ICountriesService
     {
         if (requestModel is CountryUpdateRequestModel updateRequestModel)
             return _dbContext.Countries.Any(x =>
-                x.Name == updateRequestModel.Name && x.Abbreviation == updateRequestModel.Abbreviation && x.Id != updateRequestModel.Id
+                x.Name == updateRequestModel.Name || x.Abbreviation == updateRequestModel.Abbreviation && x.Id != updateRequestModel.Id
             );
 
-        return _dbContext.Countries.Any(x => x.Name == requestModel.Name);
+        return _dbContext.Countries.Any(x => x.Name == requestModel.Name || x.Abbreviation == requestModel.Abbreviation);
     }
 
     private bool CheckAbreviatonLength(string abbreviation)
