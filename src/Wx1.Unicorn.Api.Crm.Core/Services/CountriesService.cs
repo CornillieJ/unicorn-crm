@@ -19,8 +19,12 @@ namespace Wx1.Unicorn.Api.Crm.Core.Services;
 
 public class CountriesService : BaseService<Country>, ICountriesService
 {
+    private readonly ApplicationDbContext _dbContext;
     public CountriesService(ApplicationDbContext dbContext)
-        : base(dbContext, dbContext.Countries) { }
+        : base(dbContext, dbContext.Countries) 
+    {
+        _dbContext = dbContext;
+    }
 
     protected override IQueryable<Country> IncludeProperties(IQueryable<Country> dbSet)
     {
