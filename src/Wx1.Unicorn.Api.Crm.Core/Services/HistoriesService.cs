@@ -28,7 +28,7 @@ public class HistoriesService : BaseService<History>, IHistoriesService
         return dbSet.Include(h => h.Person).Include(h => h.HistoryType).AsSplitQuery();
     }
 
-    public async Task<ResultModel<History>> CreateNewAsync(ICreateRequestModel requestModel) 
+    public async Task<ResultModel<History>> CreateNewAsync(ICreateRequestModel requestModel)
     {
         if (requestModel is not HistoryCreateRequestModel createRequestModel)
             return ResultModel<History>.Failure(ErrorType.Forbidden, "Invalid request model");
@@ -42,7 +42,9 @@ public class HistoriesService : BaseService<History>, IHistoriesService
         return await ServiceHelper.TryAsync<History>(async () =>
         {
             var person = await _dbContext.People.FindAsync(createRequestModel.PersonId);
-            var historyType = await _dbContext.HistoryTypes.FindAsync(createRequestModel.HistoryTypeId);
+            var historyType = await _dbContext.HistoryTypes.FindAsync(
+                createRequestModel.HistoryTypeId
+            );
 
             if (person == null || historyType == null)
                 throw new KeyNotFoundException("Person or HistoryType not found");
@@ -78,8 +80,8 @@ public class HistoriesService : BaseService<History>, IHistoriesService
 
         return await ServiceHelper.TryAsync<History>(async () =>
         {
-            var history = await _dbContext.Histories
-                .Include(h => h.Person)
+            var history = await _dbContext
+                .Histories.Include(h => h.Person)
                 .Include(h => h.HistoryType)
                 .FirstOrDefaultAsync(h => h.Id == updateRequestModel.Id);
 
@@ -87,7 +89,9 @@ public class HistoriesService : BaseService<History>, IHistoriesService
                 throw new KeyNotFoundException("History not found");
 
             var person = await _dbContext.People.FindAsync(updateRequestModel.PersonId);
-            var historyType = await _dbContext.HistoryTypes.FindAsync(updateRequestModel.HistoryTypeId);
+            var historyType = await _dbContext.HistoryTypes.FindAsync(
+                updateRequestModel.HistoryTypeId
+            );
 
             if (person == null || historyType == null)
                 throw new KeyNotFoundException("Person or HistoryType not found");

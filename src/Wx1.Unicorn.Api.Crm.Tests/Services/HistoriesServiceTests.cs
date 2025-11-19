@@ -1,9 +1,9 @@
-﻿using Microsoft.EntityFrameworkCore;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Microsoft.EntityFrameworkCore;
 using Wx1.Unicorn.Api.Crm.Core.Data;
 using Wx1.Unicorn.Api.Crm.Core.Entities;
 using Wx1.Unicorn.Api.Crm.Core.Services;
@@ -45,7 +45,7 @@ namespace Wx1.Unicorn.Api.Crm.Tests.Services
                     Id = Guid.NewGuid(),
                     FirstName = "First 2",
                     LastName = "Last 2",
-                }
+                },
             ];
 
             _historyTypes =
@@ -61,7 +61,7 @@ namespace Wx1.Unicorn.Api.Crm.Tests.Services
                     Id = Guid.NewGuid(),
                     Name = "Ervaring",
                     Description = "Werkgeschiedenis",
-                }
+                },
             ];
 
             _histories =
@@ -229,7 +229,7 @@ namespace Wx1.Unicorn.Api.Crm.Tests.Services
                 Title = "Invalid History",
                 Description = "History with invalid person ID",
                 PersonId = Guid.NewGuid(),
-                HistoryTypeId = _historyTypes[0].Id
+                HistoryTypeId = _historyTypes[0].Id,
             };
 
             // Act
@@ -302,7 +302,7 @@ namespace Wx1.Unicorn.Api.Crm.Tests.Services
                 Title = "Non-existent History",
                 Description = "This history doesn't exist",
                 PersonId = _people[0].Id,
-                HistoryTypeId = _historyTypes[0].Id
+                HistoryTypeId = _historyTypes[0].Id,
             };
 
             // Act
