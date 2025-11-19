@@ -66,10 +66,10 @@ public class HistoriesService : BaseService<History>, IHistoriesService
 
         return await ServiceHelper.TryAsync<History>(async () =>
         {
-            var history = await _dbContext
-                .Histories.Include(d => d.Person)
-                .Include(d => d.HistoryTypeId)
-                .FirstOrDefaultAsync(d => d.Id == updateRequestModel.Id);
+            var history = await _dbContext.Histories
+                .Include(h => h.Person)
+                .Include(h => h.HistoryType)
+                .FirstOrDefaultAsync(h => h.Id == updateRequestModel.Id);
 
             if (history == null)
                 throw new KeyNotFoundException("History not found");

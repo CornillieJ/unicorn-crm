@@ -328,7 +328,7 @@ namespace Wx1.Unicorn.Api.Crm.Tests.Services
             Assert.True(result.IsSuccess);
             Assert.True(result.Data);
 
-            // Verify document is deleted
+            // Verify history is deleted
             var deletedHistory = await _dbContext.Histories.FindAsync(historyToDelete.Id);
             Assert.Null(deletedHistory);
         }
