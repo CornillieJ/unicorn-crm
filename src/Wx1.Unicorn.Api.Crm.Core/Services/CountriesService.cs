@@ -98,8 +98,6 @@ public class CountriesService : BaseService<Country>, ICountriesService
             });
     }
 
-    public Task<ResultModel<Country>> CreateNewAsync(ICreateRequestModel requestModel) =>
-        throw new NotImplementedException();
         private bool DoesEntityAlreadyExist(CountryCreateRequestModel requestModel)
         {
             if (requestModel is CountryUpdateRequestModel updateRequestModel)
@@ -107,8 +105,6 @@ public class CountriesService : BaseService<Country>, ICountriesService
                     x.Name == updateRequestModel.Name && x.Abbreviation == updateRequestModel.Abbreviation && x.Id != updateRequestModel.Id
                 );
 
-    public Task<ResultModel<Country>> UpdateAsync(IUpdateRequestModel requestModel) =>
-        throw new NotImplementedException();
             return _dbContext.Countries.Any(x => x.Name == requestModel.Name);
         }
 
