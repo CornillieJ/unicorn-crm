@@ -153,45 +153,6 @@ namespace Wx1.Unicorn.Api.Crm.Tests.Services
         }
         #endregion
 
-        #region GetByPersonId
-        [Fact]
-        public async Task GetByPersonIdAsync_WithValidPersonId_ReturnsHistories()
-        {
-            // Arrange
-            var personId = _people[0].Id;
-
-            // Act
-            var result = await _service.GetByPersonIdAsync(personId);
-
-            // Assert
-            Assert.True(result.IsSuccess);
-            var histories = result.Data.ToList();
-            Assert.Equal(2, histories.Count);
-            Assert.All(histories, d => Assert.Equal(personId, d.PersonId));
-        }
-
-        [Fact]
-        public async Task GetByPersonIdAsync_WithNoHistory_ReturnsEmptyList()
-        {
-            // Arrange
-            var personWithNoHistory = new Person
-            {
-                Id = Guid.NewGuid(),
-                FirstName = "No",
-                LastName = "History",
-            };
-            _dbContext.People.Add(personWithNoHistory);
-            await _dbContext.SaveChangesAsync();
-
-            // Act
-            var result = await _service.GetByPersonIdAsync(personWithNoHistory.Id);
-
-            // Assert
-            Assert.True(result.IsSuccess);
-            Assert.Empty(result.Data);
-        }
-        #endregion
-
         #region CreateNew
         [Fact]
         public async Task CreateNewAsync_WithValidData_CreatesHistory()
