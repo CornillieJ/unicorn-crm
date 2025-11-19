@@ -26,6 +26,57 @@ namespace Wx1.Unicorn.Api.Crm.Tests.Services
             _dbContext = new ApplicationDbContext(options);
 
             //Setup test data
+
+            var people = new List<Person>
+            {
+                new()
+                {
+                    Id = Guid.NewGuid(),
+                    FirstName = "John",
+                    LastName = "Doe",
+                    CountryId = Guid.Parse("a1b2c3d4-e5f6-4789-90ab-cdef12345678"),
+                },
+                new ()
+                {
+                    Id = Guid.NewGuid(),
+                    FirstName = "Jane",
+                    LastName = "Smith",
+                    CountryId = Guid.Parse("b2c3d4e5-f678-490a-bcde-f1234567890a"),
+                }
+            };
+
+            var organisations = new List<Organisation>
+            {
+                new()
+                {
+                    Id = Guid.NewGuid(),
+                    Name = "Org 1",
+                    CountryId = Guid.Parse("a1b2c3d4-e5f6-4789-90ab-cdef12345678"),
+                },
+                new()
+                {
+                    Id = Guid.NewGuid(),
+                    Name = "Org 2",
+                    CountryId = Guid.Parse("b2c3d4e5-f678-490a-bcde-f1234567890a"),
+                }
+            };
+
+            var services = new List<Service>
+            {
+                new()
+                {
+                    Id = Guid.NewGuid(),
+                    Name = "Service 1",
+                    CountryId = Guid.Parse("a1b2c3d4-e5f6-4789-90ab-cdef12345678"),
+                },
+                new()
+                {
+                    Id = Guid.NewGuid(),
+                    Name = "Service 2",
+                    CountryId = Guid.Parse("b2c3d4e5-f678-490a-bcde-f1234567890a"),
+                }
+            };
+
             _countries = new List<Country>
             {
                 new()
@@ -33,12 +84,18 @@ namespace Wx1.Unicorn.Api.Crm.Tests.Services
                     Id = Guid.Parse("a1b2c3d4-e5f6-4789-90ab-cdef12345678"),
                     Name = "Testland",
                     Abbreviation = "TL",
+                    People = new List<Person> { people[0] },
+                    Organisations = new List<Organisation> { organisations[0] },
+                    Services = new List<Service> { services[0] },
                 },
                 new()
                 {
                     Id = Guid.Parse("b2c3d4e5-f678-490a-bcde-f1234567890a"),
                     Name = "Examplestan",
                     Abbreviation = "EX",
+                    People = new List<Person> { people[1] },
+                    Organisations = new List<Organisation> { organisations[1] },
+                    Services = new List<Service> { services[1] },
                 },
             };
             //Add test data to inMemory db
@@ -77,6 +134,23 @@ namespace Wx1.Unicorn.Api.Crm.Tests.Services
             // Assert
             Assert.True(result.IsSuccess);
             Assert.Equal("Testland", result.Data.Name);
+        }
+
+        [Fact]
+        public async Task GetById_ExistingId_HasIncludes()
+        {
+            // Arrange
+            var countryId = _countries.First().Id;
+            var people = _countries.First().People;
+            var organisations = _countries.First().Organisations;
+            var services = _countries.First().Services;
+            // Act
+            var result = await _service.GetByIdAsync(countryId);
+            // Assert
+            Assert.True(result.IsSuccess);
+            Assert.Equal(people, result.Data.People);
+            Assert.Equal(organisations, result.Data.Organisations);
+            Assert.Equal(services, result.Data.Services);
         }
 
         [Fact]
