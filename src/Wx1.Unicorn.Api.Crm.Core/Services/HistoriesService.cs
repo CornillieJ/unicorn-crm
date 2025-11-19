@@ -34,10 +34,7 @@ public class HistoriesService : BaseService<History>, IHistoriesService
             return ResultModel<History>.Failure(ErrorType.Forbidden, "Invalid request model");
 
         if (DoesEntityAlreadyExist(createRequestModel))
-            return ResultModel<History>.Failure(
-                ErrorType.Conflict,
-                "History already exists"
-            );
+            return ResultModel<History>.Failure(ErrorType.Conflict, "History already exists");
 
         return await ServiceHelper.TryAsync<History>(async () =>
         {
@@ -73,10 +70,7 @@ public class HistoriesService : BaseService<History>, IHistoriesService
             return ResultModel<History>.Failure(ErrorType.Forbidden, "Invalid request model");
 
         if (DoesEntityAlreadyExist(updateRequestModel))
-            return ResultModel<History>.Failure(
-                ErrorType.Conflict,
-                "History already exists"
-            );
+            return ResultModel<History>.Failure(ErrorType.Conflict, "History already exists");
 
         return await ServiceHelper.TryAsync<History>(async () =>
         {

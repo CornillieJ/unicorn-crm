@@ -16,7 +16,8 @@ namespace Wx1.Unicorn.Api.Crm.Controllers
             IHistoriesService historiesService,
             //IPeopleService peopleService,
             IMapper mapper
-        ) : base(historiesService, mapper)
+        )
+            : base(historiesService, mapper)
         {
             //_service = peopleService.Histories;
             //_peopleService = peopleService;
