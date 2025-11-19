@@ -44,6 +44,11 @@ public class CountriesService : BaseService<Country>, ICountriesService
                     ErrorType.Conflict,
                     "A country with this name already exists"
                 );
+        if(CheckAbreviatonLength(createRequestModel.Abbreviation))
+            return ResultModel<Country>.Failure(
+                ErrorType.Validation,
+                "Abbreviation length cannot exceed 3 characters"
+            );
 
             return await ServiceHelper.TryAsync<Country>(async () =>
             {
@@ -69,6 +74,11 @@ public class CountriesService : BaseService<Country>, ICountriesService
                     ErrorType.Conflict,
                     "A country with this name already exists"
                 );
+        if (CheckAbreviatonLength(updateRequestModel.Abbreviation))
+            return ResultModel<Country>.Failure(
+                ErrorType.Validation,
+                "Abbreviation length cannot exceed 3 characters"
+            );
 
             return await ServiceHelper.TryAsync<Country>(async () =>
             {
@@ -101,5 +111,10 @@ public class CountriesService : BaseService<Country>, ICountriesService
         throw new NotImplementedException();
             return _dbContext.Countries.Any(x => x.Name == requestModel.Name);
         }
+
+    private bool CheckAbreviatonLength(string abbreviation)
+    {
+        return abbreviation.Length > 3;
     }
+
 }
