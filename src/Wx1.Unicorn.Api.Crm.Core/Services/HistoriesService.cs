@@ -94,11 +94,4 @@ public class HistoriesService : BaseService<History>, IHistoriesService
             return history;
         });
     }
-
-    public async Task<ResultModel<IEnumerable<History>>> GetByPersonIdAsync(Guid personId)
-    {
-        return await ServiceHelper.TryAsync<IEnumerable<History>>(async () =>
-            await _dbContext.Histories.Where(h => h.PersonId == personId).ToListAsync()
-        );
-    }
 }

@@ -64,12 +64,5 @@ namespace Wx1.Unicorn.Api.Crm.Controllers
             return result.ToActionResult(this, _ => NoContent());
         }
         #endregion Normal endpoints
-
-        [HttpGet("by-person/{personId:guid}")]
-        public async Task<IActionResult> GetHistoriesByPerson(Guid personId)
-        {
-            var historiesResult = await _service.GetByPersonIdAsync(personId);
-            return historiesResult.ToActionResult(this, items => Ok(_mapper.ToDto(items)));
-        }
     }
 }
