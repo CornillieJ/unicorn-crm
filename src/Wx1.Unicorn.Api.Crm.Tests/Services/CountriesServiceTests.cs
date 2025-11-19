@@ -134,7 +134,8 @@ namespace Wx1.Unicorn.Api.Crm.Tests.Services
             var result = await _service.GetByIdAsync(countryId);
             // Assert
             Assert.True(result.IsSuccess);
-            Assert.Equal("Testland", result.Data.Name);
+            Assert.Equal(_countries.First().Name, result.Data.Name);
+            Assert.Equal(_countries.First().Abbreviation, result.Data.Abbreviation);
         }
 
         [Fact]
@@ -182,8 +183,8 @@ namespace Wx1.Unicorn.Api.Crm.Tests.Services
             var result = await _service.CreateNewAsync(newCountry);
             // Assert
             Assert.True(result.IsSuccess);
-            Assert.Equal("Newland", result.Data.Name);
-            Assert.Equal("NL", result.Data.Abbreviation);
+            Assert.Equal(newCountry.Name, result.Data.Name);
+            Assert.Equal(newCountry.Abbreviation, result.Data.Abbreviation);
             //Verify it was added to the database
             var countryInDb = await _dbContext.Countries.FindAsync(result.Data.Id);
             Assert.NotNull(countryInDb);
