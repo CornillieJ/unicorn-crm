@@ -33,6 +33,12 @@ public class HistoriesService : BaseService<History>, IHistoriesService
         if (requestModel is not HistoryCreateRequestModel createRequestModel)
             return ResultModel<History>.Failure(ErrorType.Forbidden, "Invalid request model");
 
+        if (DoesEntityAlreadyExist(createRequestModel))
+            return ResultModel<History>.Failure(
+                ErrorType.Conflict,
+                "History already exists"
+            );
+
         return await ServiceHelper.TryAsync<History>(async () =>
         {
             var person = await _dbContext.People.FindAsync(createRequestModel.PersonId);
@@ -64,6 +70,12 @@ public class HistoriesService : BaseService<History>, IHistoriesService
         if (requestModel is not HistoryUpdateRequestModel updateRequestModel)
             return ResultModel<History>.Failure(ErrorType.Forbidden, "Invalid request model");
 
+        if (DoesEntityAlreadyExist(updateRequestModel))
+            return ResultModel<History>.Failure(
+                ErrorType.Conflict,
+                "History already exists"
+            );
+
         return await ServiceHelper.TryAsync<History>(async () =>
         {
             var history = await _dbContext.Histories
@@ -93,5 +105,15 @@ public class HistoriesService : BaseService<History>, IHistoriesService
             await _dbContext.SaveChangesAsync();
             return history;
         });
+    }
+
+    private bool DoesEntityAlreadyExist(HistoryCreateRequestModel requestModel)
+    {
+        if (requestModel is HistoryUpdateRequestModel updateRequestModel)
+            return _dbContext.Histories.Any(x =>
+                x.Title == updateRequestModel.Title && x.Id != updateRequestModel.Id
+            );
+
+        return _dbContext.Histories.Any(x => x.Title == requestModel.Title);
     }
 }
