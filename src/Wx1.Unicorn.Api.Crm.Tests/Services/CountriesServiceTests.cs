@@ -7,6 +7,7 @@ using System.Threading.Tasks;
 using Wx1.Unicorn.Api.Crm.Core.Data;
 using Wx1.Unicorn.Api.Crm.Core.Entities;
 using Wx1.Unicorn.Api.Crm.Core.Services;
+using Wx1.Unicorn.Api.Shared;
 
 namespace Wx1.Unicorn.Api.Crm.Tests.Services
 {
@@ -49,7 +50,7 @@ namespace Wx1.Unicorn.Api.Crm.Tests.Services
 
         #region Get All
         [Fact]
-        public async Task GetAllCountries_ReturnsAllCountries()
+        public async Task GetAllAsync_ReturnsAllCountries()
         {
             // Act
             var result = await _service.GetAllAsync();
@@ -61,6 +62,33 @@ namespace Wx1.Unicorn.Api.Crm.Tests.Services
             {
                 Assert.Contains(_countries, c => c.Id == country.Id && c.Name == country.Name && c.Abbreviation == country.Abbreviation);
             }
+        }
+        #endregion
+
+        #region Get By Id
+
+        [Fact]
+        public async Task GetById_ExistingId_ReturnsCountry()
+        {
+            // Arrange
+            var countryId = _countries.First().Id;
+            // Act
+            var result = await _service.GetByIdAsync(countryId);
+            // Assert
+            Assert.True(result.IsSuccess);
+            Assert.Equal("Testland", result.Data.Name);
+        }
+
+        [Fact]
+        public async Task GetById_NonExistingId_ReturnsNotFound()
+        {
+            // Arrange
+            var countryId = Guid.NewGuid();
+            // Act
+            var result = await _service.GetByIdAsync(countryId);
+            // Assert
+            Assert.False(result.IsSuccess);
+            Assert.Equal(ErrorType.NotFound, result.ErrorType);
         }
         #endregion
     }
