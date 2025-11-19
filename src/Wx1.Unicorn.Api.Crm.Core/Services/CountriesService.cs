@@ -32,81 +32,81 @@ public class CountriesService : BaseService<Country>, ICountriesService
                         .Include(x => x.Services)
                         .Include(x => x.People)
                         .AsSplitQuery();
-        }
+    }
 
-        public async Task<ResultModel<Country>> CreateNewAsync(ICreateRequestModel requestModel)
-        {
-            if (requestModel is not CountryCreateRequestModel createRequestModel)
-                return ResultModel<Country>.Failure(ErrorType.Forbidden, "Invalid Request Model");
+    public async Task<ResultModel<Country>> CreateNewAsync(ICreateRequestModel requestModel)
+    {
+        if (requestModel is not CountryCreateRequestModel createRequestModel)
+            return ResultModel<Country>.Failure(ErrorType.Forbidden, "Invalid Request Model");
             
-            if (DoesEntityAlreadyExist(createRequestModel))
-                return ResultModel<Country>.Failure(
-                    ErrorType.Conflict,
-                    "A country with this name already exists"
-                );
+        if (DoesEntityAlreadyExist(createRequestModel))
+            return ResultModel<Country>.Failure(
+                ErrorType.Conflict,
+                "A country with this name already exists"
+            );
         if(CheckAbreviatonLength(createRequestModel.Abbreviation))
             return ResultModel<Country>.Failure(
                 ErrorType.Validation,
                 "Abbreviation length cannot exceed 3 characters"
             );
 
-            return await ServiceHelper.TryAsync<Country>(async () =>
-            {
-                var country = new Country()
-                {
-                    Name = createRequestModel.Name,
-                    Abbreviation = createRequestModel.Abbreviation,
-                    CreatedAt = DateTime.UtcNow,
-                    UpdatedAt = DateTime.UtcNow,
-                };
-                var entry = await _dbContext.Countries.AddAsync(country);
-                await _dbContext.SaveChangesAsync();
-                return entry.Entity;
-            });
-        }
-
-        public async Task<ResultModel<Country>> UpdateAsync(IUpdateRequestModel requestModel)
+        return await ServiceHelper.TryAsync<Country>(async () =>
         {
-            if (requestModel is not CountryUpdateRequestModel updateRequestModel)
-                return ResultModel<Country>.Failure(ErrorType.Forbidden, "Invalid Request Model");
-            if (DoesEntityAlreadyExist(updateRequestModel))
-                return ResultModel<Country>.Failure(
-                    ErrorType.Conflict,
-                    "A country with this name already exists"
-                );
+            var country = new Country()
+            {
+                Name = createRequestModel.Name,
+                Abbreviation = createRequestModel.Abbreviation,
+                CreatedAt = DateTime.UtcNow,
+                UpdatedAt = DateTime.UtcNow,
+            };
+            var entry = await _dbContext.Countries.AddAsync(country);
+            await _dbContext.SaveChangesAsync();
+            return entry.Entity;
+        });
+    }
+
+    public async Task<ResultModel<Country>> UpdateAsync(IUpdateRequestModel requestModel)
+    {
+        if (requestModel is not CountryUpdateRequestModel updateRequestModel)
+            return ResultModel<Country>.Failure(ErrorType.Forbidden, "Invalid Request Model");
+        if (DoesEntityAlreadyExist(updateRequestModel))
+            return ResultModel<Country>.Failure(
+                ErrorType.Conflict,
+                "A country with this name already exists"
+            );
         if (CheckAbreviatonLength(updateRequestModel.Abbreviation))
             return ResultModel<Country>.Failure(
                 ErrorType.Validation,
                 "Abbreviation length cannot exceed 3 characters"
             );
 
-            return await ServiceHelper.TryAsync<Country>(async () =>
-            {
-                var country = await _dbContext.Countries.FirstOrDefaultAsync(x =>
-                    x.Id == updateRequestModel.Id
-                );
-                if (country is null)
-                    throw new KeyNotFoundException("Country not found");
+        return await ServiceHelper.TryAsync<Country>(async () =>
+        {
+            var country = await _dbContext.Countries.FirstOrDefaultAsync(x =>
+                x.Id == updateRequestModel.Id
+            );
+            if (country is null)
+                throw new KeyNotFoundException("Country not found");
 
-                country.Name = updateRequestModel.Name;
-                country.Abbreviation = updateRequestModel.Abbreviation;
-                country.UpdatedAt = DateTime.UtcNow;
+            country.Name = updateRequestModel.Name;
+            country.Abbreviation = updateRequestModel.Abbreviation;
+            country.UpdatedAt = DateTime.UtcNow;
 
-                var entry = _dbContext.Countries.Update(country);
-                await _dbContext.SaveChangesAsync();
-                return entry.Entity;
-            });
+            var entry = _dbContext.Countries.Update(country);
+            await _dbContext.SaveChangesAsync();
+            return entry.Entity;
+        });
     }
 
-        private bool DoesEntityAlreadyExist(CountryCreateRequestModel requestModel)
-        {
-            if (requestModel is CountryUpdateRequestModel updateRequestModel)
-                return _dbContext.Countries.Any(x =>
-                    x.Name == updateRequestModel.Name && x.Abbreviation == updateRequestModel.Abbreviation && x.Id != updateRequestModel.Id
-                );
+    private bool DoesEntityAlreadyExist(CountryCreateRequestModel requestModel)
+    {
+        if (requestModel is CountryUpdateRequestModel updateRequestModel)
+            return _dbContext.Countries.Any(x =>
+                x.Name == updateRequestModel.Name && x.Abbreviation == updateRequestModel.Abbreviation && x.Id != updateRequestModel.Id
+            );
 
-            return _dbContext.Countries.Any(x => x.Name == requestModel.Name);
-        }
+        return _dbContext.Countries.Any(x => x.Name == requestModel.Name);
+    }
 
     private bool CheckAbreviatonLength(string abbreviation)
     {
