@@ -1,10 +1,11 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
+using Swashbuckle.AspNetCore.Annotations;
 
 namespace Wx1.Unicorn.Api.Contracts.Dtos.Crm;
 
-public class PersonDto
+public class PersonDto : IDto
 {
     public Guid Id { get; set; }
     public string FirstName { get; set; }
@@ -21,16 +22,35 @@ public class PersonDto
     public string Website { get; set; }
 
     // Navigation
+    [SwaggerIgnore]
     public DepartmentDto Department { get; set; }
+
+    [SwaggerIgnore]
     public CountryDto Country { get; set; }
+
+    [SwaggerIgnore]
     public ClearanceLevelDto ClearanceLevel { get; set; }
-    public ICollection<RelationDto> Relations { get; set; }
-    public ICollection<InsightDto> Insights { get; set; }
-    public ICollection<HistoryDto> Histories { get; set; }
-    public ICollection<PositionDto> Positions { get; set; }
-    public ICollection<DocumentDto> Documents { get; set; }
-    public ICollection<LicensePlateDto> LicensePlates { get; set; }
-    public ICollection<PointOfContactDto> PointsOfContact { get; set; }
+
+    [SwaggerIgnore]
+    public IEnumerable<RelationDto> Relations { get; set; }
+
+    [SwaggerIgnore]
+    public IEnumerable<InsightDto> Insights { get; set; }
+
+    [SwaggerIgnore]
+    public IEnumerable<HistoryDto> Histories { get; set; }
+
+    [SwaggerIgnore]
+    public IEnumerable<PositionDto> Positions { get; set; }
+
+    [SwaggerIgnore]
+    public IEnumerable<DocumentDto> Documents { get; set; }
+
+    [SwaggerIgnore]
+    public IEnumerable<LicensePlateDto> LicensePlates { get; set; }
+
+    [SwaggerIgnore]
+    public IEnumerable<PointOfContactDto> PointsOfContact { get; set; }
 
     // Ids
     public Guid DepartmentId { get; set; }

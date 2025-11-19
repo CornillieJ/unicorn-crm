@@ -21,13 +21,15 @@ public class PeopleService : BaseService<Person>, IPeopleService
 
     public PeopleService(
         ApplicationDbContext dbContext,
-        IPositionsService positionsService,
-        IRelationsService relations
+        IPositionsService positions,
+        IRelationsService relations,
+        IDocumentsService documents
     )
         : base(dbContext, dbContext.People)
     {
-        Positions = positionsService;
+        Positions = positions;
         Relations = relations;
+        Documents = documents;
     }
 
     protected override IQueryable<Person> IncludeProperties(IQueryable<Person> dbSet)
