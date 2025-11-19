@@ -1,14 +1,16 @@
-using System;
-using System.Collections.Generic;
+using Swashbuckle.AspNetCore.Annotations;
 
 namespace Wx1.Unicorn.Api.Contracts.Dtos.Crm;
 
-public class LicensePlateDto
+public class LicensePlateDto : IDto
 {
     public Guid Id { get; set; }
     public string Plate { get; set; }
 
     // Navigation
-    public ICollection<DepartmentDto> Departments { get; set; }
-    public ICollection<PersonDto> People { get; set; }
+    [SwaggerIgnore]
+    public IEnumerable<DepartmentDto> Departments { get; set; }
+
+    [SwaggerIgnore]
+    public IEnumerable<PersonDto> People { get; set; }
 }

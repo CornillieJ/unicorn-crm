@@ -1,6 +1,6 @@
 using Microsoft.EntityFrameworkCore;
-using Wx1.Unicorn.Api.Crm.Extensions;
 using Wx1.Unicorn.Api.Crm.Core.Data;
+using Wx1.Unicorn.Api.Crm.Extensions;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -11,7 +11,6 @@ builder.Services.AddControllers();
 
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen();
 
 var app = builder.Build();
 

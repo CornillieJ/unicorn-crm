@@ -18,7 +18,7 @@ public class ServiceHelper
     /// <returns>
     /// A Task With a ResultModel containing the result of the Func
     /// </returns>
-    internal static async Task<ResultModel<T>> TryAsync<T>(Func<Task<T>> func)
+    public static async Task<ResultModel<T>> TryAsync<T>(Func<Task<T>> func)
     {
         try
         {
@@ -29,7 +29,10 @@ public class ServiceHelper
         }
         catch (KeyNotFoundException keyException)
         {
-            return ResultModel<T>.NotFound("No Result");
+            if (string.IsNullOrWhiteSpace(keyException.Message))
+                return ResultModel<T>.NotFound("No Result");
+
+            return ResultModel<T>.NotFound(keyException.Message);
         }
         catch (DbException dbException)
         {

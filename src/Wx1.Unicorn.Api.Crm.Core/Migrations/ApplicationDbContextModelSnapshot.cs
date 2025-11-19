@@ -36,6 +36,78 @@ namespace Wx1.Unicorn.Api.Crm.Core.Migrations
                     b.HasIndex("ServicesId");
 
                     b.ToTable("AmenityService", "CRM");
+
+                    b.HasData(
+                        new
+                        {
+                            AmenitiesId = new Guid("77777777-7777-7777-7777-777777777001"),
+                            ServicesId = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaa001")
+                        },
+                        new
+                        {
+                            AmenitiesId = new Guid("77777777-7777-7777-7777-777777777002"),
+                            ServicesId = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaa001")
+                        },
+                        new
+                        {
+                            AmenitiesId = new Guid("77777777-7777-7777-7777-777777777003"),
+                            ServicesId = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaa001")
+                        },
+                        new
+                        {
+                            AmenitiesId = new Guid("77777777-7777-7777-7777-777777777004"),
+                            ServicesId = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaa001")
+                        },
+                        new
+                        {
+                            AmenitiesId = new Guid("77777777-7777-7777-7777-777777777005"),
+                            ServicesId = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaa001")
+                        },
+                        new
+                        {
+                            AmenitiesId = new Guid("77777777-7777-7777-7777-777777777006"),
+                            ServicesId = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaa001")
+                        },
+                        new
+                        {
+                            AmenitiesId = new Guid("77777777-7777-7777-7777-777777777001"),
+                            ServicesId = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaa002")
+                        },
+                        new
+                        {
+                            AmenitiesId = new Guid("77777777-7777-7777-7777-777777777002"),
+                            ServicesId = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaa002")
+                        },
+                        new
+                        {
+                            AmenitiesId = new Guid("77777777-7777-7777-7777-777777777003"),
+                            ServicesId = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaa002")
+                        },
+                        new
+                        {
+                            AmenitiesId = new Guid("77777777-7777-7777-7777-777777777004"),
+                            ServicesId = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaa002")
+                        },
+                        new
+                        {
+                            AmenitiesId = new Guid("77777777-7777-7777-7777-777777777005"),
+                            ServicesId = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaa002")
+                        },
+                        new
+                        {
+                            AmenitiesId = new Guid("77777777-7777-7777-7777-777777777006"),
+                            ServicesId = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaa002")
+                        },
+                        new
+                        {
+                            AmenitiesId = new Guid("77777777-7777-7777-7777-777777777002"),
+                            ServicesId = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaa004")
+                        },
+                        new
+                        {
+                            AmenitiesId = new Guid("77777777-7777-7777-7777-777777777008"),
+                            ServicesId = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaa004")
+                        });
                 });
 
             modelBuilder.Entity("DepartmentLicensePlate", b =>
@@ -51,6 +123,23 @@ namespace Wx1.Unicorn.Api.Crm.Core.Migrations
                     b.HasIndex("LicensePlatesId");
 
                     b.ToTable("DepartmentLicensePlate", "CRM");
+
+                    b.HasData(
+                        new
+                        {
+                            DepartmentsId = new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbb005"),
+                            LicensePlatesId = new Guid("12121212-1212-1212-1212-121212121201")
+                        },
+                        new
+                        {
+                            DepartmentsId = new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbb001"),
+                            LicensePlatesId = new Guid("12121212-1212-1212-1212-121212121202")
+                        },
+                        new
+                        {
+                            DepartmentsId = new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbb005"),
+                            LicensePlatesId = new Guid("12121212-1212-1212-1212-121212121203")
+                        });
                 });
 
             modelBuilder.Entity("LicensePlatePerson", b =>
@@ -66,6 +155,23 @@ namespace Wx1.Unicorn.Api.Crm.Core.Migrations
                     b.HasIndex("PeopleId");
 
                     b.ToTable("LicensePlatePerson", "CRM");
+
+                    b.HasData(
+                        new
+                        {
+                            LicensePlatesId = new Guid("12121212-1212-1212-1212-121212121201"),
+                            PeopleId = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc03")
+                        },
+                        new
+                        {
+                            LicensePlatesId = new Guid("12121212-1212-1212-1212-121212121202"),
+                            PeopleId = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc06")
+                        },
+                        new
+                        {
+                            LicensePlatesId = new Guid("12121212-1212-1212-1212-121212121203"),
+                            PeopleId = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc01")
+                        });
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>
@@ -93,6 +199,22 @@ namespace Wx1.Unicorn.Api.Crm.Core.Migrations
                         .HasFilter("[NormalizedName] IS NOT NULL");
 
                     b.ToTable("AspNetRoles", "CRM");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = "00000000-0000-0000-0000-000000000001",
+                            ConcurrencyStamp = "eca4c473-c961-471a-a34f-ecc02657d888",
+                            Name = "Admin",
+                            NormalizedName = "ADMIN"
+                        },
+                        new
+                        {
+                            Id = "00000000-0000-0000-0000-000000000002",
+                            ConcurrencyStamp = "d0ddbe4d-c7f3-4462-87cd-c08897991ebb",
+                            Name = "User",
+                            NormalizedName = "USER"
+                        });
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
@@ -180,6 +302,18 @@ namespace Wx1.Unicorn.Api.Crm.Core.Migrations
                     b.HasIndex("RoleId");
 
                     b.ToTable("AspNetUserRoles", "CRM");
+
+                    b.HasData(
+                        new
+                        {
+                            UserId = "00000000-0000-0000-0000-000000000001",
+                            RoleId = "00000000-0000-0000-0000-000000000001"
+                        },
+                        new
+                        {
+                            UserId = "00000000-0000-0000-0000-000000000002",
+                            RoleId = "00000000-0000-0000-0000-000000000002"
+                        });
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<string>", b =>
@@ -214,6 +348,43 @@ namespace Wx1.Unicorn.Api.Crm.Core.Migrations
                     b.HasIndex("PositionsId");
 
                     b.ToTable("PersonPosition", "CRM");
+
+                    b.HasData(
+                        new
+                        {
+                            PeopleId = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc01"),
+                            PositionsId = new Guid("88888888-8888-8888-8888-888888888003")
+                        },
+                        new
+                        {
+                            PeopleId = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc01"),
+                            PositionsId = new Guid("88888888-8888-8888-8888-888888888004")
+                        },
+                        new
+                        {
+                            PeopleId = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc02"),
+                            PositionsId = new Guid("88888888-8888-8888-8888-888888888002")
+                        },
+                        new
+                        {
+                            PeopleId = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc03"),
+                            PositionsId = new Guid("88888888-8888-8888-8888-888888888001")
+                        },
+                        new
+                        {
+                            PeopleId = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc04"),
+                            PositionsId = new Guid("88888888-8888-8888-8888-888888888004")
+                        },
+                        new
+                        {
+                            PeopleId = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc05"),
+                            PositionsId = new Guid("88888888-8888-8888-8888-888888888004")
+                        },
+                        new
+                        {
+                            PeopleId = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc06"),
+                            PositionsId = new Guid("88888888-8888-8888-8888-888888888004")
+                        });
                 });
 
             modelBuilder.Entity("Wx1.Unicorn.Api.Crm.Core.Entities.Amenity", b =>
@@ -239,6 +410,50 @@ namespace Wx1.Unicorn.Api.Crm.Core.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Amenities", "CRM");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("77777777-7777-7777-7777-777777777001"),
+                            CreatedAt = new DateTime(2025, 11, 14, 22, 21, 52, 324, DateTimeKind.Utc).AddTicks(3061),
+                            Name = "Wi-Fi"
+                        },
+                        new
+                        {
+                            Id = new Guid("77777777-7777-7777-7777-777777777002"),
+                            CreatedAt = new DateTime(2025, 11, 14, 22, 21, 52, 324, DateTimeKind.Utc).AddTicks(3062),
+                            Name = "Parking"
+                        },
+                        new
+                        {
+                            Id = new Guid("77777777-7777-7777-7777-777777777003"),
+                            CreatedAt = new DateTime(2025, 11, 14, 22, 21, 52, 324, DateTimeKind.Utc).AddTicks(3188),
+                            Name = "Ontbijt"
+                        },
+                        new
+                        {
+                            Id = new Guid("77777777-7777-7777-7777-777777777004"),
+                            CreatedAt = new DateTime(2025, 11, 14, 22, 21, 52, 324, DateTimeKind.Utc).AddTicks(3190),
+                            Name = "Restaurant"
+                        },
+                        new
+                        {
+                            Id = new Guid("77777777-7777-7777-7777-777777777005"),
+                            CreatedAt = new DateTime(2025, 11, 14, 22, 21, 52, 324, DateTimeKind.Utc).AddTicks(3191),
+                            Name = "Gym"
+                        },
+                        new
+                        {
+                            Id = new Guid("77777777-7777-7777-7777-777777777006"),
+                            CreatedAt = new DateTime(2025, 11, 14, 22, 21, 52, 324, DateTimeKind.Utc).AddTicks(3193),
+                            Name = "Bar"
+                        },
+                        new
+                        {
+                            Id = new Guid("77777777-7777-7777-7777-777777777008"),
+                            CreatedAt = new DateTime(2025, 11, 14, 22, 21, 52, 324, DateTimeKind.Utc).AddTicks(3194),
+                            Name = "Airco"
+                        });
                 });
 
             modelBuilder.Entity("Wx1.Unicorn.Api.Crm.Core.Entities.ApplicationUser", b =>
@@ -306,6 +521,40 @@ namespace Wx1.Unicorn.Api.Crm.Core.Migrations
                         .HasFilter("[NormalizedUserName] IS NOT NULL");
 
                     b.ToTable("AspNetUsers", "CRM");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = "00000000-0000-0000-0000-000000000001",
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "6c42ag5f-4df6-4e9e-afd5-98884a8b7c4d",
+                            Email = "admin@howest.be",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            NormalizedEmail = "ADMIN@HOWEST.BE",
+                            NormalizedUserName = "ADMIN",
+                            PasswordHash = "AQAAAAIAAYagAAAAEHDIaX3qSHoY8eDucQkVNn5cXPHpP/iMx2KuKmop/L+tp5FGGjpJmboezdBBroRKkw==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "MQJ6FFIGKZG6HDXPLT2ZKZ7RY9AK1LMN",
+                            TwoFactorEnabled = false,
+                            UserName = "admin"
+                        },
+                        new
+                        {
+                            Id = "00000000-0000-0000-0000-000000000002",
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "6c42ag5f-4df6-4e9e-afd5-98884a8b7c4d",
+                            Email = "user@howest.be",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            NormalizedEmail = "USER@HOWEST.BE",
+                            NormalizedUserName = "USER",
+                            PasswordHash = "AQAAAAIAAYagAAAAELiVW47Z5tp0Nz6XNu1y2MF01twFxqMWsR8Un/+1uGR9kHE9ZOQGxZ4TNHr6v8gIsg==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "MQJ6FFIGKZG6HDXPLT2ZKZ7RY9AK1LMN",
+                            TwoFactorEnabled = false,
+                            UserName = "user"
+                        });
                 });
 
             modelBuilder.Entity("Wx1.Unicorn.Api.Crm.Core.Entities.ClearanceLevel", b =>
@@ -331,6 +580,44 @@ namespace Wx1.Unicorn.Api.Crm.Core.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("ClearanceLevels", "CRM");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-333333333001"),
+                            CreatedAt = new DateTime(2025, 11, 14, 22, 21, 52, 324, DateTimeKind.Utc).AddTicks(3028),
+                            Name = "Publiek"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-333333333002"),
+                            CreatedAt = new DateTime(2025, 11, 14, 22, 21, 52, 324, DateTimeKind.Utc).AddTicks(3029),
+                            Name = "Gevoelig - niet geclassificeerd"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-333333333003"),
+                            CreatedAt = new DateTime(2025, 11, 14, 22, 21, 52, 324, DateTimeKind.Utc).AddTicks(3031),
+                            Name = "Vertrouwelijk"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-333333333004"),
+                            CreatedAt = new DateTime(2025, 11, 14, 22, 21, 52, 324, DateTimeKind.Utc).AddTicks(3032),
+                            Name = "Geheim"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-333333333005"),
+                            CreatedAt = new DateTime(2025, 11, 14, 22, 21, 52, 324, DateTimeKind.Utc).AddTicks(3034),
+                            Name = "Zeer geheim"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-3333-3333-3333-333333333006"),
+                            CreatedAt = new DateTime(2025, 11, 14, 22, 21, 52, 324, DateTimeKind.Utc).AddTicks(3035),
+                            Name = "Zeer geheim - Codewoord"
+                        });
                 });
 
             modelBuilder.Entity("Wx1.Unicorn.Api.Crm.Core.Entities.Country", b =>
@@ -361,6 +648,43 @@ namespace Wx1.Unicorn.Api.Crm.Core.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Countries", "CRM");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("11111111-1111-1111-1111-111111111001"),
+                            Abbreviation = "BE",
+                            CreatedAt = new DateTime(2025, 11, 14, 22, 21, 52, 324, DateTimeKind.Utc).AddTicks(3001),
+                            Name = "België"
+                        },
+                        new
+                        {
+                            Id = new Guid("11111111-1111-1111-1111-111111111002"),
+                            Abbreviation = "NL",
+                            CreatedAt = new DateTime(2025, 11, 14, 22, 21, 52, 324, DateTimeKind.Utc).AddTicks(3008),
+                            Name = "Nederland"
+                        },
+                        new
+                        {
+                            Id = new Guid("11111111-1111-1111-1111-111111111003"),
+                            Abbreviation = "VK",
+                            CreatedAt = new DateTime(2025, 11, 14, 22, 21, 52, 324, DateTimeKind.Utc).AddTicks(3009),
+                            Name = "Verenigd Koninkrijk"
+                        },
+                        new
+                        {
+                            Id = new Guid("11111111-1111-1111-1111-111111111004"),
+                            Abbreviation = "FR",
+                            CreatedAt = new DateTime(2025, 11, 14, 22, 21, 52, 324, DateTimeKind.Utc).AddTicks(3011),
+                            Name = "Frankrijk"
+                        },
+                        new
+                        {
+                            Id = new Guid("11111111-1111-1111-1111-111111111005"),
+                            Abbreviation = "CA",
+                            CreatedAt = new DateTime(2025, 11, 14, 22, 21, 52, 324, DateTimeKind.Utc).AddTicks(3013),
+                            Name = "Canada"
+                        });
                 });
 
             modelBuilder.Entity("Wx1.Unicorn.Api.Crm.Core.Entities.Department", b =>
@@ -411,6 +735,80 @@ namespace Wx1.Unicorn.Api.Crm.Core.Migrations
                     b.HasIndex("OrganisationId");
 
                     b.ToTable("Departments", "CRM");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbb001"),
+                            City = "Den Haag",
+                            CreatedAt = new DateTime(2025, 11, 14, 22, 21, 52, 324, DateTimeKind.Utc).AddTicks(3423),
+                            Description = "SIGINT en telecominterceptie",
+                            Name = "Signals Intelligence Unit",
+                            Number = "12",
+                            OrganisationId = new Guid("99999999-9999-9999-9999-999999999004"),
+                            PostalCode = "2511",
+                            Street = "Rijnstraat"
+                        },
+                        new
+                        {
+                            Id = new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbb002"),
+                            City = "London",
+                            CreatedAt = new DateTime(2025, 11, 14, 22, 21, 52, 324, DateTimeKind.Utc).AddTicks(3426),
+                            Description = "MI6 veldoperatiedbureau",
+                            Name = "London Station - Ops",
+                            Number = "85",
+                            OrganisationId = new Guid("99999999-9999-9999-9999-999999999001"),
+                            PostalCode = "SW1V 2",
+                            Street = "Vauxhall Bridge Road"
+                        },
+                        new
+                        {
+                            Id = new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbb003"),
+                            City = "Ottawa",
+                            CreatedAt = new DateTime(2025, 11, 14, 22, 21, 52, 324, DateTimeKind.Utc).AddTicks(3431),
+                            Description = "Computer bescherming",
+                            Name = "Cyber security",
+                            Number = "1625",
+                            OrganisationId = new Guid("99999999-9999-9999-9999-999999999002"),
+                            PostalCode = "K1K 0A0",
+                            Street = "Vanier Parkway"
+                        },
+                        new
+                        {
+                            Id = new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbb004"),
+                            City = "Parijs",
+                            CreatedAt = new DateTime(2025, 11, 14, 22, 21, 52, 324, DateTimeKind.Utc).AddTicks(3434),
+                            Description = "Anti terrorisme afdeling",
+                            Name = "Anti terrorisme",
+                            Number = "84",
+                            OrganisationId = new Guid("99999999-9999-9999-9999-999999999003"),
+                            PostalCode = "75008",
+                            Street = "Rue de Villiers"
+                        },
+                        new
+                        {
+                            Id = new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbb005"),
+                            City = "Neuilly-sur-Seine",
+                            CreatedAt = new DateTime(2025, 11, 14, 22, 21, 52, 324, DateTimeKind.Utc).AddTicks(3437),
+                            Description = "Afdeling voor innovatie, advies en wetenschappelijke oplossingen",
+                            Name = "Science and Technology Organization",
+                            Number = "25",
+                            OrganisationId = new Guid("99999999-9999-9999-9999-999999999005"),
+                            PostalCode = "F92201",
+                            Street = "B.P."
+                        },
+                        new
+                        {
+                            Id = new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbb006"),
+                            City = "Casteau",
+                            CreatedAt = new DateTime(2025, 11, 14, 22, 21, 52, 324, DateTimeKind.Utc).AddTicks(3441),
+                            Description = "Planning en uitvoeringsbureau militaire operaties",
+                            Name = "Allied Command Operations",
+                            Number = "",
+                            OrganisationId = new Guid("99999999-9999-9999-9999-999999999005"),
+                            PostalCode = "7010",
+                            Street = "Rue Grande"
+                        });
                 });
 
             modelBuilder.Entity("Wx1.Unicorn.Api.Crm.Core.Entities.Document", b =>
@@ -418,6 +816,10 @@ namespace Wx1.Unicorn.Api.Crm.Core.Migrations
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("ContentType")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
 
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
@@ -433,6 +835,10 @@ namespace Wx1.Unicorn.Api.Crm.Core.Migrations
                         .IsRequired()
                         .HasMaxLength(500)
                         .HasColumnType("nvarchar(500)");
+
+                    b.Property<string>("Name")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
 
                     b.Property<Guid>("PersonId")
                         .HasColumnType("uniqueidentifier");
@@ -450,6 +856,30 @@ namespace Wx1.Unicorn.Api.Crm.Core.Migrations
                     b.HasIndex("TypeId");
 
                     b.ToTable("Documents", "CRM");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("eeeeeeee-eeee-eeee-eeee-eeeeeeeeee01"),
+                            ContentType = "image/jpeg",
+                            CreatedAt = new DateTime(2025, 11, 14, 22, 21, 52, 324, DateTimeKind.Utc).AddTicks(3522),
+                            Description = "Niels his passport",
+                            DocumentUrl = "https://upload.wikimedia.org/wikipedia/commons/9/90/Belgian_Passport_2008_cover.jpg",
+                            Name = "Passport",
+                            PersonId = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc01"),
+                            TypeId = new Guid("44444444-4444-4444-4444-444444444001")
+                        },
+                        new
+                        {
+                            Id = new Guid("eeeeeeee-eeee-eeee-eeee-eeeeeeeeee02"),
+                            ContentType = "image/jpeg",
+                            CreatedAt = new DateTime(2025, 11, 14, 22, 21, 52, 324, DateTimeKind.Utc).AddTicks(3525),
+                            Description = "Niels his ID card",
+                            DocumentUrl = "https://m.media-amazon.com/images/I/61GpRdshKCL._AC_UF894,1000_QL80_.jpg",
+                            Name = "id-card",
+                            PersonId = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc01"),
+                            TypeId = new Guid("44444444-4444-4444-4444-444444444002")
+                        });
                 });
 
             modelBuilder.Entity("Wx1.Unicorn.Api.Crm.Core.Entities.DocumentType", b =>
@@ -479,6 +909,43 @@ namespace Wx1.Unicorn.Api.Crm.Core.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("DocumentTypes", "CRM");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("44444444-4444-4444-4444-444444444001"),
+                            CreatedAt = new DateTime(2025, 11, 14, 22, 21, 52, 324, DateTimeKind.Utc).AddTicks(3038),
+                            Description = "Passport",
+                            Name = "Passport"
+                        },
+                        new
+                        {
+                            Id = new Guid("44444444-4444-4444-4444-444444444002"),
+                            CreatedAt = new DateTime(2025, 11, 14, 22, 21, 52, 324, DateTimeKind.Utc).AddTicks(3040),
+                            Description = "Identiteitskaart",
+                            Name = "Identiteitskaart"
+                        },
+                        new
+                        {
+                            Id = new Guid("44444444-4444-4444-4444-444444444003"),
+                            CreatedAt = new DateTime(2025, 11, 14, 22, 21, 52, 324, DateTimeKind.Utc).AddTicks(3041),
+                            Description = "Rijbewijs",
+                            Name = "Rijbewijs"
+                        },
+                        new
+                        {
+                            Id = new Guid("44444444-4444-4444-4444-444444444004"),
+                            CreatedAt = new DateTime(2025, 11, 14, 22, 21, 52, 324, DateTimeKind.Utc).AddTicks(3043),
+                            Description = "Bewijs van veiligheidsmachtiging",
+                            Name = "Certificaat van veiligheidsmachtiging"
+                        },
+                        new
+                        {
+                            Id = new Guid("44444444-4444-4444-4444-444444444005"),
+                            CreatedAt = new DateTime(2025, 11, 14, 22, 21, 52, 324, DateTimeKind.Utc).AddTicks(3044),
+                            Description = "Contract",
+                            Name = "Werknemers contract"
+                        });
                 });
 
             modelBuilder.Entity("Wx1.Unicorn.Api.Crm.Core.Entities.History", b =>
@@ -524,6 +991,41 @@ namespace Wx1.Unicorn.Api.Crm.Core.Migrations
                     b.HasIndex("PersonId");
 
                     b.ToTable("Histories", "CRM");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("ffffffff-ffff-ffff-ffff-ffffffffff01"),
+                            CreatedAt = new DateTime(2025, 11, 14, 22, 21, 52, 324, DateTimeKind.Utc).AddTicks(3532),
+                            Description = "Joined IT department",
+                            EndDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            HistoryTypeId = new Guid("55555555-5555-5555-5555-555555555001"),
+                            PersonId = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc01"),
+                            StartDate = new DateTime(2021, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Title = "Employment at Unicorn Gov"
+                        },
+                        new
+                        {
+                            Id = new Guid("ffffffff-ffff-ffff-ffff-ffffffffff02"),
+                            CreatedAt = new DateTime(2025, 11, 14, 22, 21, 52, 324, DateTimeKind.Utc).AddTicks(3536),
+                            Description = "Graduated with honors",
+                            EndDate = new DateTime(2020, 6, 30, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            HistoryTypeId = new Guid("55555555-5555-5555-5555-555555555002"),
+                            PersonId = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc02"),
+                            StartDate = new DateTime(2018, 9, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Title = "MSC Computer Science"
+                        },
+                        new
+                        {
+                            Id = new Guid("ffffffff-ffff-ffff-ffff-ffffffffff03"),
+                            CreatedAt = new DateTime(2025, 11, 14, 22, 21, 52, 324, DateTimeKind.Utc).AddTicks(3539),
+                            Description = "Training for first aid in offices",
+                            EndDate = new DateTime(2025, 9, 30, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            HistoryTypeId = new Guid("55555555-5555-5555-5555-555555555003"),
+                            PersonId = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc03"),
+                            StartDate = new DateTime(2025, 9, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Title = "First Aid"
+                        });
                 });
 
             modelBuilder.Entity("Wx1.Unicorn.Api.Crm.Core.Entities.HistoryType", b =>
@@ -553,6 +1055,29 @@ namespace Wx1.Unicorn.Api.Crm.Core.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("HistoryTypes", "CRM");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("55555555-5555-5555-5555-555555555001"),
+                            CreatedAt = new DateTime(2025, 11, 14, 22, 21, 52, 324, DateTimeKind.Utc).AddTicks(3047),
+                            Description = "overzicht van vorige werkervaringen",
+                            Name = "Cirriculum vitae"
+                        },
+                        new
+                        {
+                            Id = new Guid("55555555-5555-5555-5555-555555555002"),
+                            CreatedAt = new DateTime(2025, 11, 14, 22, 21, 52, 324, DateTimeKind.Utc).AddTicks(3049),
+                            Description = "Diploma van de gevolgde opleiding",
+                            Name = "Diploma"
+                        },
+                        new
+                        {
+                            Id = new Guid("55555555-5555-5555-5555-555555555003"),
+                            CreatedAt = new DateTime(2025, 11, 14, 22, 21, 52, 324, DateTimeKind.Utc).AddTicks(3050),
+                            Description = "Bewijs van de gevolgde training",
+                            Name = "Training"
+                        });
                 });
 
             modelBuilder.Entity("Wx1.Unicorn.Api.Crm.Core.Entities.Insight", b =>
@@ -588,6 +1113,40 @@ namespace Wx1.Unicorn.Api.Crm.Core.Migrations
                     b.HasIndex("TypeId");
 
                     b.ToTable("Insights", "CRM");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("10101010-1010-1010-1010-101010101001"),
+                            Content = "Werk ervaring",
+                            CreatedAt = new DateTime(2025, 11, 14, 22, 21, 52, 324, DateTimeKind.Utc).AddTicks(3544),
+                            PersonId = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc01"),
+                            TypeId = new Guid("66666666-6666-6666-6666-666666666001")
+                        },
+                        new
+                        {
+                            Id = new Guid("10101010-1010-1010-1010-101010101002"),
+                            Content = "Behaald diploma industrieel ingenieur bouwkunde",
+                            CreatedAt = new DateTime(2025, 11, 14, 22, 21, 52, 324, DateTimeKind.Utc).AddTicks(3546),
+                            PersonId = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc01"),
+                            TypeId = new Guid("66666666-6666-6666-6666-666666666002")
+                        },
+                        new
+                        {
+                            Id = new Guid("10101010-1010-1010-1010-101010101003"),
+                            Content = "Werk ervaring",
+                            CreatedAt = new DateTime(2025, 11, 14, 22, 21, 52, 324, DateTimeKind.Utc).AddTicks(3549),
+                            PersonId = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc02"),
+                            TypeId = new Guid("66666666-6666-6666-6666-666666666001")
+                        },
+                        new
+                        {
+                            Id = new Guid("10101010-1010-1010-1010-101010101004"),
+                            Content = "Certificaat van de gevolgde opleiding cybersecurity",
+                            CreatedAt = new DateTime(2025, 11, 14, 22, 21, 52, 324, DateTimeKind.Utc).AddTicks(3551),
+                            PersonId = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc02"),
+                            TypeId = new Guid("66666666-6666-6666-6666-666666666003")
+                        });
                 });
 
             modelBuilder.Entity("Wx1.Unicorn.Api.Crm.Core.Entities.InsightType", b =>
@@ -617,6 +1176,36 @@ namespace Wx1.Unicorn.Api.Crm.Core.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("InsightTypes", "CRM");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("66666666-6666-6666-6666-666666666001"),
+                            CreatedAt = new DateTime(2025, 11, 14, 22, 21, 52, 324, DateTimeKind.Utc).AddTicks(3053),
+                            Description = "Algemene notitie",
+                            Name = "Notitie"
+                        },
+                        new
+                        {
+                            Id = new Guid("66666666-6666-6666-6666-666666666002"),
+                            CreatedAt = new DateTime(2025, 11, 14, 22, 21, 52, 324, DateTimeKind.Utc).AddTicks(3055),
+                            Description = "Risico gerelateerde informatie",
+                            Name = "Risico"
+                        },
+                        new
+                        {
+                            Id = new Guid("66666666-6666-6666-6666-666666666003"),
+                            CreatedAt = new DateTime(2025, 11, 14, 22, 21, 52, 324, DateTimeKind.Utc).AddTicks(3056),
+                            Description = "Voorkeuren",
+                            Name = "Voorkeur"
+                        },
+                        new
+                        {
+                            Id = new Guid("66666666-6666-6666-6666-666666666004"),
+                            CreatedAt = new DateTime(2025, 11, 14, 22, 21, 52, 324, DateTimeKind.Utc).AddTicks(3058),
+                            Description = "Allergieën",
+                            Name = "Allergie"
+                        });
                 });
 
             modelBuilder.Entity("Wx1.Unicorn.Api.Crm.Core.Entities.LicensePlate", b =>
@@ -642,6 +1231,26 @@ namespace Wx1.Unicorn.Api.Crm.Core.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("LicensePlates", "CRM");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("12121212-1212-1212-1212-121212121201"),
+                            CreatedAt = new DateTime(2025, 11, 14, 22, 21, 52, 324, DateTimeKind.Utc).AddTicks(3555),
+                            Plate = "1-ABC-123"
+                        },
+                        new
+                        {
+                            Id = new Guid("12121212-1212-1212-1212-121212121202"),
+                            CreatedAt = new DateTime(2025, 11, 14, 22, 21, 52, 324, DateTimeKind.Utc).AddTicks(3556),
+                            Plate = "2-XYZ-789"
+                        },
+                        new
+                        {
+                            Id = new Guid("12121212-1212-1212-1212-121212121203"),
+                            CreatedAt = new DateTime(2025, 11, 14, 22, 21, 52, 324, DateTimeKind.Utc).AddTicks(3558),
+                            Plate = "2-HHA-413"
+                        });
                 });
 
             modelBuilder.Entity("Wx1.Unicorn.Api.Crm.Core.Entities.Organisation", b =>
@@ -681,6 +1290,52 @@ namespace Wx1.Unicorn.Api.Crm.Core.Migrations
                     b.HasIndex("TypeId");
 
                     b.ToTable("Organisations", "CRM");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("99999999-9999-9999-9999-999999999001"),
+                            CountryId = new Guid("11111111-1111-1111-1111-111111111002"),
+                            CreatedAt = new DateTime(2025, 11, 14, 22, 21, 52, 324, DateTimeKind.Utc).AddTicks(3387),
+                            Description = "Britse buitenlandse inlichtingendienst",
+                            Name = "MI6",
+                            TypeId = new Guid("22222222-2222-2222-2222-222222222002")
+                        },
+                        new
+                        {
+                            Id = new Guid("99999999-9999-9999-9999-999999999002"),
+                            CountryId = new Guid("11111111-1111-1111-1111-111111111005"),
+                            CreatedAt = new DateTime(2025, 11, 14, 22, 21, 52, 324, DateTimeKind.Utc).AddTicks(3390),
+                            Description = "Canadese signals intelligence en cyber-defensie",
+                            Name = "CSE",
+                            TypeId = new Guid("22222222-2222-2222-2222-222222222002")
+                        },
+                        new
+                        {
+                            Id = new Guid("99999999-9999-9999-9999-999999999003"),
+                            CountryId = new Guid("11111111-1111-1111-1111-111111111004"),
+                            CreatedAt = new DateTime(2025, 11, 14, 22, 21, 52, 324, DateTimeKind.Utc).AddTicks(3393),
+                            Description = "Franse binnenlandse veiligheidsdienst",
+                            Name = "DGSI",
+                            TypeId = new Guid("22222222-2222-2222-2222-222222222001")
+                        },
+                        new
+                        {
+                            Id = new Guid("99999999-9999-9999-9999-999999999004"),
+                            CountryId = new Guid("11111111-1111-1111-1111-111111111002"),
+                            CreatedAt = new DateTime(2025, 11, 14, 22, 21, 52, 324, DateTimeKind.Utc).AddTicks(3396),
+                            Description = "Nederlandse militaire inlichtingen- en veiligheidsdienst",
+                            Name = "MIVD",
+                            TypeId = new Guid("22222222-2222-2222-2222-222222222002")
+                        },
+                        new
+                        {
+                            Id = new Guid("99999999-9999-9999-9999-999999999005"),
+                            CreatedAt = new DateTime(2025, 11, 14, 22, 21, 52, 324, DateTimeKind.Utc).AddTicks(3398),
+                            Description = "Internationaal liaisonkantoor voor coördinatie met NAVO-partners",
+                            Name = "NATO",
+                            TypeId = new Guid("22222222-2222-2222-2222-222222222003")
+                        });
                 });
 
             modelBuilder.Entity("Wx1.Unicorn.Api.Crm.Core.Entities.OrganisationType", b =>
@@ -710,6 +1365,36 @@ namespace Wx1.Unicorn.Api.Crm.Core.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("OrganisationTypes", "CRM");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-222222222001"),
+                            CreatedAt = new DateTime(2025, 11, 14, 22, 21, 52, 324, DateTimeKind.Utc).AddTicks(3018),
+                            Description = "Nationaal defensie/leger",
+                            Name = "Defensie"
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-222222222002"),
+                            CreatedAt = new DateTime(2025, 11, 14, 22, 21, 52, 324, DateTimeKind.Utc).AddTicks(3019),
+                            Description = "Inlichtingen- en veiligheidsdienst",
+                            Name = "Inlichtingendienst"
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-222222222003"),
+                            CreatedAt = new DateTime(2025, 11, 14, 22, 21, 52, 324, DateTimeKind.Utc).AddTicks(3022),
+                            Description = "Buitenlandse partnerorganisatie",
+                            Name = "Internationale partner"
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-2222-2222-2222-222222222004"),
+                            CreatedAt = new DateTime(2025, 11, 14, 22, 21, 52, 324, DateTimeKind.Utc).AddTicks(3024),
+                            Description = "Externe leverancier of contractant",
+                            Name = "Dienstverlener"
+                        });
                 });
 
             modelBuilder.Entity("Wx1.Unicorn.Api.Crm.Core.Entities.Person", b =>
@@ -787,6 +1472,86 @@ namespace Wx1.Unicorn.Api.Crm.Core.Migrations
                     b.HasIndex("DepartmentId");
 
                     b.ToTable("People", "CRM");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc01"),
+                            City = "Ledeberg",
+                            ClearanceLevelId = new Guid("33333333-3333-3333-3333-333333333002"),
+                            CountryId = new Guid("11111111-1111-1111-1111-111111111004"),
+                            CreatedAt = new DateTime(2025, 11, 14, 22, 21, 52, 324, DateTimeKind.Utc).AddTicks(3467),
+                            DepartmentId = new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbb005"),
+                            Email = "Niels.VANNIEUWENBORGH@student.howest.be",
+                            FirstName = "Niels",
+                            LastName = "Vannieuwenborgh",
+                            Mobile = "+32 473 67 35 76",
+                            Number = "17",
+                            PostalCode = "9050",
+                            Street = "Edward Blaesstraat",
+                            Website = "https://www.instagram.com/shifty_hq/"
+                        },
+                        new
+                        {
+                            Id = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc02"),
+                            ClearanceLevelId = new Guid("33333333-3333-3333-3333-333333333006"),
+                            CountryId = new Guid("11111111-1111-1111-1111-111111111003"),
+                            CreatedAt = new DateTime(2025, 11, 14, 22, 21, 52, 324, DateTimeKind.Utc).AddTicks(3473),
+                            DepartmentId = new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbb002"),
+                            Email = "Jeffrey.CORNILLIE@student.howest.be",
+                            FirstName = "Jeffrey",
+                            LastName = "Cornillie"
+                        },
+                        new
+                        {
+                            Id = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc03"),
+                            ClearanceLevelId = new Guid("33333333-3333-3333-3333-333333333005"),
+                            CountryId = new Guid("11111111-1111-1111-1111-111111111002"),
+                            CreatedAt = new DateTime(2025, 11, 14, 22, 21, 52, 324, DateTimeKind.Utc).AddTicks(3479),
+                            DepartmentId = new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbb001"),
+                            Email = "Arne.HALLEZ@student.howest.be",
+                            FirstName = "Arne",
+                            LastName = "Hallez"
+                        },
+                        new
+                        {
+                            Id = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc04"),
+                            ClearanceLevelId = new Guid("33333333-3333-3333-3333-333333333004"),
+                            CountryId = new Guid("11111111-1111-1111-1111-111111111005"),
+                            CreatedAt = new DateTime(2025, 11, 14, 22, 21, 52, 324, DateTimeKind.Utc).AddTicks(3484),
+                            DepartmentId = new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbb003"),
+                            Email = "Marlies.MAENHOUT@student.howest.be",
+                            FirstName = "Marlies",
+                            LastName = "Maenhout"
+                        },
+                        new
+                        {
+                            Id = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc05"),
+                            ClearanceLevelId = new Guid("33333333-3333-3333-3333-333333333003"),
+                            CountryId = new Guid("11111111-1111-1111-1111-111111111001"),
+                            CreatedAt = new DateTime(2025, 11, 14, 22, 21, 52, 324, DateTimeKind.Utc).AddTicks(3489),
+                            DepartmentId = new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbb006"),
+                            Email = "Cedric.VANWYNSBERGHE@student.howest.be",
+                            FirstName = "Cédric",
+                            LastName = "Vanwynsberghe"
+                        },
+                        new
+                        {
+                            Id = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc06"),
+                            City = "Brugge",
+                            ClearanceLevelId = new Guid("33333333-3333-3333-3333-333333333001"),
+                            CountryId = new Guid("11111111-1111-1111-1111-111111111004"),
+                            CreatedAt = new DateTime(2025, 11, 14, 22, 21, 52, 324, DateTimeKind.Utc).AddTicks(3500),
+                            DepartmentId = new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbb005"),
+                            Email = "jan.jansen@example.com",
+                            FirstName = "Jan",
+                            LastName = "Jansen",
+                            Number = "8",
+                            Phone = "+32 50 33 32 68",
+                            PostalCode = "8200",
+                            Street = "Rijselstraat",
+                            Website = "https://howest.be"
+                        });
                 });
 
             modelBuilder.Entity("Wx1.Unicorn.Api.Crm.Core.Entities.PointOfContact", b =>
@@ -813,11 +1578,10 @@ namespace Wx1.Unicorn.Api.Crm.Core.Migrations
                         .HasColumnType("nvarchar(50)");
 
                     b.Property<string>("Name")
-                        .IsRequired()
                         .HasMaxLength(200)
                         .HasColumnType("nvarchar(200)");
 
-                    b.Property<Guid>("PersonId")
+                    b.Property<Guid?>("PersonId")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("Phone")
@@ -834,6 +1598,62 @@ namespace Wx1.Unicorn.Api.Crm.Core.Migrations
                     b.HasIndex("PersonId");
 
                     b.ToTable("PointsOfContact", "CRM");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("dddddddd-dddd-dddd-dddd-dddddddddd01"),
+                            CreatedAt = new DateTime(2025, 11, 14, 22, 21, 52, 324, DateTimeKind.Utc).AddTicks(3506),
+                            DepartmentId = new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbb005"),
+                            EmailAddress = "helpdesk@unicorn.gov",
+                            Mobile = "+32 470 11 22 33",
+                            Name = "IT Helpdesk",
+                            PersonId = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc01"),
+                            Phone = "+32 2 111 22 33"
+                        },
+                        new
+                        {
+                            Id = new Guid("dddddddd-dddd-dddd-dddd-dddddddddd02"),
+                            CreatedAt = new DateTime(2025, 11, 14, 22, 21, 52, 324, DateTimeKind.Utc).AddTicks(3508),
+                            DepartmentId = new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbb001"),
+                            EmailAddress = "hr@unicorn.corp",
+                            Mobile = "+31 6 11 22 33 44",
+                            Name = "HR Support",
+                            Phone = "+31 20 111 22 33"
+                        },
+                        new
+                        {
+                            Id = new Guid("dddddddd-dddd-dddd-dddd-dddddddddd03"),
+                            CreatedAt = new DateTime(2025, 11, 14, 22, 21, 52, 324, DateTimeKind.Utc).AddTicks(3511),
+                            DepartmentId = new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbb002"),
+                            EmailAddress = "intel@mi6.gov.uk",
+                            Name = "Intelligence",
+                            PersonId = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc02")
+                        },
+                        new
+                        {
+                            Id = new Guid("dddddddd-dddd-dddd-dddd-dddddddddd04"),
+                            CreatedAt = new DateTime(2025, 11, 14, 22, 21, 52, 324, DateTimeKind.Utc).AddTicks(3513),
+                            DepartmentId = new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbb003"),
+                            EmailAddress = "hr@cse.com",
+                            Name = "HR Support"
+                        },
+                        new
+                        {
+                            Id = new Guid("dddddddd-dddd-dddd-dddd-dddddddddd05"),
+                            CreatedAt = new DateTime(2025, 11, 14, 22, 21, 52, 324, DateTimeKind.Utc).AddTicks(3515),
+                            DepartmentId = new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbb004"),
+                            EmailAddress = "hr@dgsi.fr",
+                            Name = "HR Support"
+                        },
+                        new
+                        {
+                            Id = new Guid("dddddddd-dddd-dddd-dddd-dddddddddd06"),
+                            CreatedAt = new DateTime(2025, 11, 14, 22, 21, 52, 324, DateTimeKind.Utc).AddTicks(3517),
+                            DepartmentId = new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbb006"),
+                            EmailAddress = "hr@allied-dep.nato",
+                            Name = "HR Support"
+                        });
                 });
 
             modelBuilder.Entity("Wx1.Unicorn.Api.Crm.Core.Entities.Position", b =>
@@ -859,6 +1679,32 @@ namespace Wx1.Unicorn.Api.Crm.Core.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Positions", "CRM");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("88888888-8888-8888-8888-888888888001"),
+                            CreatedAt = new DateTime(2025, 11, 14, 22, 21, 52, 324, DateTimeKind.Utc).AddTicks(3199),
+                            Title = "Analist"
+                        },
+                        new
+                        {
+                            Id = new Guid("88888888-8888-8888-8888-888888888002"),
+                            CreatedAt = new DateTime(2025, 11, 14, 22, 21, 52, 324, DateTimeKind.Utc).AddTicks(3200),
+                            Title = "Voorzitter"
+                        },
+                        new
+                        {
+                            Id = new Guid("88888888-8888-8888-8888-888888888003"),
+                            CreatedAt = new DateTime(2025, 11, 14, 22, 21, 52, 324, DateTimeKind.Utc).AddTicks(3201),
+                            Title = "Notulist"
+                        },
+                        new
+                        {
+                            Id = new Guid("88888888-8888-8888-8888-888888888004"),
+                            CreatedAt = new DateTime(2025, 11, 14, 22, 21, 52, 324, DateTimeKind.Utc).AddTicks(3203),
+                            Title = "Deelnemer"
+                        });
                 });
 
             modelBuilder.Entity("Wx1.Unicorn.Api.Crm.Core.Entities.Relation", b =>
@@ -894,6 +1740,78 @@ namespace Wx1.Unicorn.Api.Crm.Core.Migrations
                     b.HasIndex("PersonId");
 
                     b.ToTable("Relations", "CRM");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("13131313-1313-1313-1313-131313131301"),
+                            CreatedAt = new DateTime(2025, 11, 14, 22, 21, 52, 324, DateTimeKind.Utc).AddTicks(3588),
+                            Person1Id = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc01"),
+                            Person2Id = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc02")
+                        },
+                        new
+                        {
+                            Id = new Guid("13131313-1313-1313-1313-131313131302"),
+                            CreatedAt = new DateTime(2025, 11, 14, 22, 21, 52, 324, DateTimeKind.Utc).AddTicks(3591),
+                            Person1Id = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc01"),
+                            Person2Id = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc03")
+                        },
+                        new
+                        {
+                            Id = new Guid("13131313-1313-1313-1313-131313131303"),
+                            CreatedAt = new DateTime(2025, 11, 14, 22, 21, 52, 324, DateTimeKind.Utc).AddTicks(3593),
+                            Person1Id = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc01"),
+                            Person2Id = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc04")
+                        },
+                        new
+                        {
+                            Id = new Guid("13131313-1313-1313-1313-131313131304"),
+                            CreatedAt = new DateTime(2025, 11, 14, 22, 21, 52, 324, DateTimeKind.Utc).AddTicks(3595),
+                            Person1Id = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc01"),
+                            Person2Id = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc05")
+                        },
+                        new
+                        {
+                            Id = new Guid("13131313-1313-1313-1313-131313131305"),
+                            CreatedAt = new DateTime(2025, 11, 14, 22, 21, 52, 324, DateTimeKind.Utc).AddTicks(3597),
+                            Person1Id = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc02"),
+                            Person2Id = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc03")
+                        },
+                        new
+                        {
+                            Id = new Guid("13131313-1313-1313-1313-131313131306"),
+                            CreatedAt = new DateTime(2025, 11, 14, 22, 21, 52, 324, DateTimeKind.Utc).AddTicks(3600),
+                            Person1Id = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc02"),
+                            Person2Id = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc04")
+                        },
+                        new
+                        {
+                            Id = new Guid("13131313-1313-1313-1313-131313131307"),
+                            CreatedAt = new DateTime(2025, 11, 14, 22, 21, 52, 324, DateTimeKind.Utc).AddTicks(3602),
+                            Person1Id = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc02"),
+                            Person2Id = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc05")
+                        },
+                        new
+                        {
+                            Id = new Guid("13131313-1313-1313-1313-131313131308"),
+                            CreatedAt = new DateTime(2025, 11, 14, 22, 21, 52, 324, DateTimeKind.Utc).AddTicks(3605),
+                            Person1Id = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc03"),
+                            Person2Id = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc04")
+                        },
+                        new
+                        {
+                            Id = new Guid("13131313-1313-1313-1313-131313131309"),
+                            CreatedAt = new DateTime(2025, 11, 14, 22, 21, 52, 324, DateTimeKind.Utc).AddTicks(3607),
+                            Person1Id = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc03"),
+                            Person2Id = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc05")
+                        },
+                        new
+                        {
+                            Id = new Guid("13131313-1313-1313-1313-131313131310"),
+                            CreatedAt = new DateTime(2025, 11, 14, 22, 21, 52, 324, DateTimeKind.Utc).AddTicks(3609),
+                            Person1Id = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc04"),
+                            Person2Id = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc05")
+                        });
                 });
 
             modelBuilder.Entity("Wx1.Unicorn.Api.Crm.Core.Entities.Service", b =>
@@ -940,6 +1858,52 @@ namespace Wx1.Unicorn.Api.Crm.Core.Migrations
                     b.HasIndex("CountryId");
 
                     b.ToTable("Services", "CRM");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaa001"),
+                            City = "Brussels",
+                            CountryId = new Guid("11111111-1111-1111-1111-111111111001"),
+                            CreatedAt = new DateTime(2025, 11, 14, 22, 21, 52, 324, DateTimeKind.Utc).AddTicks(3404),
+                            Name = "Radisson Collection Grand Place Brussels",
+                            Number = "47",
+                            PostalCode = "1000",
+                            Street = "Wolvengrracht"
+                        },
+                        new
+                        {
+                            Id = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaa002"),
+                            City = "Brussels",
+                            CountryId = new Guid("11111111-1111-1111-1111-111111111001"),
+                            CreatedAt = new DateTime(2025, 11, 14, 22, 21, 52, 324, DateTimeKind.Utc).AddTicks(3410),
+                            Name = "Hotel Le Plaza Brussels",
+                            Number = "118",
+                            PostalCode = "1000",
+                            Street = "Adolphe Maxlaan"
+                        },
+                        new
+                        {
+                            Id = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaa003"),
+                            City = "Brussels",
+                            CountryId = new Guid("11111111-1111-1111-1111-111111111001"),
+                            CreatedAt = new DateTime(2025, 11, 14, 22, 21, 52, 324, DateTimeKind.Utc).AddTicks(3414),
+                            Name = "Taxisverts",
+                            Number = "50",
+                            PostalCode = "1000",
+                            Street = "Maliestraat"
+                        },
+                        new
+                        {
+                            Id = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaa004"),
+                            City = "Roeselare",
+                            CountryId = new Guid("11111111-1111-1111-1111-111111111001"),
+                            CreatedAt = new DateTime(2025, 11, 14, 22, 21, 52, 324, DateTimeKind.Utc).AddTicks(3417),
+                            Name = "Boury",
+                            Number = "300",
+                            PostalCode = "8800",
+                            Street = "Rumbeeksesteenweg"
+                        });
                 });
 
             modelBuilder.Entity("AmenityService", b =>
@@ -1176,8 +2140,7 @@ namespace Wx1.Unicorn.Api.Crm.Core.Migrations
                     b.HasOne("Wx1.Unicorn.Api.Crm.Core.Entities.Person", "Person")
                         .WithMany("PointsOfContact")
                         .HasForeignKey("PersonId")
-                        .OnDelete(DeleteBehavior.NoAction)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.NoAction);
 
                     b.Navigation("Department");
 
