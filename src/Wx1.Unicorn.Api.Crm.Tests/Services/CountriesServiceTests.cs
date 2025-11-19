@@ -339,5 +339,35 @@ namespace Wx1.Unicorn.Api.Crm.Tests.Services
         }
 
         #endregion
+
+        #region Delete
+
+        [Fact]
+        public async Task DeleteAsync_ExistingId_DeletesCountry()
+        {
+            // Arrange
+            var country = _countries.First();
+            // Act
+            var result = await _service.DeleteAsync(country.Id);
+            // Assert
+            Assert.True(result.IsSuccess);
+            //Verify it was removed from the database
+            var countryInDb = await _dbContext.Countries.FindAsync(country.Id);
+            Assert.Null(countryInDb);
+        }
+
+        [Fact]
+        public async Task DeleteAsync_NonExistingId_ReturnsNotFound()
+        {
+            // Arrange
+            var countryId = Guid.NewGuid();
+            // Act
+            var result = await _service.DeleteAsync(countryId);
+            // Assert
+            Assert.False(result.IsSuccess);
+            Assert.Equal(ErrorType.NotFound, result.ErrorType);
+        }
+
+        #endregion
     }
 }
