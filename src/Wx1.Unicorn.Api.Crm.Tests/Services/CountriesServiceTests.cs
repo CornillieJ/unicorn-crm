@@ -239,5 +239,105 @@ namespace Wx1.Unicorn.Api.Crm.Tests.Services
         }
 
         #endregion
+
+        #region Update
+
+        [Fact]
+        public async Task UpdateAsync_WithValidData_UpdatesCountry()
+        {
+            // Arrange
+            var country = _countries.First();
+            var updateModel = new CountryUpdateRequestModel
+            {
+                Id = country.Id,
+                Name = "Updatedland",
+                Abbreviation = "UL"
+            };
+            // Act
+            var result = await _service.UpdateAsync(updateModel);
+            // Assert
+            Assert.True(result.IsSuccess);
+            Assert.Equal(updateModel.Name, result.Data.Name);
+            Assert.Equal(updateModel.Abbreviation, result.Data.Abbreviation);
+            //Verify it was updated in the database
+            var countryInDb = await _dbContext.Countries.FindAsync(country.Id);
+            Assert.Equal(updateModel.Name, countryInDb?.Name);
+            Assert.Equal(updateModel.Abbreviation, countryInDb?.Abbreviation);
+        }
+
+        [Fact]
+        public async Task UpdateAsync_WithDuplicateName_ReturnsConflict()
+        {
+            // Arrange
+            var country = _countries.First();
+            var duplicateCountry = _countries.Last();
+            var updateModel = new CountryUpdateRequestModel
+            {
+                Id = country.Id,
+                Name = duplicateCountry.Name,
+                Abbreviation = "UL"
+            };
+            // Act
+            var result = await _service.UpdateAsync(updateModel);
+            // Assert
+            Assert.False(result.IsSuccess);
+            Assert.Equal(ErrorType.Conflict, result.ErrorType);
+        }
+
+        [Fact]
+        public async Task UpdateAsync_WithDuplicateAbbreviation_ReturnsConflict()
+        {
+            // Arrange
+            var country = _countries.First();
+            var duplicateCountry = _countries.Last();
+            var updateModel = new CountryUpdateRequestModel
+            {
+                Id = country.Id,
+                Name = "Updatedland",
+                Abbreviation = duplicateCountry.Abbreviation
+            };
+            // Act
+            var result = await _service.UpdateAsync(updateModel);
+            // Assert
+            Assert.False(result.IsSuccess);
+            Assert.Equal(ErrorType.Conflict, result.ErrorType);
+        }
+
+        [Fact]
+        public async Task UpdateAsync_WithAbbreviationTooLong_ReturnsValidation()
+        {
+            // Arrange
+            var country = _countries.First();
+            var updateModel = new CountryUpdateRequestModel
+            {
+                Id = country.Id,
+                Name = "Updatedland",
+                Abbreviation = "LONG"
+            };
+            // Act
+            var result = await _service.UpdateAsync(updateModel);
+            // Assert
+            Assert.False(result.IsSuccess);
+            Assert.Equal(ErrorType.Validation, result.ErrorType);
+        }
+
+        [Fact]
+        public async Task UpdateAsync_NonExistingId_ReturnsNotFound()
+        {
+            // Arrange
+            var updateModel = new CountryUpdateRequestModel
+            {
+                Id = Guid.NewGuid(),
+                Name = "NonExistland",
+                Abbreviation = "NEL"
+            };
+            // Act
+            var result = await _service.UpdateAsync(updateModel);
+            // Assert
+            Assert.False(result.IsSuccess);
+            Assert.Equal(ErrorType.NotFound, result.ErrorType);
+        }
+
+        #endregion
     }
 }
