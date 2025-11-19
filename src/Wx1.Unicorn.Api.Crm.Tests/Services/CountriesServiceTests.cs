@@ -7,6 +7,7 @@ using System.Threading.Tasks;
 using Wx1.Unicorn.Api.Crm.Core.Data;
 using Wx1.Unicorn.Api.Crm.Core.Entities;
 using Wx1.Unicorn.Api.Crm.Core.Services;
+using Wx1.Unicorn.Api.Crm.Core.Services.Models.RequestModels;
 using Wx1.Unicorn.Api.Shared;
 
 namespace Wx1.Unicorn.Api.Crm.Tests.Services
@@ -164,6 +165,78 @@ namespace Wx1.Unicorn.Api.Crm.Tests.Services
             Assert.False(result.IsSuccess);
             Assert.Equal(ErrorType.NotFound, result.ErrorType);
         }
+        #endregion
+
+        #region Create
+
+        [Fact]
+        public async Task CreateNewAsync_WithValidData_CreatesCountry()
+        {
+            // Arrange
+            var newCountry = new CountryCreateRequestModel
+            {
+                Name = "Newland",
+                Abbreviation = "NL"
+            };
+            // Act
+            var result = await _service.CreateNewAsync(newCountry);
+            // Assert
+            Assert.True(result.IsSuccess);
+            Assert.Equal("Newland", result.Data.Name);
+            Assert.Equal("NL", result.Data.Abbreviation);
+            //Verify it was added to the database
+            var countryInDb = await _dbContext.Countries.FindAsync(result.Data.Id);
+            Assert.NotNull(countryInDb);
+        }
+
+        [Fact]
+        public async Task CreateNewAsync_WithDuplicateName_ReturnsConflict()
+        {
+            // Arrange
+            var duplicateCountry = new CountryCreateRequestModel
+            {
+                Name = "Testland",
+                Abbreviation = "TL2"
+            };
+            // Act
+            var result = await _service.CreateNewAsync(duplicateCountry);
+            // Assert
+            Assert.False(result.IsSuccess);
+            Assert.Equal(ErrorType.Conflict, result.ErrorType);
+        }
+
+        [Fact]
+        public async Task CreateNewAsync_WithDuplicateAbbreviation_ReturnsConflict()
+        {
+            // Arrange
+            var duplicateCountry = new CountryCreateRequestModel
+            {
+                Name = "Anotherland",
+                Abbreviation = "TL"
+            };
+            // Act
+            var result = await _service.CreateNewAsync(duplicateCountry);
+            // Assert
+            Assert.False(result.IsSuccess);
+            Assert.Equal(ErrorType.Conflict, result.ErrorType);
+        }
+
+        [Fact]
+        public async Task CreateNewAsync_WithAbbreviationTooLong_ReturnsValidation()
+        {
+            // Arrange
+            var invalidCountry = new CountryCreateRequestModel
+            {
+                Name = "LongAbbreviationLand",
+                Abbreviation = "LONG"
+            };
+            // Act
+            var result = await _service.CreateNewAsync(invalidCountry);
+            // Assert
+            Assert.False(result.IsSuccess);
+            Assert.Equal(ErrorType.Validation, result.ErrorType);
+        }
+
         #endregion
     }
 }
