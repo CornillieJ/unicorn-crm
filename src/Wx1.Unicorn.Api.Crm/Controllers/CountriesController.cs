@@ -38,5 +38,20 @@ namespace Wx1.Unicorn.Api.Crm.Controllers
                 p => Ok(Mapper.Map<IEnumerable<Person>, IEnumerable<PersonDto>>(p))
             );
         }
+
+        [HttpGet("{id:guid}/Organisations")]
+        public async Task<IActionResult> GetOrganisationsFromCountry(Guid id)
+        {
+            var countryResult = await Service.GetByIdAsync(id);
+            if (!countryResult.IsSuccess)
+                return countryResult.ToActionResult(this, Ok);
+
+            var organisationIds = countryResult.Data.Organisations.Select(o => o.Id);
+            var organisationsResult = await _organisationsService.GetByIdsAsync(organisationIds);
+            return organisationsResult.ToActionResult(
+                this,
+                o => Ok(Mapper.Map<IEnumerable<Organisation>, IEnumerable<OrganisationDto>>(o))
+            );
+        }
     }
 }
