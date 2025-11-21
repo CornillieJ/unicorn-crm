@@ -248,9 +248,9 @@ namespace Wx1.Unicorn.Api.Crm.Tests.Services
 
             // Verify in database
             var updatedInDb = await _dbContext.Histories.FindAsync(historyToUpdate.Id);
-            Assert.Equal("updated_opleiding", updatedInDb.Title);
-            Assert.Equal(_people[1].Id, updatedInDb.PersonId);
-            Assert.Equal(_historyTypes[1].Id, updatedInDb.HistoryTypeId);
+            Assert.Equal("updated_opleiding", updatedInDb?.Title);
+            Assert.Equal(_people[1].Id, updatedInDb?.PersonId);
+            Assert.Equal(_historyTypes[1].Id, updatedInDb?.HistoryTypeId);
         }
 
         [Fact]
