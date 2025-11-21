@@ -29,9 +29,15 @@ namespace Wx1.Unicorn.Api.Crm.Core.Services
         public async Task<ResultModel<HistoryType>> CreateNewAsync(ICreateRequestModel requestModel)
         {
             if (requestModel is not HistoryTypeCreateRequestModel createModel)
-                return ResultModel<HistoryType>.Failure(ErrorType.Validation, "Invalid request model");
+                return ResultModel<HistoryType>.Failure(
+                    ErrorType.Validation,
+                    "Invalid request model"
+                );
             if (await DoesEntityAlreadyExistAsync(createModel))
-                return ResultModel<HistoryType>.Failure(ErrorType.Validation, "Name already exists");
+                return ResultModel<HistoryType>.Failure(
+                    ErrorType.Validation,
+                    "Name already exists"
+                );
 
             return await ServiceHelper.TryAsync<HistoryType>(async () =>
             {
@@ -52,9 +58,15 @@ namespace Wx1.Unicorn.Api.Crm.Core.Services
         public async Task<ResultModel<HistoryType>> UpdateAsync(IUpdateRequestModel requestModel)
         {
             if (requestModel is not HistoryTypeUpdateRequestModel updateModel)
-                return ResultModel<HistoryType>.Failure(ErrorType.Validation, "Invalid request model");
+                return ResultModel<HistoryType>.Failure(
+                    ErrorType.Validation,
+                    "Invalid request model"
+                );
             if (await DoesEntityAlreadyExistAsync(updateModel))
-                return ResultModel<HistoryType>.Failure(ErrorType.Validation, "Name already exists");
+                return ResultModel<HistoryType>.Failure(
+                    ErrorType.Validation,
+                    "Name already exists"
+                );
 
             return await ServiceHelper.TryAsync<HistoryType>(async () =>
             {
@@ -76,8 +88,8 @@ namespace Wx1.Unicorn.Api.Crm.Core.Services
         }
 
         private async Task<bool> DoesEntityAlreadyExistAsync(
-        HistoryTypeCreateRequestModel requestModel
-    )
+            HistoryTypeCreateRequestModel requestModel
+        )
         {
             string name = requestModel.Name?.Trim() ?? string.Empty;
 

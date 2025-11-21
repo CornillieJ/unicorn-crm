@@ -1,9 +1,9 @@
-﻿using Microsoft.EntityFrameworkCore;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Microsoft.EntityFrameworkCore;
 using Wx1.Unicorn.Api.Crm.Core.Data;
 using Wx1.Unicorn.Api.Crm.Core.Entities;
 using Wx1.Unicorn.Api.Crm.Core.Services;
@@ -29,32 +29,32 @@ namespace Wx1.Unicorn.Api.Crm.Tests.Services
 
             // Setup test data
             _testHistoryTypes = new List<HistoryType>
-        {
-            new()
             {
-                Id = Guid.NewGuid(),
-                Name = "diploma",
-                Description = "diploma",
-                CreatedAt = DateTime.UtcNow.AddDays(-30),
-                UpdatedAt = DateTime.UtcNow.AddDays(-30),
-            },
-            new()
-            {
-                Id = Guid.NewGuid(),
-                Name = "ervaring",
-                Description = "ervaring",
-                CreatedAt = DateTime.UtcNow.AddDays(-15),
-                UpdatedAt = DateTime.UtcNow.AddDays(-15),
-            },
-            new()
-            {
-                Id = Guid.NewGuid(),
-                Name = "training",
-                Description = "training",
-                CreatedAt = DateTime.UtcNow,
-                UpdatedAt = DateTime.UtcNow,
-            },
-        };
+                new()
+                {
+                    Id = Guid.NewGuid(),
+                    Name = "diploma",
+                    Description = "diploma",
+                    CreatedAt = DateTime.UtcNow.AddDays(-30),
+                    UpdatedAt = DateTime.UtcNow.AddDays(-30),
+                },
+                new()
+                {
+                    Id = Guid.NewGuid(),
+                    Name = "ervaring",
+                    Description = "ervaring",
+                    CreatedAt = DateTime.UtcNow.AddDays(-15),
+                    UpdatedAt = DateTime.UtcNow.AddDays(-15),
+                },
+                new()
+                {
+                    Id = Guid.NewGuid(),
+                    Name = "training",
+                    Description = "training",
+                    CreatedAt = DateTime.UtcNow,
+                    UpdatedAt = DateTime.UtcNow,
+                },
+            };
 
             _dbContext.HistoryTypes.AddRange(_testHistoryTypes);
             _dbContext.SaveChanges();
