@@ -9,12 +9,7 @@ namespace Wx1.Unicorn.Api.Crm.Controllers
 {
     public class HistoriesController : CrudController<History, HistoryDto, IHistoriesService>
     {
-        public HistoriesController(
-            IHistoriesService historiesService,
-            IMapper mapper
-        )
-            : base(historiesService, mapper)
-        {
-        }
+        public HistoriesController(IHistoriesService historiesService, IMapper mapper)
+            : base(historiesService, mapper) { }
     }
 }
