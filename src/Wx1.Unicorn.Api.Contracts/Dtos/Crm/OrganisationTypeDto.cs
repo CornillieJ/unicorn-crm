@@ -1,6 +1,3 @@
-using System;
-using System.Collections.Generic;
-
 namespace Wx1.Unicorn.Api.Contracts.Dtos.Crm;
 
 public class OrganisationTypeDto : IDto
