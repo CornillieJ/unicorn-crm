@@ -1,4 +1,6 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using MapsterMapper;
+using Microsoft.AspNetCore.Mvc;
+using Wx1.Unicorn.Api.Crm.Controllers.Base;
 using Wx1.Unicorn.Api.Crm.Core.Services.Interfaces;
 
 namespace Wx1.Unicorn.Api.Crm.Controllers
@@ -6,23 +8,18 @@ namespace Wx1.Unicorn.Api.Crm.Controllers
     public class OrganisationTypesController : CrudController<OrganisationType, OrganisationTypeDto, IOrganisationTypesService>
     {
         private readonly IOrganisationsService _organisationsService;
-        private readonly IMapper<Organisation, OrganisationDto> _organisationMapper;
 
-        public OrganisationTypesController(
-            IMapper<OrganisationType, OrganisationTypeDto> mapper,
-            IOrganisationsService organisationsService,
-            IMapper<Organisation, OrganisationDto> organisationMapper)
-            : base(organisationsService.OrganisationTypes, mapper)
+        public OrganisationTypesController(IOrganisationsService organisationsService, IMapper mapper)
+            : base(organisationsService.Types, mapper)
         {
             _organisationsService = organisationsService;
-            _organisationMapper = organisationMapper;
         }
 
         [HttpGet("{Guid:id}/Organisations")]
-        public async Task<IActionResult> GetOrganisationsByOrganisationType(Guid id)
+        public async Task<IActionResult> GetOrganisationsWithType(Guid id)
         {
             var result = await _organisationsService.GetOrganisationsByOrganisationTypeIdAsync(id);
-            return result.ToActionResult(this, item => Ok(_organisationMapper.ToDto(item)));
+            return result.ToActionResult(this, item => Ok(Mapper.Map<IEnumerable<Organisation>, IEnumerable<OrganisationDto>>(item)));
         }
     }
 }
