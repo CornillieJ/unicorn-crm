@@ -23,7 +23,7 @@ public class OrganisationTypesService : BaseService<OrganisationType>, IOrganisa
 
     protected override IQueryable<OrganisationType> IncludeProperties(IQueryable<OrganisationType> dbSet)
     {
-        return dbSet.Include(ot => ot.Organisations).AsSplitQuery();
+        return dbSet.Include(ot => ot.Organisations);
     }
 
     public async Task<ResultModel<OrganisationType>> CreateNewAsync(ICreateRequestModel requestModel)
