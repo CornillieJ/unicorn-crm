@@ -21,18 +21,28 @@ public class OrganisationTypesService : BaseService<OrganisationType>, IOrganisa
         _dbContext = dbContext;
     }
 
-    protected override IQueryable<OrganisationType> IncludeProperties(IQueryable<OrganisationType> dbSet)
+    protected override IQueryable<OrganisationType> IncludeProperties(
+        IQueryable<OrganisationType> dbSet
+    )
     {
         return dbSet.Include(ot => ot.Organisations).AsSplitQuery();
     }
 
-    public async Task<ResultModel<OrganisationType>> CreateNewAsync(ICreateRequestModel requestModel)
+    public async Task<ResultModel<OrganisationType>> CreateNewAsync(
+        ICreateRequestModel requestModel
+    )
     {
         if (requestModel is not OrganisationTypeCreateRequestModel createRequestModel)
-            return ResultModel<OrganisationType>.Failure(ErrorType.Forbidden, "Invalid request model");
+            return ResultModel<OrganisationType>.Failure(
+                ErrorType.Forbidden,
+                "Invalid request model"
+            );
 
         if (await DoesEntityAlreadyExist(createRequestModel))
-            return ResultModel<OrganisationType>.Failure(ErrorType.Conflict, "An organisationtype with this name already exists");
+            return ResultModel<OrganisationType>.Failure(
+                ErrorType.Conflict,
+                "An organisationtype with this name already exists"
+            );
 
         return await ServiceHelper.TryAsync<OrganisationType>(async () =>
         {
@@ -53,14 +63,22 @@ public class OrganisationTypesService : BaseService<OrganisationType>, IOrganisa
     public async Task<ResultModel<OrganisationType>> UpdateAsync(IUpdateRequestModel requestModel)
     {
         if (requestModel is not OrganisationTypeUpdateRequestModel updateRequestModel)
-            return ResultModel<OrganisationType>.Failure(ErrorType.Forbidden, "Invalid request model");
+            return ResultModel<OrganisationType>.Failure(
+                ErrorType.Forbidden,
+                "Invalid request model"
+            );
 
         if (await DoesEntityAlreadyExist(updateRequestModel))
-            return ResultModel<OrganisationType>.Failure(ErrorType.Conflict, "An organisationtype with this name already exists");
+            return ResultModel<OrganisationType>.Failure(
+                ErrorType.Conflict,
+                "An organisationtype with this name already exists"
+            );
 
         return await ServiceHelper.TryAsync<OrganisationType>(async () =>
         {
-            var organisationType = await _dbContext.OrganisationTypes.FirstOrDefaultAsync(ot => ot.Id == updateRequestModel.Id);
+            var organisationType = await _dbContext.OrganisationTypes.FirstOrDefaultAsync(ot =>
+                ot.Id == updateRequestModel.Id
+            );
 
             if (organisationType == null)
                 throw new KeyNotFoundException();
@@ -78,12 +96,10 @@ public class OrganisationTypesService : BaseService<OrganisationType>, IOrganisa
     private async Task<bool> DoesEntityAlreadyExist(OrganisationTypeCreateRequestModel requestModel)
     {
         if (requestModel is OrganisationTypeUpdateRequestModel updateRequestModel)
-            return await _dbContext.OrganisationTypes.AnyAsync(ot => ot.Name == updateRequestModel.Name && ot.Id != updateRequestModel.Id);
+            return await _dbContext.OrganisationTypes.AnyAsync(ot =>
+                ot.Name == updateRequestModel.Name && ot.Id != updateRequestModel.Id
+            );
 
         return await _dbContext.OrganisationTypes.AnyAsync(ot => ot.Name == requestModel.Name);
     }
-
-
-
 }
-
