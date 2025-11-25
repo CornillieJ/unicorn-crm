@@ -16,7 +16,7 @@ using Wx1.Unicorn.Api.Shared.Services.Models.ResultModels;
 
 namespace Wx1.Unicorn.Api.Crm.Core.Services
 {
-    public class AmenitiesService : BaseService<Amenity>, IAmenityService
+    public class AmenitiesService : BaseService<Amenity>, IAmenitiesService
     {
         private readonly ApplicationDbContext _dbContext;
 
