@@ -59,8 +59,44 @@ namespace Wx1.Unicorn.Api.Crm.Core.Services
             });
         }
 
-        public Task<ResultModel<Amenity>> UpdateAsync(IUpdateRequestModel requestModel) =>
-            throw new NotImplementedException();
+        public async Task<ResultModel<Amenity>> UpdateAsync(IUpdateRequestModel requestModel)
+        {
+            if (requestModel is not AmenityUpdateRequestModel updateRequestModel)
+                return ResultModel<Amenity>.Failure(ErrorType.Forbidden, "Invalid request model");
+
+            if (DoesEntityAlreadyExist(updateRequestModel))
+                return ResultModel<Amenity>.Failure(
+                    ErrorType.Conflict,
+                    "Amenity already exists"
+                );
+
+            return await ServiceHelper.TryAsync<Amenity>(async () =>
+            {
+                //get navigation props (might have to update the requestModel here)
+                var services = await _dbContext
+                    .Services.Where(s => updateRequestModel.ServiceIds.Contains(s.Id))
+                    .ToListAsync();
+
+                //get the entity
+                var amenity = await _dbContext.Amenities.FirstOrDefaultAsync(x =>
+                    x.Id == updateRequestModel.Id
+                );
+
+                //overwrite properties
+                amenity.Name = updateRequestModel.Name;
+                amenity.UpdatedAt = DateTime.UtcNow;
+                if (services is not null)
+                {
+                    amenity.Services?.Clear();
+                    amenity.Services = services;
+                }
+
+                //update in db
+                var entry = _dbContext.Amenities.Update(amenity);
+                await _dbContext.SaveChangesAsync();
+                return entry.Entity;
+            });
+        }
 
         private bool DoesEntityAlreadyExist(AmenityCreateRequestModel requestModel)
         {
