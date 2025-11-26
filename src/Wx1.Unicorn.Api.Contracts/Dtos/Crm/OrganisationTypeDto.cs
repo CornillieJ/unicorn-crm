@@ -7,5 +7,6 @@ public class OrganisationTypeDto : IDto
     public string Description { get; set; }
 
     // Navigation
+    [SwaggerIgnore]
     public ICollection<OrganisationDto> Organisations { get; set; }
 }

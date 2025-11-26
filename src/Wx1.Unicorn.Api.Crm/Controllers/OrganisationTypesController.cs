@@ -20,7 +20,7 @@ namespace Wx1.Unicorn.Api.Crm.Controllers
         }
 
         [HttpGet("{id:guid}/Organisations")]
-        public async Task<IActionResult> GetOrganisationsWithType(string Guid, Guid id)
+        public async Task<IActionResult> GetOrganisationsWithType(Guid id)
         {
             var result = await _organisationsService.GetOrganisationsByOrganisationTypeIdAsync(id);
             return result.ToActionResult(
