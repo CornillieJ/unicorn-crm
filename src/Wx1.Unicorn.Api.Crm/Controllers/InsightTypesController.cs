@@ -5,11 +5,13 @@ using Wx1.Unicorn.Api.Crm.Core.Services.Interfaces;
 
 namespace Wx1.Unicorn.Api.Crm.Controllers
 {
-    public class InsightTypesController : CrudController<InsightType, InsightTypeDto, IInsightTypesService>
+    public class InsightTypesController
+        : CrudController<InsightType, InsightTypeDto, IInsightTypesService>
     {
         private readonly IInsightsService _insightService;
 
-        public InsightTypesController(IInsightsService insightService, IMapper mapper) : base(insightService.InsightTypes, mapper)
+        public InsightTypesController(IInsightsService insightService, IMapper mapper)
+            : base(insightService.InsightTypes, mapper)
         {
             _insightService = insightService;
         }
