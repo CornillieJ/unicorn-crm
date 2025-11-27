@@ -108,9 +108,9 @@ public class DepartmentsService : BaseService<Department>, IDepartmentsService
     {
         if (requestModel is DepartmentUpdateRequestModel updateRequestModel)
             return await _dbContext.Departments.AnyAsync(x =>
-                x.Name == updateRequestModel.Name && x.Id != updateRequestModel.Id
+                x.Name == updateRequestModel.Name?.Trim() && x.Id != updateRequestModel.Id
             );
 
-        return await _dbContext.Departments.AnyAsync(x => x.Name == requestModel.Name);
+        return await _dbContext.Departments.AnyAsync(x => x.Name == requestModel.Name?.Trim());
     }
 }
