@@ -9,7 +9,8 @@ using Wx1.Unicorn.Api.Shared.Mappers.Interfaces;
 
 namespace Wx1.Unicorn.Api.Crm.Controllers;
 
-public class OrganisationsController : CrudController<Organisation, OrganisationDto, IOrganisationsService>
+public class OrganisationsController
+    : CrudController<Organisation, OrganisationDto, IOrganisationsService>
 {
     private readonly IDepartmentsService _departmentsService;
     private readonly IPeopleService _peopleService;
@@ -50,9 +51,10 @@ public class OrganisationsController : CrudController<Organisation, Organisation
         if (!organisationResult.IsSuccess)
             return organisationResult.ToActionResult(this, Ok);
 
-        var peopleIds = organisationResult.Data.Departments?
-            .SelectMany(d => d.People?.Select(p => p.Id) ?? [])
-            .ToList() ?? [];
+        var peopleIds =
+            organisationResult
+                .Data.Departments?.SelectMany(d => d.People?.Select(p => p.Id) ?? [])
+                .ToList() ?? [];
 
         var peopleResult = await _peopleService.GetByIdsAsync(peopleIds);
 
@@ -62,4 +64,3 @@ public class OrganisationsController : CrudController<Organisation, Organisation
         );
     }
 }
-

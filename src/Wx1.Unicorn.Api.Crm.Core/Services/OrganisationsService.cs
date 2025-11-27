@@ -29,7 +29,8 @@ public class OrganisationsService : BaseService<Organisation>, IOrganisationsSer
 
     protected override IQueryable<Organisation> IncludeProperties(IQueryable<Organisation> dbSet)
     {
-        return dbSet.Include(o => o.Departments)
+        return dbSet
+            .Include(o => o.Departments)
             .Include(o => o.Type)
             .Include(o => o.Country)
             .AsSplitQuery();
@@ -97,12 +98,14 @@ public class OrganisationsService : BaseService<Organisation>, IOrganisationsSer
         });
     }
 
-    public async Task<ResultModel<IEnumerable<Organisation>>> GetOrganisationsByOrganisationTypeIdAsync(Guid organisationTypeId)
+    public async Task<
+        ResultModel<IEnumerable<Organisation>>
+    > GetOrganisationsByOrganisationTypeIdAsync(Guid organisationTypeId)
     {
         return await ServiceHelper.TryAsync<IEnumerable<Organisation>>(async () =>
         {
-            var organisations = await _dbContext.Organisations
-                .Where(o => o.TypeId == organisationTypeId)
+            var organisations = await _dbContext
+                .Organisations.Where(o => o.TypeId == organisationTypeId)
                 .ToListAsync();
             return organisations;
         });
