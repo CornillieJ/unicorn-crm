@@ -49,10 +49,16 @@ public class OrganisationsService : BaseService<Organisation>, IOrganisationsSer
 
         return await ServiceHelper.TryAsync<Organisation>(async () =>
         {
+            var organisationType = await Types.GetByIdAsync(createRequestModel.TypeId);
+            var country = await _dbContext.Countries.FindAsync(createRequestModel.CountryId);
+            
+            if (organisationType == null || country == null)
+                throw new KeyNotFoundException("OrganisationType or country not found");
+            
             var organisation = new Organisation()
             {
-                Name = createRequestModel.Name,
-                Description = createRequestModel.Description,
+                Name = createRequestModel.Name?.Trim(),
+                Description = createRequestModel.Description?.Trim(),
                 TypeId = createRequestModel.TypeId,
                 CountryId = createRequestModel.CountryId,
                 CreatedAt = DateTime.UtcNow,
@@ -85,8 +91,8 @@ public class OrganisationsService : BaseService<Organisation>, IOrganisationsSer
             if (organisation == null)
                 throw new KeyNotFoundException();
 
-            organisation.Name = updateRequestModel.Name;
-            organisation.Description = updateRequestModel.Description;
+            organisation.Name = updateRequestModel.Name?.Trim();
+            organisation.Description = updateRequestModel.Description?.Trim();
             organisation.TypeId = updateRequestModel.TypeId;
             organisation.CountryId = updateRequestModel.CountryId;
             organisation.UpdatedAt = DateTime.UtcNow;
