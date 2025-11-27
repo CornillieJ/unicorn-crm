@@ -147,11 +147,12 @@ public class OrganisationsService : BaseService<Organisation>, IOrganisationsSer
 
     private async Task<bool> DoesEntityAlreadyExist(OrganisationCreateRequestModel requestModel)
     {
+        string name = requestModel.Name?.Trim() ?? string.Empty;
         if (requestModel is OrganisationUpdateRequestModel updateRequestModel)
             return await _dbContext.Organisations.AnyAsync(x =>
-                x.Name == updateRequestModel.Name && x.Id != updateRequestModel.Id
+                x.Name == name && x.Id != updateRequestModel.Id
             );
 
-        return await _dbContext.Organisations.AnyAsync(x => x.Name == requestModel.Name);
+        return await _dbContext.Organisations.AnyAsync(x => x.Name == name);
     }
 }
