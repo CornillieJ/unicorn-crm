@@ -29,7 +29,8 @@ public class DepartmentsService : BaseService<Department>, IDepartmentsService
 
     protected override IQueryable<Department> IncludeProperties(IQueryable<Department> dbSet)
     {
-        return dbSet.Include(d => d.People)
+        return dbSet
+            .Include(d => d.People)
             .Include(d => d.PointsOfContact)
             .Include(d => d.LicensePlates)
             .AsSplitQuery();
