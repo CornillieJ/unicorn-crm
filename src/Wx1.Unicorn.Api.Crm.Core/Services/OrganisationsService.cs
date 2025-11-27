@@ -49,21 +49,28 @@ public class OrganisationsService : BaseService<Organisation>, IOrganisationsSer
 
         return await ServiceHelper.TryAsync<Organisation>(async () =>
         {
-            var organisationType = await Types.GetByIdAsync(createRequestModel.TypeId);
-            var country = await _dbContext.Countries.FindAsync(createRequestModel.CountryId);
-
-            if (organisationType == null || country == null)
-                throw new KeyNotFoundException("OrganisationType or country not found");
-
+            if (createRequestModel.CountryId is not null && createRequestModel.CountryId != Guid.Empty)
+            {
+                var country = await _dbContext.Countries.FindAsync(createRequestModel.CountryId);
+                if (country == null)
+                    throw new KeyNotFoundException("Country not found");
+            }
+            
+            var typeResult = await Types.GetByIdAsync(createRequestModel.TypeId);
+            if (!typeResult.IsSuccess)
+                throw new KeyNotFoundException("OrganisationType not found");
+            
             var organisation = new Organisation()
             {
                 Name = createRequestModel.Name?.Trim(),
                 Description = createRequestModel.Description?.Trim(),
                 TypeId = createRequestModel.TypeId,
-                CountryId = createRequestModel.CountryId,
                 CreatedAt = DateTime.UtcNow,
                 UpdatedAt = DateTime.UtcNow,
             };
+            
+            if (createRequestModel.CountryId is not null) //Country is optional
+                organisation.CountryId = createRequestModel.CountryId;
 
             var entry = await _dbContext.Organisations.AddAsync(organisation);
             await _dbContext.SaveChangesAsync();
@@ -84,22 +91,28 @@ public class OrganisationsService : BaseService<Organisation>, IOrganisationsSer
 
         return await ServiceHelper.TryAsync<Organisation>(async () =>
         {
-            var organisation = await _dbContext.Organisations.FirstOrDefaultAsync(x =>
-                x.Id == updateRequestModel.Id
-            );
-
+            var organisation = await _dbContext.Organisations.FirstOrDefaultAsync(x => x.Id == updateRequestModel.Id);
             if (organisation == null)
-                throw new KeyNotFoundException();
-            var organisationType = await Types.GetByIdAsync(updateRequestModel.TypeId);
-            var country = await _dbContext.Countries.FindAsync(updateRequestModel.CountryId);
-            if (organisationType == null || country == null)
-                throw new KeyNotFoundException("OrganisationType or country not found");
+                throw new KeyNotFoundException("Organisation not found");
+            
+            if (updateRequestModel.CountryId is not null && updateRequestModel.CountryId != Guid.Empty)
+            {
+                var country = await _dbContext.Countries.FindAsync(updateRequestModel.CountryId);
+                if (country == null)
+                    throw new KeyNotFoundException("Country not found");
+            }
+            
+            var typeResult = await Types.GetByIdAsync(updateRequestModel.TypeId);
+            if (!typeResult.IsSuccess)
+                throw new KeyNotFoundException("OrganisationType not found");
 
             organisation.Name = updateRequestModel.Name?.Trim();
             organisation.Description = updateRequestModel.Description?.Trim();
             organisation.TypeId = updateRequestModel.TypeId;
-            organisation.CountryId = updateRequestModel.CountryId;
             organisation.UpdatedAt = DateTime.UtcNow;
+            
+            if (updateRequestModel.CountryId is not null) //Country is optional
+                organisation.CountryId = updateRequestModel.CountryId;
             //Updating departments is responsibility of Department update
 
             var entry = _dbContext.Organisations.Update(organisation);
@@ -114,10 +127,10 @@ public class OrganisationsService : BaseService<Organisation>, IOrganisationsSer
     {
         return await ServiceHelper.TryAsync<IEnumerable<Organisation>>(async () =>
         {
-            var organisationType = await Types.GetByIdAsync(organisationTypeId);
-            if (organisationType == null)
+            var typeResult = await Types.GetByIdAsync(organisationTypeId);
+            if (!typeResult.IsSuccess)
                 throw new KeyNotFoundException("OrganisationType not found");
-
+            
             var organisations = await IncludeProperties(_dbContext.Organisations)
                 .Where(o => o.TypeId == organisationTypeId)
                 .ToListAsync();
