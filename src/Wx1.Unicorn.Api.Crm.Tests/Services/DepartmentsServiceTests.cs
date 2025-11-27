@@ -12,7 +12,7 @@ public class DepartmentsServiceTests
 {
     private readonly ApplicationDbContext _dbContext;
     private readonly DepartmentsService _service;
-   private readonly List<Department> _departments;
+    private readonly List<Department> _departments;
     private readonly List<Organisation> _organisations;
 
     public DepartmentsServiceTests()
@@ -348,4 +348,3 @@ public class DepartmentsServiceTests
     }
     #endregion Delete
 }
-

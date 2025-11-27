@@ -53,7 +53,8 @@ public class DepartmentsController : CrudController<Department, DepartmentDto, I
         if (!departmentResult.IsSuccess)
             return departmentResult.ToActionResult(this, Ok);
 
-        var pointsOfContactIds = departmentResult.Data.PointsOfContact?.Select(poc => poc.Id).ToList() ?? [];
+        var pointsOfContactIds =
+            departmentResult.Data.PointsOfContact?.Select(poc => poc.Id).ToList() ?? [];
 
         var pointsOfContactResult = await _pointsOfContactService.GetByIdsAsync(pointsOfContactIds);
 
@@ -70,7 +71,8 @@ public class DepartmentsController : CrudController<Department, DepartmentDto, I
         if (!departmentResult.IsSuccess)
             return departmentResult.ToActionResult(this, Ok);
 
-        var licensePlateIds = departmentResult.Data.LicensePlates?.Select(lp => lp.Id).ToList() ?? [];
+        var licensePlateIds =
+            departmentResult.Data.LicensePlates?.Select(lp => lp.Id).ToList() ?? [];
 
         var licensePlatesResult = await _licensePlatesService.GetByIdsAsync(licensePlateIds);
 
@@ -80,4 +82,3 @@ public class DepartmentsController : CrudController<Department, DepartmentDto, I
         );
     }
 }
-
