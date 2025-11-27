@@ -119,8 +119,7 @@ public class OrganisationsService : BaseService<Organisation>, IOrganisationsSer
             organisation.TypeId = updateRequestModel.TypeId;
             organisation.UpdatedAt = DateTime.UtcNow;
 
-            if (updateRequestModel.CountryId is not null) //Country is optional
-                organisation.CountryId = updateRequestModel.CountryId;
+            organisation.CountryId = updateRequestModel.CountryId; //overwrite countryId even if it is null (remove country association)
             //Updating departments is responsibility of Department update
 
             var entry = _dbContext.Organisations.Update(organisation);
