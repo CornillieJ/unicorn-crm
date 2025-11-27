@@ -1,7 +1,11 @@
+using Microsoft.EntityFrameworkCore;
 using Wx1.Unicorn.Api.Crm.Core.Data;
 using Wx1.Unicorn.Api.Crm.Core.Entities;
 using Wx1.Unicorn.Api.Crm.Core.Services.Base;
 using Wx1.Unicorn.Api.Crm.Core.Services.Interfaces;
+using Wx1.Unicorn.Api.Crm.Core.Services.Models.RequestModels;
+using Wx1.Unicorn.Api.Shared;
+using Wx1.Unicorn.Api.Shared.Helpers;
 using Wx1.Unicorn.Api.Shared.Services.Models.Interfaces;
 using Wx1.Unicorn.Api.Shared.Services.Models.ResultModels;
 
@@ -9,6 +13,8 @@ namespace Wx1.Unicorn.Api.Crm.Core.Services;
 
 public class DepartmentsService : BaseService<Department>, IDepartmentsService
 {
+    private readonly ApplicationDbContext _dbContext;
+
     public IPointsOfContactService PointsOfContact { get; set; }
 
     public DepartmentsService(
@@ -17,17 +23,93 @@ public class DepartmentsService : BaseService<Department>, IDepartmentsService
     )
         : base(dbContext, dbContext.Departments)
     {
+        _dbContext = dbContext;
         PointsOfContact = pointsOfContact;
     }
 
     protected override IQueryable<Department> IncludeProperties(IQueryable<Department> dbSet)
     {
-        return dbSet;
+        return dbSet.Include(d => d.People)
+            .Include(d => d.PointsOfContact)
+            .Include(d => d.LicensePlates)
+            .AsSplitQuery();
     }
 
-    public Task<ResultModel<Department>> CreateNewAsync(ICreateRequestModel requestModel) =>
-        throw new NotImplementedException();
+    public async Task<ResultModel<Department>> CreateNewAsync(ICreateRequestModel requestModel)
+    {
+        if (requestModel is not DepartmentCreateRequestModel createRequestModel)
+            return ResultModel<Department>.Failure(ErrorType.Forbidden, "Invalid request model");
 
-    public Task<ResultModel<Department>> UpdateAsync(IUpdateRequestModel requestModel) =>
-        throw new NotImplementedException();
+        if (await DoesEntityAlreadyExist(createRequestModel))
+            return ResultModel<Department>.Failure(
+                ErrorType.Conflict,
+                "A department with this name already exists"
+            );
+
+        return await ServiceHelper.TryAsync<Department>(async () =>
+        {
+            var department = new Department()
+            {
+                Name = createRequestModel.Name?.Trim(),
+                Description = createRequestModel.Description?.Trim(),
+                Street = createRequestModel.Street?.Trim(),
+                Number = createRequestModel.Number?.Trim(),
+                PostalCode = createRequestModel.PostalCode?.Trim(),
+                City = createRequestModel.City?.Trim(),
+                OrganisationId = createRequestModel.OrganisationId,
+                CreatedAt = DateTime.UtcNow,
+                UpdatedAt = DateTime.UtcNow,
+            };
+
+            var entry = await _dbContext.Departments.AddAsync(department);
+            await _dbContext.SaveChangesAsync();
+            return entry.Entity;
+        });
+    }
+
+    public async Task<ResultModel<Department>> UpdateAsync(IUpdateRequestModel requestModel)
+    {
+        if (requestModel is not DepartmentUpdateRequestModel updateRequestModel)
+            return ResultModel<Department>.Failure(ErrorType.Forbidden, "Invalid request model");
+
+        if (await DoesEntityAlreadyExist(updateRequestModel))
+            return ResultModel<Department>.Failure(
+                ErrorType.Conflict,
+                "A department with this name already exists"
+            );
+
+        return await ServiceHelper.TryAsync<Department>(async () =>
+        {
+            var department = await _dbContext.Departments.FirstOrDefaultAsync(x =>
+                x.Id == updateRequestModel.Id
+            );
+
+            if (department == null)
+                throw new KeyNotFoundException();
+
+            department.Name = updateRequestModel.Name?.Trim();
+            department.Description = updateRequestModel.Description?.Trim();
+            department.Street = updateRequestModel.Street?.Trim();
+            department.Number = updateRequestModel.Number?.Trim();
+            department.PostalCode = updateRequestModel.PostalCode?.Trim();
+            department.City = updateRequestModel.City?.Trim();
+            department.OrganisationId = updateRequestModel.OrganisationId;
+            department.UpdatedAt = DateTime.UtcNow;
+            //Updating people's department is responsibility of Person update
+
+            var entry = _dbContext.Departments.Update(department);
+            await _dbContext.SaveChangesAsync();
+            return entry.Entity;
+        });
+    }
+
+    private async Task<bool> DoesEntityAlreadyExist(DepartmentCreateRequestModel requestModel)
+    {
+        if (requestModel is DepartmentUpdateRequestModel updateRequestModel)
+            return await _dbContext.Departments.AnyAsync(x =>
+                x.Name == updateRequestModel.Name && x.Id != updateRequestModel.Id
+            );
+
+        return await _dbContext.Departments.AnyAsync(x => x.Name == requestModel.Name);
+    }
 }
