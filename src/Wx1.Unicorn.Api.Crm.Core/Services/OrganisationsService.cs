@@ -51,10 +51,10 @@ public class OrganisationsService : BaseService<Organisation>, IOrganisationsSer
         {
             var organisationType = await Types.GetByIdAsync(createRequestModel.TypeId);
             var country = await _dbContext.Countries.FindAsync(createRequestModel.CountryId);
-            
+
             if (organisationType == null || country == null)
                 throw new KeyNotFoundException("OrganisationType or country not found");
-            
+
             var organisation = new Organisation()
             {
                 Name = createRequestModel.Name?.Trim(),
@@ -117,7 +117,7 @@ public class OrganisationsService : BaseService<Organisation>, IOrganisationsSer
             var organisationType = await Types.GetByIdAsync(organisationTypeId);
             if (organisationType == null)
                 throw new KeyNotFoundException("OrganisationType not found");
-            
+
             var organisations = await IncludeProperties(_dbContext.Organisations)
                 .Where(o => o.TypeId == organisationTypeId)
                 .ToListAsync();
