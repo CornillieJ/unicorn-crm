@@ -118,8 +118,8 @@ public class OrganisationsService : BaseService<Organisation>, IOrganisationsSer
             if (organisationType == null)
                 throw new KeyNotFoundException("OrganisationType not found");
             
-            var organisations = await _dbContext
-                .Organisations.Where(o => o.TypeId == organisationTypeId)
+            var organisations = await IncludeProperties(_dbContext.Organisations)
+                .Where(o => o.TypeId == organisationTypeId)
                 .ToListAsync();
             return organisations;
         });
