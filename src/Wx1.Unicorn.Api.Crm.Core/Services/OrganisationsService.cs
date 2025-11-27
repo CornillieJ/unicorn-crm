@@ -90,6 +90,10 @@ public class OrganisationsService : BaseService<Organisation>, IOrganisationsSer
 
             if (organisation == null)
                 throw new KeyNotFoundException();
+            var organisationType = await Types.GetByIdAsync(updateRequestModel.TypeId);
+            var country = await _dbContext.Countries.FindAsync(updateRequestModel.CountryId);
+            if (organisationType == null || country == null)
+                throw new KeyNotFoundException("OrganisationType or country not found");
 
             organisation.Name = updateRequestModel.Name?.Trim();
             organisation.Description = updateRequestModel.Description?.Trim();
@@ -110,6 +114,10 @@ public class OrganisationsService : BaseService<Organisation>, IOrganisationsSer
     {
         return await ServiceHelper.TryAsync<IEnumerable<Organisation>>(async () =>
         {
+            var organisationType = await Types.GetByIdAsync(organisationTypeId);
+            if (organisationType == null)
+                throw new KeyNotFoundException("OrganisationType not found");
+            
             var organisations = await _dbContext
                 .Organisations.Where(o => o.TypeId == organisationTypeId)
                 .ToListAsync();
