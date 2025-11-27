@@ -107,9 +107,11 @@ public class DepartmentsService : BaseService<Department>, IDepartmentsService
     private async Task<bool> DoesEntityAlreadyExist(DepartmentCreateRequestModel requestModel)
     {
         string name = requestModel.Name?.Trim();
-        
+
         if (requestModel is DepartmentUpdateRequestModel updateRequestModel)
-            return await _dbContext.Departments.AnyAsync(x => x.Name == name && x.Id != updateRequestModel.Id);
+            return await _dbContext.Departments.AnyAsync(x =>
+                x.Name == name && x.Id != updateRequestModel.Id
+            );
 
         return await _dbContext.Departments.AnyAsync(x => x.Name == name);
     }
