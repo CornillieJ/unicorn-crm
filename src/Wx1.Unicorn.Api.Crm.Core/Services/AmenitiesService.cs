@@ -47,7 +47,7 @@ namespace Wx1.Unicorn.Api.Crm.Core.Services
 
                 var amenity = new Amenity()
                 {
-                    Name = createRequestModel.Name,
+                    Name = createRequestModel.Name?.Trim(),
                     Services = services ?? [],
                     CreatedAt = DateTime.UtcNow,
                     UpdatedAt = DateTime.UtcNow,
@@ -83,7 +83,7 @@ namespace Wx1.Unicorn.Api.Crm.Core.Services
                 );
 
                 //overwrite properties
-                amenity.Name = updateRequestModel.Name;
+                amenity.Name = updateRequestModel.Name?.Trim();
                 amenity.UpdatedAt = DateTime.UtcNow;
                 if (services is not null)
                 {
@@ -102,7 +102,7 @@ namespace Wx1.Unicorn.Api.Crm.Core.Services
         {
             if (requestModel is AmenityUpdateRequestModel updateRequestModel)
                 return _dbContext.Amenities.Any(x =>
-                    x.Name == updateRequestModel.Name && x.Id != updateRequestModel.Id
+                    x.Name == updateRequestModel.Name.Trim() && x.Id != updateRequestModel.Id
                 );
 
             return _dbContext.Amenities.Any(x => x.Name == requestModel.Name);
