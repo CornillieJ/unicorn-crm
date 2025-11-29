@@ -172,7 +172,7 @@ namespace Wx1.Unicorn.Api.Crm.Tests.Services
         public async Task UpdateAsync_DuplicateName_ReturnsFailure()
         {
             // Arrange
-            var typeToUpdate = _organisationTypes[0];
+            var typeToUpdate = _organisationTypes[1];
             var updateModel = new OrganisationTypeUpdateRequestModel
             {
                 Id = typeToUpdate.Id,
