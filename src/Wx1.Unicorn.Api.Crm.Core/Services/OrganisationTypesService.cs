@@ -48,8 +48,8 @@ public class OrganisationTypesService : BaseService<OrganisationType>, IOrganisa
         {
             var organisationType = new OrganisationType()
             {
-                Name = createRequestModel.Name,
-                Description = createRequestModel.Description,
+                Name = createRequestModel.Name?.Trim(),
+                Description = createRequestModel.Description?.Trim(),
                 CreatedAt = DateTime.UtcNow,
                 UpdatedAt = DateTime.UtcNow,
             };
@@ -83,8 +83,8 @@ public class OrganisationTypesService : BaseService<OrganisationType>, IOrganisa
             if (organisationType == null)
                 throw new KeyNotFoundException();
 
-            organisationType.Name = updateRequestModel.Name;
-            organisationType.Description = updateRequestModel.Description;
+            organisationType.Name = updateRequestModel.Name?.Trim();
+            organisationType.Description = updateRequestModel.Description?.Trim();
             organisationType.UpdatedAt = DateTime.UtcNow;
 
             var entry = _dbContext.OrganisationTypes.Update(organisationType);
@@ -95,11 +95,12 @@ public class OrganisationTypesService : BaseService<OrganisationType>, IOrganisa
 
     private async Task<bool> DoesEntityAlreadyExist(OrganisationTypeCreateRequestModel requestModel)
     {
+        string name = requestModel.Name?.Trim();
         if (requestModel is OrganisationTypeUpdateRequestModel updateRequestModel)
             return await _dbContext.OrganisationTypes.AnyAsync(ot =>
-                ot.Name == updateRequestModel.Name && ot.Id != updateRequestModel.Id
+                ot.Name == name && ot.Id != updateRequestModel.Id
             );
 
-        return await _dbContext.OrganisationTypes.AnyAsync(ot => ot.Name == requestModel.Name);
+        return await _dbContext.OrganisationTypes.AnyAsync(ot => ot.Name == name);
     }
 }
