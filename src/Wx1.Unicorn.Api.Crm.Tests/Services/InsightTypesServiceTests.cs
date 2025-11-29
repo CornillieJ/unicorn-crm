@@ -6,7 +6,7 @@ using Wx1.Unicorn.Api.Crm.Core.Services.Models.RequestModels;
 
 namespace Wx1.Unicorn.Api.Crm.Tests.Services
 {
-    public class InsightTypesServiceTests
+    public class InsightTypesServiceTests : IDisposable
     {
         private readonly ApplicationDbContext _dbContext;
         private readonly InsightTypesService _service;
@@ -216,6 +216,11 @@ namespace Wx1.Unicorn.Api.Crm.Tests.Services
             // Assert
             Assert.False(result.IsSuccess);
             Assert.False(result.Data);
+        }
+
+        public void Dispose()
+        {
+            _dbContext.Dispose();
         }
     }
 }

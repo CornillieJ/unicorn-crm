@@ -15,13 +15,14 @@ namespace Wx1.Unicorn.Api.Crm.Controllers
         }
 
         [HttpGet("{id:guid}/Insights")]
-        public async Task<IActionResult> GetDocumentsWithType(Guid id)
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        public async Task<IActionResult> GetInsightsWithType(Guid id)
         {
             var insightTypeResult = await Service.GetByIdAsync(id);
             if (!insightTypeResult.IsSuccess)
                 return insightTypeResult.ToActionResult(this, Ok);
 
-            var insightIds = insightTypeResult.Data.Insights.Select(i => i.Id);
+            var insightIds = insightTypeResult.Data.Insights?.Select(i => i.Id) ?? Enumerable.Empty<Guid>();
 
             var insightResult = await _insightService.GetByIdsAsync(insightIds);
             return insightResult.ToActionResult(
