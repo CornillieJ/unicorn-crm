@@ -24,7 +24,8 @@ namespace Wx1.Unicorn.Api.Crm.Controllers
             if (!insightTypeResult.IsSuccess)
                 return insightTypeResult.ToActionResult(this, Ok);
 
-            var insightIds = insightTypeResult.Data.Insights?.Select(i => i.Id) ?? Enumerable.Empty<Guid>();
+            var insightIds =
+                insightTypeResult.Data.Insights?.Select(i => i.Id) ?? Enumerable.Empty<Guid>();
 
             var insightResult = await _insightService.GetByIdsAsync(insightIds);
             return insightResult.ToActionResult(
