@@ -5,6 +5,7 @@ using Wx1.Unicorn.Api.Crm.Core.Services.Base;
 using Wx1.Unicorn.Api.Crm.Core.Services.Interfaces;
 using Wx1.Unicorn.Api.Crm.Core.Services.Models.RequestModels;
 using Wx1.Unicorn.Api.Shared;
+using Wx1.Unicorn.Api.Shared.Entities.Base;
 using Wx1.Unicorn.Api.Shared.Helpers;
 using Wx1.Unicorn.Api.Shared.Services.Models.Interfaces;
 using Wx1.Unicorn.Api.Shared.Services.Models.ResultModels;
@@ -49,6 +50,14 @@ public class DepartmentsService : BaseService<Department>, IDepartmentsService
 
         return await ServiceHelper.TryAsync<Department>(async () =>
         {
+            var organisation = await _dbContext.Organisations.FindAsync(createRequestModel.OrganisationId);
+            if (organisation == null)
+                throw new KeyNotFoundException("Organisation not found");
+            
+            var licensePlates = await GetFromIds(_dbContext.LicensePlates, createRequestModel.LicensePlateIds);
+            var pointsOfContact = await GetFromIds(_dbContext.PointsOfContact, createRequestModel.PointsOfContactIds);
+            var people = await GetFromIds(_dbContext.People, createRequestModel.PeopleIds);
+            
             var department = new Department()
             {
                 Name = createRequestModel.Name?.Trim(),
@@ -58,6 +67,9 @@ public class DepartmentsService : BaseService<Department>, IDepartmentsService
                 PostalCode = createRequestModel.PostalCode?.Trim(),
                 City = createRequestModel.City?.Trim(),
                 OrganisationId = createRequestModel.OrganisationId,
+                PointsOfContact = pointsOfContact??[],
+                LicensePlates = licensePlates??[],
+                People = people??[],
                 CreatedAt = DateTime.UtcNow,
                 UpdatedAt = DateTime.UtcNow,
             };
@@ -81,13 +93,20 @@ public class DepartmentsService : BaseService<Department>, IDepartmentsService
 
         return await ServiceHelper.TryAsync<Department>(async () =>
         {
-            var department = await _dbContext.Departments.FirstOrDefaultAsync(x =>
+            var department = await _dbContext.Departments
+                .Include(d => d.People)
+                .Include(d => d.PointsOfContact)
+                .Include(d => d.LicensePlates)
+                .FirstOrDefaultAsync(x =>
                 x.Id == updateRequestModel.Id
             );
-
             if (department == null)
-                throw new KeyNotFoundException();
+                throw new KeyNotFoundException("Department not found");
 
+            var licensePlates = await GetFromIds(_dbContext.LicensePlates, updateRequestModel.LicensePlateIds);
+            var pointsOfContact = await GetFromIds(_dbContext.PointsOfContact, updateRequestModel.PointsOfContactIds);
+            var people = await GetFromIds(_dbContext.People, updateRequestModel.PeopleIds);
+            
             department.Name = updateRequestModel.Name?.Trim();
             department.Description = updateRequestModel.Description?.Trim();
             department.Street = updateRequestModel.Street?.Trim();
@@ -96,7 +115,21 @@ public class DepartmentsService : BaseService<Department>, IDepartmentsService
             department.City = updateRequestModel.City?.Trim();
             department.OrganisationId = updateRequestModel.OrganisationId;
             department.UpdatedAt = DateTime.UtcNow;
-            //Updating people's department is responsibility of Person update
+            if (licensePlates is not null)
+            {
+                department.LicensePlates.Clear();
+                department.LicensePlates = licensePlates;
+            }
+            if (pointsOfContact is not null)
+            {
+                department.PointsOfContact.Clear();
+                department.PointsOfContact = pointsOfContact;
+            }
+            if (people is not null)
+            {
+                department.People.Clear();
+                department.People = people;
+            }
 
             var entry = _dbContext.Departments.Update(department);
             await _dbContext.SaveChangesAsync();
@@ -114,5 +147,24 @@ public class DepartmentsService : BaseService<Department>, IDepartmentsService
             );
 
         return await _dbContext.Departments.AnyAsync(x => x.Name == name);
+    }
+    /// <summary>
+    /// Gets entities from a collection of ids
+    /// </summary>
+    /// <param name="dbSet">The Dbset in the database</param>
+    /// <param name="ids">the list of Ids, can be null</param>
+    /// <typeparam name="T">The entity type</typeparam>
+    /// <returns>The entities corresponding to the ids, or null if ids is null</returns>
+    /// <exception cref="KeyNotFoundException">If any of the entities is not found by the id</exception>
+    private async Task<List<T>> GetFromIds<T>(DbSet<T> dbSet, IEnumerable<Guid> ids) where T : BaseEntity
+    {
+        if (ids is null) return null;
+        var idsArray = ids as Guid[] ?? ids.ToArray();
+        
+        var entities = await dbSet.Where(x => idsArray.Contains(x.Id)).ToListAsync();
+        if (entities.Count != idsArray.Length)
+            throw new KeyNotFoundException($"{nameof(T)} not found");
+        
+        return entities;
     }
 }
