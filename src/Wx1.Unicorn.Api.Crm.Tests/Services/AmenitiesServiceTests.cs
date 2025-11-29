@@ -30,6 +30,13 @@ namespace Wx1.Unicorn.Api.Crm.Tests.Services
             _service = new AmenitiesService(_dbContext);
 
             // Setup test data
+            Country belgie = new Country()
+            {
+                Id = Guid.NewGuid(),
+                Name = "België",
+                Abbreviation = "BE"
+            };
+
             _services =
             [
                 new()
@@ -40,10 +47,7 @@ namespace Wx1.Unicorn.Api.Crm.Tests.Services
                     Number = "1",
                     PostalCode = "9000",
                     City = "Gent",
-                    CountryId = _dbContext
-                        .Countries.Where(c => c.Name == "België")
-                        .Select(c => c.Id)
-                        .Single(),
+                    CountryId = belgie.Id,
                     CreatedAt = DateTime.UtcNow.AddDays(-30),
                     UpdatedAt = DateTime.UtcNow.AddDays(-30),
                 },
@@ -55,10 +59,7 @@ namespace Wx1.Unicorn.Api.Crm.Tests.Services
                     Number = "2",
                     PostalCode = "9000",
                     City = "Gent",
-                    CountryId = _dbContext
-                        .Countries.Where(c => c.Name == "België")
-                        .Select(c => c.Id)
-                        .Single(),
+                    CountryId = belgie.Id,
                     CreatedAt = DateTime.UtcNow.AddDays(-30),
                     UpdatedAt = DateTime.UtcNow.AddDays(-30),
                 },
@@ -72,6 +73,7 @@ namespace Wx1.Unicorn.Api.Crm.Tests.Services
                     Name = "Welness",
                     CreatedAt = DateTime.UtcNow.AddDays(-30),
                     UpdatedAt = DateTime.UtcNow.AddDays(-30),
+                    Services = new List<Service>{_services[0]}
                 },
                 new()
                 {
@@ -79,6 +81,7 @@ namespace Wx1.Unicorn.Api.Crm.Tests.Services
                     Name = "Roomservice",
                     CreatedAt = DateTime.UtcNow.AddDays(-30),
                     UpdatedAt = DateTime.UtcNow.AddDays(-30),
+                    Services = new List<Service>{_services[0]}
                 },
                 new()
                 {
@@ -86,6 +89,7 @@ namespace Wx1.Unicorn.Api.Crm.Tests.Services
                     Name = "Private dining room",
                     CreatedAt = DateTime.UtcNow.AddDays(-30),
                     UpdatedAt = DateTime.UtcNow.AddDays(-30),
+                    Services = new List<Service>{_services[0],_services[1]}
                 },
             ];
 
@@ -146,7 +150,11 @@ namespace Wx1.Unicorn.Api.Crm.Tests.Services
         public async Task CreateNewAsync_WithValidData_CreatesAmenity()
         {
             // Arrange
-            var newAmenity = new AmenityCreateRequestModel { Name = "amenity_new" };
+            var newAmenity = new AmenityCreateRequestModel 
+            { 
+                Name = "amenity_new",
+                ServiceIds = new List<Guid>()
+            };
 
             // Act
             var result = await _service.CreateNewAsync(newAmenity);
@@ -167,11 +175,17 @@ namespace Wx1.Unicorn.Api.Crm.Tests.Services
         public async Task UpdateAsync_WithValidData_UpdatesAmenity()
         {
             // Arrange
-            var amenityToUpdate = _amenities[0];
+            var amenityToUpdate = _amenities[2];
+            List<Guid> serviceIds = new List<Guid>();
+            foreach(var service in amenityToUpdate.Services)
+            {
+                serviceIds.Add(service.Id);
+            }
             var updateModel = new AmenityUpdateRequestModel
             {
                 Id = amenityToUpdate.Id,
                 Name = "updated_amenity",
+                ServiceIds = serviceIds
             };
 
             // Act
@@ -193,7 +207,8 @@ namespace Wx1.Unicorn.Api.Crm.Tests.Services
             var updateModel = new AmenityUpdateRequestModel
             {
                 Id = Guid.NewGuid(), // Non-existent ID
-                Name = "Non-existent amenity",
+                Name = "Non-existent_amenity",
+                ServiceIds = new List<Guid> {_services[0].Id}
             };
 
             // Act

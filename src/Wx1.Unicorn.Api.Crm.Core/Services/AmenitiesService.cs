@@ -79,6 +79,9 @@ namespace Wx1.Unicorn.Api.Crm.Core.Services
                     x.Id == updateRequestModel.Id
                 );
 
+                if(amenity == null)
+                    throw new KeyNotFoundException();
+
                 //overwrite properties
                 amenity.Name = updateRequestModel.Name?.Trim();
                 amenity.UpdatedAt = DateTime.UtcNow;
