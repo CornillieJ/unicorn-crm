@@ -3,6 +3,9 @@ using Wx1.Unicorn.Api.Crm.Core.Data;
 using Wx1.Unicorn.Api.Crm.Core.Entities;
 using Wx1.Unicorn.Api.Crm.Core.Services.Base;
 using Wx1.Unicorn.Api.Crm.Core.Services.Interfaces;
+using Wx1.Unicorn.Api.Crm.Core.Services.Models.RequestModels;
+using Wx1.Unicorn.Api.Shared;
+using Wx1.Unicorn.Api.Shared.Helpers;
 using Wx1.Unicorn.Api.Shared.Services.Models.Interfaces;
 using Wx1.Unicorn.Api.Shared.Services.Models.ResultModels;
 
@@ -27,9 +30,99 @@ public class PointsOfContactService : BaseService<PointOfContact>, IPointsOfCont
 
     public async Task<ResultModel<PointOfContact>> CreateNewAsync(ICreateRequestModel requestModel) 
     {
+        if (requestModel is not PointOfContactCreateRequestModel createRequestModel)
+            return ResultModel<PointOfContact>.Failure(ErrorType.Forbidden, "Invalid request model");
 
+        return await ServiceHelper.TryAsync<PointOfContact>(async () =>
+        {
+            var person = await _dbContext.People.FindAsync(createRequestModel.PersonId);
+            var department = await _dbContext.Departments.FindAsync(createRequestModel.DepartmentId);
+
+            if (person == null || department == null)
+                throw new KeyNotFoundException("Person or Department not found");
+
+            var poc = new PointOfContact()
+            {
+                Name = createRequestModel.Name?.Trim(),
+                EmailAddress = createRequestModel.EmailAddress?.Trim(),
+                Phone = createRequestModel.Phone?.Trim(),
+                Mobile = createRequestModel.Mobile?.Trim(),
+                DepartmentId = createRequestModel.DepartmentId,
+                PersonId = createRequestModel.PersonId,
+                CreatedAt = DateTime.UtcNow,
+                UpdatedAt = DateTime.UtcNow,
+            };
+
+            var entry = await _dbContext.PointsOfContact.AddAsync(poc);
+            await _dbContext.SaveChangesAsync();
+            return entry.Entity;
+        });
     }
 
-    public Task<ResultModel<PointOfContact>> UpdateAsync(IUpdateRequestModel requestModel) =>
-        throw new NotImplementedException();
+    public async Task<ResultModel<PointOfContact>> UpdateAsync(IUpdateRequestModel requestModel)
+    {
+        if (requestModel is not PointOfContactUpdateRequestModel updateRequestModel)
+            return ResultModel<PointOfContact>.Failure(ErrorType.Forbidden, "Invalid request model");
+
+        return await ServiceHelper.TryAsync<PointOfContact>(async () =>
+        {
+            var poc = await _dbContext
+                .PointsOfContact.Include(poc => poc.Person)
+                .Include(poc => poc.Department)
+                .FirstOrDefaultAsync(poc => poc.Id == updateRequestModel.Id);
+
+            if (poc == null)
+                throw new KeyNotFoundException("PointOfContact not found");
+
+            var person = await _dbContext.People.FindAsync(updateRequestModel.PersonId);
+            var department = await _dbContext.Departments.FindAsync(updateRequestModel.DepartmentId);
+
+            if (person == null || department == null)
+                throw new KeyNotFoundException("Person or DocumentType not found");
+
+            poc.Name = updateRequestModel.Name;
+            poc.EmailAddress = updateRequestModel.EmailAddress;
+            poc.Phone = updateRequestModel.Phone;
+            poc.Mobile = updateRequestModel.Mobile;
+            poc.PersonId = person.Id;
+            poc.DepartmentId = department.Id;
+            poc.UpdatedAt = DateTime.UtcNow;
+
+            _dbContext.PointsOfContact.Update(poc);
+            await _dbContext.SaveChangesAsync();
+            return poc;
+        });
+    }
+
+    public async Task<ResultModel<IEnumerable<PointOfContact>>> GetByDepartmentIdAsync(Guid departmentId)
+    {
+        return await ServiceHelper.TryAsync<IEnumerable<PointOfContact>>(async () =>
+            await _dbContext
+                .PointsOfContact.Where(poc => poc.DepartmentId == departmentId)
+                .Include(d => d.Person)
+                .Include(d => d.Department)
+                .ToListAsync()
+        );
+    }
+
+    public async Task<ResultModel<IEnumerable<PointOfContact>>> GetByDepartmentIdsAsync(
+        IEnumerable<Guid> departmentIds
+    )
+    {
+        var ids = departmentIds as Guid[] ?? departmentIds.ToArray();
+
+        if (ids.Length == 0)
+            return ResultModel<IEnumerable<PointOfContact>>.Failure(
+                ErrorType.Validation,
+                "Deparment IDs cannot be empty"
+            );
+
+        return await ServiceHelper.TryAsync<IEnumerable<PointOfContact>>(async () =>
+            await _dbContext
+                .PointsOfContact.Where(d => ids.Contains(d.DepartmentId))
+                .Include(d => d.Person)
+                .Include(d => d.Department)
+                .ToListAsync()
+        );
+    }
 }
