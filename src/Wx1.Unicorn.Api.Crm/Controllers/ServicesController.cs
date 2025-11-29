@@ -17,6 +17,7 @@ namespace Wx1.Unicorn.Api.Crm.Controllers
         }
 
         [HttpGet("{id:guid}/Amenities")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
         public async Task<IActionResult> GetAmenitiesFromService(Guid id)
         {
             var serviceResult = await Service.GetByIdAsync(id);
@@ -28,5 +29,18 @@ namespace Wx1.Unicorn.Api.Crm.Controllers
             return amenitiesResults.ToActionResult(this, a => Ok(Mapper.Map<IEnumerable<Amenity>, IEnumerable<AmenityDto>>(a)));
         }
 
+        [HttpGet]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        public async Task<IActionResult> GetServicesFromAmenities([FromQuery] List<Guid> amenitieIds)
+        {
+            var allservicesResult = await Service.GetAllAsync();
+            if (!allservicesResult.IsSuccess)
+                return allservicesResult.ToActionResult(this, Ok);
+
+            var serviceIds = allservicesResult.Data.Where(s => amenitieIds.All(id => s.Amenities.Any(a => a.Id == id))).Select(s => s.Id).ToList();
+            var servicesResults = await Service.GetByIdsAsync(serviceIds);
+
+            return servicesResults.ToActionResult(this, s => Ok(Mapper.Map<IEnumerable<Service>, IEnumerable<ServiceDto>>(s)));
+        }
     }
 }
