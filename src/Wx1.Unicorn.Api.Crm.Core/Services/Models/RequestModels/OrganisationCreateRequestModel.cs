@@ -8,4 +8,5 @@ public class OrganisationCreateRequestModel : ICreateRequestModel
     public string Description { get; set; }
     public Guid TypeId { get; set; }
     public Guid? CountryId { get; set; }
+    public IEnumerable<Guid> DepartmentIds { get; set; }
 }
