@@ -62,11 +62,11 @@ namespace Wx1.Unicorn.Api.Crm.Tests.Services
 
             // Assert
             Assert.True(result.IsSuccess);
-            var documentTypes = result.Data.ToList();
-            Assert.Equal(3, documentTypes.Count);
-            Assert.Contains(documentTypes, dt => dt.Name == "Defensie");
-            Assert.Contains(documentTypes, dt => dt.Name == "Inlichtingendienst");
-            Assert.Contains(documentTypes, dt => dt.Name == "Dienstverlener");
+            var organisationTypes = result.Data.ToList();
+            Assert.Equal(3, organisationTypes.Count);
+            Assert.Contains(organisationTypes, dt => dt.Name == "Defensie");
+            Assert.Contains(organisationTypes, dt => dt.Name == "Inlichtingendienst");
+            Assert.Contains(organisationTypes, dt => dt.Name == "Dienstverlener");
         }
 
         [Fact]
@@ -128,7 +128,7 @@ namespace Wx1.Unicorn.Api.Crm.Tests.Services
         public async Task CreateNewAsync_DuplicateName_ReturnsFailure()
         {
             // Arrange
-            var duplicateType = new DocumentTypeCreateRequestModel
+            var duplicateType = new OrganisationTypeCreateRequestModel
             {
                 Name = "Defensie", // Already exists
                 Description = "Duplicate Defensie",
@@ -173,7 +173,7 @@ namespace Wx1.Unicorn.Api.Crm.Tests.Services
         {
             // Arrange
             var typeToUpdate = _organisationTypes[0];
-            var updateModel = new DocumentTypeUpdateRequestModel
+            var updateModel = new OrganisationTypeUpdateRequestModel
             {
                 Id = typeToUpdate.Id,
                 Name = "Defensie", // Already exists
@@ -189,7 +189,7 @@ namespace Wx1.Unicorn.Api.Crm.Tests.Services
         }
 
         [Fact]
-        public async Task DeleteAsync_ExistingId_DeletesDocumentType()
+        public async Task DeleteAsync_ExistingId_DeletesOrganisationType()
         {
             // Arrange
             var typeToDelete = _organisationTypes[0];
