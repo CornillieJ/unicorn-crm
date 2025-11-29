@@ -374,7 +374,7 @@ public static class ToRequestModelExtensions
             Description = dto.Description,
             TypeId = dto.TypeId,
             CountryId = dto.CountryId,
-            DepartmentIds = dto.Departments?.Select(d => d.Id)??[]
+            DepartmentIds = dto.Departments?.Select(d => d.Id) ?? [],
         };
     }
 
@@ -390,7 +390,7 @@ public static class ToRequestModelExtensions
             Description = dto.Description,
             TypeId = dto.TypeId,
             CountryId = dto.CountryId,
-            DepartmentIds = dto.Departments?.Select(d => d.Id)??[]
+            DepartmentIds = dto.Departments?.Select(d => d.Id) ?? [],
         };
     }
 
