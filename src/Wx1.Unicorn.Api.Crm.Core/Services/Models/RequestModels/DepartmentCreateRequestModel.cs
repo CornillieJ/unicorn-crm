@@ -11,4 +11,8 @@ public class DepartmentCreateRequestModel : ICreateRequestModel
     public string PostalCode { get; set; }
     public string City { get; set; }
     public Guid OrganisationId { get; set; }
+    public IEnumerable<Guid> PeopleIds { get; set; }
+    public IEnumerable<Guid> PointsOfContactIds { get; set; }
+    public IEnumerable<Guid> LicensePlateIds { get; set; }
+    
 }
