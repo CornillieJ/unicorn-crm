@@ -1,9 +1,9 @@
-﻿using Microsoft.EntityFrameworkCore;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Microsoft.EntityFrameworkCore;
 using Wx1.Unicorn.Api.Crm.Core.Data;
 using Wx1.Unicorn.Api.Crm.Core.Entities;
 using Wx1.Unicorn.Api.Crm.Core.Services.Base;
@@ -21,7 +21,7 @@ namespace Wx1.Unicorn.Api.Crm.Core.Services
         private readonly ApplicationDbContext _dbContext;
 
         public AmenitiesService(ApplicationDbContext dbContext)
-        : base(dbContext, dbContext.Amenities) 
+            : base(dbContext, dbContext.Amenities)
         {
             _dbContext = dbContext;
         }
@@ -31,7 +31,7 @@ namespace Wx1.Unicorn.Api.Crm.Core.Services
             return dbSet.Include(a => a.Services).AsSplitQuery();
         }
 
-        public async Task<ResultModel<Amenity>> CreateNewAsync(ICreateRequestModel requestModel) 
+        public async Task<ResultModel<Amenity>> CreateNewAsync(ICreateRequestModel requestModel)
         {
             if (requestModel is not AmenityCreateRequestModel createRequestModel)
                 return ResultModel<Amenity>.Failure(ErrorType.Forbidden, "Invalid request model");
@@ -42,8 +42,8 @@ namespace Wx1.Unicorn.Api.Crm.Core.Services
             return await ServiceHelper.TryAsync<Amenity>(async () =>
             {
                 var services = await _dbContext
-                .Services.Where(s => createRequestModel.ServiceIds.Contains(s.Id))
-                .ToListAsync();
+                    .Services.Where(s => createRequestModel.ServiceIds.Contains(s.Id))
+                    .ToListAsync();
 
                 var amenity = new Amenity()
                 {
@@ -65,10 +65,7 @@ namespace Wx1.Unicorn.Api.Crm.Core.Services
                 return ResultModel<Amenity>.Failure(ErrorType.Forbidden, "Invalid request model");
 
             if (DoesEntityAlreadyExist(updateRequestModel))
-                return ResultModel<Amenity>.Failure(
-                    ErrorType.Conflict,
-                    "Amenity already exists"
-                );
+                return ResultModel<Amenity>.Failure(ErrorType.Conflict, "Amenity already exists");
 
             return await ServiceHelper.TryAsync<Amenity>(async () =>
             {
