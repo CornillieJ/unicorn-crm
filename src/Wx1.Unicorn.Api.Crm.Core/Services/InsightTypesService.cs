@@ -37,7 +37,7 @@ public class InsightTypesService : BaseService<InsightType>, IInsightTypesServic
         {
             var insightType = new InsightType
             {
-                Name = createModel.Name.Trim(),
+                Name = createModel.Name?.Trim(),
                 Description = createModel.Description?.Trim(),
                 CreatedAt = DateTime.UtcNow,
                 UpdatedAt = DateTime.UtcNow,
@@ -65,7 +65,7 @@ public class InsightTypesService : BaseService<InsightType>, IInsightTypesServic
             if (insightType == null)
                 throw new KeyNotFoundException("Insight type not found");
 
-            insightType.Name = updateModel.Name.Trim();
+            insightType.Name = updateModel.Name?.Trim();
             insightType.Description = updateModel.Description?.Trim();
             insightType.UpdatedAt = DateTime.UtcNow;
 
