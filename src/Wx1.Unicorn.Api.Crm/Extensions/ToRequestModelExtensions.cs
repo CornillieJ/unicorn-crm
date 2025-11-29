@@ -173,9 +173,9 @@ public static class ToRequestModelExtensions
             PostalCode = dto.PostalCode,
             City = dto.City,
             OrganisationId = dto.OrganisationId,
-            PeopleIds = dto.People?.Select(p => p.Id)??[],
-            LicensePlateIds = dto.LicensePlates?.Select(p => p.Id)??[],
-            PointsOfContactIds = dto.PointsOfContact?.Select(p => p.Id)??[],
+            PeopleIds = dto.People?.Select(p => p.Id) ?? [],
+            LicensePlateIds = dto.LicensePlates?.Select(p => p.Id) ?? [],
+            PointsOfContactIds = dto.PointsOfContact?.Select(p => p.Id) ?? [],
         };
     }
 
@@ -194,9 +194,9 @@ public static class ToRequestModelExtensions
             PostalCode = dto.PostalCode,
             City = dto.City,
             OrganisationId = dto.OrganisationId,
-            PeopleIds = dto.People?.Select(p => p.Id)??[],
-            LicensePlateIds = dto.LicensePlates?.Select(p => p.Id)??[],
-            PointsOfContactIds = dto.PointsOfContact?.Select(p => p.Id)??[],
+            PeopleIds = dto.People?.Select(p => p.Id) ?? [],
+            LicensePlateIds = dto.LicensePlates?.Select(p => p.Id) ?? [],
+            PointsOfContactIds = dto.PointsOfContact?.Select(p => p.Id) ?? [],
         };
     }
 
