@@ -5,6 +5,7 @@ using Wx1.Unicorn.Api.Crm.Core.Services.Base;
 using Wx1.Unicorn.Api.Crm.Core.Services.Interfaces;
 using Wx1.Unicorn.Api.Crm.Core.Services.Models.RequestModels;
 using Wx1.Unicorn.Api.Shared;
+using Wx1.Unicorn.Api.Shared.Entities.Base;
 using Wx1.Unicorn.Api.Shared.Helpers;
 using Wx1.Unicorn.Api.Shared.Services.Models.Interfaces;
 using Wx1.Unicorn.Api.Shared.Services.Models.ResultModels;
@@ -49,27 +50,21 @@ public class OrganisationsService : BaseService<Organisation>, IOrganisationsSer
 
         return await ServiceHelper.TryAsync<Organisation>(async () =>
         {
-            if (
-                createRequestModel.CountryId is not null
-                && createRequestModel.CountryId != Guid.Empty
-            )
-            {
-                var country = await _dbContext.Countries.FindAsync(createRequestModel.CountryId);
-                if (country == null)
-                    throw new KeyNotFoundException("Country not found");
-            }
-
-            var typeResult = await Types.GetByIdAsync(createRequestModel.TypeId);
-            if (!typeResult.IsSuccess)
-                throw new KeyNotFoundException("OrganisationType not found");
-
+            // Check related entities
+            var type = await GetRelatedEntityByIdAsync(_dbContext.OrganisationTypes, createRequestModel.TypeId);
+            var departments = await GetRelatedEntityByIdsAsync(_dbContext.Departments, createRequestModel.DepartmentIds);
+            if (createRequestModel.CountryId is not null && createRequestModel.CountryId != Guid.Empty) //Check country only if provided
+                _ = await GetRelatedEntityByIdAsync(_dbContext.Countries, createRequestModel.CountryId??Guid.Empty);
+            
             var organisation = new Organisation()
             {
                 Name = createRequestModel.Name?.Trim(),
                 Description = createRequestModel.Description?.Trim(),
                 TypeId = createRequestModel.TypeId,
+                CountryId = createRequestModel.CountryId,
                 CreatedAt = DateTime.UtcNow,
                 UpdatedAt = DateTime.UtcNow,
+                Departments = departments??[],
             };
 
             if (createRequestModel.CountryId is not null) //Country is optional
@@ -99,28 +94,21 @@ public class OrganisationsService : BaseService<Organisation>, IOrganisationsSer
             );
             if (organisation == null)
                 throw new KeyNotFoundException("Organisation not found");
-
-            if (
-                updateRequestModel.CountryId is not null
-                && updateRequestModel.CountryId != Guid.Empty
-            )
-            {
-                var country = await _dbContext.Countries.FindAsync(updateRequestModel.CountryId);
-                if (country == null)
-                    throw new KeyNotFoundException("Country not found");
-            }
-
-            var typeResult = await Types.GetByIdAsync(updateRequestModel.TypeId);
-            if (!typeResult.IsSuccess)
-                throw new KeyNotFoundException("OrganisationType not found");
+            
+            // Check related entities
+            var type = await GetRelatedEntityByIdAsync(_dbContext.OrganisationTypes, updateRequestModel.TypeId);
+            var departments = await GetRelatedEntityByIdsAsync(_dbContext.Departments, updateRequestModel.DepartmentIds);
+            if (updateRequestModel.CountryId is not null && updateRequestModel.CountryId != Guid.Empty) //Check country only if provided
+                _ = await GetRelatedEntityByIdAsync(_dbContext.Countries, updateRequestModel.CountryId??Guid.Empty);
 
             organisation.Name = updateRequestModel.Name?.Trim();
             organisation.Description = updateRequestModel.Description?.Trim();
-            organisation.TypeId = updateRequestModel.TypeId;
+            organisation.TypeId = type.Id;
             organisation.UpdatedAt = DateTime.UtcNow;
-
             organisation.CountryId = updateRequestModel.CountryId; //overwrite countryId even if it is null (remove country association)
-            //Updating departments is responsibility of Department update
+            
+            if (departments is not null)
+                organisation.Departments = departments;
 
             var entry = _dbContext.Organisations.Update(organisation);
             await _dbContext.SaveChangesAsync();
