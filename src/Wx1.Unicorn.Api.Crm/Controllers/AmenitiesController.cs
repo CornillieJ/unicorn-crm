@@ -7,12 +7,7 @@ namespace Wx1.Unicorn.Api.Crm.Controllers
 {
     public class AmenitiesController : CrudController<Amenity, AmenityDto, IAmenitiesService>
     {
-        public AmenitiesController(
-            IAmenitiesService service,
-            IMapper mapper
-        )
-            : base(service, mapper)
-        {
-        }
+        public AmenitiesController(IAmenitiesService service, IMapper mapper)
+            : base(service, mapper) { }
     }
 }
