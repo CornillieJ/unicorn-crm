@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using Wx1.Unicorn.Api.Crm.Core.Data;
 using Wx1.Unicorn.Api.Crm.Core.Entities;
 using Wx1.Unicorn.Api.Crm.Core.Services;
@@ -75,9 +70,9 @@ namespace Wx1.Unicorn.Api.Crm.Tests.Services
             Assert.True(result.IsSuccess);
             var historyTypes = result.Data.ToList();
             Assert.Equal(3, historyTypes.Count);
-            Assert.Contains(historyTypes, dt => dt.Name == "diploma");
-            Assert.Contains(historyTypes, dt => dt.Name == "ervaring");
-            Assert.Contains(historyTypes, dt => dt.Name == "training");
+            Assert.Contains(historyTypes, ht => ht.Name == "diploma");
+            Assert.Contains(historyTypes, ht => ht.Name == "ervaring");
+            Assert.Contains(historyTypes, ht => ht.Name == "training");
         }
 
         [Fact]

@@ -13,5 +13,16 @@ namespace Wx1.Unicorn.Api.Crm.Controllers
 
         public HistoryTypesController(IHistoriesService historiesService, IMapper mapper)
             : base(historiesService.HistoryTypes, mapper) { }
+
+        [HttpGet("{id:guid}/Histories")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        public async Task<IActionResult> GetDocumentsWithType(Guid id)
+        {
+            var historiesResult = await _historyService.GetByTypeIdAsync(id);
+            return historiesResult.ToActionResult(
+                this,
+                h => Ok(Mapper.Map<IEnumerable<History>, IEnumerable<HistoryDto>>(h))
+            );
+        }
     }
 }

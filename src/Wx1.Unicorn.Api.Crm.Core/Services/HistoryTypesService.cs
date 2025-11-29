@@ -43,7 +43,7 @@ namespace Wx1.Unicorn.Api.Crm.Core.Services
             {
                 var historyType = new HistoryType
                 {
-                    Name = createModel.Name.Trim(),
+                    Name = createModel.Name?.Trim(),
                     Description = createModel.Description?.Trim(),
                     CreatedAt = DateTime.UtcNow,
                     UpdatedAt = DateTime.UtcNow,
@@ -70,14 +70,14 @@ namespace Wx1.Unicorn.Api.Crm.Core.Services
 
             return await ServiceHelper.TryAsync<HistoryType>(async () =>
             {
-                var historyType = await _dbContext.HistoryTypes.FirstOrDefaultAsync(dt =>
-                    dt.Id == updateModel.Id
+                var historyType = await _dbContext.HistoryTypes.FirstOrDefaultAsync(ht =>
+                    ht.Id == updateModel.Id
                 );
 
                 if (historyType == null)
                     throw new KeyNotFoundException("History type not found");
 
-                historyType.Name = updateModel.Name.Trim();
+                historyType.Name = updateModel.Name?.Trim();
                 historyType.Description = updateModel.Description?.Trim();
                 historyType.UpdatedAt = DateTime.UtcNow;
 

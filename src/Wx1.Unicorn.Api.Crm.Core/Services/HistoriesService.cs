@@ -105,6 +105,38 @@ public class HistoriesService : BaseService<History>, IHistoriesService
         });
     }
 
+    public async Task<ResultModel<IEnumerable<History>>> GetByTypeIdAsync(Guid typeId)
+    {
+        return await ServiceHelper.TryAsync<IEnumerable<History>>(async () =>
+            await _dbContext
+                .Histories.Where(h => h.HistoryTypeId == typeId)
+                .Include(h => h.Person)
+                .Include(h => h.HistoryType)
+                .ToListAsync()
+        );
+    }
+
+    public async Task<ResultModel<IEnumerable<History>>> GetByTypeIdsAsync(
+        IEnumerable<Guid> typeIds
+    )
+    {
+        var ids = typeIds as Guid[] ?? typeIds.ToArray();
+
+        if (ids.Length == 0)
+            return ResultModel<IEnumerable<History>>.Failure(
+                ErrorType.Validation,
+                "Type IDs cannot be empty"
+            );
+
+        return await ServiceHelper.TryAsync<IEnumerable<History>>(async () =>
+            await _dbContext
+                .Histories.Where(d => ids.Contains(d.HistoryTypeId))
+                .Include(d => d.Person)
+                .Include(d => d.HistoryType)
+                .ToListAsync()
+        );
+    }
+
     private bool DoesEntityAlreadyExist(HistoryCreateRequestModel requestModel)
     {
         if (requestModel is HistoryUpdateRequestModel updateRequestModel)
