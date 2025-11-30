@@ -24,7 +24,8 @@ public class ClearanceLevelsService : BaseService<ClearanceLevel>, IClearanceLev
         IQueryable<ClearanceLevel> dbSet
     )
     {
-        return dbSet;
+        return dbSet.Include(cl => cl.People)
+            .AsSplitQuery();
     }
 
     public async Task<ResultModel<ClearanceLevel>> CreateNewAsync(ICreateRequestModel requestModel)
@@ -36,7 +37,7 @@ public class ClearanceLevelsService : BaseService<ClearanceLevel>, IClearanceLev
             return ResultModel<ClearanceLevel>.Failure(
                 ErrorType.Conflict,
                 "A clearance level with this name already exists"
-                );
+            );
 
         return await ServiceHelper.TryAsync<ClearanceLevel>(async () =>
         {
