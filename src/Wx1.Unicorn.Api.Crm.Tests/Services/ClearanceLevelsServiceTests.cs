@@ -37,14 +37,14 @@ namespace Wx1.Unicorn.Api.Crm.Tests.Services
                     FirstName = "John",
                     LastName = "Doe",
                     // Adjust this property name if your model uses a different FK name
-                    ClearanceLevelId = Guid.Parse("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa")
+                    ClearanceLevelId = Guid.Parse("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"),
                 },
                 new()
                 {
                     Id = Guid.NewGuid(),
                     FirstName = "Jane",
                     LastName = "Smith",
-                    ClearanceLevelId = Guid.Parse("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb")
+                    ClearanceLevelId = Guid.Parse("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
                 },
             };
 
@@ -57,7 +57,7 @@ namespace Wx1.Unicorn.Api.Crm.Tests.Services
                     Name = "Confidential",
                     CreatedAt = DateTime.UtcNow.AddDays(-2),
                     UpdatedAt = DateTime.UtcNow.AddDays(-1),
-                    People = new List<Person> { _people[0] }
+                    People = new List<Person> { _people[0] },
                 },
                 new()
                 {
@@ -65,7 +65,7 @@ namespace Wx1.Unicorn.Api.Crm.Tests.Services
                     Name = "Secret",
                     CreatedAt = DateTime.UtcNow.AddDays(-2),
                     UpdatedAt = DateTime.UtcNow.AddDays(-1),
-                    People = new List<Person> { _people[1] }
+                    People = new List<Person> { _people[1] },
                 },
             };
 
@@ -92,10 +92,7 @@ namespace Wx1.Unicorn.Api.Crm.Tests.Services
 
             foreach (var level in levels)
             {
-                Assert.Contains(
-                    _clearanceLevels,
-                    c => c.Id == level.Id && c.Name == level.Name
-                );
+                Assert.Contains(_clearanceLevels, c => c.Id == level.Id && c.Name == level.Name);
             }
         }
 
@@ -177,10 +174,7 @@ namespace Wx1.Unicorn.Api.Crm.Tests.Services
         public async Task CreateNewAsync_WithValidData_CreatesClearanceLevel()
         {
             // Arrange
-            var model = new ClearanceLevelCreateRequestModel
-            {
-                Name = "Top Secret",
-            };
+            var model = new ClearanceLevelCreateRequestModel { Name = "Top Secret" };
 
             // Act
             var result = await _service.CreateNewAsync(model);

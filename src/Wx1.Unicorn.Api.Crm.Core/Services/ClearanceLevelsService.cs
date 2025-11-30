@@ -14,6 +14,7 @@ namespace Wx1.Unicorn.Api.Crm.Core.Services;
 public class ClearanceLevelsService : BaseService<ClearanceLevel>, IClearanceLevelService
 {
     private readonly ApplicationDbContext _dbContext;
+
     public ClearanceLevelsService(ApplicationDbContext dbContext)
         : base(dbContext, dbContext.ClearanceLevels)
     {
@@ -24,14 +25,16 @@ public class ClearanceLevelsService : BaseService<ClearanceLevel>, IClearanceLev
         IQueryable<ClearanceLevel> dbSet
     )
     {
-        return dbSet.Include(cl => cl.People)
-            .AsSplitQuery();
+        return dbSet.Include(cl => cl.People).AsSplitQuery();
     }
 
     public async Task<ResultModel<ClearanceLevel>> CreateNewAsync(ICreateRequestModel requestModel)
     {
         if (requestModel is not ClearanceLevelCreateRequestModel createRequestModel)
-            return ResultModel<ClearanceLevel>.Failure(ErrorType.Forbidden, "Invalid request model");
+            return ResultModel<ClearanceLevel>.Failure(
+                ErrorType.Forbidden,
+                "Invalid request model"
+            );
 
         if (await DoesEntityAlreadyExist(createRequestModel))
             return ResultModel<ClearanceLevel>.Failure(
@@ -45,20 +48,22 @@ public class ClearanceLevelsService : BaseService<ClearanceLevel>, IClearanceLev
             {
                 Name = createRequestModel.Name,
                 CreatedAt = DateTime.UtcNow,
-                UpdatedAt = DateTime.UtcNow
+                UpdatedAt = DateTime.UtcNow,
             };
 
             var entry = await _dbContext.ClearanceLevels.AddAsync(clearanceLevel);
             await _dbContext.SaveChangesAsync();
             return entry.Entity;
-
         });
     }
 
     public async Task<ResultModel<ClearanceLevel>> UpdateAsync(IUpdateRequestModel requestModel)
     {
         if (requestModel is not ClearanceLevelUpdateRequestModel updateRequestModel)
-            return ResultModel<ClearanceLevel>.Failure(ErrorType.Forbidden, "Invalid request model");
+            return ResultModel<ClearanceLevel>.Failure(
+                ErrorType.Forbidden,
+                "Invalid request model"
+            );
 
         if (await DoesEntityAlreadyExist(updateRequestModel))
             return ResultModel<ClearanceLevel>.Failure(
@@ -93,5 +98,4 @@ public class ClearanceLevelsService : BaseService<ClearanceLevel>, IClearanceLev
 
         return await _dbContext.ClearanceLevels.AnyAsync(x => x.Name == requestModel.Name);
     }
-
 }
