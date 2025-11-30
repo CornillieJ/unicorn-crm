@@ -30,7 +30,7 @@ public class LicensePlatesController
         if (!licensePlateResult.IsSuccess)
             return licensePlateResult.ToActionResult(this, Ok);
 
-        var peopleIds = licensePlateResult.Data.People.Select(p => p.Id);
+        var peopleIds = licensePlateResult.Data.People?.Select(p => p.Id) ?? [];
         var peopleResult = await _peopleService.GetByIdsAsync(peopleIds);
         return peopleResult.ToActionResult(
             this,
