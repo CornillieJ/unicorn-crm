@@ -100,16 +100,16 @@ public class CountriesService : BaseService<Country>, ICountriesService
         });
     }
 
-    private bool DoesEntityAlreadyExist(CountryCreateRequestModel requestModel)
+    private async Task<bool> DoesEntityAlreadyExist(CountryCreateRequestModel requestModel)
     {
         if (requestModel is CountryUpdateRequestModel updateRequestModel)
-            return _dbContext.Countries.Any(x =>
-                x.Name == updateRequestModel.Name
-                || x.Abbreviation == updateRequestModel.Abbreviation
+            return await _dbContext.Countries.AnyAsync(x =>
+                (x.Name == updateRequestModel.Name
+                || x.Abbreviation == updateRequestModel.Abbreviation)
                     && x.Id != updateRequestModel.Id
             );
 
-        return _dbContext.Countries.Any(x =>
+        return await _dbContext.Countries.AnyAsync(x =>
             x.Name == requestModel.Name || x.Abbreviation == requestModel.Abbreviation
         );
     }
