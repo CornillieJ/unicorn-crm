@@ -75,8 +75,10 @@ namespace Wx1.Unicorn.Api.Crm.Core.Services
                     .ToListAsync();
 
                 //get the entity
-                var amenity = await _dbContext.Amenities.FirstOrDefaultAsync(x =>
-                    x.Id == updateRequestModel.Id
+                var amenity = await _dbContext.Amenities
+                .Include(x => x.Services)
+                .FirstOrDefaultAsync(x =>
+                    x.Id == updateRequestModel.Id                    
                 );
 
                 if(amenity == null)
@@ -100,12 +102,14 @@ namespace Wx1.Unicorn.Api.Crm.Core.Services
 
         private bool DoesEntityAlreadyExist(AmenityCreateRequestModel requestModel)
         {
+            string name = requestModel.Name?.Trim() ?? string.Empty;
+
             if (requestModel is AmenityUpdateRequestModel updateRequestModel)
                 return _dbContext.Amenities.Any(x =>
                     x.Name == updateRequestModel.Name.Trim() && x.Id != updateRequestModel.Id
                 );
 
-            return _dbContext.Amenities.Any(x => x.Name == requestModel.Name);
+            return _dbContext.Amenities.Any(x => x.Name == name);
         }
     }
 }

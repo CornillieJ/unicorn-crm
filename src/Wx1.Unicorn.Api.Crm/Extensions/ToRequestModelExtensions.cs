@@ -77,7 +77,7 @@ public static class ToRequestModelExtensions
         if (dto == null)
             return null;
 
-        return new AmenityCreateRequestModel { Name = dto.Name };
+        return new AmenityCreateRequestModel { Name = dto.Name, ServiceIds = dto.Services?.Select(s => s.Id) ?? [] };
     }
 
     public static IUpdateRequestModel ToUpdateRequestModel(this AmenityDto dto)
@@ -85,7 +85,7 @@ public static class ToRequestModelExtensions
         if (dto == null)
             return null;
 
-        return new AmenityUpdateRequestModel { Id = dto.Id, Name = dto.Name };
+        return new AmenityUpdateRequestModel { Id = dto.Id, Name = dto.Name, ServiceIds = dto.Services?.Select(s => s.Id) ?? [] };
     }
 
     // ApplicationUserDto

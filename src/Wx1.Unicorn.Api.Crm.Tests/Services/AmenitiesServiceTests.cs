@@ -70,7 +70,7 @@ namespace Wx1.Unicorn.Api.Crm.Tests.Services
                 new()
                 {
                     Id = Guid.NewGuid(),
-                    Name = "Welness",
+                    Name = "Wellness",
                     CreatedAt = DateTime.UtcNow.AddDays(-30),
                     UpdatedAt = DateTime.UtcNow.AddDays(-30),
                     Services = new List<Service>{_services[0]}
