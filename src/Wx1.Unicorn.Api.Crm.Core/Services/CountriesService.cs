@@ -41,12 +41,12 @@ public class CountriesService : BaseService<Country>, ICountriesService
         if (requestModel is not CountryCreateRequestModel createRequestModel)
             return ResultModel<Country>.Failure(ErrorType.Forbidden, "Invalid Request Model");
 
-        if (DoesEntityAlreadyExist(createRequestModel))
+        if (await DoesEntityAlreadyExist(createRequestModel))
             return ResultModel<Country>.Failure(
                 ErrorType.Conflict,
                 "A country with this name already exists"
             );
-        if (CheckAbreviatonLength(createRequestModel.Abbreviation))
+        if (IsAbbreviationTooLong(createRequestModel.Abbreviation))
             return ResultModel<Country>.Failure(
                 ErrorType.Validation,
                 "Abbreviation length cannot exceed 3 characters"
@@ -71,12 +71,12 @@ public class CountriesService : BaseService<Country>, ICountriesService
     {
         if (requestModel is not CountryUpdateRequestModel updateRequestModel)
             return ResultModel<Country>.Failure(ErrorType.Forbidden, "Invalid Request Model");
-        if (DoesEntityAlreadyExist(updateRequestModel))
+        if (await DoesEntityAlreadyExist(updateRequestModel))
             return ResultModel<Country>.Failure(
                 ErrorType.Conflict,
                 "A country with this name already exists"
             );
-        if (CheckAbreviatonLength(updateRequestModel.Abbreviation))
+        if (IsAbbreviationTooLong(updateRequestModel.Abbreviation))
             return ResultModel<Country>.Failure(
                 ErrorType.Validation,
                 "Abbreviation length cannot exceed 3 characters"
@@ -114,7 +114,7 @@ public class CountriesService : BaseService<Country>, ICountriesService
         );
     }
 
-    private static bool CheckAbreviatonLength(string abbreviation)
+    private static bool IsAbbreviationTooLong(string abbreviation)
     {
         return abbreviation.Length > 3;
     }
