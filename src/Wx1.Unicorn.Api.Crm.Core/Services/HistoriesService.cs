@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using System;
 using Wx1.Unicorn.Api.Crm.Core.Data;
 using Wx1.Unicorn.Api.Crm.Core.Entities;
 using Wx1.Unicorn.Api.Crm.Core.Services.Base;
@@ -108,11 +109,16 @@ public class HistoriesService : BaseService<History>, IHistoriesService
     public async Task<ResultModel<IEnumerable<History>>> GetByTypeIdAsync(Guid typeId)
     {
         return await ServiceHelper.TryAsync<IEnumerable<History>>(async () =>
-            await _dbContext
-                .Histories.Where(h => h.HistoryTypeId == typeId)
-                .Include(h => h.Person)
-                .Include(h => h.HistoryType)
-                .ToListAsync()
+        {
+            var typeResult = await HistoryTypes.GetByIdAsync(typeId);
+            if (!typeResult.IsSuccess)
+                throw new KeyNotFoundException("HistoryType not found");
+
+            var histories = await IncludeProperties(_dbContext.Histories)
+                .Where(h => h.HistoryTypeId == typeId)
+                .ToListAsync();
+            return histories;
+        }
         );
     }
 
@@ -129,11 +135,24 @@ public class HistoriesService : BaseService<History>, IHistoriesService
             );
 
         return await ServiceHelper.TryAsync<IEnumerable<History>>(async () =>
-            await _dbContext
-                .Histories.Where(d => ids.Contains(d.HistoryTypeId))
-                .Include(d => d.Person)
-                .Include(d => d.HistoryType)
-                .ToListAsync()
+        {
+            var typeResult = await HistoryTypes.GetByIdsAsync(typeIds);
+            if (!typeResult.IsSuccess)
+                throw new KeyNotFoundException("HistoryType not found");
+
+            List<History> histories = new List<History> ();
+
+            foreach(var historyType in typeResult.Data)
+            {
+                var historiesWithType = await IncludeProperties(_dbContext.Histories)
+                .Where(h => h.Id == historyType.Id)
+                .ToListAsync();
+
+                histories.AddRange(historiesWithType);
+            }
+
+            return histories;
+        }
         );
     }
 
