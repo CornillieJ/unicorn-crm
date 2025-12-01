@@ -34,7 +34,7 @@ namespace Wx1.Unicorn.Api.Crm.Tests.Services
             {
                 Id = Guid.NewGuid(),
                 Name = "België",
-                Abbreviation = "BE"
+                Abbreviation = "BE",
             };
 
             _services =
@@ -73,7 +73,7 @@ namespace Wx1.Unicorn.Api.Crm.Tests.Services
                     Name = "Wellness",
                     CreatedAt = DateTime.UtcNow.AddDays(-30),
                     UpdatedAt = DateTime.UtcNow.AddDays(-30),
-                    Services = new List<Service>{_services[0]}
+                    Services = new List<Service> { _services[0] },
                 },
                 new()
                 {
@@ -81,7 +81,7 @@ namespace Wx1.Unicorn.Api.Crm.Tests.Services
                     Name = "Roomservice",
                     CreatedAt = DateTime.UtcNow.AddDays(-30),
                     UpdatedAt = DateTime.UtcNow.AddDays(-30),
-                    Services = new List<Service>{_services[0]}
+                    Services = new List<Service> { _services[0] },
                 },
                 new()
                 {
@@ -89,7 +89,7 @@ namespace Wx1.Unicorn.Api.Crm.Tests.Services
                     Name = "Private dining room",
                     CreatedAt = DateTime.UtcNow.AddDays(-30),
                     UpdatedAt = DateTime.UtcNow.AddDays(-30),
-                    Services = new List<Service>{_services[0],_services[1]}
+                    Services = new List<Service> { _services[0], _services[1] },
                 },
             ];
 
@@ -150,10 +150,10 @@ namespace Wx1.Unicorn.Api.Crm.Tests.Services
         public async Task CreateNewAsync_WithValidData_CreatesAmenity()
         {
             // Arrange
-            var newAmenity = new AmenityCreateRequestModel 
-            { 
+            var newAmenity = new AmenityCreateRequestModel
+            {
                 Name = "amenity_new",
-                ServiceIds = new List<Guid>()
+                ServiceIds = new List<Guid>(),
             };
 
             // Act
@@ -177,7 +177,7 @@ namespace Wx1.Unicorn.Api.Crm.Tests.Services
             // Arrange
             var amenityToUpdate = _amenities[2];
             List<Guid> serviceIds = new List<Guid>();
-            foreach(var service in amenityToUpdate.Services)
+            foreach (var service in amenityToUpdate.Services)
             {
                 serviceIds.Add(service.Id);
             }
@@ -185,7 +185,7 @@ namespace Wx1.Unicorn.Api.Crm.Tests.Services
             {
                 Id = amenityToUpdate.Id,
                 Name = "updated_amenity",
-                ServiceIds = serviceIds
+                ServiceIds = serviceIds,
             };
 
             // Act
@@ -208,7 +208,7 @@ namespace Wx1.Unicorn.Api.Crm.Tests.Services
             {
                 Id = Guid.NewGuid(), // Non-existent ID
                 Name = "Non-existent_amenity",
-                ServiceIds = new List<Guid> {_services[0].Id}
+                ServiceIds = new List<Guid> { _services[0].Id },
             };
 
             // Act

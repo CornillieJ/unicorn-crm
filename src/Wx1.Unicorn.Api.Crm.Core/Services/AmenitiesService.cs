@@ -81,7 +81,7 @@ namespace Wx1.Unicorn.Api.Crm.Core.Services
                     x.Id == updateRequestModel.Id                    
                 );
 
-                if(amenity == null)
+                if (amenity == null)
                     throw new KeyNotFoundException();
 
                 //overwrite properties
