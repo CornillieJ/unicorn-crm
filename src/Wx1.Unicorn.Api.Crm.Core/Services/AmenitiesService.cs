@@ -75,11 +75,9 @@ namespace Wx1.Unicorn.Api.Crm.Core.Services
                     .ToListAsync();
 
                 //get the entity
-                var amenity = await _dbContext.Amenities
-                .Include(x => x.Services)
-                .FirstOrDefaultAsync(x =>
-                    x.Id == updateRequestModel.Id                    
-                );
+                var amenity = await _dbContext
+                    .Amenities.Include(x => x.Services)
+                    .FirstOrDefaultAsync(x => x.Id == updateRequestModel.Id);
 
                 if (amenity == null)
                     throw new KeyNotFoundException();
