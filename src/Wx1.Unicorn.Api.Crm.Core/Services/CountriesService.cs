@@ -104,9 +104,11 @@ public class CountriesService : BaseService<Country>, ICountriesService
     {
         if (requestModel is CountryUpdateRequestModel updateRequestModel)
             return await _dbContext.Countries.AnyAsync(x =>
-                (x.Name == updateRequestModel.Name
-                || x.Abbreviation == updateRequestModel.Abbreviation)
-                    && x.Id != updateRequestModel.Id
+                (
+                    x.Name == updateRequestModel.Name
+                    || x.Abbreviation == updateRequestModel.Abbreviation
+                )
+                && x.Id != updateRequestModel.Id
             );
 
         return await _dbContext.Countries.AnyAsync(x =>
