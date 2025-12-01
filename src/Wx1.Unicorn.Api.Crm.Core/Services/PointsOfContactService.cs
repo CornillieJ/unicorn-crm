@@ -80,10 +80,10 @@ public class PointsOfContactService : BaseService<PointOfContact>, IPointsOfCont
             if (person == null || department == null)
                 throw new KeyNotFoundException("Person or DocumentType not found");
 
-            poc.Name = updateRequestModel.Name;
-            poc.EmailAddress = updateRequestModel.EmailAddress;
-            poc.Phone = updateRequestModel.Phone;
-            poc.Mobile = updateRequestModel.Mobile;
+            poc.Name = updateRequestModel.Name?.Trim();
+            poc.EmailAddress = updateRequestModel.EmailAddress?.Trim();
+            poc.Phone = updateRequestModel.Phone?.Trim();
+            poc.Mobile = updateRequestModel.Mobile?.Trim();
             poc.PersonId = person.Id;
             poc.DepartmentId = department.Id;
             poc.UpdatedAt = DateTime.UtcNow;
