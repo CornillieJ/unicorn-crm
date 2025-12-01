@@ -1,5 +1,5 @@
-using Microsoft.EntityFrameworkCore;
 using System;
+using Microsoft.EntityFrameworkCore;
 using Wx1.Unicorn.Api.Crm.Core.Data;
 using Wx1.Unicorn.Api.Crm.Core.Entities;
 using Wx1.Unicorn.Api.Crm.Core.Services.Base;
@@ -118,8 +118,7 @@ public class HistoriesService : BaseService<History>, IHistoriesService
                 .Where(h => h.HistoryTypeId == typeId)
                 .ToListAsync();
             return histories;
-        }
-        );
+        });
     }
 
     public async Task<ResultModel<IEnumerable<History>>> GetByTypeIdsAsync(
@@ -140,20 +139,19 @@ public class HistoriesService : BaseService<History>, IHistoriesService
             if (!typeResult.IsSuccess)
                 throw new KeyNotFoundException("HistoryType not found");
 
-            List<History> histories = new List<History> ();
+            List<History> histories = new List<History>();
 
-            foreach(var historyType in typeResult.Data)
+            foreach (var historyType in typeResult.Data)
             {
                 var historiesWithType = await IncludeProperties(_dbContext.Histories)
-                .Where(h => h.Id == historyType.Id)
-                .ToListAsync();
+                    .Where(h => h.Id == historyType.Id)
+                    .ToListAsync();
 
                 histories.AddRange(historiesWithType);
             }
 
             return histories;
-        }
-        );
+        });
     }
 
     private bool DoesEntityAlreadyExist(HistoryCreateRequestModel requestModel)
