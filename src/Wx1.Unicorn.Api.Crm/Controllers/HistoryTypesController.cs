@@ -16,7 +16,7 @@ namespace Wx1.Unicorn.Api.Crm.Controllers
 
         [HttpGet("{id:guid}/Histories")]
         [ProducesResponseType(StatusCodes.Status200OK)]
-        public async Task<IActionResult> GetDocumentsWithType(Guid id)
+        public async Task<IActionResult> GetHistoriesWithType(Guid id)
         {
             var historiesResult = await _historyService.GetByTypeIdAsync(id);
             return historiesResult.ToActionResult(
