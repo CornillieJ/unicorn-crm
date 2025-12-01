@@ -37,7 +37,7 @@ public class DocumentTypesService : BaseService<DocumentType>, IDocumentTypesSer
         {
             var documentType = new DocumentType
             {
-                Name = createModel.Name.Trim(),
+                Name = createModel.Name?.Trim(),
                 Description = createModel.Description?.Trim(),
                 CreatedAt = DateTime.UtcNow,
                 UpdatedAt = DateTime.UtcNow,
@@ -65,7 +65,7 @@ public class DocumentTypesService : BaseService<DocumentType>, IDocumentTypesSer
             if (documentType == null)
                 throw new KeyNotFoundException("Document type not found");
 
-            documentType.Name = updateModel.Name.Trim();
+            documentType.Name = updateModel.Name?.Trim();
             documentType.Description = updateModel.Description?.Trim();
             documentType.UpdatedAt = DateTime.UtcNow;
 
