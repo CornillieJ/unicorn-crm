@@ -35,6 +35,8 @@ public class ServicesService : BaseService<Service>, IServicesService
 
         return await ServiceHelper.TryAsync<Service>(async () =>
         {
+            var amenities = await GetRelatedEntityByIdsAsync(_dbContext.Amenities, createModel.AmenitieIds);
+
             var service = new Service
             {
                 Name = createModel.Name.Trim(),
@@ -43,6 +45,7 @@ public class ServicesService : BaseService<Service>, IServicesService
                 PostalCode = createModel.PostalCode?.Trim(),
                 City = createModel.City?.Trim(),
                 CountryId = createModel.CountryId,
+                Amenities = amenities ?? [],
                 CreatedAt = DateTime.UtcNow,
                 UpdatedAt = DateTime.UtcNow,
             };
@@ -66,6 +69,8 @@ public class ServicesService : BaseService<Service>, IServicesService
 
             if (service == null)
                 throw new KeyNotFoundException("Service not found");
+
+            var amenities = await GetRelatedEntityByIdsAsync(_dbContext.Amenities, updateModel.AmenitieIds);
 
             service.Name = updateModel.Name.Trim();
             service.Street = updateModel.Street?.Trim();
