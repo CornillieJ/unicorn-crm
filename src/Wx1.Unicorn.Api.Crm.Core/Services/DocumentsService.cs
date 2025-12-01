@@ -47,10 +47,10 @@ public class DocumentsService : BaseService<Document>, IDocumentsService
 
             var document = new Document()
             {
-                DocumentUrl = createRequestModel.DocumentUrl,
-                Description = createRequestModel.Description,
-                Name = createRequestModel.Name,
-                ContentType = createRequestModel.ContentType,
+                DocumentUrl = createRequestModel.DocumentUrl?.Trim(),
+                Description = createRequestModel.Description?.Trim(),
+                Name = createRequestModel.Name?.Trim(),
+                ContentType = createRequestModel.ContentType?.Trim(),
                 PersonId = person.Id,
                 TypeId = documentType.Id,
                 CreatedAt = DateTime.UtcNow,
@@ -85,8 +85,8 @@ public class DocumentsService : BaseService<Document>, IDocumentsService
                 throw new KeyNotFoundException("Person or DocumentType not found");
 
             //only change metadata here, not the file itself, responsibility of fileService
-            document.Description = updateRequestModel.Description;
-            document.Name = updateRequestModel.Name;
+            document.Description = updateRequestModel.Description?.Trim();
+            document.Name = updateRequestModel.Name?.Trim();
             document.PersonId = person.Id;
             document.TypeId = documentType.Id;
             document.UpdatedAt = DateTime.UtcNow;

@@ -108,4 +108,50 @@ public class BaseService<T> : BaseServiceBareBones<T>
         // By default, no includes
         return dbSet;
     }
+
+    /// <summary>
+    /// Gets entities from a collection of ids
+    /// </summary>
+    /// <param name="dbSet">The Dbset in the database</param>
+    /// <param name="ids">the list of Ids, can be null</param>
+    /// <typeparam name="T">The entity type</typeparam>
+    /// <returns>The entities corresponding to the ids, or null if ids is null</returns>
+    /// <exception cref="KeyNotFoundException">If any of the entities is not found by the id</exception>
+    protected async Task<List<T>> GetRelatedEntityByIdsAsync<T>(
+        DbSet<T> dbSet,
+        IEnumerable<Guid> ids
+    )
+        where T : BaseEntity
+    {
+        if (ids is null)
+            return null;
+        var idsArray = ids as Guid[] ?? ids.ToArray();
+
+        var entities = await dbSet.Where(x => idsArray.Contains(x.Id)).ToListAsync();
+        if (entities.Count != idsArray.Length)
+            throw new KeyNotFoundException($"{nameof(T)} not found");
+
+        return entities;
+    }
+
+    /// <summary>
+    /// Gets entity with that id
+    /// </summary>
+    /// <param name="dbSet">The Dbset in the database</param>
+    /// <param name="ids">the id/param>
+    /// <typeparam name="T">The entity type</typeparam>
+    /// <returns>The entity corresponding to the id, or null if id is empty</returns>
+    /// <exception cref="KeyNotFoundException">If the entity is not found by the id</exception>
+    protected async Task<T> GetRelatedEntityByIdAsync<T>(DbSet<T> dbSet, Guid id)
+        where T : BaseEntity
+    {
+        if (id == Guid.Empty)
+            return null;
+        var entity = await dbSet.FirstOrDefaultAsync(x => x.Id == id);
+
+        if (entity is null)
+            throw new KeyNotFoundException($"{nameof(T)} not found");
+
+        return entity;
+    }
 }
