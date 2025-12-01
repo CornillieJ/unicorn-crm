@@ -56,8 +56,8 @@ public class CountriesService : BaseService<Country>, ICountriesService
         {
             var country = new Country()
             {
-                Name = createRequestModel.Name,
-                Abbreviation = createRequestModel.Abbreviation,
+                Name = createRequestModel.Name?.Trim(),
+                Abbreviation = createRequestModel.Abbreviation?.Trim(),
                 CreatedAt = DateTime.UtcNow,
                 UpdatedAt = DateTime.UtcNow,
             };
@@ -90,8 +90,8 @@ public class CountriesService : BaseService<Country>, ICountriesService
             if (country is null)
                 throw new KeyNotFoundException("Country not found");
 
-            country.Name = updateRequestModel.Name;
-            country.Abbreviation = updateRequestModel.Abbreviation;
+            country.Name = updateRequestModel.Name?.Trim();
+            country.Abbreviation = updateRequestModel.Abbreviation?.Trim();
             country.UpdatedAt = DateTime.UtcNow;
 
             var entry = _dbContext.Countries.Update(country);
