@@ -5,5 +5,5 @@ public class MeetingRoomCreateRequestModel : ICreateRequestModel
 {
     public string Name { get; set; }
     public int Capacity { get; set; }
-    public string Location { get; set; }
+    public IEnumerable<Guid> MeetingIds { get; set; }
 }

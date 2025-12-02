@@ -4,10 +4,10 @@ namespace Wx1.Unicorn.Api.Pm.Core.Services.Models.RequestModels;
 
 public class MeetingCreateRequestModel : ICreateRequestModel
 {
-    public string Title { get; set; }
+    public string Name { get; set; }
     public string Description { get; set; }
-    public DateTime StartTime { get; set; }
-    public DateTime EndTime { get; set; }
+    public DateTime StartDate { get; set; }
+    public DateTime EndDate { get; set; }
     public string ExtraRequirements { get; set; }
     
     // navigation ids

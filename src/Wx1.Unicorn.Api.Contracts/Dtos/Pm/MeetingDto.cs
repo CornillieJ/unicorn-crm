@@ -6,6 +6,8 @@ namespace Wx1.Unicorn.Api.Contracts.Dtos.Pm;
 public class MeetingDto : IDto
 {
     public Guid Id { get; set; }
+    public string Name { get; set; }
+    public string Description { get; set; }
     public DateTime StartDate { get; set; }
     public DateTime EndDate { get; set; }
     public string ExtraRequirements { get; set; }
@@ -40,13 +42,4 @@ public class MeetingDto : IDto
     [SwaggerIgnore]
     public ProgressStatusDto ProgressStatus { get; set; }
 
-    // Unshadowed Ids
-    public Guid MeetingTypeId { get; set; }
-    public Guid HostId { get; set; }
-    public Guid EventId { get; set; }
-    public Guid? RoomId { get; set; }
-    public Guid SecurityLevelId { get; set; }
-    public Guid ClassificationLevelId { get; set; }
-    public Guid RequestStatusId { get; set; }
-    public Guid ProgressStatusId { get; set; }
 }

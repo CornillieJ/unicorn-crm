@@ -5,4 +5,5 @@ namespace Wx1.Unicorn.Api.Pm.Core.Services.Models.RequestModels;
 public class ProjectTypeCreateRequestModel : ICreateRequestModel
 {
     public string Name { get; set; }
+    public string Description { get; set; }
 }
