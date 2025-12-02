@@ -31,11 +31,14 @@ public class ServicesService : BaseService<Service>, IServicesService
         if (requestModel is not ServiceCreateRequestModel createModel)
             return ResultModel<Service>.Failure(ErrorType.Validation, "Invalid request model");
         if (await DoesEntityAlreadyExistAsync(createModel))
-            return ResultModel<Service>.Failure(ErrorType.Validation, "Service already exists");
+            return ResultModel<Service>.Failure(ErrorType.Conflict, "Service already exists");
 
         return await ServiceHelper.TryAsync<Service>(async () =>
         {
             var amenities = await GetRelatedEntityByIdsAsync(_dbContext.Amenities, createModel.AmenitieIds);
+
+            if (createModel.CountryId != null && createModel.CountryId != Guid.Empty) //Check country only if provided
+                _ = await GetRelatedEntityByIdAsync(_dbContext.Countries, createModel.CountryId);
 
             var service = new Service
             {
@@ -61,7 +64,7 @@ public class ServicesService : BaseService<Service>, IServicesService
         if (requestModel is not ServiceUpdateRequestModel updateModel)
             return ResultModel<Service>.Failure(ErrorType.Validation, "Invalid request model");
         if (await DoesEntityAlreadyExistAsync(updateModel))
-            return ResultModel<Service>.Failure(ErrorType.Validation, "Service already exists");
+            return ResultModel<Service>.Failure(ErrorType.Conflict, "Service already exists");
 
         return await ServiceHelper.TryAsync<Service>(async () =>
         {
