@@ -35,11 +35,22 @@ public class PointsOfContactService : BaseService<PointOfContact>, IPointsOfCont
 
         return await ServiceHelper.TryAsync<PointOfContact>(async () =>
         {
-            var person = await _dbContext.People.FindAsync(createRequestModel.PersonId);
-            var department = await _dbContext.Departments.FindAsync(createRequestModel.DepartmentId);
+            // Check related entities
+            if (
+                createRequestModel.PersonId is not null
+                && createRequestModel.PersonId != Guid.Empty
+            ) //Check person only if provided
+                _ = await GetRelatedEntityByIdAsync(
+                    _dbContext.People,
+                    createRequestModel.PersonId ?? Guid.Empty
+                );
+            var department = await GetRelatedEntityByIdAsync(
+                _dbContext.Departments,
+                createRequestModel.DepartmentId
+            );
 
-            if (person == null || department == null)
-                throw new KeyNotFoundException("Person or Department not found");
+            if (department == null)
+                throw new KeyNotFoundException("Department not found");
 
             var poc = new PointOfContact()
             {
@@ -74,11 +85,25 @@ public class PointsOfContactService : BaseService<PointOfContact>, IPointsOfCont
             if (poc == null)
                 throw new KeyNotFoundException("PointOfContact not found");
 
-            var person = await _dbContext.People.FindAsync(updateRequestModel.PersonId);
-            var department = await _dbContext.Departments.FindAsync(updateRequestModel.DepartmentId);
+            Person person = new Person();
 
-            if (person == null || department == null)
-                throw new KeyNotFoundException("Person or DocumentType not found");
+            // Check related entities
+            if (
+                updateRequestModel.PersonId is not null
+                && updateRequestModel.PersonId != Guid.Empty
+            ) //Check person only if provided
+            {
+                person = await GetRelatedEntityByIdAsync(
+                    _dbContext.People,
+                    updateRequestModel.PersonId ?? Guid.Empty);
+            }
+            var department = await GetRelatedEntityByIdAsync(
+                _dbContext.Departments,
+                updateRequestModel.DepartmentId
+            );
+
+            if (department == null)
+                throw new KeyNotFoundException("Department not found");
 
             poc.Name = updateRequestModel.Name?.Trim();
             poc.EmailAddress = updateRequestModel.EmailAddress?.Trim();
