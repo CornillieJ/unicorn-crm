@@ -42,20 +42,20 @@ namespace Wx1.Unicorn.Api.Crm.Core.Services
             return await ServiceHelper.TryAsync<Amenity>(async () =>
             {
                 List<Service> services = new List<Service>();
-                
+
                 if (
-                createRequestModel.ServiceIds is not null
-                && createRequestModel.ServiceIds.Count() > 0
+                    createRequestModel.ServiceIds is not null
+                    && createRequestModel.ServiceIds.Any()
                 ) //Check serviceids only if provided
                 {
-                    foreach(var serviceId in createRequestModel.ServiceIds)
+                    foreach (var serviceId in createRequestModel.ServiceIds)
                     {
                         var service = await GetRelatedEntityByIdAsync(
                             _dbContext.Services,
                             serviceId
                         );
                         services.Add(service);
-                    }                    
+                    }
                 }
 
                 var amenity = new Amenity()
@@ -85,8 +85,8 @@ namespace Wx1.Unicorn.Api.Crm.Core.Services
                 List<Service> services = new List<Service>();
 
                 if (
-                updateRequestModel.ServiceIds is not null
-                && updateRequestModel.ServiceIds.Count() > 0
+                    updateRequestModel.ServiceIds is not null
+                    && updateRequestModel.ServiceIds.Any()
                 ) //Check serviceids only if provided
                 {
                     foreach (var serviceId in updateRequestModel.ServiceIds)
