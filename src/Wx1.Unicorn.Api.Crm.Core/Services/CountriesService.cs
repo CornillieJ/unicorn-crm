@@ -102,22 +102,25 @@ public class CountriesService : BaseService<Country>, ICountriesService
 
     private async Task<bool> DoesEntityAlreadyExist(CountryCreateRequestModel requestModel)
     {
+        string name = requestModel.Name?.Trim();
+        string abbreviation = requestModel.Abbreviation?.Trim();
+
         if (requestModel is CountryUpdateRequestModel updateRequestModel)
             return await _dbContext.Countries.AnyAsync(x =>
                 (
-                    x.Name == updateRequestModel.Name
-                    || x.Abbreviation == updateRequestModel.Abbreviation
+                    x.Name == name
+                    || x.Abbreviation == abbreviation
                 )
                 && x.Id != updateRequestModel.Id
             );
 
         return await _dbContext.Countries.AnyAsync(x =>
-            x.Name == requestModel.Name || x.Abbreviation == requestModel.Abbreviation
+            x.Name == name || x.Abbreviation == abbreviation
         );
     }
 
     private static bool IsAbbreviationTooLong(string abbreviation)
     {
-        return abbreviation.Length > 3;
+        return abbreviation?.Trim().Length > 3;
     }
 }
