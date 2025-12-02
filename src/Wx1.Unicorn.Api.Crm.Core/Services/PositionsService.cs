@@ -41,7 +41,7 @@ public class PositionsService : BaseService<Position>, IPositionsService
         {
             var position = new Position()
             {
-                Title = createRequestModel.Title,
+                Title = createRequestModel.Title?.Trim(),
                 CreatedAt = DateTime.UtcNow,
                 UpdatedAt = DateTime.UtcNow,
             };
@@ -72,7 +72,7 @@ public class PositionsService : BaseService<Position>, IPositionsService
             if (position == null)
                 throw new KeyNotFoundException();
 
-            position.Title = updateRequestModel.Title;
+            position.Title = updateRequestModel.Title?.Trim();
             position.UpdatedAt = DateTime.UtcNow;
             //Updating people's position is responsibility of Person update
 
