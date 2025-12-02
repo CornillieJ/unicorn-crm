@@ -39,8 +39,13 @@ public class HistoriesService : BaseService<History>, IHistoriesService
 
         return await ServiceHelper.TryAsync<History>(async () =>
         {
-            var person = await _dbContext.People.FindAsync(createRequestModel.PersonId);
-            var historyType = await _dbContext.HistoryTypes.FindAsync(
+            // Check related entities
+            var person = await GetRelatedEntityByIdAsync(
+                _dbContext.People,
+                createRequestModel.PersonId
+            );
+            var historyType = await GetRelatedEntityByIdAsync(
+                _dbContext.HistoryTypes,
                 createRequestModel.HistoryTypeId
             );
 
@@ -83,8 +88,13 @@ public class HistoriesService : BaseService<History>, IHistoriesService
             if (history == null)
                 throw new KeyNotFoundException("History not found");
 
-            var person = await _dbContext.People.FindAsync(updateRequestModel.PersonId);
-            var historyType = await _dbContext.HistoryTypes.FindAsync(
+            // Check related entities
+            var person = await GetRelatedEntityByIdAsync(
+                _dbContext.People,
+                updateRequestModel.PersonId
+            );
+            var historyType = await GetRelatedEntityByIdAsync(
+                _dbContext.HistoryTypes,
                 updateRequestModel.HistoryTypeId
             );
 
