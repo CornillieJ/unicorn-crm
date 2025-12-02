@@ -30,7 +30,7 @@ namespace Wx1.Unicorn.Api.Crm.Tests.Services
             {
                 Id = Guid.NewGuid(),
                 Name = "Nationaal",
-                Description = "Nationale organisatie"
+                Description = "Nationale organisatie",
             };
             Country belgie = new Country()
             {
@@ -38,14 +38,13 @@ namespace Wx1.Unicorn.Api.Crm.Tests.Services
                 Name = "België",
                 Abbreviation = "BE",
             };
-            Organisation organisation =            
-                new()
-                {
-                    Name = "Stad Gent",
-                    Description = "Stadsdiensten van Gent",
-                    TypeId = organisationType.Id,
-                    CountryId = belgie.Id
-                };
+            Organisation organisation = new()
+            {
+                Name = "Stad Gent",
+                Description = "Stadsdiensten van Gent",
+                TypeId = organisationType.Id,
+                CountryId = belgie.Id,
+            };
 
             _departments =
             [
@@ -87,7 +86,7 @@ namespace Wx1.Unicorn.Api.Crm.Tests.Services
                 Website = "",
                 DepartmentId = _departments[0].Id,
                 CountryId = belgie.Id,
-                ClearanceLevelId = null
+                ClearanceLevelId = null,
             };
 
             _people = new List<Person> { person1 };
@@ -224,7 +223,7 @@ namespace Wx1.Unicorn.Api.Crm.Tests.Services
             {
                 Name = "Invalid POC",
                 DepartmentId = _departments[1].Id,
-                PersonId = Guid.NewGuid()
+                PersonId = Guid.NewGuid(),
             };
 
             // Act

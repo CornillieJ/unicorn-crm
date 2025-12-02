@@ -16,7 +16,7 @@ public class PointsOfContactService : BaseService<PointOfContact>, IPointsOfCont
     private readonly ApplicationDbContext _dbContext;
 
     public PointsOfContactService(ApplicationDbContext dbContext)
-        : base(dbContext, dbContext.PointsOfContact) 
+        : base(dbContext, dbContext.PointsOfContact)
     {
         _dbContext = dbContext;
     }
@@ -28,10 +28,13 @@ public class PointsOfContactService : BaseService<PointOfContact>, IPointsOfCont
         return dbSet.Include(poc => poc.Department).Include(poc => poc.Person);
     }
 
-    public async Task<ResultModel<PointOfContact>> CreateNewAsync(ICreateRequestModel requestModel) 
+    public async Task<ResultModel<PointOfContact>> CreateNewAsync(ICreateRequestModel requestModel)
     {
         if (requestModel is not PointOfContactCreateRequestModel createRequestModel)
-            return ResultModel<PointOfContact>.Failure(ErrorType.Forbidden, "Invalid request model");
+            return ResultModel<PointOfContact>.Failure(
+                ErrorType.Forbidden,
+                "Invalid request model"
+            );
 
         return await ServiceHelper.TryAsync<PointOfContact>(async () =>
         {
@@ -73,7 +76,10 @@ public class PointsOfContactService : BaseService<PointOfContact>, IPointsOfCont
     public async Task<ResultModel<PointOfContact>> UpdateAsync(IUpdateRequestModel requestModel)
     {
         if (requestModel is not PointOfContactUpdateRequestModel updateRequestModel)
-            return ResultModel<PointOfContact>.Failure(ErrorType.Forbidden, "Invalid request model");
+            return ResultModel<PointOfContact>.Failure(
+                ErrorType.Forbidden,
+                "Invalid request model"
+            );
 
         return await ServiceHelper.TryAsync<PointOfContact>(async () =>
         {
@@ -95,7 +101,8 @@ public class PointsOfContactService : BaseService<PointOfContact>, IPointsOfCont
             {
                 person = await GetRelatedEntityByIdAsync(
                     _dbContext.People,
-                    updateRequestModel.PersonId ?? Guid.Empty);
+                    updateRequestModel.PersonId ?? Guid.Empty
+                );
             }
             var department = await GetRelatedEntityByIdAsync(
                 _dbContext.Departments,
@@ -119,7 +126,9 @@ public class PointsOfContactService : BaseService<PointOfContact>, IPointsOfCont
         });
     }
 
-    public async Task<ResultModel<IEnumerable<PointOfContact>>> GetByDepartmentIdAsync(Guid departmentId)
+    public async Task<ResultModel<IEnumerable<PointOfContact>>> GetByDepartmentIdAsync(
+        Guid departmentId
+    )
     {
         return await ServiceHelper.TryAsync<IEnumerable<PointOfContact>>(async () =>
             await _dbContext
