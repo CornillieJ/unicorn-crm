@@ -16,6 +16,7 @@
     <PackageReference Include="Swashbuckle.AspNetCore" Version="6.6.2" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\Wx1.Unicorn.Api.Contracts\Wx1.Unicorn.Api.Contracts.csproj" />
     <ProjectReference Include="..\Wx1.Unicorn.Api.Pm.Core\Wx1.Unicorn.Api.Pm.Core.csproj" />
     <ProjectReference Include="..\Wx1.Unicorn.Api.Shared\Wx1.Unicorn.Api.Shared.csproj" />
   </ItemGroup>
