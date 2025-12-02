@@ -42,7 +42,7 @@ namespace Wx1.Unicorn.Api.Crm.Core.Services
             return await ServiceHelper.TryAsync<Amenity>(async () =>
             {
                 var services = await _dbContext
-                    .Services.Where(s => createRequestModel.ServiceIds.Contains(s.Id))
+                    .Services.Where(s => createRequestModel.ServiceIds != null && createRequestModel.ServiceIds.Contains(s.Id))
                     .ToListAsync();
 
                 var amenity = new Amenity()
