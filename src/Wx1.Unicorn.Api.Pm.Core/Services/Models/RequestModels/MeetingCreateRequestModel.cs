@@ -9,7 +9,7 @@ public class MeetingCreateRequestModel : ICreateRequestModel
     public DateTime StartDate { get; set; }
     public DateTime EndDate { get; set; }
     public string ExtraRequirements { get; set; }
-    
+
     // navigation ids
     public Guid? MeetingRoomId { get; set; }
     public Guid MeetingTypeId { get; set; }

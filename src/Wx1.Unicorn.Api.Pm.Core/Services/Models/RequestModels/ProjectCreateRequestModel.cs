@@ -7,7 +7,7 @@ public class ProjectCreateRequestModel : ICreateRequestModel
     public string Name { get; set; }
     public string Description { get; set; }
     public string GeographicZone { get; set; }
-    
+
     // navigation ids
     public Guid ProjectTypeId { get; set; }
     public Guid ProjectStatusId { get; set; }

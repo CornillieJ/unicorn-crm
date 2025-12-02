@@ -8,11 +8,29 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
     /// <inheritdoc />
     public partial class Initial : Migration
     {
+        private static readonly string[] columns = new[]
+                {
+                    "Id",
+                    "AccessFailedCount",
+                    "ConcurrencyStamp",
+                    "Email",
+                    "EmailConfirmed",
+                    "LockoutEnabled",
+                    "LockoutEnd",
+                    "NormalizedEmail",
+                    "NormalizedUserName",
+                    "PasswordHash",
+                    "PhoneNumber",
+                    "PhoneNumberConfirmed",
+                    "SecurityStamp",
+                    "TwoFactorEnabled",
+                    "UserName",
+                };
+
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
-            migrationBuilder.EnsureSchema(
-                name: "Pm");
+            migrationBuilder.EnsureSchema(name: "Pm");
 
             migrationBuilder.CreateTable(
                 name: "AspNetRoles",
@@ -20,14 +38,23 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 columns: table => new
                 {
                     Id = table.Column<string>(type: "nvarchar(450)", nullable: false),
-                    Name = table.Column<string>(type: "nvarchar(256)", maxLength: 256, nullable: true),
-                    NormalizedName = table.Column<string>(type: "nvarchar(256)", maxLength: 256, nullable: true),
-                    ConcurrencyStamp = table.Column<string>(type: "nvarchar(max)", nullable: true)
+                    Name = table.Column<string>(
+                        type: "nvarchar(256)",
+                        maxLength: 256,
+                        nullable: true
+                    ),
+                    NormalizedName = table.Column<string>(
+                        type: "nvarchar(256)",
+                        maxLength: 256,
+                        nullable: true
+                    ),
+                    ConcurrencyStamp = table.Column<string>(type: "nvarchar(max)", nullable: true),
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_AspNetRoles", x => x.Id);
-                });
+                }
+            );
 
             migrationBuilder.CreateTable(
                 name: "AspNetUsers",
@@ -35,10 +62,26 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 columns: table => new
                 {
                     Id = table.Column<string>(type: "nvarchar(450)", nullable: false),
-                    Email = table.Column<string>(type: "nvarchar(256)", maxLength: 256, nullable: true),
-                    UserName = table.Column<string>(type: "nvarchar(256)", maxLength: 256, nullable: true),
-                    NormalizedUserName = table.Column<string>(type: "nvarchar(256)", maxLength: 256, nullable: true),
-                    NormalizedEmail = table.Column<string>(type: "nvarchar(256)", maxLength: 256, nullable: true),
+                    Email = table.Column<string>(
+                        type: "nvarchar(256)",
+                        maxLength: 256,
+                        nullable: true
+                    ),
+                    UserName = table.Column<string>(
+                        type: "nvarchar(256)",
+                        maxLength: 256,
+                        nullable: true
+                    ),
+                    NormalizedUserName = table.Column<string>(
+                        type: "nvarchar(256)",
+                        maxLength: 256,
+                        nullable: true
+                    ),
+                    NormalizedEmail = table.Column<string>(
+                        type: "nvarchar(256)",
+                        maxLength: 256,
+                        nullable: true
+                    ),
                     EmailConfirmed = table.Column<bool>(type: "bit", nullable: false),
                     PasswordHash = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     SecurityStamp = table.Column<string>(type: "nvarchar(max)", nullable: true),
@@ -46,14 +89,18 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                     PhoneNumber = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     PhoneNumberConfirmed = table.Column<bool>(type: "bit", nullable: false),
                     TwoFactorEnabled = table.Column<bool>(type: "bit", nullable: false),
-                    LockoutEnd = table.Column<DateTimeOffset>(type: "datetimeoffset", nullable: true),
+                    LockoutEnd = table.Column<DateTimeOffset>(
+                        type: "datetimeoffset",
+                        nullable: true
+                    ),
                     LockoutEnabled = table.Column<bool>(type: "bit", nullable: false),
-                    AccessFailedCount = table.Column<int>(type: "int", nullable: false)
+                    AccessFailedCount = table.Column<int>(type: "int", nullable: false),
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_AspNetUsers", x => x.Id);
-                });
+                }
+            );
 
             migrationBuilder.CreateTable(
                 name: "ClassificationLevels",
@@ -61,16 +108,25 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 columns: table => new
                 {
                     Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    Name = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: true),
-                    Description = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: true),
+                    Name = table.Column<string>(
+                        type: "nvarchar(100)",
+                        maxLength: 100,
+                        nullable: true
+                    ),
+                    Description = table.Column<string>(
+                        type: "nvarchar(100)",
+                        maxLength: 100,
+                        nullable: true
+                    ),
                     CreatedAt = table.Column<DateTime>(type: "datetime2", nullable: false),
                     UpdatedAt = table.Column<DateTime>(type: "datetime2", nullable: true),
-                    DeletedAt = table.Column<DateTime>(type: "datetime2", nullable: true)
+                    DeletedAt = table.Column<DateTime>(type: "datetime2", nullable: true),
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_ClassificationLevels", x => x.Id);
-                });
+                }
+            );
 
             migrationBuilder.CreateTable(
                 name: "DocumentTypes",
@@ -78,16 +134,25 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 columns: table => new
                 {
                     Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    Name = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: true),
-                    Description = table.Column<string>(type: "nvarchar(500)", maxLength: 500, nullable: true),
+                    Name = table.Column<string>(
+                        type: "nvarchar(100)",
+                        maxLength: 100,
+                        nullable: true
+                    ),
+                    Description = table.Column<string>(
+                        type: "nvarchar(500)",
+                        maxLength: 500,
+                        nullable: true
+                    ),
                     CreatedAt = table.Column<DateTime>(type: "datetime2", nullable: false),
                     UpdatedAt = table.Column<DateTime>(type: "datetime2", nullable: true),
-                    DeletedAt = table.Column<DateTime>(type: "datetime2", nullable: true)
+                    DeletedAt = table.Column<DateTime>(type: "datetime2", nullable: true),
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_DocumentTypes", x => x.Id);
-                });
+                }
+            );
 
             migrationBuilder.CreateTable(
                 name: "MeetingRooms",
@@ -95,16 +160,21 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 columns: table => new
                 {
                     Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    Description = table.Column<string>(type: "nvarchar(500)", maxLength: 500, nullable: true),
+                    Description = table.Column<string>(
+                        type: "nvarchar(500)",
+                        maxLength: 500,
+                        nullable: true
+                    ),
                     AmountOfSeats = table.Column<int>(type: "int", nullable: false),
                     CreatedAt = table.Column<DateTime>(type: "datetime2", nullable: false),
                     UpdatedAt = table.Column<DateTime>(type: "datetime2", nullable: true),
-                    DeletedAt = table.Column<DateTime>(type: "datetime2", nullable: true)
+                    DeletedAt = table.Column<DateTime>(type: "datetime2", nullable: true),
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_MeetingRooms", x => x.Id);
-                });
+                }
+            );
 
             migrationBuilder.CreateTable(
                 name: "MeetingTypes",
@@ -112,16 +182,25 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 columns: table => new
                 {
                     Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    Name = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: true),
-                    Description = table.Column<string>(type: "nvarchar(500)", maxLength: 500, nullable: true),
+                    Name = table.Column<string>(
+                        type: "nvarchar(100)",
+                        maxLength: 100,
+                        nullable: true
+                    ),
+                    Description = table.Column<string>(
+                        type: "nvarchar(500)",
+                        maxLength: 500,
+                        nullable: true
+                    ),
                     CreatedAt = table.Column<DateTime>(type: "datetime2", nullable: false),
                     UpdatedAt = table.Column<DateTime>(type: "datetime2", nullable: true),
-                    DeletedAt = table.Column<DateTime>(type: "datetime2", nullable: true)
+                    DeletedAt = table.Column<DateTime>(type: "datetime2", nullable: true),
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_MeetingTypes", x => x.Id);
-                });
+                }
+            );
 
             migrationBuilder.CreateTable(
                 name: "ProgressStatuses",
@@ -129,16 +208,25 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 columns: table => new
                 {
                     Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    Name = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: true),
-                    Description = table.Column<string>(type: "nvarchar(500)", maxLength: 500, nullable: true),
+                    Name = table.Column<string>(
+                        type: "nvarchar(100)",
+                        maxLength: 100,
+                        nullable: true
+                    ),
+                    Description = table.Column<string>(
+                        type: "nvarchar(500)",
+                        maxLength: 500,
+                        nullable: true
+                    ),
                     CreatedAt = table.Column<DateTime>(type: "datetime2", nullable: false),
                     UpdatedAt = table.Column<DateTime>(type: "datetime2", nullable: true),
-                    DeletedAt = table.Column<DateTime>(type: "datetime2", nullable: true)
+                    DeletedAt = table.Column<DateTime>(type: "datetime2", nullable: true),
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_ProgressStatuses", x => x.Id);
-                });
+                }
+            );
 
             migrationBuilder.CreateTable(
                 name: "ProjectStatuses",
@@ -146,16 +234,25 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 columns: table => new
                 {
                     Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    Name = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: true),
-                    Description = table.Column<string>(type: "nvarchar(500)", maxLength: 500, nullable: true),
+                    Name = table.Column<string>(
+                        type: "nvarchar(100)",
+                        maxLength: 100,
+                        nullable: true
+                    ),
+                    Description = table.Column<string>(
+                        type: "nvarchar(500)",
+                        maxLength: 500,
+                        nullable: true
+                    ),
                     CreatedAt = table.Column<DateTime>(type: "datetime2", nullable: false),
                     UpdatedAt = table.Column<DateTime>(type: "datetime2", nullable: true),
-                    DeletedAt = table.Column<DateTime>(type: "datetime2", nullable: true)
+                    DeletedAt = table.Column<DateTime>(type: "datetime2", nullable: true),
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_ProjectStatuses", x => x.Id);
-                });
+                }
+            );
 
             migrationBuilder.CreateTable(
                 name: "ProjectTypes",
@@ -163,16 +260,25 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 columns: table => new
                 {
                     Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    Name = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: true),
-                    Description = table.Column<string>(type: "nvarchar(500)", maxLength: 500, nullable: true),
+                    Name = table.Column<string>(
+                        type: "nvarchar(100)",
+                        maxLength: 100,
+                        nullable: true
+                    ),
+                    Description = table.Column<string>(
+                        type: "nvarchar(500)",
+                        maxLength: 500,
+                        nullable: true
+                    ),
                     CreatedAt = table.Column<DateTime>(type: "datetime2", nullable: false),
                     UpdatedAt = table.Column<DateTime>(type: "datetime2", nullable: true),
-                    DeletedAt = table.Column<DateTime>(type: "datetime2", nullable: true)
+                    DeletedAt = table.Column<DateTime>(type: "datetime2", nullable: true),
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_ProjectTypes", x => x.Id);
-                });
+                }
+            );
 
             migrationBuilder.CreateTable(
                 name: "RequestStatuses",
@@ -180,16 +286,25 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 columns: table => new
                 {
                     Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    Name = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: true),
-                    Description = table.Column<string>(type: "nvarchar(500)", maxLength: 500, nullable: true),
+                    Name = table.Column<string>(
+                        type: "nvarchar(100)",
+                        maxLength: 100,
+                        nullable: true
+                    ),
+                    Description = table.Column<string>(
+                        type: "nvarchar(500)",
+                        maxLength: 500,
+                        nullable: true
+                    ),
                     CreatedAt = table.Column<DateTime>(type: "datetime2", nullable: false),
                     UpdatedAt = table.Column<DateTime>(type: "datetime2", nullable: true),
-                    DeletedAt = table.Column<DateTime>(type: "datetime2", nullable: true)
+                    DeletedAt = table.Column<DateTime>(type: "datetime2", nullable: true),
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_RequestStatuses", x => x.Id);
-                });
+                }
+            );
 
             migrationBuilder.CreateTable(
                 name: "SecurityLevels",
@@ -197,16 +312,25 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 columns: table => new
                 {
                     Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    Name = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: true),
-                    Description = table.Column<string>(type: "nvarchar(500)", maxLength: 500, nullable: true),
+                    Name = table.Column<string>(
+                        type: "nvarchar(100)",
+                        maxLength: 100,
+                        nullable: true
+                    ),
+                    Description = table.Column<string>(
+                        type: "nvarchar(500)",
+                        maxLength: 500,
+                        nullable: true
+                    ),
                     CreatedAt = table.Column<DateTime>(type: "datetime2", nullable: false),
                     UpdatedAt = table.Column<DateTime>(type: "datetime2", nullable: true),
-                    DeletedAt = table.Column<DateTime>(type: "datetime2", nullable: true)
+                    DeletedAt = table.Column<DateTime>(type: "datetime2", nullable: true),
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_SecurityLevels", x => x.Id);
-                });
+                }
+            );
 
             migrationBuilder.CreateTable(
                 name: "SessionTypes",
@@ -214,16 +338,25 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 columns: table => new
                 {
                     Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    Name = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: true),
-                    Description = table.Column<string>(type: "nvarchar(500)", maxLength: 500, nullable: true),
+                    Name = table.Column<string>(
+                        type: "nvarchar(100)",
+                        maxLength: 100,
+                        nullable: true
+                    ),
+                    Description = table.Column<string>(
+                        type: "nvarchar(500)",
+                        maxLength: 500,
+                        nullable: true
+                    ),
                     CreatedAt = table.Column<DateTime>(type: "datetime2", nullable: false),
                     UpdatedAt = table.Column<DateTime>(type: "datetime2", nullable: true),
-                    DeletedAt = table.Column<DateTime>(type: "datetime2", nullable: true)
+                    DeletedAt = table.Column<DateTime>(type: "datetime2", nullable: true),
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_SessionTypes", x => x.Id);
-                });
+                }
+            );
 
             migrationBuilder.CreateTable(
                 name: "Topics",
@@ -231,27 +364,37 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 columns: table => new
                 {
                     Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    Name = table.Column<string>(type: "nvarchar(200)", maxLength: 200, nullable: true),
-                    Description = table.Column<string>(type: "nvarchar(500)", maxLength: 500, nullable: true),
+                    Name = table.Column<string>(
+                        type: "nvarchar(200)",
+                        maxLength: 200,
+                        nullable: true
+                    ),
+                    Description = table.Column<string>(
+                        type: "nvarchar(500)",
+                        maxLength: 500,
+                        nullable: true
+                    ),
                     CreatedAt = table.Column<DateTime>(type: "datetime2", nullable: false),
                     UpdatedAt = table.Column<DateTime>(type: "datetime2", nullable: true),
-                    DeletedAt = table.Column<DateTime>(type: "datetime2", nullable: true)
+                    DeletedAt = table.Column<DateTime>(type: "datetime2", nullable: true),
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Topics", x => x.Id);
-                });
+                }
+            );
 
             migrationBuilder.CreateTable(
                 name: "AspNetRoleClaims",
                 schema: "Pm",
                 columns: table => new
                 {
-                    Id = table.Column<int>(type: "int", nullable: false)
+                    Id = table
+                        .Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
                     RoleId = table.Column<string>(type: "nvarchar(450)", nullable: false),
                     ClaimType = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    ClaimValue = table.Column<string>(type: "nvarchar(max)", nullable: true)
+                    ClaimValue = table.Column<string>(type: "nvarchar(max)", nullable: true),
                 },
                 constraints: table =>
                 {
@@ -262,19 +405,22 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                         principalSchema: "Pm",
                         principalTable: "AspNetRoles",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
-                });
+                        onDelete: ReferentialAction.Cascade
+                    );
+                }
+            );
 
             migrationBuilder.CreateTable(
                 name: "AspNetUserClaims",
                 schema: "Pm",
                 columns: table => new
                 {
-                    Id = table.Column<int>(type: "int", nullable: false)
+                    Id = table
+                        .Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
                     UserId = table.Column<string>(type: "nvarchar(450)", nullable: false),
                     ClaimType = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    ClaimValue = table.Column<string>(type: "nvarchar(max)", nullable: true)
+                    ClaimValue = table.Column<string>(type: "nvarchar(max)", nullable: true),
                 },
                 constraints: table =>
                 {
@@ -285,8 +431,10 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                         principalSchema: "Pm",
                         principalTable: "AspNetUsers",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
-                });
+                        onDelete: ReferentialAction.Cascade
+                    );
+                }
+            );
 
             migrationBuilder.CreateTable(
                 name: "AspNetUserLogins",
@@ -295,20 +443,28 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 {
                     LoginProvider = table.Column<string>(type: "nvarchar(450)", nullable: false),
                     ProviderKey = table.Column<string>(type: "nvarchar(450)", nullable: false),
-                    ProviderDisplayName = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    UserId = table.Column<string>(type: "nvarchar(450)", nullable: false)
+                    ProviderDisplayName = table.Column<string>(
+                        type: "nvarchar(max)",
+                        nullable: true
+                    ),
+                    UserId = table.Column<string>(type: "nvarchar(450)", nullable: false),
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_AspNetUserLogins", x => new { x.LoginProvider, x.ProviderKey });
+                    table.PrimaryKey(
+                        "PK_AspNetUserLogins",
+                        x => new { x.LoginProvider, x.ProviderKey }
+                    );
                     table.ForeignKey(
                         name: "FK_AspNetUserLogins_AspNetUsers_UserId",
                         column: x => x.UserId,
                         principalSchema: "Pm",
                         principalTable: "AspNetUsers",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
-                });
+                        onDelete: ReferentialAction.Cascade
+                    );
+                }
+            );
 
             migrationBuilder.CreateTable(
                 name: "AspNetUserRoles",
@@ -316,7 +472,7 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 columns: table => new
                 {
                     UserId = table.Column<string>(type: "nvarchar(450)", nullable: false),
-                    RoleId = table.Column<string>(type: "nvarchar(450)", nullable: false)
+                    RoleId = table.Column<string>(type: "nvarchar(450)", nullable: false),
                 },
                 constraints: table =>
                 {
@@ -327,15 +483,18 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                         principalSchema: "Pm",
                         principalTable: "AspNetRoles",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
+                        onDelete: ReferentialAction.Cascade
+                    );
                     table.ForeignKey(
                         name: "FK_AspNetUserRoles_AspNetUsers_UserId",
                         column: x => x.UserId,
                         principalSchema: "Pm",
                         principalTable: "AspNetUsers",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
-                });
+                        onDelete: ReferentialAction.Cascade
+                    );
+                }
+            );
 
             migrationBuilder.CreateTable(
                 name: "AspNetUserTokens",
@@ -345,19 +504,29 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                     UserId = table.Column<string>(type: "nvarchar(450)", nullable: false),
                     LoginProvider = table.Column<string>(type: "nvarchar(450)", nullable: false),
                     Name = table.Column<string>(type: "nvarchar(450)", nullable: false),
-                    Value = table.Column<string>(type: "nvarchar(max)", nullable: true)
+                    Value = table.Column<string>(type: "nvarchar(max)", nullable: true),
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_AspNetUserTokens", x => new { x.UserId, x.LoginProvider, x.Name });
+                    table.PrimaryKey(
+                        "PK_AspNetUserTokens",
+                        x => new
+                        {
+                            x.UserId,
+                            x.LoginProvider,
+                            x.Name,
+                        }
+                    );
                     table.ForeignKey(
                         name: "FK_AspNetUserTokens_AspNetUsers_UserId",
                         column: x => x.UserId,
                         principalSchema: "Pm",
                         principalTable: "AspNetUsers",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
-                });
+                        onDelete: ReferentialAction.Cascade
+                    );
+                }
+            );
 
             migrationBuilder.CreateTable(
                 name: "Documents",
@@ -366,13 +535,21 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 {
                     Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     Name = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    DocumentUrl = table.Column<string>(type: "nvarchar(500)", maxLength: 500, nullable: true),
+                    DocumentUrl = table.Column<string>(
+                        type: "nvarchar(500)",
+                        maxLength: 500,
+                        nullable: true
+                    ),
                     ContentType = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    Description = table.Column<string>(type: "nvarchar(500)", maxLength: 500, nullable: true),
+                    Description = table.Column<string>(
+                        type: "nvarchar(500)",
+                        maxLength: 500,
+                        nullable: true
+                    ),
                     TypeId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     CreatedAt = table.Column<DateTime>(type: "datetime2", nullable: false),
                     UpdatedAt = table.Column<DateTime>(type: "datetime2", nullable: true),
-                    DeletedAt = table.Column<DateTime>(type: "datetime2", nullable: true)
+                    DeletedAt = table.Column<DateTime>(type: "datetime2", nullable: true),
                 },
                 constraints: table =>
                 {
@@ -383,8 +560,10 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                         principalSchema: "Pm",
                         principalTable: "DocumentTypes",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
-                });
+                        onDelete: ReferentialAction.Cascade
+                    );
+                }
+            );
 
             migrationBuilder.CreateTable(
                 name: "Projects",
@@ -392,17 +571,35 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 columns: table => new
                 {
                     Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    Name = table.Column<string>(type: "nvarchar(200)", maxLength: 200, nullable: true),
-                    Description = table.Column<string>(type: "nvarchar(1000)", maxLength: 1000, nullable: true),
-                    GeographicZone = table.Column<string>(type: "nvarchar(200)", maxLength: 200, nullable: true),
+                    Name = table.Column<string>(
+                        type: "nvarchar(200)",
+                        maxLength: 200,
+                        nullable: true
+                    ),
+                    Description = table.Column<string>(
+                        type: "nvarchar(1000)",
+                        maxLength: 1000,
+                        nullable: true
+                    ),
+                    GeographicZone = table.Column<string>(
+                        type: "nvarchar(200)",
+                        maxLength: 200,
+                        nullable: true
+                    ),
                     ProjectTypeId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     ProjectStatusId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    ClassificationLevelId = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
+                    ClassificationLevelId = table.Column<Guid>(
+                        type: "uniqueidentifier",
+                        nullable: true
+                    ),
                     RequestStatusId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    ProgressStatusId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    ProgressStatusId = table.Column<Guid>(
+                        type: "uniqueidentifier",
+                        nullable: false
+                    ),
                     CreatedAt = table.Column<DateTime>(type: "datetime2", nullable: false),
                     UpdatedAt = table.Column<DateTime>(type: "datetime2", nullable: true),
-                    DeletedAt = table.Column<DateTime>(type: "datetime2", nullable: true)
+                    DeletedAt = table.Column<DateTime>(type: "datetime2", nullable: true),
                 },
                 constraints: table =>
                 {
@@ -412,36 +609,42 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                         column: x => x.ClassificationLevelId,
                         principalSchema: "Pm",
                         principalTable: "ClassificationLevels",
-                        principalColumn: "Id");
+                        principalColumn: "Id"
+                    );
                     table.ForeignKey(
                         name: "FK_Projects_ProgressStatuses_ProgressStatusId",
                         column: x => x.ProgressStatusId,
                         principalSchema: "Pm",
                         principalTable: "ProgressStatuses",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
+                        onDelete: ReferentialAction.Cascade
+                    );
                     table.ForeignKey(
                         name: "FK_Projects_ProjectStatuses_ProjectStatusId",
                         column: x => x.ProjectStatusId,
                         principalSchema: "Pm",
                         principalTable: "ProjectStatuses",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
+                        onDelete: ReferentialAction.Cascade
+                    );
                     table.ForeignKey(
                         name: "FK_Projects_ProjectTypes_ProjectTypeId",
                         column: x => x.ProjectTypeId,
                         principalSchema: "Pm",
                         principalTable: "ProjectTypes",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
+                        onDelete: ReferentialAction.Cascade
+                    );
                     table.ForeignKey(
                         name: "FK_Projects_RequestStatuses_RequestStatusId",
                         column: x => x.RequestStatusId,
                         principalSchema: "Pm",
                         principalTable: "RequestStatuses",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
-                });
+                        onDelete: ReferentialAction.Cascade
+                    );
+                }
+            );
 
             migrationBuilder.CreateTable(
                 name: "DocumentProject",
@@ -449,26 +652,32 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 columns: table => new
                 {
                     DocumentsId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    ProjectsId = table.Column<Guid>(type: "uniqueidentifier", nullable: false)
+                    ProjectsId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_DocumentProject", x => new { x.DocumentsId, x.ProjectsId });
+                    table.PrimaryKey(
+                        "PK_DocumentProject",
+                        x => new { x.DocumentsId, x.ProjectsId }
+                    );
                     table.ForeignKey(
                         name: "FK_DocumentProject_Documents_DocumentsId",
                         column: x => x.DocumentsId,
                         principalSchema: "Pm",
                         principalTable: "Documents",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
+                        onDelete: ReferentialAction.Cascade
+                    );
                     table.ForeignKey(
                         name: "FK_DocumentProject_Projects_ProjectsId",
                         column: x => x.ProjectsId,
                         principalSchema: "Pm",
                         principalTable: "Projects",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
-                });
+                        onDelete: ReferentialAction.Cascade
+                    );
+                }
+            );
 
             migrationBuilder.CreateTable(
                 name: "Events",
@@ -476,14 +685,22 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 columns: table => new
                 {
                     Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    Name = table.Column<string>(type: "nvarchar(200)", maxLength: 200, nullable: true),
-                    Description = table.Column<string>(type: "nvarchar(1000)", maxLength: 1000, nullable: true),
+                    Name = table.Column<string>(
+                        type: "nvarchar(200)",
+                        maxLength: 200,
+                        nullable: true
+                    ),
+                    Description = table.Column<string>(
+                        type: "nvarchar(1000)",
+                        maxLength: 1000,
+                        nullable: true
+                    ),
                     ProjectId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     ProgressStatusId = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
                     RequestStatusId = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
                     CreatedAt = table.Column<DateTime>(type: "datetime2", nullable: false),
                     UpdatedAt = table.Column<DateTime>(type: "datetime2", nullable: true),
-                    DeletedAt = table.Column<DateTime>(type: "datetime2", nullable: true)
+                    DeletedAt = table.Column<DateTime>(type: "datetime2", nullable: true),
                 },
                 constraints: table =>
                 {
@@ -493,21 +710,25 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                         column: x => x.ProgressStatusId,
                         principalSchema: "Pm",
                         principalTable: "ProgressStatuses",
-                        principalColumn: "Id");
+                        principalColumn: "Id"
+                    );
                     table.ForeignKey(
                         name: "FK_Events_Projects_ProjectId",
                         column: x => x.ProjectId,
                         principalSchema: "Pm",
                         principalTable: "Projects",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
+                        onDelete: ReferentialAction.Cascade
+                    );
                     table.ForeignKey(
                         name: "FK_Events_RequestStatuses_RequestStatusId",
                         column: x => x.RequestStatusId,
                         principalSchema: "Pm",
                         principalTable: "RequestStatuses",
-                        principalColumn: "Id");
-                });
+                        principalColumn: "Id"
+                    );
+                }
+            );
 
             migrationBuilder.CreateTable(
                 name: "ProjectTopic",
@@ -515,7 +736,7 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 columns: table => new
                 {
                     ProjectsId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    TopicsId = table.Column<Guid>(type: "uniqueidentifier", nullable: false)
+                    TopicsId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                 },
                 constraints: table =>
                 {
@@ -526,15 +747,18 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                         principalSchema: "Pm",
                         principalTable: "Projects",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
+                        onDelete: ReferentialAction.Cascade
+                    );
                     table.ForeignKey(
                         name: "FK_ProjectTopic_Topics_TopicsId",
                         column: x => x.TopicsId,
                         principalSchema: "Pm",
                         principalTable: "Topics",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
-                });
+                        onDelete: ReferentialAction.Cascade
+                    );
+                }
+            );
 
             migrationBuilder.CreateTable(
                 name: "Meetings",
@@ -542,23 +766,41 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 columns: table => new
                 {
                     Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    Name = table.Column<string>(type: "nvarchar(200)", maxLength: 200, nullable: true),
-                    Description = table.Column<string>(type: "nvarchar(1000)", maxLength: 1000, nullable: true),
+                    Name = table.Column<string>(
+                        type: "nvarchar(200)",
+                        maxLength: 200,
+                        nullable: true
+                    ),
+                    Description = table.Column<string>(
+                        type: "nvarchar(1000)",
+                        maxLength: 1000,
+                        nullable: true
+                    ),
                     StartDate = table.Column<DateTime>(type: "datetime2", nullable: false),
                     EndDate = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    ExtraRequirements = table.Column<string>(type: "nvarchar(2000)", maxLength: 2000, nullable: true),
+                    ExtraRequirements = table.Column<string>(
+                        type: "nvarchar(2000)",
+                        maxLength: 2000,
+                        nullable: true
+                    ),
                     MeetingRoomId = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
                     MeetingTypeId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     HostId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     EventId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     RoomId = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
                     SecurityLevelId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    ClassificationLevelId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    ClassificationLevelId = table.Column<Guid>(
+                        type: "uniqueidentifier",
+                        nullable: false
+                    ),
                     RequestStatusId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    ProgressStatusId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    ProgressStatusId = table.Column<Guid>(
+                        type: "uniqueidentifier",
+                        nullable: false
+                    ),
                     CreatedAt = table.Column<DateTime>(type: "datetime2", nullable: false),
                     UpdatedAt = table.Column<DateTime>(type: "datetime2", nullable: true),
-                    DeletedAt = table.Column<DateTime>(type: "datetime2", nullable: true)
+                    DeletedAt = table.Column<DateTime>(type: "datetime2", nullable: true),
                 },
                 constraints: table =>
                 {
@@ -569,49 +811,57 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                         principalSchema: "Pm",
                         principalTable: "ClassificationLevels",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
+                        onDelete: ReferentialAction.Cascade
+                    );
                     table.ForeignKey(
                         name: "FK_Meetings_Events_EventId",
                         column: x => x.EventId,
                         principalSchema: "Pm",
                         principalTable: "Events",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
+                        onDelete: ReferentialAction.Cascade
+                    );
                     table.ForeignKey(
                         name: "FK_Meetings_MeetingRooms_MeetingRoomId",
                         column: x => x.MeetingRoomId,
                         principalSchema: "Pm",
                         principalTable: "MeetingRooms",
-                        principalColumn: "Id");
+                        principalColumn: "Id"
+                    );
                     table.ForeignKey(
                         name: "FK_Meetings_MeetingTypes_MeetingTypeId",
                         column: x => x.MeetingTypeId,
                         principalSchema: "Pm",
                         principalTable: "MeetingTypes",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
+                        onDelete: ReferentialAction.Cascade
+                    );
                     table.ForeignKey(
                         name: "FK_Meetings_ProgressStatuses_ProgressStatusId",
                         column: x => x.ProgressStatusId,
                         principalSchema: "Pm",
                         principalTable: "ProgressStatuses",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
+                        onDelete: ReferentialAction.Cascade
+                    );
                     table.ForeignKey(
                         name: "FK_Meetings_RequestStatuses_RequestStatusId",
                         column: x => x.RequestStatusId,
                         principalSchema: "Pm",
                         principalTable: "RequestStatuses",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
+                        onDelete: ReferentialAction.Cascade
+                    );
                     table.ForeignKey(
                         name: "FK_Meetings_SecurityLevels_SecurityLevelId",
                         column: x => x.SecurityLevelId,
                         principalSchema: "Pm",
                         principalTable: "SecurityLevels",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
-                });
+                        onDelete: ReferentialAction.Cascade
+                    );
+                }
+            );
 
             migrationBuilder.CreateTable(
                 name: "DocumentMeeting",
@@ -619,26 +869,32 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 columns: table => new
                 {
                     DocumentsId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    MeetingsId = table.Column<Guid>(type: "uniqueidentifier", nullable: false)
+                    MeetingsId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_DocumentMeeting", x => new { x.DocumentsId, x.MeetingsId });
+                    table.PrimaryKey(
+                        "PK_DocumentMeeting",
+                        x => new { x.DocumentsId, x.MeetingsId }
+                    );
                     table.ForeignKey(
                         name: "FK_DocumentMeeting_Documents_DocumentsId",
                         column: x => x.DocumentsId,
                         principalSchema: "Pm",
                         principalTable: "Documents",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
+                        onDelete: ReferentialAction.Cascade
+                    );
                     table.ForeignKey(
                         name: "FK_DocumentMeeting_Meetings_MeetingsId",
                         column: x => x.MeetingsId,
                         principalSchema: "Pm",
                         principalTable: "Meetings",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
-                });
+                        onDelete: ReferentialAction.Cascade
+                    );
+                }
+            );
 
             migrationBuilder.CreateTable(
                 name: "MeetingTopic",
@@ -646,7 +902,7 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 columns: table => new
                 {
                     MeetingsId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    TopicsId = table.Column<Guid>(type: "uniqueidentifier", nullable: false)
+                    TopicsId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                 },
                 constraints: table =>
                 {
@@ -657,15 +913,18 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                         principalSchema: "Pm",
                         principalTable: "Meetings",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
+                        onDelete: ReferentialAction.Cascade
+                    );
                     table.ForeignKey(
                         name: "FK_MeetingTopic_Topics_TopicsId",
                         column: x => x.TopicsId,
                         principalSchema: "Pm",
                         principalTable: "Topics",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
-                });
+                        onDelete: ReferentialAction.Cascade
+                    );
+                }
+            );
 
             migrationBuilder.CreateTable(
                 name: "Sessions",
@@ -673,18 +932,29 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 columns: table => new
                 {
                     Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    Name = table.Column<string>(type: "nvarchar(200)", maxLength: 200, nullable: true),
-                    Description = table.Column<string>(type: "nvarchar(500)", maxLength: 500, nullable: true),
+                    Name = table.Column<string>(
+                        type: "nvarchar(200)",
+                        maxLength: 200,
+                        nullable: true
+                    ),
+                    Description = table.Column<string>(
+                        type: "nvarchar(500)",
+                        maxLength: 500,
+                        nullable: true
+                    ),
                     StartDateTime = table.Column<DateTime>(type: "datetime2", nullable: false),
                     EndDateTime = table.Column<DateTime>(type: "datetime2", nullable: false),
                     SessionTypeId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     MeetingId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     TopicId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     RequestStatusId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    ProgressStatusId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    ProgressStatusId = table.Column<Guid>(
+                        type: "uniqueidentifier",
+                        nullable: false
+                    ),
                     CreatedAt = table.Column<DateTime>(type: "datetime2", nullable: false),
                     UpdatedAt = table.Column<DateTime>(type: "datetime2", nullable: true),
-                    DeletedAt = table.Column<DateTime>(type: "datetime2", nullable: true)
+                    DeletedAt = table.Column<DateTime>(type: "datetime2", nullable: true),
                 },
                 constraints: table =>
                 {
@@ -695,48 +965,73 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                         principalSchema: "Pm",
                         principalTable: "Meetings",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
+                        onDelete: ReferentialAction.Cascade
+                    );
                     table.ForeignKey(
                         name: "FK_Sessions_ProgressStatuses_ProgressStatusId",
                         column: x => x.ProgressStatusId,
                         principalSchema: "Pm",
                         principalTable: "ProgressStatuses",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
+                        onDelete: ReferentialAction.Cascade
+                    );
                     table.ForeignKey(
                         name: "FK_Sessions_RequestStatuses_RequestStatusId",
                         column: x => x.RequestStatusId,
                         principalSchema: "Pm",
                         principalTable: "RequestStatuses",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
+                        onDelete: ReferentialAction.Cascade
+                    );
                     table.ForeignKey(
                         name: "FK_Sessions_SessionTypes_SessionTypeId",
                         column: x => x.SessionTypeId,
                         principalSchema: "Pm",
                         principalTable: "SessionTypes",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
+                        onDelete: ReferentialAction.Cascade
+                    );
                     table.ForeignKey(
                         name: "FK_Sessions_Topics_TopicId",
                         column: x => x.TopicId,
                         principalSchema: "Pm",
                         principalTable: "Topics",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
-                });
+                        onDelete: ReferentialAction.Cascade
+                    );
+                }
+            );
 
             migrationBuilder.InsertData(
                 schema: "Pm",
                 table: "AspNetUsers",
-                columns: new[] { "Id", "AccessFailedCount", "ConcurrencyStamp", "Email", "EmailConfirmed", "LockoutEnabled", "LockoutEnd", "NormalizedEmail", "NormalizedUserName", "PasswordHash", "PhoneNumber", "PhoneNumberConfirmed", "SecurityStamp", "TwoFactorEnabled", "UserName" },
-                values: new object[] { "00000000-0000-0000-0000-000000000001", 0, "6c42ag5f-4df6-4e9e-afd5-98884a8b7c4d", "admin@howest.be", true, false, null, "ADMIN@HOWEST.BE", "ADMIN", "AQAAAAIAAYagAAAAECvAJddSokCHMJOgMIOvbxCLIpBtaEvyO7VmclyTxqUpbS769PgofVr+/cv6rXywng==", null, false, "MQJ6FFIGKZG6HDXPLT2ZKZ7RY9AK1LMN", false, "admin" });
+                columns: columns,
+                values: new object[]
+                {
+                    "00000000-0000-0000-0000-000000000001",
+                    0,
+                    "6c42ag5f-4df6-4e9e-afd5-98884a8b7c4d",
+                    "admin@howest.be",
+                    true,
+                    false,
+                    null,
+                    "ADMIN@HOWEST.BE",
+                    "ADMIN",
+                    "AQAAAAIAAYagAAAAECvAJddSokCHMJOgMIOvbxCLIpBtaEvyO7VmclyTxqUpbS769PgofVr+/cv6rXywng==",
+                    null,
+                    false,
+                    "MQJ6FFIGKZG6HDXPLT2ZKZ7RY9AK1LMN",
+                    false,
+                    "admin",
+                }
+            );
 
             migrationBuilder.CreateIndex(
                 name: "IX_AspNetRoleClaims_RoleId",
                 schema: "Pm",
                 table: "AspNetRoleClaims",
-                column: "RoleId");
+                column: "RoleId"
+            );
 
             migrationBuilder.CreateIndex(
                 name: "RoleNameIndex",
@@ -744,31 +1039,36 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 table: "AspNetRoles",
                 column: "NormalizedName",
                 unique: true,
-                filter: "[NormalizedName] IS NOT NULL");
+                filter: "[NormalizedName] IS NOT NULL"
+            );
 
             migrationBuilder.CreateIndex(
                 name: "IX_AspNetUserClaims_UserId",
                 schema: "Pm",
                 table: "AspNetUserClaims",
-                column: "UserId");
+                column: "UserId"
+            );
 
             migrationBuilder.CreateIndex(
                 name: "IX_AspNetUserLogins_UserId",
                 schema: "Pm",
                 table: "AspNetUserLogins",
-                column: "UserId");
+                column: "UserId"
+            );
 
             migrationBuilder.CreateIndex(
                 name: "IX_AspNetUserRoles_RoleId",
                 schema: "Pm",
                 table: "AspNetUserRoles",
-                column: "RoleId");
+                column: "RoleId"
+            );
 
             migrationBuilder.CreateIndex(
                 name: "EmailIndex",
                 schema: "Pm",
                 table: "AspNetUsers",
-                column: "NormalizedEmail");
+                column: "NormalizedEmail"
+            );
 
             migrationBuilder.CreateIndex(
                 name: "UserNameIndex",
@@ -776,269 +1076,241 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 table: "AspNetUsers",
                 column: "NormalizedUserName",
                 unique: true,
-                filter: "[NormalizedUserName] IS NOT NULL");
+                filter: "[NormalizedUserName] IS NOT NULL"
+            );
 
             migrationBuilder.CreateIndex(
                 name: "IX_DocumentMeeting_MeetingsId",
                 schema: "Pm",
                 table: "DocumentMeeting",
-                column: "MeetingsId");
+                column: "MeetingsId"
+            );
 
             migrationBuilder.CreateIndex(
                 name: "IX_DocumentProject_ProjectsId",
                 schema: "Pm",
                 table: "DocumentProject",
-                column: "ProjectsId");
+                column: "ProjectsId"
+            );
 
             migrationBuilder.CreateIndex(
                 name: "IX_Documents_TypeId",
                 schema: "Pm",
                 table: "Documents",
-                column: "TypeId");
+                column: "TypeId"
+            );
 
             migrationBuilder.CreateIndex(
                 name: "IX_Events_ProgressStatusId",
                 schema: "Pm",
                 table: "Events",
-                column: "ProgressStatusId");
+                column: "ProgressStatusId"
+            );
 
             migrationBuilder.CreateIndex(
                 name: "IX_Events_ProjectId",
                 schema: "Pm",
                 table: "Events",
-                column: "ProjectId");
+                column: "ProjectId"
+            );
 
             migrationBuilder.CreateIndex(
                 name: "IX_Events_RequestStatusId",
                 schema: "Pm",
                 table: "Events",
-                column: "RequestStatusId");
+                column: "RequestStatusId"
+            );
 
             migrationBuilder.CreateIndex(
                 name: "IX_Meetings_ClassificationLevelId",
                 schema: "Pm",
                 table: "Meetings",
-                column: "ClassificationLevelId");
+                column: "ClassificationLevelId"
+            );
 
             migrationBuilder.CreateIndex(
                 name: "IX_Meetings_EventId",
                 schema: "Pm",
                 table: "Meetings",
-                column: "EventId");
+                column: "EventId"
+            );
 
             migrationBuilder.CreateIndex(
                 name: "IX_Meetings_MeetingRoomId",
                 schema: "Pm",
                 table: "Meetings",
-                column: "MeetingRoomId");
+                column: "MeetingRoomId"
+            );
 
             migrationBuilder.CreateIndex(
                 name: "IX_Meetings_MeetingTypeId",
                 schema: "Pm",
                 table: "Meetings",
-                column: "MeetingTypeId");
+                column: "MeetingTypeId"
+            );
 
             migrationBuilder.CreateIndex(
                 name: "IX_Meetings_ProgressStatusId",
                 schema: "Pm",
                 table: "Meetings",
-                column: "ProgressStatusId");
+                column: "ProgressStatusId"
+            );
 
             migrationBuilder.CreateIndex(
                 name: "IX_Meetings_RequestStatusId",
                 schema: "Pm",
                 table: "Meetings",
-                column: "RequestStatusId");
+                column: "RequestStatusId"
+            );
 
             migrationBuilder.CreateIndex(
                 name: "IX_Meetings_SecurityLevelId",
                 schema: "Pm",
                 table: "Meetings",
-                column: "SecurityLevelId");
+                column: "SecurityLevelId"
+            );
 
             migrationBuilder.CreateIndex(
                 name: "IX_MeetingTopic_TopicsId",
                 schema: "Pm",
                 table: "MeetingTopic",
-                column: "TopicsId");
+                column: "TopicsId"
+            );
 
             migrationBuilder.CreateIndex(
                 name: "IX_Projects_ClassificationLevelId",
                 schema: "Pm",
                 table: "Projects",
-                column: "ClassificationLevelId");
+                column: "ClassificationLevelId"
+            );
 
             migrationBuilder.CreateIndex(
                 name: "IX_Projects_ProgressStatusId",
                 schema: "Pm",
                 table: "Projects",
-                column: "ProgressStatusId");
+                column: "ProgressStatusId"
+            );
 
             migrationBuilder.CreateIndex(
                 name: "IX_Projects_ProjectStatusId",
                 schema: "Pm",
                 table: "Projects",
-                column: "ProjectStatusId");
+                column: "ProjectStatusId"
+            );
 
             migrationBuilder.CreateIndex(
                 name: "IX_Projects_ProjectTypeId",
                 schema: "Pm",
                 table: "Projects",
-                column: "ProjectTypeId");
+                column: "ProjectTypeId"
+            );
 
             migrationBuilder.CreateIndex(
                 name: "IX_Projects_RequestStatusId",
                 schema: "Pm",
                 table: "Projects",
-                column: "RequestStatusId");
+                column: "RequestStatusId"
+            );
 
             migrationBuilder.CreateIndex(
                 name: "IX_ProjectTopic_TopicsId",
                 schema: "Pm",
                 table: "ProjectTopic",
-                column: "TopicsId");
+                column: "TopicsId"
+            );
 
             migrationBuilder.CreateIndex(
                 name: "IX_Sessions_MeetingId",
                 schema: "Pm",
                 table: "Sessions",
-                column: "MeetingId");
+                column: "MeetingId"
+            );
 
             migrationBuilder.CreateIndex(
                 name: "IX_Sessions_ProgressStatusId",
                 schema: "Pm",
                 table: "Sessions",
-                column: "ProgressStatusId");
+                column: "ProgressStatusId"
+            );
 
             migrationBuilder.CreateIndex(
                 name: "IX_Sessions_RequestStatusId",
                 schema: "Pm",
                 table: "Sessions",
-                column: "RequestStatusId");
+                column: "RequestStatusId"
+            );
 
             migrationBuilder.CreateIndex(
                 name: "IX_Sessions_SessionTypeId",
                 schema: "Pm",
                 table: "Sessions",
-                column: "SessionTypeId");
+                column: "SessionTypeId"
+            );
 
             migrationBuilder.CreateIndex(
                 name: "IX_Sessions_TopicId",
                 schema: "Pm",
                 table: "Sessions",
-                column: "TopicId");
+                column: "TopicId"
+            );
         }
 
         /// <inheritdoc />
         protected override void Down(MigrationBuilder migrationBuilder)
         {
-            migrationBuilder.DropTable(
-                name: "AspNetRoleClaims",
-                schema: "Pm");
+            migrationBuilder.DropTable(name: "AspNetRoleClaims", schema: "Pm");
 
-            migrationBuilder.DropTable(
-                name: "AspNetUserClaims",
-                schema: "Pm");
+            migrationBuilder.DropTable(name: "AspNetUserClaims", schema: "Pm");
 
-            migrationBuilder.DropTable(
-                name: "AspNetUserLogins",
-                schema: "Pm");
+            migrationBuilder.DropTable(name: "AspNetUserLogins", schema: "Pm");
 
-            migrationBuilder.DropTable(
-                name: "AspNetUserRoles",
-                schema: "Pm");
+            migrationBuilder.DropTable(name: "AspNetUserRoles", schema: "Pm");
 
-            migrationBuilder.DropTable(
-                name: "AspNetUserTokens",
-                schema: "Pm");
+            migrationBuilder.DropTable(name: "AspNetUserTokens", schema: "Pm");
 
-            migrationBuilder.DropTable(
-                name: "DocumentMeeting",
-                schema: "Pm");
+            migrationBuilder.DropTable(name: "DocumentMeeting", schema: "Pm");
 
-            migrationBuilder.DropTable(
-                name: "DocumentProject",
-                schema: "Pm");
+            migrationBuilder.DropTable(name: "DocumentProject", schema: "Pm");
 
-            migrationBuilder.DropTable(
-                name: "MeetingTopic",
-                schema: "Pm");
+            migrationBuilder.DropTable(name: "MeetingTopic", schema: "Pm");
 
-            migrationBuilder.DropTable(
-                name: "ProjectTopic",
-                schema: "Pm");
+            migrationBuilder.DropTable(name: "ProjectTopic", schema: "Pm");
 
-            migrationBuilder.DropTable(
-                name: "Sessions",
-                schema: "Pm");
+            migrationBuilder.DropTable(name: "Sessions", schema: "Pm");
 
-            migrationBuilder.DropTable(
-                name: "AspNetRoles",
-                schema: "Pm");
+            migrationBuilder.DropTable(name: "AspNetRoles", schema: "Pm");
 
-            migrationBuilder.DropTable(
-                name: "AspNetUsers",
-                schema: "Pm");
+            migrationBuilder.DropTable(name: "AspNetUsers", schema: "Pm");
 
-            migrationBuilder.DropTable(
-                name: "Documents",
-                schema: "Pm");
+            migrationBuilder.DropTable(name: "Documents", schema: "Pm");
 
-            migrationBuilder.DropTable(
-                name: "Meetings",
-                schema: "Pm");
+            migrationBuilder.DropTable(name: "Meetings", schema: "Pm");
 
-            migrationBuilder.DropTable(
-                name: "SessionTypes",
-                schema: "Pm");
+            migrationBuilder.DropTable(name: "SessionTypes", schema: "Pm");
 
-            migrationBuilder.DropTable(
-                name: "Topics",
-                schema: "Pm");
+            migrationBuilder.DropTable(name: "Topics", schema: "Pm");
 
-            migrationBuilder.DropTable(
-                name: "DocumentTypes",
-                schema: "Pm");
+            migrationBuilder.DropTable(name: "DocumentTypes", schema: "Pm");
 
-            migrationBuilder.DropTable(
-                name: "Events",
-                schema: "Pm");
+            migrationBuilder.DropTable(name: "Events", schema: "Pm");
 
-            migrationBuilder.DropTable(
-                name: "MeetingRooms",
-                schema: "Pm");
+            migrationBuilder.DropTable(name: "MeetingRooms", schema: "Pm");
 
-            migrationBuilder.DropTable(
-                name: "MeetingTypes",
-                schema: "Pm");
+            migrationBuilder.DropTable(name: "MeetingTypes", schema: "Pm");
 
-            migrationBuilder.DropTable(
-                name: "SecurityLevels",
-                schema: "Pm");
+            migrationBuilder.DropTable(name: "SecurityLevels", schema: "Pm");
 
-            migrationBuilder.DropTable(
-                name: "Projects",
-                schema: "Pm");
+            migrationBuilder.DropTable(name: "Projects", schema: "Pm");
 
-            migrationBuilder.DropTable(
-                name: "ClassificationLevels",
-                schema: "Pm");
+            migrationBuilder.DropTable(name: "ClassificationLevels", schema: "Pm");
 
-            migrationBuilder.DropTable(
-                name: "ProgressStatuses",
-                schema: "Pm");
+            migrationBuilder.DropTable(name: "ProgressStatuses", schema: "Pm");
 
-            migrationBuilder.DropTable(
-                name: "ProjectStatuses",
-                schema: "Pm");
+            migrationBuilder.DropTable(name: "ProjectStatuses", schema: "Pm");
 
-            migrationBuilder.DropTable(
-                name: "ProjectTypes",
-                schema: "Pm");
+            migrationBuilder.DropTable(name: "ProjectTypes", schema: "Pm");
 
-            migrationBuilder.DropTable(
-                name: "RequestStatuses",
-                schema: "Pm");
+            migrationBuilder.DropTable(name: "RequestStatuses", schema: "Pm");
         }
     }
 }

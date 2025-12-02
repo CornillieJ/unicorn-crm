@@ -13,6 +13,7 @@ public class EventDto : IDto
 
     [SwaggerIgnore]
     public ProjectDto Project { get; set; }
+
     [SwaggerIgnore]
     public ICollection<MeetingDto> Meetings { get; set; }
 }

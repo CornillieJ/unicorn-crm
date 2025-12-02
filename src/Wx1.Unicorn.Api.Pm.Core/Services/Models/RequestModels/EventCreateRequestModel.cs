@@ -8,7 +8,7 @@ public class EventCreateRequestModel : ICreateRequestModel
     public string Description { get; set; }
     public DateTime StartDate { get; set; }
     public DateTime EndDate { get; set; }
-    
+
     // navigation ids
     public Guid ProjectId { get; set; }
     public IEnumerable<Guid> MeetingIds { get; set; }

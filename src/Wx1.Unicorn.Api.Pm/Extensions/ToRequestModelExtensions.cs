@@ -71,7 +71,11 @@ public static class ToRequestModelExtensions
         if (dto == null)
             return null;
 
-        return new ClassificationLevelCreateRequestModel { Name = dto.Name, Description = dto.Description};
+        return new ClassificationLevelCreateRequestModel
+        {
+            Name = dto.Name,
+            Description = dto.Description,
+        };
     }
 
     public static IUpdateRequestModel ToUpdateRequestModel(this ClassificationLevelDto dto)
@@ -79,7 +83,12 @@ public static class ToRequestModelExtensions
         if (dto == null)
             return null;
 
-        return new ClassificationLevelUpdateRequestModel { Id = dto.Id, Name = dto.Name, Description = dto.Description};
+        return new ClassificationLevelUpdateRequestModel
+        {
+            Id = dto.Id,
+            Name = dto.Name,
+            Description = dto.Description,
+        };
     }
 
     // DocumentTypeDto and DocumentDto methods are defined later in the file
@@ -90,13 +99,13 @@ public static class ToRequestModelExtensions
         if (dto == null)
             return null;
 
-        return new EventCreateRequestModel 
-        { 
+        return new EventCreateRequestModel
+        {
             Name = dto.Name,
             Description = dto.Description,
             StartDate = dto.StartDate,
             EndDate = dto.EndDate,
-            ProjectId = dto.Project?.Id ?? Guid.Empty
+            ProjectId = dto.Project?.Id ?? Guid.Empty,
         };
     }
 
@@ -105,14 +114,14 @@ public static class ToRequestModelExtensions
         if (dto == null)
             return null;
 
-        return new EventUpdateRequestModel 
-        { 
+        return new EventUpdateRequestModel
+        {
             Id = dto.Id,
             Name = dto.Name,
             Description = dto.Description,
             StartDate = dto.StartDate,
             EndDate = dto.EndDate,
-            ProjectId = dto.Project?.Id ?? Guid.Empty
+            ProjectId = dto.Project?.Id ?? Guid.Empty,
         };
     }
 
@@ -122,8 +131,8 @@ public static class ToRequestModelExtensions
         if (dto == null)
             return null;
 
-        return new MeetingCreateRequestModel 
-        { 
+        return new MeetingCreateRequestModel
+        {
             Name = dto.Name,
             Description = dto.Description,
             StartDate = dto.StartDate,
@@ -132,13 +141,13 @@ public static class ToRequestModelExtensions
             MeetingTypeId = dto.MeetingType?.Id ?? Guid.Empty,
             EventId = dto.Event?.Id ?? Guid.Empty,
             ClassificationLevelId = dto.ClassificationLevel?.Id ?? Guid.Empty,
-            DocumentIds = dto.Documents?.Select(d=>d.Id) ??[],
+            DocumentIds = dto.Documents?.Select(d => d.Id) ?? [],
             ExtraRequirements = dto.ExtraRequirements,
             ProgressStatusId = dto.ProgressStatus?.Id ?? Guid.Empty,
             RequestStatusId = dto.RequestStatus?.Id ?? Guid.Empty,
             SecurityLevelId = dto.SecurityLevel?.Id ?? Guid.Empty,
-            SessionIds = dto.Sessions?.Select(s=>s.Id) ??[],
-            TopicIds = dto.Topics?.Select(t=>t.Id) ??[],
+            SessionIds = dto.Sessions?.Select(s => s.Id) ?? [],
+            TopicIds = dto.Topics?.Select(t => t.Id) ?? [],
         };
     }
 
@@ -147,8 +156,8 @@ public static class ToRequestModelExtensions
         if (dto == null)
             return null;
 
-        return new MeetingUpdateRequestModel 
-        { 
+        return new MeetingUpdateRequestModel
+        {
             Name = dto.Name,
             Description = dto.Description,
             StartDate = dto.StartDate,
@@ -157,13 +166,13 @@ public static class ToRequestModelExtensions
             MeetingTypeId = dto.MeetingType?.Id ?? Guid.Empty,
             EventId = dto.Event?.Id ?? Guid.Empty,
             ClassificationLevelId = dto.ClassificationLevel?.Id ?? Guid.Empty,
-            DocumentIds = dto.Documents?.Select(d=>d.Id) ??[],
+            DocumentIds = dto.Documents?.Select(d => d.Id) ?? [],
             ExtraRequirements = dto.ExtraRequirements,
             ProgressStatusId = dto.ProgressStatus?.Id ?? Guid.Empty,
             RequestStatusId = dto.RequestStatus?.Id ?? Guid.Empty,
             SecurityLevelId = dto.SecurityLevel?.Id ?? Guid.Empty,
-            SessionIds = dto.Sessions?.Select(s=>s.Id) ??[],
-            TopicIds = dto.Topics?.Select(t=>t.Id) ??[],
+            SessionIds = dto.Sessions?.Select(s => s.Id) ?? [],
+            TopicIds = dto.Topics?.Select(t => t.Id) ?? [],
         };
     }
 
@@ -173,11 +182,11 @@ public static class ToRequestModelExtensions
         if (dto == null)
             return null;
 
-        return new MeetingRoomCreateRequestModel 
-        { 
+        return new MeetingRoomCreateRequestModel
+        {
             Name = dto.Name,
             Capacity = dto.Capacity,
-            MeetingIds = dto.Meetings?.Select(m=>m.Id)??[]
+            MeetingIds = dto.Meetings?.Select(m => m.Id) ?? [],
         };
     }
 
@@ -186,12 +195,12 @@ public static class ToRequestModelExtensions
         if (dto == null)
             return null;
 
-        return new MeetingRoomUpdateRequestModel 
-        { 
+        return new MeetingRoomUpdateRequestModel
+        {
             Id = dto.Id,
             Name = dto.Name,
             Capacity = dto.Capacity,
-            MeetingIds = dto.Meetings?.Select(m=>m.Id)??[]
+            MeetingIds = dto.Meetings?.Select(m => m.Id) ?? [],
         };
     }
 
@@ -201,11 +210,7 @@ public static class ToRequestModelExtensions
         if (dto == null)
             return null;
 
-        return new MeetingTypeCreateRequestModel 
-        { 
-            Name = dto.Name,
-            Description = dto.Description
-        };
+        return new MeetingTypeCreateRequestModel { Name = dto.Name, Description = dto.Description };
     }
 
     public static IUpdateRequestModel ToUpdateRequestModel(this MeetingTypeDto dto)
@@ -213,11 +218,11 @@ public static class ToRequestModelExtensions
         if (dto == null)
             return null;
 
-        return new MeetingTypeUpdateRequestModel 
-        { 
+        return new MeetingTypeUpdateRequestModel
+        {
             Id = dto.Id,
             Name = dto.Name,
-            Description = dto.Description
+            Description = dto.Description,
         };
     }
 
@@ -227,8 +232,8 @@ public static class ToRequestModelExtensions
         if (dto == null)
             return null;
 
-        return new ProgressStatusCreateRequestModel 
-        { 
+        return new ProgressStatusCreateRequestModel
+        {
             Name = dto.Name,
             Description = dto.Description,
         };
@@ -239,8 +244,8 @@ public static class ToRequestModelExtensions
         if (dto == null)
             return null;
 
-        return new ProgressStatusUpdateRequestModel 
-        { 
+        return new ProgressStatusUpdateRequestModel
+        {
             Id = dto.Id,
             Name = dto.Name,
             Description = dto.Description,
@@ -253,14 +258,14 @@ public static class ToRequestModelExtensions
         if (dto == null)
             return null;
 
-        return new ProjectCreateRequestModel 
-        { 
+        return new ProjectCreateRequestModel
+        {
             Name = dto.Name,
             Description = dto.Description,
-            ProjectTypeId = dto.ProjectType?.Id?? Guid.Empty,
-            ProjectStatusId = dto.ProjectStatus?.Id?? Guid.Empty,
-            ProgressStatusId = dto.ProgressStatus?.Id?? Guid.Empty,
-            RequestStatusId = dto.RequestStatus?.Id?? Guid.Empty
+            ProjectTypeId = dto.ProjectType?.Id ?? Guid.Empty,
+            ProjectStatusId = dto.ProjectStatus?.Id ?? Guid.Empty,
+            ProgressStatusId = dto.ProgressStatus?.Id ?? Guid.Empty,
+            RequestStatusId = dto.RequestStatus?.Id ?? Guid.Empty,
         };
     }
 
@@ -269,15 +274,15 @@ public static class ToRequestModelExtensions
         if (dto == null)
             return null;
 
-        return new ProjectUpdateRequestModel 
-        { 
+        return new ProjectUpdateRequestModel
+        {
             Id = dto.Id,
             Name = dto.Name,
             Description = dto.Description,
-            ProjectTypeId = dto.ProjectType?.Id?? Guid.Empty,
-            ProjectStatusId = dto.ProjectStatus?.Id?? Guid.Empty,
-            ProgressStatusId = dto.ProgressStatus?.Id?? Guid.Empty,
-            RequestStatusId = dto.RequestStatus?.Id?? Guid.Empty,
+            ProjectTypeId = dto.ProjectType?.Id ?? Guid.Empty,
+            ProjectStatusId = dto.ProjectStatus?.Id ?? Guid.Empty,
+            ProgressStatusId = dto.ProgressStatus?.Id ?? Guid.Empty,
+            RequestStatusId = dto.RequestStatus?.Id ?? Guid.Empty,
         };
     }
 
@@ -287,10 +292,10 @@ public static class ToRequestModelExtensions
         if (dto == null)
             return null;
 
-        return new ProjectStatusCreateRequestModel 
-        { 
+        return new ProjectStatusCreateRequestModel
+        {
             Name = dto.Name,
-            Description = dto.Description
+            Description = dto.Description,
         };
     }
 
@@ -299,11 +304,11 @@ public static class ToRequestModelExtensions
         if (dto == null)
             return null;
 
-        return new ProjectStatusUpdateRequestModel 
-        { 
+        return new ProjectStatusUpdateRequestModel
+        {
             Id = dto.Id,
             Name = dto.Name,
-            Description = dto.Description
+            Description = dto.Description,
         };
     }
 
@@ -313,11 +318,7 @@ public static class ToRequestModelExtensions
         if (dto == null)
             return null;
 
-        return new ProjectTypeCreateRequestModel 
-        { 
-            Name = dto.Name,
-            Description = dto.Description
-        };
+        return new ProjectTypeCreateRequestModel { Name = dto.Name, Description = dto.Description };
     }
 
     public static IUpdateRequestModel ToUpdateRequestModel(this ProjectTypeDto dto)
@@ -325,11 +326,11 @@ public static class ToRequestModelExtensions
         if (dto == null)
             return null;
 
-        return new ProjectTypeUpdateRequestModel 
-        { 
+        return new ProjectTypeUpdateRequestModel
+        {
             Id = dto.Id,
             Name = dto.Name,
-            Description = dto.Description
+            Description = dto.Description,
         };
     }
 
@@ -339,10 +340,10 @@ public static class ToRequestModelExtensions
         if (dto == null)
             return null;
 
-        return new RequestStatusCreateRequestModel 
-        { 
+        return new RequestStatusCreateRequestModel
+        {
             Name = dto.Name,
-            Description = dto.Description
+            Description = dto.Description,
         };
     }
 
@@ -351,11 +352,11 @@ public static class ToRequestModelExtensions
         if (dto == null)
             return null;
 
-        return new RequestStatusUpdateRequestModel 
-        { 
+        return new RequestStatusUpdateRequestModel
+        {
             Id = dto.Id,
             Name = dto.Name,
-            Description = dto.Description
+            Description = dto.Description,
         };
     }
 
@@ -365,10 +366,10 @@ public static class ToRequestModelExtensions
         if (dto == null)
             return null;
 
-        return new SecurityLevelCreateRequestModel 
-        { 
+        return new SecurityLevelCreateRequestModel
+        {
             Name = dto.Name,
-            Description = dto.Description
+            Description = dto.Description,
         };
     }
 
@@ -377,11 +378,11 @@ public static class ToRequestModelExtensions
         if (dto == null)
             return null;
 
-        return new SecurityLevelUpdateRequestModel 
-        { 
+        return new SecurityLevelUpdateRequestModel
+        {
             Id = dto.Id,
             Name = dto.Name,
-            Description = dto.Description
+            Description = dto.Description,
         };
     }
 
@@ -391,8 +392,8 @@ public static class ToRequestModelExtensions
         if (dto == null)
             return null;
 
-        return new SessionCreateRequestModel 
-        { 
+        return new SessionCreateRequestModel
+        {
             Name = dto.Name,
             Description = dto.Description,
             StartDate = dto.StartDate,
@@ -422,7 +423,6 @@ public static class ToRequestModelExtensions
             RequestStatusId = dto.RequestStatus?.Id ?? Guid.Empty,
             MeetingId = dto.Meeting?.Id ?? Guid.Empty,
             TopicId = dto.Topic?.Id ?? Guid.Empty,
-            
         };
     }
 
@@ -432,11 +432,7 @@ public static class ToRequestModelExtensions
         if (dto == null)
             return null;
 
-        return new SessionTypeCreateRequestModel 
-        { 
-            Name = dto.Name,
-            Description = dto.Description
-        };
+        return new SessionTypeCreateRequestModel { Name = dto.Name, Description = dto.Description };
     }
 
     public static IUpdateRequestModel ToUpdateRequestModel(this SessionTypeDto dto)
@@ -444,11 +440,11 @@ public static class ToRequestModelExtensions
         if (dto == null)
             return null;
 
-        return new SessionTypeUpdateRequestModel 
-        { 
+        return new SessionTypeUpdateRequestModel
+        {
             Id = dto.Id,
             Name = dto.Name,
-            Description = dto.Description
+            Description = dto.Description,
         };
     }
 
@@ -458,14 +454,13 @@ public static class ToRequestModelExtensions
         if (dto == null)
             return null;
 
-        return new TopicCreateRequestModel 
-        { 
+        return new TopicCreateRequestModel
+        {
             Name = dto.Name,
             Description = dto.Description,
-            SessionIds = dto.Sessions?.Select(s=>s.Id)??[],
-            ProjectIds = dto.Projects?.Select(p=>p.Id)??[],
-            MeetingIds = dto.Meetings?.Select(m=>m.Id)??[],
-            
+            SessionIds = dto.Sessions?.Select(s => s.Id) ?? [],
+            ProjectIds = dto.Projects?.Select(p => p.Id) ?? [],
+            MeetingIds = dto.Meetings?.Select(m => m.Id) ?? [],
         };
     }
 
@@ -474,14 +469,14 @@ public static class ToRequestModelExtensions
         if (dto == null)
             return null;
 
-        return new TopicUpdateRequestModel 
-        { 
+        return new TopicUpdateRequestModel
+        {
             Id = dto.Id,
             Name = dto.Name,
             Description = dto.Description,
-            SessionIds = dto.Sessions?.Select(s=>s.Id)??[],
-            ProjectIds = dto.Projects?.Select(p=>p.Id)??[],
-            MeetingIds = dto.Meetings?.Select(m=>m.Id)??[],
+            SessionIds = dto.Sessions?.Select(s => s.Id) ?? [],
+            ProjectIds = dto.Projects?.Select(p => p.Id) ?? [],
+            MeetingIds = dto.Meetings?.Select(m => m.Id) ?? [],
         };
     }
 
@@ -496,10 +491,10 @@ public static class ToRequestModelExtensions
             Name = dto.Name,
             Description = dto.Description,
             TypeId = dto.TypeId,
-            MeetingIds = dto.Meetings?.Select(m=>m.Id)??[],
+            MeetingIds = dto.Meetings?.Select(m => m.Id) ?? [],
             ContentType = dto.ContentType,
             DocumentUrl = dto.DocumentUrl,
-            ProjectIds = dto.Projects?.Select(p=>p.Id)??[],
+            ProjectIds = dto.Projects?.Select(p => p.Id) ?? [],
         };
     }
 
@@ -514,10 +509,10 @@ public static class ToRequestModelExtensions
             Name = dto.Name,
             Description = dto.Description,
             TypeId = dto.TypeId,
-            MeetingIds = dto.Meetings?.Select(m=>m.Id)??[],
+            MeetingIds = dto.Meetings?.Select(m => m.Id) ?? [],
             ContentType = dto.ContentType,
             DocumentUrl = dto.DocumentUrl,
-            ProjectIds = dto.Projects?.Select(p=>p.Id)??[],
+            ProjectIds = dto.Projects?.Select(p => p.Id) ?? [],
         };
     }
 

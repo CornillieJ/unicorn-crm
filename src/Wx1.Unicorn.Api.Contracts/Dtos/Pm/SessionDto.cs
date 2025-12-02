@@ -12,12 +12,16 @@ public class SessionDto : IDto
 
     [SwaggerIgnore]
     public SessionTypeDto SessionType { get; set; }
+
     [SwaggerIgnore]
     public ProgressStatusDto ProgressStatus { get; set; }
+
     [SwaggerIgnore]
     public RequestStatusDto RequestStatus { get; set; }
+
     [SwaggerIgnore]
     public MeetingDto Meeting { get; set; }
+
     [SwaggerIgnore]
     public TopicDto Topic { get; set; }
 }

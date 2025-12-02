@@ -41,5 +41,4 @@ public class MeetingDto : IDto
 
     [SwaggerIgnore]
     public ProgressStatusDto ProgressStatus { get; set; }
-
 }

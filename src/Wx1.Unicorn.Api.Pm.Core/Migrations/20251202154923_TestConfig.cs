@@ -14,92 +14,106 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
             migrationBuilder.DropForeignKey(
                 name: "FK_Documents_DocumentTypes_TypeId",
                 schema: "Pm",
-                table: "Documents");
+                table: "Documents"
+            );
 
             migrationBuilder.DropForeignKey(
                 name: "FK_Meetings_ClassificationLevels_ClassificationLevelId",
                 schema: "Pm",
-                table: "Meetings");
+                table: "Meetings"
+            );
 
             migrationBuilder.DropForeignKey(
                 name: "FK_Meetings_MeetingRooms_MeetingRoomId",
                 schema: "Pm",
-                table: "Meetings");
+                table: "Meetings"
+            );
 
             migrationBuilder.DropForeignKey(
                 name: "FK_Meetings_MeetingTypes_MeetingTypeId",
                 schema: "Pm",
-                table: "Meetings");
+                table: "Meetings"
+            );
 
             migrationBuilder.DropForeignKey(
                 name: "FK_Meetings_ProgressStatuses_ProgressStatusId",
                 schema: "Pm",
-                table: "Meetings");
+                table: "Meetings"
+            );
 
             migrationBuilder.DropForeignKey(
                 name: "FK_Meetings_RequestStatuses_RequestStatusId",
                 schema: "Pm",
-                table: "Meetings");
+                table: "Meetings"
+            );
 
             migrationBuilder.DropForeignKey(
                 name: "FK_Meetings_SecurityLevels_SecurityLevelId",
                 schema: "Pm",
-                table: "Meetings");
+                table: "Meetings"
+            );
 
             migrationBuilder.DropForeignKey(
                 name: "FK_Projects_ClassificationLevels_ClassificationLevelId",
                 schema: "Pm",
-                table: "Projects");
+                table: "Projects"
+            );
 
             migrationBuilder.DropForeignKey(
                 name: "FK_Projects_ProgressStatuses_ProgressStatusId",
                 schema: "Pm",
-                table: "Projects");
+                table: "Projects"
+            );
 
             migrationBuilder.DropForeignKey(
                 name: "FK_Projects_ProjectStatuses_ProjectStatusId",
                 schema: "Pm",
-                table: "Projects");
+                table: "Projects"
+            );
 
             migrationBuilder.DropForeignKey(
                 name: "FK_Projects_ProjectTypes_ProjectTypeId",
                 schema: "Pm",
-                table: "Projects");
+                table: "Projects"
+            );
 
             migrationBuilder.DropForeignKey(
                 name: "FK_Projects_RequestStatuses_RequestStatusId",
                 schema: "Pm",
-                table: "Projects");
+                table: "Projects"
+            );
 
             migrationBuilder.DropForeignKey(
                 name: "FK_Sessions_ProgressStatuses_ProgressStatusId",
                 schema: "Pm",
-                table: "Sessions");
+                table: "Sessions"
+            );
 
             migrationBuilder.DropForeignKey(
                 name: "FK_Sessions_RequestStatuses_RequestStatusId",
                 schema: "Pm",
-                table: "Sessions");
+                table: "Sessions"
+            );
 
             migrationBuilder.DropForeignKey(
                 name: "FK_Sessions_SessionTypes_SessionTypeId",
                 schema: "Pm",
-                table: "Sessions");
+                table: "Sessions"
+            );
 
             migrationBuilder.DropForeignKey(
                 name: "FK_Sessions_Topics_TopicId",
                 schema: "Pm",
-                table: "Sessions");
+                table: "Sessions"
+            );
 
             migrationBuilder.DropIndex(
                 name: "IX_Meetings_MeetingRoomId",
                 schema: "Pm",
-                table: "Meetings");
+                table: "Meetings"
+            );
 
-            migrationBuilder.DropColumn(
-                name: "MeetingRoomId",
-                schema: "Pm",
-                table: "Meetings");
+            migrationBuilder.DropColumn(name: "MeetingRoomId", schema: "Pm", table: "Meetings");
 
             migrationBuilder.AlterColumn<string>(
                 name: "Name",
@@ -112,7 +126,8 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 oldClrType: typeof(string),
                 oldType: "nvarchar(200)",
                 oldMaxLength: 200,
-                oldNullable: true);
+                oldNullable: true
+            );
 
             migrationBuilder.AlterColumn<string>(
                 name: "Name",
@@ -125,7 +140,8 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 oldClrType: typeof(string),
                 oldType: "nvarchar(100)",
                 oldMaxLength: 100,
-                oldNullable: true);
+                oldNullable: true
+            );
 
             migrationBuilder.AlterColumn<string>(
                 name: "Name",
@@ -138,7 +154,8 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 oldClrType: typeof(string),
                 oldType: "nvarchar(200)",
                 oldMaxLength: 200,
-                oldNullable: true);
+                oldNullable: true
+            );
 
             migrationBuilder.AlterColumn<string>(
                 name: "Name",
@@ -151,7 +168,8 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 oldClrType: typeof(string),
                 oldType: "nvarchar(100)",
                 oldMaxLength: 100,
-                oldNullable: true);
+                oldNullable: true
+            );
 
             migrationBuilder.AlterColumn<string>(
                 name: "Name",
@@ -164,7 +182,8 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 oldClrType: typeof(string),
                 oldType: "nvarchar(100)",
                 oldMaxLength: 100,
-                oldNullable: true);
+                oldNullable: true
+            );
 
             migrationBuilder.AlterColumn<string>(
                 name: "Name",
@@ -177,7 +196,8 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 oldClrType: typeof(string),
                 oldType: "nvarchar(100)",
                 oldMaxLength: 100,
-                oldNullable: true);
+                oldNullable: true
+            );
 
             migrationBuilder.AlterColumn<string>(
                 name: "Name",
@@ -190,7 +210,8 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 oldClrType: typeof(string),
                 oldType: "nvarchar(100)",
                 oldMaxLength: 100,
-                oldNullable: true);
+                oldNullable: true
+            );
 
             migrationBuilder.AlterColumn<string>(
                 name: "Name",
@@ -203,7 +224,8 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 oldClrType: typeof(string),
                 oldType: "nvarchar(200)",
                 oldMaxLength: 200,
-                oldNullable: true);
+                oldNullable: true
+            );
 
             migrationBuilder.AlterColumn<string>(
                 name: "Name",
@@ -216,7 +238,8 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 oldClrType: typeof(string),
                 oldType: "nvarchar(100)",
                 oldMaxLength: 100,
-                oldNullable: true);
+                oldNullable: true
+            );
 
             migrationBuilder.AlterColumn<string>(
                 name: "Name",
@@ -229,7 +252,8 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 oldClrType: typeof(string),
                 oldType: "nvarchar(100)",
                 oldMaxLength: 100,
-                oldNullable: true);
+                oldNullable: true
+            );
 
             migrationBuilder.AlterColumn<string>(
                 name: "Name",
@@ -242,7 +266,8 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 oldClrType: typeof(string),
                 oldType: "nvarchar(200)",
                 oldMaxLength: 200,
-                oldNullable: true);
+                oldNullable: true
+            );
 
             migrationBuilder.AlterColumn<string>(
                 name: "Description",
@@ -254,7 +279,8 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 oldClrType: typeof(string),
                 oldType: "nvarchar(1000)",
                 oldMaxLength: 1000,
-                oldNullable: true);
+                oldNullable: true
+            );
 
             migrationBuilder.AddColumn<string>(
                 name: "Name",
@@ -263,7 +289,8 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 type: "nvarchar(100)",
                 maxLength: 100,
                 nullable: false,
-                defaultValue: "");
+                defaultValue: ""
+            );
 
             migrationBuilder.AlterColumn<string>(
                 name: "Name",
@@ -276,7 +303,8 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 oldClrType: typeof(string),
                 oldType: "nvarchar(200)",
                 oldMaxLength: 200,
-                oldNullable: true);
+                oldNullable: true
+            );
 
             migrationBuilder.AlterColumn<string>(
                 name: "Name",
@@ -289,7 +317,8 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 oldClrType: typeof(string),
                 oldType: "nvarchar(100)",
                 oldMaxLength: 100,
-                oldNullable: true);
+                oldNullable: true
+            );
 
             migrationBuilder.AlterColumn<string>(
                 name: "Name",
@@ -300,7 +329,8 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 nullable: true,
                 oldClrType: typeof(string),
                 oldType: "nvarchar(max)",
-                oldNullable: true);
+                oldNullable: true
+            );
 
             migrationBuilder.AlterColumn<string>(
                 name: "DocumentUrl",
@@ -313,7 +343,8 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 oldClrType: typeof(string),
                 oldType: "nvarchar(500)",
                 oldMaxLength: 500,
-                oldNullable: true);
+                oldNullable: true
+            );
 
             migrationBuilder.AlterColumn<string>(
                 name: "ContentType",
@@ -324,7 +355,8 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 nullable: true,
                 oldClrType: typeof(string),
                 oldType: "nvarchar(max)",
-                oldNullable: true);
+                oldNullable: true
+            );
 
             migrationBuilder.AlterColumn<string>(
                 name: "Name",
@@ -337,7 +369,8 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 oldClrType: typeof(string),
                 oldType: "nvarchar(100)",
                 oldMaxLength: 100,
-                oldNullable: true);
+                oldNullable: true
+            );
 
             migrationBuilder.AlterColumn<string>(
                 name: "Description",
@@ -349,7 +382,8 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 oldClrType: typeof(string),
                 oldType: "nvarchar(100)",
                 oldMaxLength: 100,
-                oldNullable: true);
+                oldNullable: true
+            );
 
             migrationBuilder.AlterColumn<string>(
                 name: "UserName",
@@ -362,7 +396,8 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 oldClrType: typeof(string),
                 oldType: "nvarchar(256)",
                 oldMaxLength: 256,
-                oldNullable: true);
+                oldNullable: true
+            );
 
             migrationBuilder.AlterColumn<string>(
                 name: "Email",
@@ -375,7 +410,8 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 oldClrType: typeof(string),
                 oldType: "nvarchar(256)",
                 oldMaxLength: 256,
-                oldNullable: true);
+                oldNullable: true
+            );
 
             migrationBuilder.UpdateData(
                 schema: "Pm",
@@ -383,13 +419,15 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 keyColumn: "Id",
                 keyValue: "00000000-0000-0000-0000-000000000001",
                 column: "PasswordHash",
-                value: "AQAAAAIAAYagAAAAENCekD2mLMIoc+zFoLfN0Q/qfSyvOyS3R/RNzay0r2cUuVQoOiEkYGkYGSqxKJMW6A==");
+                value: "AQAAAAIAAYagAAAAENCekD2mLMIoc+zFoLfN0Q/qfSyvOyS3R/RNzay0r2cUuVQoOiEkYGkYGSqxKJMW6A=="
+            );
 
             migrationBuilder.CreateIndex(
                 name: "IX_Meetings_RoomId",
                 schema: "Pm",
                 table: "Meetings",
-                column: "RoomId");
+                column: "RoomId"
+            );
 
             migrationBuilder.AddForeignKey(
                 name: "FK_Documents_DocumentTypes_TypeId",
@@ -399,7 +437,8 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 principalSchema: "Pm",
                 principalTable: "DocumentTypes",
                 principalColumn: "Id",
-                onDelete: ReferentialAction.Restrict);
+                onDelete: ReferentialAction.Restrict
+            );
 
             migrationBuilder.AddForeignKey(
                 name: "FK_Meetings_ClassificationLevels_ClassificationLevelId",
@@ -409,7 +448,8 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 principalSchema: "Pm",
                 principalTable: "ClassificationLevels",
                 principalColumn: "Id",
-                onDelete: ReferentialAction.Restrict);
+                onDelete: ReferentialAction.Restrict
+            );
 
             migrationBuilder.AddForeignKey(
                 name: "FK_Meetings_MeetingRooms_RoomId",
@@ -419,7 +459,8 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 principalSchema: "Pm",
                 principalTable: "MeetingRooms",
                 principalColumn: "Id",
-                onDelete: ReferentialAction.SetNull);
+                onDelete: ReferentialAction.SetNull
+            );
 
             migrationBuilder.AddForeignKey(
                 name: "FK_Meetings_MeetingTypes_MeetingTypeId",
@@ -429,7 +470,8 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 principalSchema: "Pm",
                 principalTable: "MeetingTypes",
                 principalColumn: "Id",
-                onDelete: ReferentialAction.Restrict);
+                onDelete: ReferentialAction.Restrict
+            );
 
             migrationBuilder.AddForeignKey(
                 name: "FK_Meetings_ProgressStatuses_ProgressStatusId",
@@ -439,7 +481,8 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 principalSchema: "Pm",
                 principalTable: "ProgressStatuses",
                 principalColumn: "Id",
-                onDelete: ReferentialAction.Restrict);
+                onDelete: ReferentialAction.Restrict
+            );
 
             migrationBuilder.AddForeignKey(
                 name: "FK_Meetings_RequestStatuses_RequestStatusId",
@@ -449,7 +492,8 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 principalSchema: "Pm",
                 principalTable: "RequestStatuses",
                 principalColumn: "Id",
-                onDelete: ReferentialAction.Restrict);
+                onDelete: ReferentialAction.Restrict
+            );
 
             migrationBuilder.AddForeignKey(
                 name: "FK_Meetings_SecurityLevels_SecurityLevelId",
@@ -459,7 +503,8 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 principalSchema: "Pm",
                 principalTable: "SecurityLevels",
                 principalColumn: "Id",
-                onDelete: ReferentialAction.Restrict);
+                onDelete: ReferentialAction.Restrict
+            );
 
             migrationBuilder.AddForeignKey(
                 name: "FK_Projects_ClassificationLevels_ClassificationLevelId",
@@ -469,7 +514,8 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 principalSchema: "Pm",
                 principalTable: "ClassificationLevels",
                 principalColumn: "Id",
-                onDelete: ReferentialAction.Restrict);
+                onDelete: ReferentialAction.Restrict
+            );
 
             migrationBuilder.AddForeignKey(
                 name: "FK_Projects_ProgressStatuses_ProgressStatusId",
@@ -479,7 +525,8 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 principalSchema: "Pm",
                 principalTable: "ProgressStatuses",
                 principalColumn: "Id",
-                onDelete: ReferentialAction.Restrict);
+                onDelete: ReferentialAction.Restrict
+            );
 
             migrationBuilder.AddForeignKey(
                 name: "FK_Projects_ProjectStatuses_ProjectStatusId",
@@ -489,7 +536,8 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 principalSchema: "Pm",
                 principalTable: "ProjectStatuses",
                 principalColumn: "Id",
-                onDelete: ReferentialAction.Restrict);
+                onDelete: ReferentialAction.Restrict
+            );
 
             migrationBuilder.AddForeignKey(
                 name: "FK_Projects_ProjectTypes_ProjectTypeId",
@@ -499,7 +547,8 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 principalSchema: "Pm",
                 principalTable: "ProjectTypes",
                 principalColumn: "Id",
-                onDelete: ReferentialAction.Restrict);
+                onDelete: ReferentialAction.Restrict
+            );
 
             migrationBuilder.AddForeignKey(
                 name: "FK_Projects_RequestStatuses_RequestStatusId",
@@ -509,7 +558,8 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 principalSchema: "Pm",
                 principalTable: "RequestStatuses",
                 principalColumn: "Id",
-                onDelete: ReferentialAction.Restrict);
+                onDelete: ReferentialAction.Restrict
+            );
 
             migrationBuilder.AddForeignKey(
                 name: "FK_Sessions_ProgressStatuses_ProgressStatusId",
@@ -519,7 +569,8 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 principalSchema: "Pm",
                 principalTable: "ProgressStatuses",
                 principalColumn: "Id",
-                onDelete: ReferentialAction.Restrict);
+                onDelete: ReferentialAction.Restrict
+            );
 
             migrationBuilder.AddForeignKey(
                 name: "FK_Sessions_RequestStatuses_RequestStatusId",
@@ -529,7 +580,8 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 principalSchema: "Pm",
                 principalTable: "RequestStatuses",
                 principalColumn: "Id",
-                onDelete: ReferentialAction.Restrict);
+                onDelete: ReferentialAction.Restrict
+            );
 
             migrationBuilder.AddForeignKey(
                 name: "FK_Sessions_SessionTypes_SessionTypeId",
@@ -539,7 +591,8 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 principalSchema: "Pm",
                 principalTable: "SessionTypes",
                 principalColumn: "Id",
-                onDelete: ReferentialAction.Restrict);
+                onDelete: ReferentialAction.Restrict
+            );
 
             migrationBuilder.AddForeignKey(
                 name: "FK_Sessions_Topics_TopicId",
@@ -549,7 +602,8 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 principalSchema: "Pm",
                 principalTable: "Topics",
                 principalColumn: "Id",
-                onDelete: ReferentialAction.Restrict);
+                onDelete: ReferentialAction.Restrict
+            );
         }
 
         /// <inheritdoc />
@@ -558,92 +612,102 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
             migrationBuilder.DropForeignKey(
                 name: "FK_Documents_DocumentTypes_TypeId",
                 schema: "Pm",
-                table: "Documents");
+                table: "Documents"
+            );
 
             migrationBuilder.DropForeignKey(
                 name: "FK_Meetings_ClassificationLevels_ClassificationLevelId",
                 schema: "Pm",
-                table: "Meetings");
+                table: "Meetings"
+            );
 
             migrationBuilder.DropForeignKey(
                 name: "FK_Meetings_MeetingRooms_RoomId",
                 schema: "Pm",
-                table: "Meetings");
+                table: "Meetings"
+            );
 
             migrationBuilder.DropForeignKey(
                 name: "FK_Meetings_MeetingTypes_MeetingTypeId",
                 schema: "Pm",
-                table: "Meetings");
+                table: "Meetings"
+            );
 
             migrationBuilder.DropForeignKey(
                 name: "FK_Meetings_ProgressStatuses_ProgressStatusId",
                 schema: "Pm",
-                table: "Meetings");
+                table: "Meetings"
+            );
 
             migrationBuilder.DropForeignKey(
                 name: "FK_Meetings_RequestStatuses_RequestStatusId",
                 schema: "Pm",
-                table: "Meetings");
+                table: "Meetings"
+            );
 
             migrationBuilder.DropForeignKey(
                 name: "FK_Meetings_SecurityLevels_SecurityLevelId",
                 schema: "Pm",
-                table: "Meetings");
+                table: "Meetings"
+            );
 
             migrationBuilder.DropForeignKey(
                 name: "FK_Projects_ClassificationLevels_ClassificationLevelId",
                 schema: "Pm",
-                table: "Projects");
+                table: "Projects"
+            );
 
             migrationBuilder.DropForeignKey(
                 name: "FK_Projects_ProgressStatuses_ProgressStatusId",
                 schema: "Pm",
-                table: "Projects");
+                table: "Projects"
+            );
 
             migrationBuilder.DropForeignKey(
                 name: "FK_Projects_ProjectStatuses_ProjectStatusId",
                 schema: "Pm",
-                table: "Projects");
+                table: "Projects"
+            );
 
             migrationBuilder.DropForeignKey(
                 name: "FK_Projects_ProjectTypes_ProjectTypeId",
                 schema: "Pm",
-                table: "Projects");
+                table: "Projects"
+            );
 
             migrationBuilder.DropForeignKey(
                 name: "FK_Projects_RequestStatuses_RequestStatusId",
                 schema: "Pm",
-                table: "Projects");
+                table: "Projects"
+            );
 
             migrationBuilder.DropForeignKey(
                 name: "FK_Sessions_ProgressStatuses_ProgressStatusId",
                 schema: "Pm",
-                table: "Sessions");
+                table: "Sessions"
+            );
 
             migrationBuilder.DropForeignKey(
                 name: "FK_Sessions_RequestStatuses_RequestStatusId",
                 schema: "Pm",
-                table: "Sessions");
+                table: "Sessions"
+            );
 
             migrationBuilder.DropForeignKey(
                 name: "FK_Sessions_SessionTypes_SessionTypeId",
                 schema: "Pm",
-                table: "Sessions");
+                table: "Sessions"
+            );
 
             migrationBuilder.DropForeignKey(
                 name: "FK_Sessions_Topics_TopicId",
                 schema: "Pm",
-                table: "Sessions");
+                table: "Sessions"
+            );
 
-            migrationBuilder.DropIndex(
-                name: "IX_Meetings_RoomId",
-                schema: "Pm",
-                table: "Meetings");
+            migrationBuilder.DropIndex(name: "IX_Meetings_RoomId", schema: "Pm", table: "Meetings");
 
-            migrationBuilder.DropColumn(
-                name: "Name",
-                schema: "Pm",
-                table: "MeetingRooms");
+            migrationBuilder.DropColumn(name: "Name", schema: "Pm", table: "MeetingRooms");
 
             migrationBuilder.AlterColumn<string>(
                 name: "Name",
@@ -654,7 +718,8 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 nullable: true,
                 oldClrType: typeof(string),
                 oldType: "nvarchar(200)",
-                oldMaxLength: 200);
+                oldMaxLength: 200
+            );
 
             migrationBuilder.AlterColumn<string>(
                 name: "Name",
@@ -665,7 +730,8 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 nullable: true,
                 oldClrType: typeof(string),
                 oldType: "nvarchar(100)",
-                oldMaxLength: 100);
+                oldMaxLength: 100
+            );
 
             migrationBuilder.AlterColumn<string>(
                 name: "Name",
@@ -676,7 +742,8 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 nullable: true,
                 oldClrType: typeof(string),
                 oldType: "nvarchar(200)",
-                oldMaxLength: 200);
+                oldMaxLength: 200
+            );
 
             migrationBuilder.AlterColumn<string>(
                 name: "Name",
@@ -687,7 +754,8 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 nullable: true,
                 oldClrType: typeof(string),
                 oldType: "nvarchar(100)",
-                oldMaxLength: 100);
+                oldMaxLength: 100
+            );
 
             migrationBuilder.AlterColumn<string>(
                 name: "Name",
@@ -698,7 +766,8 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 nullable: true,
                 oldClrType: typeof(string),
                 oldType: "nvarchar(100)",
-                oldMaxLength: 100);
+                oldMaxLength: 100
+            );
 
             migrationBuilder.AlterColumn<string>(
                 name: "Name",
@@ -709,7 +778,8 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 nullable: true,
                 oldClrType: typeof(string),
                 oldType: "nvarchar(100)",
-                oldMaxLength: 100);
+                oldMaxLength: 100
+            );
 
             migrationBuilder.AlterColumn<string>(
                 name: "Name",
@@ -720,7 +790,8 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 nullable: true,
                 oldClrType: typeof(string),
                 oldType: "nvarchar(100)",
-                oldMaxLength: 100);
+                oldMaxLength: 100
+            );
 
             migrationBuilder.AlterColumn<string>(
                 name: "Name",
@@ -731,7 +802,8 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 nullable: true,
                 oldClrType: typeof(string),
                 oldType: "nvarchar(200)",
-                oldMaxLength: 200);
+                oldMaxLength: 200
+            );
 
             migrationBuilder.AlterColumn<string>(
                 name: "Name",
@@ -742,7 +814,8 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 nullable: true,
                 oldClrType: typeof(string),
                 oldType: "nvarchar(100)",
-                oldMaxLength: 100);
+                oldMaxLength: 100
+            );
 
             migrationBuilder.AlterColumn<string>(
                 name: "Name",
@@ -753,7 +826,8 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 nullable: true,
                 oldClrType: typeof(string),
                 oldType: "nvarchar(100)",
-                oldMaxLength: 100);
+                oldMaxLength: 100
+            );
 
             migrationBuilder.AlterColumn<string>(
                 name: "Name",
@@ -764,7 +838,8 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 nullable: true,
                 oldClrType: typeof(string),
                 oldType: "nvarchar(200)",
-                oldMaxLength: 200);
+                oldMaxLength: 200
+            );
 
             migrationBuilder.AlterColumn<string>(
                 name: "Description",
@@ -776,14 +851,16 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 oldClrType: typeof(string),
                 oldType: "nvarchar(500)",
                 oldMaxLength: 500,
-                oldNullable: true);
+                oldNullable: true
+            );
 
             migrationBuilder.AddColumn<Guid>(
                 name: "MeetingRoomId",
                 schema: "Pm",
                 table: "Meetings",
                 type: "uniqueidentifier",
-                nullable: true);
+                nullable: true
+            );
 
             migrationBuilder.AlterColumn<string>(
                 name: "Name",
@@ -794,7 +871,8 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 nullable: true,
                 oldClrType: typeof(string),
                 oldType: "nvarchar(200)",
-                oldMaxLength: 200);
+                oldMaxLength: 200
+            );
 
             migrationBuilder.AlterColumn<string>(
                 name: "Name",
@@ -805,7 +883,8 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 nullable: true,
                 oldClrType: typeof(string),
                 oldType: "nvarchar(100)",
-                oldMaxLength: 100);
+                oldMaxLength: 100
+            );
 
             migrationBuilder.AlterColumn<string>(
                 name: "Name",
@@ -816,7 +895,8 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 oldClrType: typeof(string),
                 oldType: "nvarchar(100)",
                 oldMaxLength: 100,
-                oldNullable: true);
+                oldNullable: true
+            );
 
             migrationBuilder.AlterColumn<string>(
                 name: "DocumentUrl",
@@ -827,7 +907,8 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 nullable: true,
                 oldClrType: typeof(string),
                 oldType: "nvarchar(500)",
-                oldMaxLength: 500);
+                oldMaxLength: 500
+            );
 
             migrationBuilder.AlterColumn<string>(
                 name: "ContentType",
@@ -838,7 +919,8 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 oldClrType: typeof(string),
                 oldType: "nvarchar(100)",
                 oldMaxLength: 100,
-                oldNullable: true);
+                oldNullable: true
+            );
 
             migrationBuilder.AlterColumn<string>(
                 name: "Name",
@@ -849,7 +931,8 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 nullable: true,
                 oldClrType: typeof(string),
                 oldType: "nvarchar(100)",
-                oldMaxLength: 100);
+                oldMaxLength: 100
+            );
 
             migrationBuilder.AlterColumn<string>(
                 name: "Description",
@@ -861,7 +944,8 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 oldClrType: typeof(string),
                 oldType: "nvarchar(500)",
                 oldMaxLength: 500,
-                oldNullable: true);
+                oldNullable: true
+            );
 
             migrationBuilder.AlterColumn<string>(
                 name: "UserName",
@@ -872,7 +956,8 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 nullable: true,
                 oldClrType: typeof(string),
                 oldType: "nvarchar(256)",
-                oldMaxLength: 256);
+                oldMaxLength: 256
+            );
 
             migrationBuilder.AlterColumn<string>(
                 name: "Email",
@@ -883,7 +968,8 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 nullable: true,
                 oldClrType: typeof(string),
                 oldType: "nvarchar(256)",
-                oldMaxLength: 256);
+                oldMaxLength: 256
+            );
 
             migrationBuilder.UpdateData(
                 schema: "Pm",
@@ -891,13 +977,15 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 keyColumn: "Id",
                 keyValue: "00000000-0000-0000-0000-000000000001",
                 column: "PasswordHash",
-                value: "AQAAAAIAAYagAAAAECvAJddSokCHMJOgMIOvbxCLIpBtaEvyO7VmclyTxqUpbS769PgofVr+/cv6rXywng==");
+                value: "AQAAAAIAAYagAAAAECvAJddSokCHMJOgMIOvbxCLIpBtaEvyO7VmclyTxqUpbS769PgofVr+/cv6rXywng=="
+            );
 
             migrationBuilder.CreateIndex(
                 name: "IX_Meetings_MeetingRoomId",
                 schema: "Pm",
                 table: "Meetings",
-                column: "MeetingRoomId");
+                column: "MeetingRoomId"
+            );
 
             migrationBuilder.AddForeignKey(
                 name: "FK_Documents_DocumentTypes_TypeId",
@@ -907,7 +995,8 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 principalSchema: "Pm",
                 principalTable: "DocumentTypes",
                 principalColumn: "Id",
-                onDelete: ReferentialAction.Cascade);
+                onDelete: ReferentialAction.Cascade
+            );
 
             migrationBuilder.AddForeignKey(
                 name: "FK_Meetings_ClassificationLevels_ClassificationLevelId",
@@ -917,7 +1006,8 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 principalSchema: "Pm",
                 principalTable: "ClassificationLevels",
                 principalColumn: "Id",
-                onDelete: ReferentialAction.Cascade);
+                onDelete: ReferentialAction.Cascade
+            );
 
             migrationBuilder.AddForeignKey(
                 name: "FK_Meetings_MeetingRooms_MeetingRoomId",
@@ -926,7 +1016,8 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 column: "MeetingRoomId",
                 principalSchema: "Pm",
                 principalTable: "MeetingRooms",
-                principalColumn: "Id");
+                principalColumn: "Id"
+            );
 
             migrationBuilder.AddForeignKey(
                 name: "FK_Meetings_MeetingTypes_MeetingTypeId",
@@ -936,7 +1027,8 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 principalSchema: "Pm",
                 principalTable: "MeetingTypes",
                 principalColumn: "Id",
-                onDelete: ReferentialAction.Cascade);
+                onDelete: ReferentialAction.Cascade
+            );
 
             migrationBuilder.AddForeignKey(
                 name: "FK_Meetings_ProgressStatuses_ProgressStatusId",
@@ -946,7 +1038,8 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 principalSchema: "Pm",
                 principalTable: "ProgressStatuses",
                 principalColumn: "Id",
-                onDelete: ReferentialAction.Cascade);
+                onDelete: ReferentialAction.Cascade
+            );
 
             migrationBuilder.AddForeignKey(
                 name: "FK_Meetings_RequestStatuses_RequestStatusId",
@@ -956,7 +1049,8 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 principalSchema: "Pm",
                 principalTable: "RequestStatuses",
                 principalColumn: "Id",
-                onDelete: ReferentialAction.Cascade);
+                onDelete: ReferentialAction.Cascade
+            );
 
             migrationBuilder.AddForeignKey(
                 name: "FK_Meetings_SecurityLevels_SecurityLevelId",
@@ -966,7 +1060,8 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 principalSchema: "Pm",
                 principalTable: "SecurityLevels",
                 principalColumn: "Id",
-                onDelete: ReferentialAction.Cascade);
+                onDelete: ReferentialAction.Cascade
+            );
 
             migrationBuilder.AddForeignKey(
                 name: "FK_Projects_ClassificationLevels_ClassificationLevelId",
@@ -975,7 +1070,8 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 column: "ClassificationLevelId",
                 principalSchema: "Pm",
                 principalTable: "ClassificationLevels",
-                principalColumn: "Id");
+                principalColumn: "Id"
+            );
 
             migrationBuilder.AddForeignKey(
                 name: "FK_Projects_ProgressStatuses_ProgressStatusId",
@@ -985,7 +1081,8 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 principalSchema: "Pm",
                 principalTable: "ProgressStatuses",
                 principalColumn: "Id",
-                onDelete: ReferentialAction.Cascade);
+                onDelete: ReferentialAction.Cascade
+            );
 
             migrationBuilder.AddForeignKey(
                 name: "FK_Projects_ProjectStatuses_ProjectStatusId",
@@ -995,7 +1092,8 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 principalSchema: "Pm",
                 principalTable: "ProjectStatuses",
                 principalColumn: "Id",
-                onDelete: ReferentialAction.Cascade);
+                onDelete: ReferentialAction.Cascade
+            );
 
             migrationBuilder.AddForeignKey(
                 name: "FK_Projects_ProjectTypes_ProjectTypeId",
@@ -1005,7 +1103,8 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 principalSchema: "Pm",
                 principalTable: "ProjectTypes",
                 principalColumn: "Id",
-                onDelete: ReferentialAction.Cascade);
+                onDelete: ReferentialAction.Cascade
+            );
 
             migrationBuilder.AddForeignKey(
                 name: "FK_Projects_RequestStatuses_RequestStatusId",
@@ -1015,7 +1114,8 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 principalSchema: "Pm",
                 principalTable: "RequestStatuses",
                 principalColumn: "Id",
-                onDelete: ReferentialAction.Cascade);
+                onDelete: ReferentialAction.Cascade
+            );
 
             migrationBuilder.AddForeignKey(
                 name: "FK_Sessions_ProgressStatuses_ProgressStatusId",
@@ -1025,7 +1125,8 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 principalSchema: "Pm",
                 principalTable: "ProgressStatuses",
                 principalColumn: "Id",
-                onDelete: ReferentialAction.Cascade);
+                onDelete: ReferentialAction.Cascade
+            );
 
             migrationBuilder.AddForeignKey(
                 name: "FK_Sessions_RequestStatuses_RequestStatusId",
@@ -1035,7 +1136,8 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 principalSchema: "Pm",
                 principalTable: "RequestStatuses",
                 principalColumn: "Id",
-                onDelete: ReferentialAction.Cascade);
+                onDelete: ReferentialAction.Cascade
+            );
 
             migrationBuilder.AddForeignKey(
                 name: "FK_Sessions_SessionTypes_SessionTypeId",
@@ -1045,7 +1147,8 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 principalSchema: "Pm",
                 principalTable: "SessionTypes",
                 principalColumn: "Id",
-                onDelete: ReferentialAction.Cascade);
+                onDelete: ReferentialAction.Cascade
+            );
 
             migrationBuilder.AddForeignKey(
                 name: "FK_Sessions_Topics_TopicId",
@@ -1055,7 +1158,8 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 principalSchema: "Pm",
                 principalTable: "Topics",
                 principalColumn: "Id",
-                onDelete: ReferentialAction.Cascade);
+                onDelete: ReferentialAction.Cascade
+            );
         }
     }
 }
