@@ -36,6 +36,7 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
 
         #region ClassificationLevel
         modelBuilder.Entity<ClassificationLevel>().Property(cl => cl.Name).HasMaxLength(100);
+        modelBuilder.Entity<ClassificationLevel>().Property(cl => cl.Description).HasMaxLength(100);
         #endregion ClassificationLevel
 
         #region Document
@@ -54,11 +55,13 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
         #endregion Event
 
         #region Meeting
+        modelBuilder.Entity<Meeting>().Property(m => m.Name).HasMaxLength(200);
+        modelBuilder.Entity<Meeting>().Property(m => m.Description).HasMaxLength(1000);
         modelBuilder.Entity<Meeting>().Property(m => m.ExtraRequirements).HasMaxLength(2000);
         #endregion Meeting
 
         #region MeetingRoom
-        modelBuilder.Entity<MeetingRoom>().Property(mr => mr.Description).HasMaxLength(200);
+        modelBuilder.Entity<MeetingRoom>().Property(mr => mr.Description).HasMaxLength(500);
         #endregion MeetingRoom
 
         #region MeetingType
@@ -67,7 +70,7 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
         #endregion MeetingType
 
         #region Project
-        modelBuilder.Entity<Project>().Property(p => p.Title).HasMaxLength(200);
+        modelBuilder.Entity<Project>().Property(p => p.Name).HasMaxLength(200);
         modelBuilder.Entity<Project>().Property(p => p.Description).HasMaxLength(1000);
         modelBuilder.Entity<Project>().Property(p => p.GeographicZone).HasMaxLength(200);
         #endregion Project
@@ -88,12 +91,18 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
         #endregion RequestStatus
         #region ProjectType
         modelBuilder.Entity<ProjectType>().Property(pt => pt.Name).HasMaxLength(100);
+        modelBuilder.Entity<ProjectType>().Property(pt => pt.Description).HasMaxLength(500);
         #endregion ProjectType
 
         #region SecurityLevel
         modelBuilder.Entity<SecurityLevel>().Property(sl => sl.Name).HasMaxLength(100);
         modelBuilder.Entity<SecurityLevel>().Property(sl => sl.Description).HasMaxLength(500);
         #endregion SecurityLevel
+
+        #region Session
+        modelBuilder.Entity<Session>().Property(s => s.Name).HasMaxLength(200);
+        modelBuilder.Entity<Session>().Property(s => s.Description).HasMaxLength(500);
+        #endregion Session
 
         #region SessionType
         modelBuilder.Entity<SessionType>().Property(st => st.Name).HasMaxLength(100);
@@ -102,6 +111,7 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
 
         #region Topic
         modelBuilder.Entity<Topic>().Property(t => t.Name).HasMaxLength(200);
+        modelBuilder.Entity<Topic>().Property(t => t.Description).HasMaxLength(500);
         #endregion Topic
 
         Seeder.Seed(modelBuilder);

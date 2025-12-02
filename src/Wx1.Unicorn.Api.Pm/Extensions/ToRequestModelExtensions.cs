@@ -71,7 +71,7 @@ public static class ToRequestModelExtensions
         if (dto == null)
             return null;
 
-        return new ClassificationLevelCreateRequestModel { Name = dto.Name };
+        return new ClassificationLevelCreateRequestModel { Name = dto.Name, Description = dto.Description};
     }
 
     public static IUpdateRequestModel ToUpdateRequestModel(this ClassificationLevelDto dto)
@@ -79,7 +79,7 @@ public static class ToRequestModelExtensions
         if (dto == null)
             return null;
 
-        return new ClassificationLevelUpdateRequestModel { Id = dto.Id, Name = dto.Name };
+        return new ClassificationLevelUpdateRequestModel { Id = dto.Id, Name = dto.Name, Description = dto.Description};
     }
 
     // DocumentTypeDto and DocumentDto methods are defined later in the file
@@ -463,6 +463,9 @@ public static class ToRequestModelExtensions
             Name = dto.Name,
             Description = dto.Description,
             SessionIds = dto.Sessions?.Select(s=>s.Id)??[],
+            ProjectIds = dto.Projects?.Select(p=>p.Id)??[],
+            MeetingIds = dto.Meetings?.Select(m=>m.Id)??[],
+            
         };
     }
 
@@ -477,6 +480,8 @@ public static class ToRequestModelExtensions
             Name = dto.Name,
             Description = dto.Description,
             SessionIds = dto.Sessions?.Select(s=>s.Id)??[],
+            ProjectIds = dto.Projects?.Select(p=>p.Id)??[],
+            MeetingIds = dto.Meetings?.Select(m=>m.Id)??[],
         };
     }
 
