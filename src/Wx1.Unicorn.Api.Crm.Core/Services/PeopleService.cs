@@ -3,6 +3,7 @@ using Wx1.Unicorn.Api.Crm.Core.Data;
 using Wx1.Unicorn.Api.Crm.Core.Entities;
 using Wx1.Unicorn.Api.Crm.Core.Services.Base;
 using Wx1.Unicorn.Api.Crm.Core.Services.Interfaces;
+using Wx1.Unicorn.Api.Crm.Core.Services.Models.RequestModels;
 using Wx1.Unicorn.Api.Shared;
 using Wx1.Unicorn.Api.Shared.Services.Interfaces;
 using Wx1.Unicorn.Api.Shared.Services.Models.Interfaces;
@@ -74,5 +75,28 @@ public class PeopleService : BaseService<Person>, IPeopleService
     {
         // Implementation for updating a person
         throw new NotImplementedException();
+    }
+
+    private async Task<bool> DoesEntityAlreadyExist(PersonCreateRequestModel requestModel)
+    {
+        string firstName = requestModel.FirstName?.Trim();
+        string lastName = requestModel.LastName?.Trim();
+        string email = requestModel.Email?.Trim().ToLower();
+
+        if (requestModel is PersonUpdateRequestModel updateRequestModel)
+        return await DbContext.People.AnyAsync(
+            p =>
+                (p.FirstName == firstName
+                || p.LastName == lastName
+                || p.Email == email)
+                && p.Id != updateRequestModel.Id
+        );
+
+        return await DbContext.People.AnyAsync(
+            p =>
+                p.FirstName == firstName
+                || p.LastName == lastName
+                || p.Email == email
+        );
     }
 }
