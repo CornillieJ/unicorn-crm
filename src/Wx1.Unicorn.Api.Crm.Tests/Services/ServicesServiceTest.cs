@@ -99,7 +99,6 @@ namespace Wx1.Unicorn.Api.Crm.Tests.Services
             _serviceService = new ServicesService(_dbContext);
         }
 
-
         #region Get All
         [Fact]
         public async Task GetAllAsync_ReturnsAllServices()

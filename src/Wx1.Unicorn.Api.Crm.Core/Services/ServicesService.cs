@@ -35,7 +35,10 @@ public class ServicesService : BaseService<Service>, IServicesService
 
         return await ServiceHelper.TryAsync<Service>(async () =>
         {
-            var amenities = await GetRelatedEntityByIdsAsync(_dbContext.Amenities, createModel.AmenitieIds);
+            var amenities = await GetRelatedEntityByIdsAsync(
+                _dbContext.Amenities,
+                createModel.AmenitieIds
+            );
 
             if (createModel.CountryId != null && createModel.CountryId != Guid.Empty) //Check country only if provided
                 _ = await GetRelatedEntityByIdAsync(_dbContext.Countries, createModel.CountryId);
@@ -68,12 +71,17 @@ public class ServicesService : BaseService<Service>, IServicesService
 
         return await ServiceHelper.TryAsync<Service>(async () =>
         {
-            var service = await _dbContext.Services.FirstOrDefaultAsync(s => s.Id == updateModel.Id);
+            var service = await _dbContext.Services.FirstOrDefaultAsync(s =>
+                s.Id == updateModel.Id
+            );
 
             if (service == null)
                 throw new KeyNotFoundException("Service not found");
 
-            var amenities = await GetRelatedEntityByIdsAsync(_dbContext.Amenities, updateModel.AmenitieIds);
+            var amenities = await GetRelatedEntityByIdsAsync(
+                _dbContext.Amenities,
+                updateModel.AmenitieIds
+            );
 
             service.Name = updateModel.Name.Trim();
             service.Street = updateModel.Street?.Trim();
@@ -97,9 +105,14 @@ public class ServicesService : BaseService<Service>, IServicesService
 
         if (requestModel is ServiceUpdateRequestModel updateRequestModel)
             return await _dbContext.Services.AnyAsync(x =>
-                x.Name == name && x.Street == street && x.Number == number && x.Id != updateRequestModel.Id
+                x.Name == name
+                && x.Street == street
+                && x.Number == number
+                && x.Id != updateRequestModel.Id
             );
 
-        return await _dbContext.Services.AnyAsync(x => x.Name == name && x.Street == street && x.Number == number);
+        return await _dbContext.Services.AnyAsync(x =>
+            x.Name == name && x.Street == street && x.Number == number
+        );
     }
 }
