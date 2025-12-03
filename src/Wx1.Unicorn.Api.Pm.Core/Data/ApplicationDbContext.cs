@@ -152,6 +152,13 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
             .WithOne(s => s.Meeting)
             .HasForeignKey(s => s.MeetingId)
             .OnDelete(DeleteBehavior.Cascade);
+        modelBuilder
+            .Entity<Meeting>()
+            .HasOne(m => m.ProgressStatus)
+            .WithMany(m=>m.Meetings)
+            .HasForeignKey(m => m.ProgressStatusId)
+            .OnDelete(DeleteBehavior.Restrict);
+        
 
         modelBuilder.Entity<Meeting>().HasMany(m => m.Topics).WithMany(t => t.Meetings);
 
