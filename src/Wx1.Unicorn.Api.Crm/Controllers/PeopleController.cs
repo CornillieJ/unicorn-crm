@@ -78,5 +78,17 @@ namespace Wx1.Unicorn.Api.Crm.Controllers
             var insightsResult = await _insightsService.GetByIdsAsync(insightIds);
             return insightsResult.ToActionResult(this, i => Ok(Mapper.Map<IEnumerable<Insight>, IEnumerable<InsightDto>>(i)));
         }
+
+        [HttpGet("{id:guid}/Relations")]
+        public async Task<IActionResult> GetRelationsByPersonId(Guid id)
+        {
+            var personResult = await Service.GetByIdAsync(id);
+            if (!personResult.IsSuccess)
+                return personResult.ToActionResult(this, Ok);
+
+            var relationIds = personResult.Data.Relations?.Select(r => r.Id) ?? [];
+            var relationsResult = await _relationsService.GetByIdsAsync(relationIds);
+            return relationsResult.ToActionResult(this, r => Ok(Mapper.Map<IEnumerable<Relation>, IEnumerable<RelationDto>>(r)));
+        }
     }
 }
