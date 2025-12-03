@@ -441,6 +441,7 @@ public static class ToRequestModelExtensions
             DepartmentId = dto.DepartmentId,
             CountryId = dto.CountryId,
             ClearanceLevelId = dto.ClearanceLevelId,
+            PositionIds = dto.PositionIds,
         };
     }
 
@@ -465,6 +466,7 @@ public static class ToRequestModelExtensions
             DepartmentId = dto.DepartmentId,
             CountryId = dto.CountryId,
             ClearanceLevelId = dto.ClearanceLevelId,
+            PositionIds = dto.PositionIds,
         };
     }
 

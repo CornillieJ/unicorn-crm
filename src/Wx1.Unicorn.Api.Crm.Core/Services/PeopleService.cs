@@ -72,12 +72,10 @@ public class PeopleService : BaseService<Person>, IPeopleService
             return ResultModel<Person>.Failure(ErrorType.Forbidden,"Invalid request model");
         if (await DoesEntityAlreadyExist(createRequestModel))
             return ResultModel<Person>.Failure(ErrorType.Conflict,"A person with this first name, last name, or email already exists.");
-        if (!await DoesCountryExist(createRequestModel.CountryId))
-            return ResultModel<Person>.Failure(ErrorType.Validation,"Country not found.");
-        if (!await DoesDepartmentExist(createRequestModel.DepartmentId))
-            return ResultModel<Person>.Failure(ErrorType.Validation, "Department not found.");
-        if (!await DoesClearanceLevelExist(createRequestModel.ClearanceLevelId))
-            return ResultModel<Person>.Failure(ErrorType.Validation, "Clearance level not found.");
+
+        var validationResult = await ValidatePersonRequestAsync(createRequestModel);
+        if (!validationResult.IsSuccess)
+            return ResultModel<Person>.Failure(validationResult.ErrorType, validationResult.Errors);
 
         return await ServiceHelper.TryAsync<Person>(async () =>
         {
@@ -102,6 +100,10 @@ public class PeopleService : BaseService<Person>, IPeopleService
 
             var entry = await DbContext.People.AddAsync(person);
             await DbContext.SaveChangesAsync();
+
+            await UpdatePersonPositionsAsync(entry.Entity, createRequestModel.PositionIds);
+            await DbContext.SaveChangesAsync();
+
             return entry.Entity;
         }); 
     }
@@ -112,10 +114,14 @@ public class PeopleService : BaseService<Person>, IPeopleService
             return ResultModel<Person>.Failure(ErrorType.Forbidden,"Invalid request model");
         if (await DoesEntityAlreadyExist(updateRequestModel))
             return ResultModel<Person>.Failure(ErrorType.Conflict,"A person with this first name, last name, or email already exists.");
+        
+        var validationResult = await ValidatePersonRequestAsync(updateRequestModel);
+        if (!validationResult.IsSuccess)
+            return ResultModel<Person>.Failure(validationResult.ErrorType, validationResult.Errors);
 
         return await ServiceHelper.TryAsync<Person>(async () =>
         {
-            var person = await DbContext.People.FirstOrDefaultAsync(x => x.Id == updateRequestModel.Id);
+            var person = await DbContext.People.Include(p => p.Positions).FirstOrDefaultAsync(x => x.Id == updateRequestModel.Id);
             if (person == null)
                 throw new KeyNotFoundException("Person not found");
 
@@ -135,6 +141,7 @@ public class PeopleService : BaseService<Person>, IPeopleService
             person.UpdatedAt = DateTime.UtcNow;
 
             var entry = DbContext.People.Update(person);
+            await UpdatePersonPositionsAsync(entry.Entity, updateRequestModel.PositionIds);
             await DbContext.SaveChangesAsync();
             return entry.Entity;
         });
@@ -163,18 +170,80 @@ public class PeopleService : BaseService<Person>, IPeopleService
         );
     }
 
-    private async Task<bool> DoesDepartmentExist(Guid id)
+    private async Task<bool> DoesDepartmentExist(Guid? id)
     {
        return await DbContext.Departments.AnyAsync(d => d.Id == id);
     }
 
-    private async Task<bool> DoesCountryExist(Guid id)
+    private async Task<bool> DoesCountryExist(Guid? id)
     {
        return await DbContext.Countries.AnyAsync(c => c.Id == id);
     }
 
-    private async Task<bool> DoesClearanceLevelExist(Guid id)
+    private async Task<bool> DoesClearanceLevelExist(Guid? id)
     {
        return await DbContext.ClearanceLevels.AnyAsync(c => c.Id == id);
+    }
+
+    private async Task UpdatePersonPositionsAsync(Person person, IEnumerable<Guid> positionIds)
+    {
+        if (positionIds == null)
+            return;
+
+        var newIds = positionIds?.Distinct().ToHashSet();
+
+        person.Positions ??= new List<Position>();
+
+        var currentPositions = person.Positions.ToList();
+        var currentPositionIds = person.Positions.Select(p => p.Id).ToHashSet();
+
+        var toRemove = currentPositions.Where(p => !newIds.Contains(p.Id)).ToList();
+        foreach (var position in toRemove)
+        {
+            person.Positions.Remove(position);
+        }
+
+        var idsToAdd = newIds.Except(currentPositionIds).ToList();
+        if (!idsToAdd.Any())
+            return;
+
+        var positionsToAdd = await DbContext.Positions.Where(p => idsToAdd.Contains(p.Id)).ToListAsync();
+        foreach (var position in positionsToAdd)
+        {
+            person.Positions.Add(position);
+        }
+    }
+
+    private async Task<bool> DoPositionsExist(IEnumerable<Guid> positionIds)
+    {
+        if (positionIds == null || !positionIds.Any())
+            return true;
+
+        var distinctIds = positionIds.Distinct().ToList();
+        var existingCount = await DbContext.Positions.CountAsync(p => distinctIds.Contains(p.Id));
+        return existingCount == distinctIds.Count;
+    }
+
+    private async Task<ResultModel<bool>> ValidatePersonRequestAsync(PersonCreateRequestModel model)
+    {
+        if (model.DepartmentId == Guid.Empty)
+            return ResultModel<bool>.Failure(ErrorType.Validation, "DepartmentId is required.");
+        if (!await DoesDepartmentExist(model.DepartmentId))
+            return ResultModel<bool>.Failure(ErrorType.Validation, "Department not found.");
+
+        if (model.CountryId == Guid.Empty)
+            return ResultModel<bool>.Failure(ErrorType.Validation, "CountryId is required.");
+        if (!await DoesCountryExist(model.CountryId))
+            return ResultModel<bool>.Failure(ErrorType.Validation, "Country not found.");
+
+        if (model.ClearanceLevelId == Guid.Empty)   
+            return ResultModel<bool>.Failure(ErrorType.Validation, "ClearanceLevelId is required.");
+        if (!await DoesClearanceLevelExist(model.ClearanceLevelId))
+            return ResultModel<bool>.Failure(ErrorType.Validation, "Clearance level not found.");
+
+        if (!await DoPositionsExist(model.PositionIds))
+            return ResultModel<bool>.Failure(ErrorType.Validation,"One or more positions not found.");
+
+        return ResultModel<bool>.Success(true);
     }
 }
