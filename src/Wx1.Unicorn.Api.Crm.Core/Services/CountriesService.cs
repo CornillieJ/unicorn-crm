@@ -117,6 +117,6 @@ public class CountriesService : BaseService<Country>, ICountriesService
 
     private static bool IsAbbreviationTooLong(string abbreviation)
     {
-        return abbreviation?.Trim().Length > 3;
+        return abbreviation?.Trim()?.Length > 3;
     }
 }
