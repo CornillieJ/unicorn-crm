@@ -191,7 +191,7 @@ namespace Wx1.Unicorn.Api.Crm.Tests.Services
         }
 
         [Fact]
-        public async Task CreateNewAsync_WithDuplicateName_ReturnsConflict()
+        public async Task CreateNewAsync_WithDuplicateNameAndAddress_ReturnsConflict()
         {
             // Arrange
             var duplicateService = new ServiceCreateRequestModel
@@ -210,6 +210,60 @@ namespace Wx1.Unicorn.Api.Crm.Tests.Services
             // Assert
             Assert.False(result.IsSuccess);
             Assert.Equal(ErrorType.Conflict, result.ErrorType);
+        }
+
+        [Fact]
+        public async Task CreateNewAsync_WithDuplicateNameButDifferentAddress_CreatesService()
+        {
+            // Arrange
+            var duplicateService = new ServiceCreateRequestModel
+            {
+                Name = "Taxisverts",
+                Street = "Andere straat",
+                Number = "10",
+                PostalCode = "8000",
+                City = "new city",
+                CountryId = _countries[0].Id,
+            };
+
+            // Act
+            var result = await _serviceService.CreateNewAsync(duplicateService);
+
+            // Assert
+            Assert.True(result.IsSuccess);
+
+            // Verify the service was added to the database
+            var serviceInDb = await _dbContext.Services.FirstOrDefaultAsync(o =>
+                o.Name == "Taxisverts"
+            );
+            Assert.NotNull(serviceInDb);
+        }
+
+        [Fact]
+        public async Task CreateNewAsync_WithDifferentNameButDuplicateAddress_CreatesService()
+        {
+            // Arrange
+            var duplicateService = new ServiceCreateRequestModel
+            {
+                Name = "Andere naam zelfde adres",
+                Street = "Maliestraat",
+                Number = "50",
+                PostalCode = "8000",
+                City = "new city",
+                CountryId = _countries[0].Id,
+            };
+
+            // Act
+            var result = await _serviceService.CreateNewAsync(duplicateService);
+
+            // Assert
+            Assert.True(result.IsSuccess);
+
+            // Verify the service was added to the database
+            var serviceInDb = await _dbContext.Services.FirstOrDefaultAsync(o =>
+                o.Name == "Andere naam zelfde adres"
+            );
+            Assert.NotNull(serviceInDb);
         }
 
         [Fact]
@@ -265,7 +319,7 @@ namespace Wx1.Unicorn.Api.Crm.Tests.Services
         }
 
         [Fact]
-        public async Task UpdateAsync_WithDuplicateName_ReturnsConflict()
+        public async Task UpdateAsync_WithDuplicateNameAndAddress_ReturnsConflict()
         {
             // Arrange
             var service = _services[0];
@@ -286,6 +340,60 @@ namespace Wx1.Unicorn.Api.Crm.Tests.Services
             // Assert
             Assert.False(result.IsSuccess);
             Assert.Equal(ErrorType.Conflict, result.ErrorType);
+        }
+
+        [Fact]
+        public async Task UpdateAsync_WithDuplicateNameButDifferentAddress_UpdatesService()
+        {
+            // Arrange
+            var service = _services[0];
+            var updateModel = new ServiceUpdateRequestModel
+            {
+                Id = service.Id,
+                Name = "Taxisverts",
+                Street = "ander adres",
+                Number = "10",
+                PostalCode = "8000",
+                City = "new city",
+                CountryId = service.CountryId,
+            };
+
+            // Act
+            var result = await _serviceService.UpdateAsync(updateModel);
+
+            // Assert
+            Assert.True(result.IsSuccess);
+
+            // Verify the update in the database
+            var updatedService = await _dbContext.Services.FindAsync(service.Id);
+            Assert.Equal("Taxisverts", updatedService?.Name);
+        }
+
+        [Fact]
+        public async Task UpdateAsync_WithDifferentNameButDuplicateAddress_UpdatesService()
+        {
+            // Arrange
+            var service = _services[0];
+            var updateModel = new ServiceUpdateRequestModel
+            {
+                Id = service.Id,
+                Name = "Andere naam",
+                Street = "Maliestraat",
+                Number = "50",
+                PostalCode = "8000",
+                City = "new city",
+                CountryId = service.CountryId,
+            };
+
+            // Act
+            var result = await _serviceService.UpdateAsync(updateModel);
+
+            // Assert
+            Assert.True(result.IsSuccess);
+
+            // Verify the update in the database
+            var updatedService = await _dbContext.Services.FindAsync(service.Id);
+            Assert.Equal("Andere naam", updatedService?.Name);
         }
 
         [Fact]
