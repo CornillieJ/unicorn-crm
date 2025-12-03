@@ -64,7 +64,10 @@ public class DepartmentsService : BaseService<Department>, IDepartmentsService
                 _dbContext.PointsOfContact,
                 createRequestModel.PointsOfContactIds
             );
-            var people = await GetRelatedEntityByIdsAsync(_dbContext.People, createRequestModel.PeopleIds);
+            var people = await GetRelatedEntityByIdsAsync(
+                _dbContext.People,
+                createRequestModel.PeopleIds
+            );
 
             var department = new Department()
             {
@@ -117,7 +120,10 @@ public class DepartmentsService : BaseService<Department>, IDepartmentsService
                 _dbContext.PointsOfContact,
                 updateRequestModel.PointsOfContactIds
             );
-            var people = await GetRelatedEntityByIdsAsync(_dbContext.People, updateRequestModel.PeopleIds);
+            var people = await GetRelatedEntityByIdsAsync(
+                _dbContext.People,
+                updateRequestModel.PeopleIds
+            );
 
             department.Name = updateRequestModel.Name?.Trim();
             department.Description = updateRequestModel.Description?.Trim();
