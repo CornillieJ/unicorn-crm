@@ -44,7 +44,7 @@ public class CountriesService : BaseService<Country>, ICountriesService
         if (await DoesEntityAlreadyExist(createRequestModel))
             return ResultModel<Country>.Failure(
                 ErrorType.Conflict,
-                "A country with this name already exists"
+                "A country with this name or abbreviation already exists"
             );
         if (IsAbbreviationTooLong(createRequestModel.Abbreviation))
             return ResultModel<Country>.Failure(
@@ -74,7 +74,7 @@ public class CountriesService : BaseService<Country>, ICountriesService
         if (await DoesEntityAlreadyExist(updateRequestModel))
             return ResultModel<Country>.Failure(
                 ErrorType.Conflict,
-                "A country with this name already exists"
+                "A country with this name or abbreviation already exists"
             );
         if (IsAbbreviationTooLong(updateRequestModel.Abbreviation))
             return ResultModel<Country>.Failure(
@@ -117,6 +117,6 @@ public class CountriesService : BaseService<Country>, ICountriesService
 
     private static bool IsAbbreviationTooLong(string abbreviation)
     {
-        return abbreviation?.Trim()?.Length > 3;
+        return abbreviation?.Trim().Length > 3;
     }
 }
