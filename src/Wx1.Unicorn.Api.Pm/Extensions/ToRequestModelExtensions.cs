@@ -185,6 +185,7 @@ public static class ToRequestModelExtensions
         return new MeetingRoomCreateRequestModel
         {
             Name = dto.Name,
+            Description = dto.Description,
             Capacity = dto.Capacity,
             MeetingIds = dto.Meetings?.Select(m => m.Id) ?? [],
         };
@@ -199,6 +200,7 @@ public static class ToRequestModelExtensions
         {
             Id = dto.Id,
             Name = dto.Name,
+            Description = dto.Description,
             Capacity = dto.Capacity,
             MeetingIds = dto.Meetings?.Select(m => m.Id) ?? [],
         };
@@ -262,10 +264,14 @@ public static class ToRequestModelExtensions
         {
             Name = dto.Name,
             Description = dto.Description,
+            GeographicZone = dto.GeographicZone,
             ProjectTypeId = dto.ProjectType?.Id ?? Guid.Empty,
             ProjectStatusId = dto.ProjectStatus?.Id ?? Guid.Empty,
             ProgressStatusId = dto.ProgressStatus?.Id ?? Guid.Empty,
             RequestStatusId = dto.RequestStatus?.Id ?? Guid.Empty,
+            EventIds = dto.Events?.Select(e => e.Id) ?? [],
+            TopicIds = dto.Topics?.Select(t => t.Id) ?? [],
+            DocumentIds = dto.Documents?.Select(d => d.Id) ?? [],
         };
     }
 
@@ -279,10 +285,14 @@ public static class ToRequestModelExtensions
             Id = dto.Id,
             Name = dto.Name,
             Description = dto.Description,
+            GeographicZone = dto.GeographicZone,
             ProjectTypeId = dto.ProjectType?.Id ?? Guid.Empty,
             ProjectStatusId = dto.ProjectStatus?.Id ?? Guid.Empty,
             ProgressStatusId = dto.ProgressStatus?.Id ?? Guid.Empty,
             RequestStatusId = dto.RequestStatus?.Id ?? Guid.Empty,
+            EventIds = dto.Events?.Select(e => e.Id) ?? [],
+            TopicIds = dto.Topics?.Select(t => t.Id) ?? [],
+            DocumentIds = dto.Documents?.Select(d => d.Id) ?? [],
         };
     }
 
