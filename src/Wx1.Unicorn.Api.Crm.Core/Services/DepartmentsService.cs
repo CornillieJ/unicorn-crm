@@ -56,15 +56,15 @@ public class DepartmentsService : BaseService<Department>, IDepartmentsService
             if (organisation == null)
                 throw new KeyNotFoundException("Organisation not found");
 
-            var licensePlates = await GetFromIds(
+            var licensePlates = await GetRelatedEntityByIdsAsync(
                 _dbContext.LicensePlates,
                 createRequestModel.LicensePlateIds
             );
-            var pointsOfContact = await GetFromIds(
+            var pointsOfContact = await GetRelatedEntityByIdsAsync(
                 _dbContext.PointsOfContact,
                 createRequestModel.PointsOfContactIds
             );
-            var people = await GetFromIds(_dbContext.People, createRequestModel.PeopleIds);
+            var people = await GetRelatedEntityByIdsAsync(_dbContext.People, createRequestModel.PeopleIds);
 
             var department = new Department()
             {
@@ -109,15 +109,15 @@ public class DepartmentsService : BaseService<Department>, IDepartmentsService
             if (department == null)
                 throw new KeyNotFoundException("Department not found");
 
-            var licensePlates = await GetFromIds(
+            var licensePlates = await GetRelatedEntityByIdsAsync(
                 _dbContext.LicensePlates,
                 updateRequestModel.LicensePlateIds
             );
-            var pointsOfContact = await GetFromIds(
+            var pointsOfContact = await GetRelatedEntityByIdsAsync(
                 _dbContext.PointsOfContact,
                 updateRequestModel.PointsOfContactIds
             );
-            var people = await GetFromIds(_dbContext.People, updateRequestModel.PeopleIds);
+            var people = await GetRelatedEntityByIdsAsync(_dbContext.People, updateRequestModel.PeopleIds);
 
             department.Name = updateRequestModel.Name?.Trim();
             department.Description = updateRequestModel.Description?.Trim();
@@ -159,27 +159,5 @@ public class DepartmentsService : BaseService<Department>, IDepartmentsService
             );
 
         return await _dbContext.Departments.AnyAsync(x => x.Name == name);
-    }
-
-    /// <summary>
-    /// Gets entities from a collection of ids
-    /// </summary>
-    /// <param name="dbSet">The Dbset in the database</param>
-    /// <param name="ids">the list of Ids, can be null</param>
-    /// <typeparam name="T">The entity type</typeparam>
-    /// <returns>The entities corresponding to the ids, or null if ids is null</returns>
-    /// <exception cref="KeyNotFoundException">If any of the entities is not found by the id</exception>
-    private async Task<List<T>> GetFromIds<T>(DbSet<T> dbSet, IEnumerable<Guid> ids)
-        where T : BaseEntity
-    {
-        if (ids is null)
-            return null;
-        var idsArray = ids as Guid[] ?? ids.ToArray();
-
-        var entities = await dbSet.Where(x => idsArray.Contains(x.Id)).ToListAsync();
-        if (entities.Count != idsArray.Length)
-            throw new KeyNotFoundException($"{nameof(T)} not found");
-
-        return entities;
     }
 }
