@@ -72,6 +72,12 @@ public class PeopleService : BaseService<Person>, IPeopleService
             return ResultModel<Person>.Failure(ErrorType.Forbidden,"Invalid request model");
         if (await DoesEntityAlreadyExist(createRequestModel))
             return ResultModel<Person>.Failure(ErrorType.Conflict,"A person with this first name, last name, or email already exists.");
+        if (!await DoesCountryExist(createRequestModel.CountryId))
+            return ResultModel<Person>.Failure(ErrorType.Validation,"Country not found.");
+        if (!await DoesDepartmentExist(createRequestModel.DepartmentId))
+            return ResultModel<Person>.Failure(ErrorType.Validation, "Department not found.");
+        if (!await DoesClearanceLevelExist(createRequestModel.ClearanceLevelId))
+            return ResultModel<Person>.Failure(ErrorType.Validation, "Clearance level not found.");
 
         return await ServiceHelper.TryAsync<Person>(async () =>
         {
@@ -155,5 +161,20 @@ public class PeopleService : BaseService<Person>, IPeopleService
                 || p.LastName == lastName
                 || p.Email == email
         );
+    }
+
+    private async Task<bool> DoesDepartmentExist(Guid id)
+    {
+       return await DbContext.Departments.AnyAsync(d => d.Id == id);
+    }
+
+    private async Task<bool> DoesCountryExist(Guid id)
+    {
+       return await DbContext.Countries.AnyAsync(c => c.Id == id);
+    }
+
+    private async Task<bool> DoesClearanceLevelExist(Guid id)
+    {
+       return await DbContext.ClearanceLevels.AnyAsync(c => c.Id == id);
     }
 }
