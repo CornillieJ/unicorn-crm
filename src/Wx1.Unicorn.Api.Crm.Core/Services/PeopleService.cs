@@ -5,6 +5,7 @@ using Wx1.Unicorn.Api.Crm.Core.Services.Base;
 using Wx1.Unicorn.Api.Crm.Core.Services.Interfaces;
 using Wx1.Unicorn.Api.Crm.Core.Services.Models.RequestModels;
 using Wx1.Unicorn.Api.Shared;
+using Wx1.Unicorn.Api.Shared.Helpers;
 using Wx1.Unicorn.Api.Shared.Services.Interfaces;
 using Wx1.Unicorn.Api.Shared.Services.Models.Interfaces;
 using Wx1.Unicorn.Api.Shared.Services.Models.ResultModels;
@@ -65,10 +66,38 @@ public class PeopleService : BaseService<Person>, IPeopleService
             .AsSplitQuery();
     }
 
-    public Task<ResultModel<Person>> CreateNewAsync(ICreateRequestModel requestModel)
+    public async Task<ResultModel<Person>> CreateNewAsync(ICreateRequestModel requestModel)
     {
-        // Implementation for creating a new person
-        throw new NotImplementedException();
+        if (requestModel is not PersonCreateRequestModel createRequestModel)
+            return ResultModel<Person>.Failure(ErrorType.Forbidden,"Invalid request model type.");
+        if (await DoesEntityAlreadyExist(createRequestModel))
+            return ResultModel<Person>.Failure(ErrorType.Conflict,"A person with this first name, last name, or email already exists.");
+
+        return await ServiceHelper.TryAsync<Person>(async () =>
+        {
+            var person = new Person()
+            { 
+                FirstName = createRequestModel.FirstName?.Trim(),
+                LastName = createRequestModel.LastName?.Trim(),
+                Email = createRequestModel.Email?.Trim().ToLower(),
+                Phone = createRequestModel.Phone?.Trim(),
+                Mobile = createRequestModel.Mobile?.Trim(),
+                Street = createRequestModel.Street?.Trim(),
+                Number = createRequestModel.Number?.Trim(),
+                PostalCode = createRequestModel.PostalCode?.Trim(),
+                City = createRequestModel.City?.Trim(),
+                Website = createRequestModel.Website?.Trim(),
+                DepartmentId = createRequestModel.DepartmentId,
+                CountryId = createRequestModel.CountryId,
+                ClearanceLevelId = createRequestModel.ClearanceLevelId,
+                CreatedAt = DateTime.UtcNow,
+                UpdatedAt = DateTime.UtcNow,
+            };
+
+            var entry = await DbContext.People.AddAsync(person);
+            await DbContext.SaveChangesAsync();
+            return entry.Entity;
+        }); 
     }
 
     public Task<ResultModel<Person>> UpdateAsync(IUpdateRequestModel requestModel)
