@@ -42,5 +42,17 @@ namespace Wx1.Unicorn.Api.Crm.Controllers
             var positionsResult = await _positionsService.GetByIdsAsync(positionIds);
             return positionsResult.ToActionResult(this, p => Ok(Mapper.Map<IEnumerable<Position>, IEnumerable<PositionDto>>(p)));
         }
+
+        [HttpGet("{id:guid}/LicensePlates")]
+        public async Task<IActionResult> GetLicensePlatesByPersonId(Guid id)
+        {
+            var personResult = await Service.GetByIdAsync(id);
+            if (!personResult.IsSuccess)
+                return personResult.ToActionResult(this, Ok);
+
+            var licensePlateIds = personResult.Data.LicensePlates?.Select(lp => lp.Id) ?? [];
+            var licensePlatesResult = await _licensePlatesService.GetByIdsAsync(licensePlateIds);
+            return licensePlatesResult.ToActionResult(this, lp => Ok(Mapper.Map<IEnumerable<LicensePlate>, IEnumerable<LicensePlateDto>>(lp)));
+        }
     }
 }
