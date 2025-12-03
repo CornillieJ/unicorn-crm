@@ -69,7 +69,7 @@ public class PeopleService : BaseService<Person>, IPeopleService
     public async Task<ResultModel<Person>> CreateNewAsync(ICreateRequestModel requestModel)
     {
         if (requestModel is not PersonCreateRequestModel createRequestModel)
-            return ResultModel<Person>.Failure(ErrorType.Forbidden,"Invalid request model type.");
+            return ResultModel<Person>.Failure(ErrorType.Forbidden,"Invalid request model");
         if (await DoesEntityAlreadyExist(createRequestModel))
             return ResultModel<Person>.Failure(ErrorType.Conflict,"A person with this first name, last name, or email already exists.");
 
@@ -100,10 +100,38 @@ public class PeopleService : BaseService<Person>, IPeopleService
         }); 
     }
 
-    public Task<ResultModel<Person>> UpdateAsync(IUpdateRequestModel requestModel)
+    public async Task<ResultModel<Person>> UpdateAsync(IUpdateRequestModel requestModel)
     {
-        // Implementation for updating a person
-        throw new NotImplementedException();
+        if (requestModel is not PersonUpdateRequestModel updateRequestModel)
+            return ResultModel<Person>.Failure(ErrorType.Forbidden,"Invalid request model");
+        if (await DoesEntityAlreadyExist(updateRequestModel))
+            return ResultModel<Person>.Failure(ErrorType.Conflict,"A person with this first name, last name, or email already exists.");
+
+        return await ServiceHelper.TryAsync<Person>(async () =>
+        {
+            var person = await DbContext.People.FirstOrDefaultAsync(x => x.Id == updateRequestModel.Id);
+            if (person == null)
+                throw new KeyNotFoundException("Person not found");
+
+            person.FirstName = updateRequestModel.FirstName?.Trim();
+            person.LastName = updateRequestModel.LastName?.Trim();
+            person.Email = updateRequestModel.Email?.Trim().ToLower();
+            person.Phone = updateRequestModel.Phone?.Trim();
+            person.Mobile = updateRequestModel.Mobile?.Trim();
+            person.Street = updateRequestModel.Street?.Trim();
+            person.Number = updateRequestModel.Number?.Trim();
+            person.PostalCode = updateRequestModel.PostalCode?.Trim();
+            person.City = updateRequestModel.City?.Trim();
+            person.Website = updateRequestModel.Website?.Trim();
+            person.DepartmentId = updateRequestModel.DepartmentId;
+            person.CountryId = updateRequestModel.CountryId;
+            person.ClearanceLevelId = updateRequestModel.ClearanceLevelId;
+            person.UpdatedAt = DateTime.UtcNow;
+
+            var entry = DbContext.People.Update(person);
+            await DbContext.SaveChangesAsync();
+            return entry.Entity;
+        });
     }
 
     private async Task<bool> DoesEntityAlreadyExist(PersonCreateRequestModel requestModel)
