@@ -13,5 +13,5 @@ public class ServiceCreateRequestModel : ICreateRequestModel
     public string PostalCode { get; set; }
     public string City { get; set; }
     public Guid CountryId { get; set; }
-    public IEnumerable<Guid> AmenitieIds { get; set; }
+    public IEnumerable<Guid> AmenitiesIds { get; set; }
 }
