@@ -4,6 +4,8 @@ namespace Wx1.Unicorn.Api.Pm.Core.Entities;
 
 public class Session : BaseEntity
 {
+    public string Name { get; set; }
+    public string Description { get; set; }
     public DateTime StartDateTime { get; set; }
     public DateTime EndDateTime { get; set; }
 
