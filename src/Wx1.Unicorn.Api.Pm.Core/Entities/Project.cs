@@ -4,7 +4,7 @@ namespace Wx1.Unicorn.Api.Pm.Core.Entities;
 
 public class Project : BaseEntity
 {
-    public string Title { get; set; }
+    public string Name { get; set; }
     public string Description { get; set; }
     public string GeographicZone { get; set; }
 
