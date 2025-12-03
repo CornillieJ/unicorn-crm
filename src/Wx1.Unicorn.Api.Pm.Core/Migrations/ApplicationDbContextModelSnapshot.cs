@@ -293,7 +293,7 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                             LockoutEnabled = false,
                             NormalizedEmail = "ADMIN@HOWEST.BE",
                             NormalizedUserName = "ADMIN",
-                            PasswordHash = "AQAAAAIAAYagAAAAENCekD2mLMIoc+zFoLfN0Q/qfSyvOyS3R/RNzay0r2cUuVQoOiEkYGkYGSqxKJMW6A==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEKZ/YvXHHtH2ecXLzms//IvpJX1BlKnJKcjV9ruipZQI+NmNq/REzbdQycLu3GYJbg==",
                             PhoneNumberConfirmed = false,
                             SecurityStamp = "MQJ6FFIGKZG6HDXPLT2ZKZ7RY9AK1LMN",
                             TwoFactorEnabled = false,
@@ -417,6 +417,9 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                         .HasMaxLength(1000)
                         .HasColumnType("nvarchar(1000)");
 
+                    b.Property<DateTime>("EndDate")
+                        .HasColumnType("datetime2");
+
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasMaxLength(200)
@@ -430,6 +433,9 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
 
                     b.Property<Guid?>("RequestStatusId")
                         .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("StartDate")
+                        .HasColumnType("datetime2");
 
                     b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("datetime2");

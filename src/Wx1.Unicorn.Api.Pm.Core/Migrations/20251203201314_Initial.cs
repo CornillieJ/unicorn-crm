@@ -65,12 +65,12 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                     Email = table.Column<string>(
                         type: "nvarchar(256)",
                         maxLength: 256,
-                        nullable: true
+                        nullable: false
                     ),
                     UserName = table.Column<string>(
                         type: "nvarchar(256)",
                         maxLength: 256,
-                        nullable: true
+                        nullable: false
                     ),
                     NormalizedUserName = table.Column<string>(
                         type: "nvarchar(256)",
@@ -111,11 +111,11 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                     Name = table.Column<string>(
                         type: "nvarchar(100)",
                         maxLength: 100,
-                        nullable: true
+                        nullable: false
                     ),
                     Description = table.Column<string>(
-                        type: "nvarchar(100)",
-                        maxLength: 100,
+                        type: "nvarchar(500)",
+                        maxLength: 500,
                         nullable: true
                     ),
                     CreatedAt = table.Column<DateTime>(type: "datetime2", nullable: false),
@@ -137,7 +137,7 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                     Name = table.Column<string>(
                         type: "nvarchar(100)",
                         maxLength: 100,
-                        nullable: true
+                        nullable: false
                     ),
                     Description = table.Column<string>(
                         type: "nvarchar(500)",
@@ -160,6 +160,11 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 columns: table => new
                 {
                     Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    Name = table.Column<string>(
+                        type: "nvarchar(100)",
+                        maxLength: 100,
+                        nullable: false
+                    ),
                     Description = table.Column<string>(
                         type: "nvarchar(500)",
                         maxLength: 500,
@@ -185,7 +190,7 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                     Name = table.Column<string>(
                         type: "nvarchar(100)",
                         maxLength: 100,
-                        nullable: true
+                        nullable: false
                     ),
                     Description = table.Column<string>(
                         type: "nvarchar(500)",
@@ -211,7 +216,7 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                     Name = table.Column<string>(
                         type: "nvarchar(100)",
                         maxLength: 100,
-                        nullable: true
+                        nullable: false
                     ),
                     Description = table.Column<string>(
                         type: "nvarchar(500)",
@@ -237,7 +242,7 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                     Name = table.Column<string>(
                         type: "nvarchar(100)",
                         maxLength: 100,
-                        nullable: true
+                        nullable: false
                     ),
                     Description = table.Column<string>(
                         type: "nvarchar(500)",
@@ -263,7 +268,7 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                     Name = table.Column<string>(
                         type: "nvarchar(100)",
                         maxLength: 100,
-                        nullable: true
+                        nullable: false
                     ),
                     Description = table.Column<string>(
                         type: "nvarchar(500)",
@@ -289,7 +294,7 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                     Name = table.Column<string>(
                         type: "nvarchar(100)",
                         maxLength: 100,
-                        nullable: true
+                        nullable: false
                     ),
                     Description = table.Column<string>(
                         type: "nvarchar(500)",
@@ -315,7 +320,7 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                     Name = table.Column<string>(
                         type: "nvarchar(100)",
                         maxLength: 100,
-                        nullable: true
+                        nullable: false
                     ),
                     Description = table.Column<string>(
                         type: "nvarchar(500)",
@@ -341,7 +346,7 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                     Name = table.Column<string>(
                         type: "nvarchar(100)",
                         maxLength: 100,
-                        nullable: true
+                        nullable: false
                     ),
                     Description = table.Column<string>(
                         type: "nvarchar(500)",
@@ -367,7 +372,7 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                     Name = table.Column<string>(
                         type: "nvarchar(200)",
                         maxLength: 200,
-                        nullable: true
+                        nullable: false
                     ),
                     Description = table.Column<string>(
                         type: "nvarchar(500)",
@@ -534,13 +539,21 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 columns: table => new
                 {
                     Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    Name = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    Name = table.Column<string>(
+                        type: "nvarchar(100)",
+                        maxLength: 100,
+                        nullable: true
+                    ),
                     DocumentUrl = table.Column<string>(
                         type: "nvarchar(500)",
                         maxLength: 500,
+                        nullable: false
+                    ),
+                    ContentType = table.Column<string>(
+                        type: "nvarchar(100)",
+                        maxLength: 100,
                         nullable: true
                     ),
-                    ContentType = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     Description = table.Column<string>(
                         type: "nvarchar(500)",
                         maxLength: 500,
@@ -560,7 +573,7 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                         principalSchema: "Pm",
                         principalTable: "DocumentTypes",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade
+                        onDelete: ReferentialAction.Restrict
                     );
                 }
             );
@@ -574,7 +587,7 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                     Name = table.Column<string>(
                         type: "nvarchar(200)",
                         maxLength: 200,
-                        nullable: true
+                        nullable: false
                     ),
                     Description = table.Column<string>(
                         type: "nvarchar(1000)",
@@ -609,7 +622,8 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                         column: x => x.ClassificationLevelId,
                         principalSchema: "Pm",
                         principalTable: "ClassificationLevels",
-                        principalColumn: "Id"
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Restrict
                     );
                     table.ForeignKey(
                         name: "FK_Projects_ProgressStatuses_ProgressStatusId",
@@ -617,7 +631,7 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                         principalSchema: "Pm",
                         principalTable: "ProgressStatuses",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade
+                        onDelete: ReferentialAction.Restrict
                     );
                     table.ForeignKey(
                         name: "FK_Projects_ProjectStatuses_ProjectStatusId",
@@ -625,7 +639,7 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                         principalSchema: "Pm",
                         principalTable: "ProjectStatuses",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade
+                        onDelete: ReferentialAction.Restrict
                     );
                     table.ForeignKey(
                         name: "FK_Projects_ProjectTypes_ProjectTypeId",
@@ -633,7 +647,7 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                         principalSchema: "Pm",
                         principalTable: "ProjectTypes",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade
+                        onDelete: ReferentialAction.Restrict
                     );
                     table.ForeignKey(
                         name: "FK_Projects_RequestStatuses_RequestStatusId",
@@ -641,7 +655,7 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                         principalSchema: "Pm",
                         principalTable: "RequestStatuses",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade
+                        onDelete: ReferentialAction.Restrict
                     );
                 }
             );
@@ -688,13 +702,15 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                     Name = table.Column<string>(
                         type: "nvarchar(200)",
                         maxLength: 200,
-                        nullable: true
+                        nullable: false
                     ),
                     Description = table.Column<string>(
                         type: "nvarchar(1000)",
                         maxLength: 1000,
                         nullable: true
                     ),
+                    StartDate = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    EndDate = table.Column<DateTime>(type: "datetime2", nullable: false),
                     ProjectId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     ProgressStatusId = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
                     RequestStatusId = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
@@ -769,11 +785,11 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                     Name = table.Column<string>(
                         type: "nvarchar(200)",
                         maxLength: 200,
-                        nullable: true
+                        nullable: false
                     ),
                     Description = table.Column<string>(
-                        type: "nvarchar(1000)",
-                        maxLength: 1000,
+                        type: "nvarchar(500)",
+                        maxLength: 500,
                         nullable: true
                     ),
                     StartDate = table.Column<DateTime>(type: "datetime2", nullable: false),
@@ -783,7 +799,6 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                         maxLength: 2000,
                         nullable: true
                     ),
-                    MeetingRoomId = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
                     MeetingTypeId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     HostId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     EventId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
@@ -811,7 +826,7 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                         principalSchema: "Pm",
                         principalTable: "ClassificationLevels",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade
+                        onDelete: ReferentialAction.Restrict
                     );
                     table.ForeignKey(
                         name: "FK_Meetings_Events_EventId",
@@ -822,11 +837,12 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                         onDelete: ReferentialAction.Cascade
                     );
                     table.ForeignKey(
-                        name: "FK_Meetings_MeetingRooms_MeetingRoomId",
-                        column: x => x.MeetingRoomId,
+                        name: "FK_Meetings_MeetingRooms_RoomId",
+                        column: x => x.RoomId,
                         principalSchema: "Pm",
                         principalTable: "MeetingRooms",
-                        principalColumn: "Id"
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.SetNull
                     );
                     table.ForeignKey(
                         name: "FK_Meetings_MeetingTypes_MeetingTypeId",
@@ -834,7 +850,7 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                         principalSchema: "Pm",
                         principalTable: "MeetingTypes",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade
+                        onDelete: ReferentialAction.Restrict
                     );
                     table.ForeignKey(
                         name: "FK_Meetings_ProgressStatuses_ProgressStatusId",
@@ -842,7 +858,7 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                         principalSchema: "Pm",
                         principalTable: "ProgressStatuses",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade
+                        onDelete: ReferentialAction.Restrict
                     );
                     table.ForeignKey(
                         name: "FK_Meetings_RequestStatuses_RequestStatusId",
@@ -850,7 +866,7 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                         principalSchema: "Pm",
                         principalTable: "RequestStatuses",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade
+                        onDelete: ReferentialAction.Restrict
                     );
                     table.ForeignKey(
                         name: "FK_Meetings_SecurityLevels_SecurityLevelId",
@@ -858,7 +874,7 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                         principalSchema: "Pm",
                         principalTable: "SecurityLevels",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade
+                        onDelete: ReferentialAction.Restrict
                     );
                 }
             );
@@ -935,7 +951,7 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                     Name = table.Column<string>(
                         type: "nvarchar(200)",
                         maxLength: 200,
-                        nullable: true
+                        nullable: false
                     ),
                     Description = table.Column<string>(
                         type: "nvarchar(500)",
@@ -973,7 +989,7 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                         principalSchema: "Pm",
                         principalTable: "ProgressStatuses",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade
+                        onDelete: ReferentialAction.Restrict
                     );
                     table.ForeignKey(
                         name: "FK_Sessions_RequestStatuses_RequestStatusId",
@@ -981,7 +997,7 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                         principalSchema: "Pm",
                         principalTable: "RequestStatuses",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade
+                        onDelete: ReferentialAction.Restrict
                     );
                     table.ForeignKey(
                         name: "FK_Sessions_SessionTypes_SessionTypeId",
@@ -989,7 +1005,7 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                         principalSchema: "Pm",
                         principalTable: "SessionTypes",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade
+                        onDelete: ReferentialAction.Restrict
                     );
                     table.ForeignKey(
                         name: "FK_Sessions_Topics_TopicId",
@@ -997,7 +1013,7 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                         principalSchema: "Pm",
                         principalTable: "Topics",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade
+                        onDelete: ReferentialAction.Restrict
                     );
                 }
             );
@@ -1017,7 +1033,7 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                     null,
                     "ADMIN@HOWEST.BE",
                     "ADMIN",
-                    "AQAAAAIAAYagAAAAECvAJddSokCHMJOgMIOvbxCLIpBtaEvyO7VmclyTxqUpbS769PgofVr+/cv6rXywng==",
+                    "AQAAAAIAAYagAAAAEM2QVGQXHFqCO1n4ZlrsKfsdVhf36DBqPNzV0vx7VBejj3zq0iMeoFDJAitT6WSyyw==",
                     null,
                     false,
                     "MQJ6FFIGKZG6HDXPLT2ZKZ7RY9AK1LMN",
@@ -1136,13 +1152,6 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
             );
 
             migrationBuilder.CreateIndex(
-                name: "IX_Meetings_MeetingRoomId",
-                schema: "Pm",
-                table: "Meetings",
-                column: "MeetingRoomId"
-            );
-
-            migrationBuilder.CreateIndex(
                 name: "IX_Meetings_MeetingTypeId",
                 schema: "Pm",
                 table: "Meetings",
@@ -1161,6 +1170,13 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 schema: "Pm",
                 table: "Meetings",
                 column: "RequestStatusId"
+            );
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Meetings_RoomId",
+                schema: "Pm",
+                table: "Meetings",
+                column: "RoomId"
             );
 
             migrationBuilder.CreateIndex(

@@ -12,8 +12,8 @@ using Wx1.Unicorn.Api.Pm.Core.Data;
 namespace Wx1.Unicorn.Api.Pm.Core.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20251202152959_Initial")]
-    partial class Initial
+    [Migration("20251203202435_UpdateConfiguration")]
+    partial class UpdateConfiguration
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -232,6 +232,7 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Email")
+                        .IsRequired()
                         .HasMaxLength(256)
                         .HasColumnType("nvarchar(256)");
 
@@ -268,6 +269,7 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                         .HasColumnType("bit");
 
                     b.Property<string>("UserName")
+                        .IsRequired()
                         .HasMaxLength(256)
                         .HasColumnType("nvarchar(256)");
 
@@ -294,7 +296,7 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                             LockoutEnabled = false,
                             NormalizedEmail = "ADMIN@HOWEST.BE",
                             NormalizedUserName = "ADMIN",
-                            PasswordHash = "AQAAAAIAAYagAAAAECvAJddSokCHMJOgMIOvbxCLIpBtaEvyO7VmclyTxqUpbS769PgofVr+/cv6rXywng==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEKZ/YvXHHtH2ecXLzms//IvpJX1BlKnJKcjV9ruipZQI+NmNq/REzbdQycLu3GYJbg==",
                             PhoneNumberConfirmed = false,
                             SecurityStamp = "MQJ6FFIGKZG6HDXPLT2ZKZ7RY9AK1LMN",
                             TwoFactorEnabled = false,
@@ -315,10 +317,11 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<string>("Description")
-                        .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
 
                     b.Property<string>("Name")
+                        .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
 
@@ -337,7 +340,8 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("ContentType")
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
 
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
@@ -350,11 +354,13 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                         .HasColumnType("nvarchar(500)");
 
                     b.Property<string>("DocumentUrl")
+                        .IsRequired()
                         .HasMaxLength(500)
                         .HasColumnType("nvarchar(500)");
 
                     b.Property<string>("Name")
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
 
                     b.Property<Guid>("TypeId")
                         .HasColumnType("uniqueidentifier");
@@ -386,6 +392,7 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                         .HasColumnType("nvarchar(500)");
 
                     b.Property<string>("Name")
+                        .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
 
@@ -413,7 +420,11 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                         .HasMaxLength(1000)
                         .HasColumnType("nvarchar(1000)");
 
+                    b.Property<DateTime>("EndDate")
+                        .HasColumnType("datetime2");
+
                     b.Property<string>("Name")
+                        .IsRequired()
                         .HasMaxLength(200)
                         .HasColumnType("nvarchar(200)");
 
@@ -425,6 +436,9 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
 
                     b.Property<Guid?>("RequestStatusId")
                         .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("StartDate")
+                        .HasColumnType("datetime2");
 
                     b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("datetime2");
@@ -456,8 +470,8 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<string>("Description")
-                        .HasMaxLength(1000)
-                        .HasColumnType("nvarchar(1000)");
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
 
                     b.Property<DateTime>("EndDate")
                         .HasColumnType("datetime2");
@@ -472,13 +486,11 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                     b.Property<Guid>("HostId")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<Guid?>("MeetingRoomId")
-                        .HasColumnType("uniqueidentifier");
-
                     b.Property<Guid>("MeetingTypeId")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("Name")
+                        .IsRequired()
                         .HasMaxLength(200)
                         .HasColumnType("nvarchar(200)");
 
@@ -506,13 +518,13 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
 
                     b.HasIndex("EventId");
 
-                    b.HasIndex("MeetingRoomId");
-
                     b.HasIndex("MeetingTypeId");
 
                     b.HasIndex("ProgressStatusId");
 
                     b.HasIndex("RequestStatusId");
+
+                    b.HasIndex("RoomId");
 
                     b.HasIndex("SecurityLevelId");
 
@@ -537,6 +549,11 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                     b.Property<string>("Description")
                         .HasMaxLength(500)
                         .HasColumnType("nvarchar(500)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
 
                     b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("datetime2");
@@ -563,6 +580,7 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                         .HasColumnType("nvarchar(500)");
 
                     b.Property<string>("Name")
+                        .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
 
@@ -591,6 +609,7 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                         .HasColumnType("nvarchar(500)");
 
                     b.Property<string>("Name")
+                        .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
 
@@ -626,6 +645,7 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                         .HasColumnType("nvarchar(200)");
 
                     b.Property<string>("Name")
+                        .IsRequired()
                         .HasMaxLength(200)
                         .HasColumnType("nvarchar(200)");
 
@@ -676,6 +696,7 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                         .HasColumnType("nvarchar(500)");
 
                     b.Property<string>("Name")
+                        .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
 
@@ -704,6 +725,7 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                         .HasColumnType("nvarchar(500)");
 
                     b.Property<string>("Name")
+                        .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
 
@@ -732,6 +754,7 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                         .HasColumnType("nvarchar(500)");
 
                     b.Property<string>("Name")
+                        .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
 
@@ -760,6 +783,7 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                         .HasColumnType("nvarchar(500)");
 
                     b.Property<string>("Name")
+                        .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
 
@@ -794,6 +818,7 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("Name")
+                        .IsRequired()
                         .HasMaxLength(200)
                         .HasColumnType("nvarchar(200)");
 
@@ -847,6 +872,7 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                         .HasColumnType("nvarchar(500)");
 
                     b.Property<string>("Name")
+                        .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
 
@@ -875,6 +901,7 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                         .HasColumnType("nvarchar(500)");
 
                     b.Property<string>("Name")
+                        .IsRequired()
                         .HasMaxLength(200)
                         .HasColumnType("nvarchar(200)");
 
@@ -1002,7 +1029,7 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                     b.HasOne("Wx1.Unicorn.Api.Pm.Core.Entities.DocumentType", "Type")
                         .WithMany("Documents")
                         .HasForeignKey("TypeId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("Type");
@@ -1032,7 +1059,7 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                     b.HasOne("Wx1.Unicorn.Api.Pm.Core.Entities.ClassificationLevel", "ClassificationLevel")
                         .WithMany("Meetings")
                         .HasForeignKey("ClassificationLevelId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("Wx1.Unicorn.Api.Pm.Core.Entities.Event", "Event")
@@ -1041,32 +1068,33 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("Wx1.Unicorn.Api.Pm.Core.Entities.MeetingRoom", "MeetingRoom")
-                        .WithMany("Meetings")
-                        .HasForeignKey("MeetingRoomId");
-
                     b.HasOne("Wx1.Unicorn.Api.Pm.Core.Entities.MeetingType", "MeetingType")
                         .WithMany("Meetings")
                         .HasForeignKey("MeetingTypeId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("Wx1.Unicorn.Api.Pm.Core.Entities.ProgressStatus", "ProgressStatus")
                         .WithMany("Meetings")
                         .HasForeignKey("ProgressStatusId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("Wx1.Unicorn.Api.Pm.Core.Entities.RequestStatus", "RequestStatus")
                         .WithMany("Meetings")
                         .HasForeignKey("RequestStatusId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
+
+                    b.HasOne("Wx1.Unicorn.Api.Pm.Core.Entities.MeetingRoom", "MeetingRoom")
+                        .WithMany("Meetings")
+                        .HasForeignKey("RoomId")
+                        .OnDelete(DeleteBehavior.SetNull);
 
                     b.HasOne("Wx1.Unicorn.Api.Pm.Core.Entities.SecurityLevel", "SecurityLevel")
                         .WithMany("Meetings")
                         .HasForeignKey("SecurityLevelId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("ClassificationLevel");
@@ -1088,30 +1116,31 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                 {
                     b.HasOne("Wx1.Unicorn.Api.Pm.Core.Entities.ClassificationLevel", "ClassificationLevel")
                         .WithMany("Projects")
-                        .HasForeignKey("ClassificationLevelId");
+                        .HasForeignKey("ClassificationLevelId")
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.HasOne("Wx1.Unicorn.Api.Pm.Core.Entities.ProgressStatus", "ProgressStatus")
                         .WithMany("Projects")
                         .HasForeignKey("ProgressStatusId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("Wx1.Unicorn.Api.Pm.Core.Entities.ProjectStatus", "ProjectStatus")
                         .WithMany("Projects")
                         .HasForeignKey("ProjectStatusId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("Wx1.Unicorn.Api.Pm.Core.Entities.ProjectType", "ProjectType")
                         .WithMany("Projects")
                         .HasForeignKey("ProjectTypeId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("Wx1.Unicorn.Api.Pm.Core.Entities.RequestStatus", "RequestStatus")
                         .WithMany("Projects")
                         .HasForeignKey("RequestStatusId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("ClassificationLevel");
@@ -1136,25 +1165,25 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                     b.HasOne("Wx1.Unicorn.Api.Pm.Core.Entities.ProgressStatus", "ProgressStatus")
                         .WithMany("Sessions")
                         .HasForeignKey("ProgressStatusId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("Wx1.Unicorn.Api.Pm.Core.Entities.RequestStatus", "RequestStatus")
                         .WithMany("Sessions")
                         .HasForeignKey("RequestStatusId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("Wx1.Unicorn.Api.Pm.Core.Entities.SessionType", "SessionType")
                         .WithMany("Sessions")
                         .HasForeignKey("SessionTypeId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("Wx1.Unicorn.Api.Pm.Core.Entities.Topic", "Topic")
                         .WithMany("Sessions")
                         .HasForeignKey("TopicId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("Meeting");

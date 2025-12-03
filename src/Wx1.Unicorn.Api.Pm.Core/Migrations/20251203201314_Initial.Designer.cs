@@ -12,8 +12,8 @@ using Wx1.Unicorn.Api.Pm.Core.Data;
 namespace Wx1.Unicorn.Api.Pm.Core.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20251202154923_TestConfig")]
-    partial class TestConfig
+    [Migration("20251203201314_Initial")]
+    partial class Initial
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -296,7 +296,7 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                             LockoutEnabled = false,
                             NormalizedEmail = "ADMIN@HOWEST.BE",
                             NormalizedUserName = "ADMIN",
-                            PasswordHash = "AQAAAAIAAYagAAAAENCekD2mLMIoc+zFoLfN0Q/qfSyvOyS3R/RNzay0r2cUuVQoOiEkYGkYGSqxKJMW6A==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEM2QVGQXHFqCO1n4ZlrsKfsdVhf36DBqPNzV0vx7VBejj3zq0iMeoFDJAitT6WSyyw==",
                             PhoneNumberConfirmed = false,
                             SecurityStamp = "MQJ6FFIGKZG6HDXPLT2ZKZ7RY9AK1LMN",
                             TwoFactorEnabled = false,
@@ -420,6 +420,9 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                         .HasMaxLength(1000)
                         .HasColumnType("nvarchar(1000)");
 
+                    b.Property<DateTime>("EndDate")
+                        .HasColumnType("datetime2");
+
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasMaxLength(200)
@@ -433,6 +436,9 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
 
                     b.Property<Guid?>("RequestStatusId")
                         .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("StartDate")
+                        .HasColumnType("datetime2");
 
                     b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("datetime2");
