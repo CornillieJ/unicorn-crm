@@ -293,7 +293,7 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                             LockoutEnabled = false,
                             NormalizedEmail = "ADMIN@HOWEST.BE",
                             NormalizedUserName = "ADMIN",
-                            PasswordHash = "AQAAAAIAAYagAAAAEM2QVGQXHFqCO1n4ZlrsKfsdVhf36DBqPNzV0vx7VBejj3zq0iMeoFDJAitT6WSyyw==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEKZ/YvXHHtH2ecXLzms//IvpJX1BlKnJKcjV9ruipZQI+NmNq/REzbdQycLu3GYJbg==",
                             PhoneNumberConfirmed = false,
                             SecurityStamp = "MQJ6FFIGKZG6HDXPLT2ZKZ7RY9AK1LMN",
                             TwoFactorEnabled = false,
