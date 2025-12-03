@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Wx1.Unicorn.Api.Crm.Controllers.Base;
+using Wx1.Unicorn.Api.Crm.Core.Services;
 using Wx1.Unicorn.Api.Crm.Core.Services.Interfaces;
 
 namespace Wx1.Unicorn.Api.Crm.Controllers
@@ -28,6 +29,18 @@ namespace Wx1.Unicorn.Api.Crm.Controllers
             _insightsService = insightsService;
             _historiesService = historiesService;
             _licensePlatesService = licensePlatesService;
+        }
+
+        [HttpGet("{id:guid}/Positions")]
+        public async Task<IActionResult> GetPositionsByPersonId(Guid id)
+        {
+            var personResult = await Service.GetByIdAsync(id);
+            if (!personResult.IsSuccess)
+                return personResult.ToActionResult(this, Ok);
+
+            var positionIds = personResult.Data.Positions?.Select(p => p.Id) ?? [];
+            var positionsResult = await _positionsService.GetByIdsAsync(positionIds);
+            return positionsResult.ToActionResult(this, p => Ok(Mapper.Map<IEnumerable<Position>, IEnumerable<PositionDto>>(p)));
         }
     }
 }
