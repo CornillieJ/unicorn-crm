@@ -35,7 +35,7 @@ internal static class ServiceRegistration
         services.AddScoped<IPositionsService, PositionsService>();
         services.AddScoped<IRelationsService, RelationsService>();
         services.AddScoped<IServicesService, ServicesService>();
-        //services.AddScoped<IAmenitiesService, AmenitieService>();
+        services.AddScoped<IAmenitiesService, AmenitiesService>();
     }
 
     /// <summary>
