@@ -1,3 +1,4 @@
+using System;
 using Microsoft.EntityFrameworkCore;
 using Wx1.Unicorn.Api.Crm.Core.Data;
 using Wx1.Unicorn.Api.Crm.Core.Entities;
@@ -38,8 +39,13 @@ public class HistoriesService : BaseService<History>, IHistoriesService
 
         return await ServiceHelper.TryAsync<History>(async () =>
         {
-            var person = await _dbContext.People.FindAsync(createRequestModel.PersonId);
-            var historyType = await _dbContext.HistoryTypes.FindAsync(
+            // Check related entities
+            var person = await GetRelatedEntityByIdAsync(
+                _dbContext.People,
+                createRequestModel.PersonId
+            );
+            var historyType = await GetRelatedEntityByIdAsync(
+                _dbContext.HistoryTypes,
                 createRequestModel.HistoryTypeId
             );
 
@@ -82,8 +88,13 @@ public class HistoriesService : BaseService<History>, IHistoriesService
             if (history == null)
                 throw new KeyNotFoundException("History not found");
 
-            var person = await _dbContext.People.FindAsync(updateRequestModel.PersonId);
-            var historyType = await _dbContext.HistoryTypes.FindAsync(
+            // Check related entities
+            var person = await GetRelatedEntityByIdAsync(
+                _dbContext.People,
+                updateRequestModel.PersonId
+            );
+            var historyType = await GetRelatedEntityByIdAsync(
+                _dbContext.HistoryTypes,
                 updateRequestModel.HistoryTypeId
             );
 
@@ -102,6 +113,54 @@ public class HistoriesService : BaseService<History>, IHistoriesService
             _dbContext.Histories.Update(history);
             await _dbContext.SaveChangesAsync();
             return history;
+        });
+    }
+
+    public async Task<ResultModel<IEnumerable<History>>> GetByTypeIdAsync(Guid typeId)
+    {
+        return await ServiceHelper.TryAsync<IEnumerable<History>>(async () =>
+        {
+            var typeResult = await HistoryTypes.GetByIdAsync(typeId);
+            if (!typeResult.IsSuccess)
+                throw new KeyNotFoundException("HistoryType not found");
+
+            var histories = await IncludeProperties(_dbContext.Histories)
+                .Where(h => h.HistoryTypeId == typeId)
+                .ToListAsync();
+            return histories;
+        });
+    }
+
+    public async Task<ResultModel<IEnumerable<History>>> GetByTypeIdsAsync(
+        IEnumerable<Guid> typeIds
+    )
+    {
+        var ids = typeIds as Guid[] ?? typeIds.ToArray();
+
+        if (ids.Length == 0)
+            return ResultModel<IEnumerable<History>>.Failure(
+                ErrorType.Validation,
+                "Type IDs cannot be empty"
+            );
+
+        return await ServiceHelper.TryAsync<IEnumerable<History>>(async () =>
+        {
+            var typeResult = await HistoryTypes.GetByIdsAsync(typeIds);
+            if (!typeResult.IsSuccess)
+                throw new KeyNotFoundException("HistoryType not found");
+
+            List<History> histories = new List<History>();
+
+            foreach (var historyType in typeResult.Data)
+            {
+                var historiesWithType = await IncludeProperties(_dbContext.Histories)
+                    .Where(h => h.Id == historyType.Id)
+                    .ToListAsync();
+
+                histories.AddRange(historiesWithType);
+            }
+
+            return histories;
         });
     }
 
