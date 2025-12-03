@@ -3,7 +3,5 @@ using Wx1.Unicorn.Api.Shared.Services.Interfaces;
 
 namespace Wx1.Unicorn.Api.Pm.Core.Services.Interfaces
 {
-    public interface IRequestStatusService : IHasCrud<RequestStatus>
-    {
-    }
+    public interface IRequestStatusService : IHasCrud<RequestStatus> { }
 }
