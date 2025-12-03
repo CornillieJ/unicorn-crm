@@ -102,6 +102,7 @@ public class PeopleService : BaseService<Person>, IPeopleService
             await DbContext.SaveChangesAsync();
 
             await UpdatePersonPositionsAsync(entry.Entity, createRequestModel.PositionIds);
+            await UpdateLicensePlatesAsync(entry.Entity, createRequestModel.LicensePlateIds);
             await DbContext.SaveChangesAsync();
 
             return entry.Entity;
@@ -142,6 +143,7 @@ public class PeopleService : BaseService<Person>, IPeopleService
 
             var entry = DbContext.People.Update(person);
             await UpdatePersonPositionsAsync(entry.Entity, updateRequestModel.PositionIds);
+            await UpdateLicensePlatesAsync(entry.Entity, updateRequestModel.LicensePlateIds);
             await DbContext.SaveChangesAsync();
             return entry.Entity;
         });
@@ -214,6 +216,34 @@ public class PeopleService : BaseService<Person>, IPeopleService
         }
     }
 
+    private async Task UpdateLicensePlatesAsync(Person person, IEnumerable<Guid> licensePlateIds)
+    {
+        if (licensePlateIds == null)
+            return;
+
+        var newIds = licensePlateIds?.Distinct().ToHashSet();
+
+        person.LicensePlates ??= new List<LicensePlate>();
+        var currentLicensePlates = person.LicensePlates.ToList();
+        var currentLicensePlateIds = person.LicensePlates.Select(lp => lp.Id).ToHashSet();
+
+        var toRemove = currentLicensePlates.Where(lp => !newIds.Contains(lp.Id)).ToList();
+        foreach (var licensePlate in toRemove)
+        {
+            person.LicensePlates.Remove(licensePlate);
+        }
+
+        var idsToAdd = newIds.Except(currentLicensePlateIds).ToList();
+        if (!idsToAdd.Any())
+            return;
+
+        var licensePlatesToAdd = await DbContext.LicensePlates.Where(lp => idsToAdd.Contains(lp.Id)).ToListAsync();
+        foreach (var licensePlate in licensePlatesToAdd)
+        {
+            person.LicensePlates.Add(licensePlate);
+        }
+    }
+
     private async Task<bool> DoPositionsExist(IEnumerable<Guid> positionIds)
     {
         if (positionIds == null || !positionIds.Any())
@@ -221,6 +251,16 @@ public class PeopleService : BaseService<Person>, IPeopleService
 
         var distinctIds = positionIds.Distinct().ToList();
         var existingCount = await DbContext.Positions.CountAsync(p => distinctIds.Contains(p.Id));
+        return existingCount == distinctIds.Count;
+    }
+
+    private async Task<bool> DoLicensePlatesExist(IEnumerable<Guid> licensePlateIds)
+    {
+        if (licensePlateIds == null || !licensePlateIds.Any())
+            return true;
+
+        var distinctIds = licensePlateIds.Distinct().ToList();
+        var existingCount = await DbContext.LicensePlates.CountAsync(lp => distinctIds.Contains(lp.Id));
         return existingCount == distinctIds.Count;
     }
 
@@ -243,6 +283,9 @@ public class PeopleService : BaseService<Person>, IPeopleService
 
         if (!await DoPositionsExist(model.PositionIds))
             return ResultModel<bool>.Failure(ErrorType.Validation,"One or more positions not found.");
+
+        if (!await DoLicensePlatesExist(model.LicensePlateIds))
+            return ResultModel<bool>.Failure(ErrorType.Validation,"One or more license plates not found.");
 
         return ResultModel<bool>.Success(true);
     }
