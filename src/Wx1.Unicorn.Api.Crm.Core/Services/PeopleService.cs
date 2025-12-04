@@ -122,7 +122,7 @@ public class PeopleService : BaseService<Person>, IPeopleService
 
         return await ServiceHelper.TryAsync<Person>(async () =>
         {
-            var person = await DbContext.People.Include(p => p.Positions).FirstOrDefaultAsync(x => x.Id == updateRequestModel.Id);
+            var person = await DbContext.People.Include(p => p.LicensePlates).Include(p => p.Positions).FirstOrDefaultAsync(x => x.Id == updateRequestModel.Id);
             if (person == null)
                 throw new KeyNotFoundException("Person not found");
 
