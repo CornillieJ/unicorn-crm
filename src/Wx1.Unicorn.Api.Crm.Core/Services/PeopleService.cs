@@ -45,6 +45,7 @@ public class PeopleService : BaseService<Person>, IPeopleService
             .Include(p => p.Documents)
             .Include(p => p.Histories)
             .Include(p => p.ClearanceLevel)
+            .Include(p => p.LicensePlates)
             .AsSplitQuery();
     }
 
@@ -63,6 +64,7 @@ public class PeopleService : BaseService<Person>, IPeopleService
             .Include(p => p.Histories)
             .ThenInclude(h => h.HistoryType)
             .Include(p => p.ClearanceLevel)
+            .Include(p => p.LicensePlates)
             .AsSplitQuery();
     }
 
@@ -152,14 +154,12 @@ public class PeopleService : BaseService<Person>, IPeopleService
     private async Task<bool> DoesEntityAlreadyExist(PersonCreateRequestModel requestModel)
     {
         string firstName = requestModel.FirstName?.Trim();
-        string lastName = requestModel.LastName?.Trim();
         string email = requestModel.Email?.Trim().ToLower();
 
         if (requestModel is PersonUpdateRequestModel updateRequestModel)
         return await DbContext.People.AnyAsync(
             p =>
                 (p.FirstName == firstName
-                || p.LastName == lastName
                 || p.Email == email)
                 && p.Id != updateRequestModel.Id
         );
@@ -167,7 +167,6 @@ public class PeopleService : BaseService<Person>, IPeopleService
         return await DbContext.People.AnyAsync(
             p =>
                 p.FirstName == firstName
-                || p.LastName == lastName
                 || p.Email == email
         );
     }
