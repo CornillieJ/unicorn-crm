@@ -38,7 +38,7 @@ namespace Wx1.Unicorn.Api.Crm.Controllers
             );
         }
 
-        [HttpGet("ByAmenities")]
+        [HttpGet("by-amenities")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         public async Task<IActionResult> GetServicesFromAmenities([FromQuery] List<Guid> amenityIds)
         {

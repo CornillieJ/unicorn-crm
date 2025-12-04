@@ -71,7 +71,7 @@ public class ServicesService : BaseService<Service>, IServicesService
 
         return await ServiceHelper.TryAsync<Service>(async () =>
         {
-            var service = await _dbContext.Services.FirstOrDefaultAsync(s =>
+            var service = await _dbContext.Services.Include(s => s.Amenities).FirstOrDefaultAsync(s =>
                 s.Id == updateModel.Id
             );
 

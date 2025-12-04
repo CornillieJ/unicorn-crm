@@ -90,9 +90,28 @@ namespace Wx1.Unicorn.Api.Crm.Tests.Services
                 },
             };
 
+            _amenities = new List<Amenity>
+            {
+                new()
+                {
+                    Id = Guid.Parse("55555555-5555-5555-5555-555555555555"),
+                    Name = "Free WiFi",
+                    CreatedAt = DateTime.UtcNow.AddDays(-30),
+                    UpdatedAt = DateTime.UtcNow.AddDays(-30),
+                },
+                new()
+                {
+                    Id = Guid.Parse("66666666-6666-6666-6666-666666666666"),
+                    Name = "Swimming Pool",
+                    CreatedAt = DateTime.UtcNow.AddDays(-30),
+                    UpdatedAt = DateTime.UtcNow.AddDays(-30),
+                },
+            };
+
             //Add test data to inMemory db
             _dbContext.Services.AddRange(_services);
             _dbContext.Countries.AddRange(_countries);
+            _dbContext.Amenities.AddRange(_amenities);
             _dbContext.SaveChanges();
 
             //Create service
@@ -174,10 +193,12 @@ namespace Wx1.Unicorn.Api.Crm.Tests.Services
                 PostalCode = "8000",
                 City = "new city",
                 CountryId = _countries[0].Id,
+                AmenitiesIds = new List<Guid> { _amenities[0].Id/*, _amenities[1].Id*/ }
             };
 
             // Act
             var result = await _serviceService.CreateNewAsync(newService);
+
 
             // Assert
             Assert.True(result.IsSuccess);
@@ -304,6 +325,7 @@ namespace Wx1.Unicorn.Api.Crm.Tests.Services
                 PostalCode = "8000",
                 City = "new city",
                 CountryId = _countries[0].Id,
+                AmenitiesIds = new List<Guid> { _amenities[0].Id, _amenities[1].Id }
             };
 
             // Act
