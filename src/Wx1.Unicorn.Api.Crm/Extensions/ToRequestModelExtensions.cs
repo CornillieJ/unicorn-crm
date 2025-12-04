@@ -77,7 +77,11 @@ public static class ToRequestModelExtensions
         if (dto == null)
             return null;
 
-        return new AmenityCreateRequestModel { Name = dto.Name };
+        return new AmenityCreateRequestModel
+        {
+            Name = dto.Name,
+            ServiceIds = dto.Services?.Select(s => s.Id) ?? [],
+        };
     }
 
     public static IUpdateRequestModel ToUpdateRequestModel(this AmenityDto dto)
@@ -85,7 +89,12 @@ public static class ToRequestModelExtensions
         if (dto == null)
             return null;
 
-        return new AmenityUpdateRequestModel { Id = dto.Id, Name = dto.Name };
+        return new AmenityUpdateRequestModel
+        {
+            Id = dto.Id,
+            Name = dto.Name,
+            ServiceIds = dto.Services?.Select(s => s.Id) ?? [],
+        };
     }
 
     // ApplicationUserDto
@@ -164,6 +173,9 @@ public static class ToRequestModelExtensions
             PostalCode = dto.PostalCode,
             City = dto.City,
             OrganisationId = dto.OrganisationId,
+            PeopleIds = dto.People?.Select(p => p.Id) ?? [],
+            LicensePlateIds = dto.LicensePlates?.Select(p => p.Id) ?? [],
+            PointsOfContactIds = dto.PointsOfContact?.Select(p => p.Id) ?? [],
         };
     }
 
@@ -182,6 +194,9 @@ public static class ToRequestModelExtensions
             PostalCode = dto.PostalCode,
             City = dto.City,
             OrganisationId = dto.OrganisationId,
+            PeopleIds = dto.People?.Select(p => p.Id) ?? [],
+            LicensePlateIds = dto.LicensePlates?.Select(p => p.Id) ?? [],
+            PointsOfContactIds = dto.PointsOfContact?.Select(p => p.Id) ?? [],
         };
     }
 
