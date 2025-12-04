@@ -93,6 +93,7 @@ public class ServicesService : BaseService<Service>, IServicesService
             service.City = updateModel.City?.Trim();
             service.CountryId = updateModel.CountryId;
             service.UpdatedAt = DateTime.UtcNow;
+            service.Amenities = amenities ?? [];
 
             _dbContext.Services.Update(service);
             await _dbContext.SaveChangesAsync();
