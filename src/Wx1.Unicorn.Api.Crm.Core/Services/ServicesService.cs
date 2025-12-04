@@ -37,7 +37,7 @@ public class ServicesService : BaseService<Service>, IServicesService
         {
             var amenities = await GetRelatedEntityByIdsAsync(
                 _dbContext.Amenities,
-                createModel.AmenitiesIds
+                createModel.AmenitiesIds ?? Enumerable.Empty<Guid>()
             );
 
             if (createModel.CountryId != null && createModel.CountryId != Guid.Empty) //Check country only if provided
@@ -82,6 +82,9 @@ public class ServicesService : BaseService<Service>, IServicesService
                 _dbContext.Amenities,
                 updateModel.AmenitiesIds
             );
+
+            if (updateModel.CountryId != null && updateModel.CountryId != Guid.Empty) //Check country only if provided
+                _ = await GetRelatedEntityByIdAsync(_dbContext.Countries, updateModel.CountryId);
 
             service.Name = updateModel.Name?.Trim();
             service.Street = updateModel.Street?.Trim();
