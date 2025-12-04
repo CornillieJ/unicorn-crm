@@ -19,7 +19,11 @@ public class InsightsService : BaseService<Insight>, IInsightsService
 
     protected override IQueryable<Insight> IncludeProperties(IQueryable<Insight> dbSet)
     {
-        return dbSet;
+        return dbSet
+            .Include(i => i.Type)
+            .Include(i => i.Person)
+            .AsSplitQuery();
+    }
     }
 
     public Task<ResultModel<Insight>> CreateNewAsync(ICreateRequestModel requestModel) =>
