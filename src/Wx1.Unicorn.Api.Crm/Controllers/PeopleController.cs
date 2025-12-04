@@ -19,8 +19,15 @@ namespace Wx1.Unicorn.Api.Crm.Controllers
         private readonly ILicensePlatesService _licensePlatesService;
 
         public PeopleController(
-            IPeopleService service, IMapper mapper
-, IPositionsService positionsService, IRelationsService relationsService, IDocumentsService documentsService, IInsightsService insightsService, IHistoriesService historiesService, ILicensePlatesService licensePlatesService)
+            IPeopleService service,
+            IMapper mapper,
+            IPositionsService positionsService,
+            IRelationsService relationsService,
+            IDocumentsService documentsService,
+            IInsightsService insightsService,
+            IHistoriesService historiesService,
+            ILicensePlatesService licensePlatesService
+        )
             : base(service, mapper)
         {
             _positionsService = positionsService;
@@ -40,7 +47,10 @@ namespace Wx1.Unicorn.Api.Crm.Controllers
 
             var positionIds = personResult.Data.Positions?.Select(p => p.Id) ?? [];
             var positionsResult = await _positionsService.GetByIdsAsync(positionIds);
-            return positionsResult.ToActionResult(this, p => Ok(Mapper.Map<IEnumerable<Position>, IEnumerable<PositionDto>>(p)));
+            return positionsResult.ToActionResult(
+                this,
+                p => Ok(Mapper.Map<IEnumerable<Position>, IEnumerable<PositionDto>>(p))
+            );
         }
 
         [HttpGet("{id:guid}/LicensePlates")]
@@ -52,7 +62,10 @@ namespace Wx1.Unicorn.Api.Crm.Controllers
 
             var licensePlateIds = personResult.Data.LicensePlates?.Select(lp => lp.Id) ?? [];
             var licensePlatesResult = await _licensePlatesService.GetByIdsAsync(licensePlateIds);
-            return licensePlatesResult.ToActionResult(this, lp => Ok(Mapper.Map<IEnumerable<LicensePlate>, IEnumerable<LicensePlateDto>>(lp)));
+            return licensePlatesResult.ToActionResult(
+                this,
+                lp => Ok(Mapper.Map<IEnumerable<LicensePlate>, IEnumerable<LicensePlateDto>>(lp))
+            );
         }
 
         [HttpGet("{id:guid}/Documents")]
@@ -64,7 +77,10 @@ namespace Wx1.Unicorn.Api.Crm.Controllers
 
             var documentIds = personResult.Data.Documents?.Select(d => d.Id) ?? [];
             var documentsResult = await _documentsService.GetByIdsAsync(documentIds);
-            return documentsResult.ToActionResult(this, d => Ok(Mapper.Map<IEnumerable<Document>, IEnumerable<DocumentDto>>(d)));
+            return documentsResult.ToActionResult(
+                this,
+                d => Ok(Mapper.Map<IEnumerable<Document>, IEnumerable<DocumentDto>>(d))
+            );
         }
 
         [HttpGet("{id:guid}/Insights")]
@@ -76,7 +92,10 @@ namespace Wx1.Unicorn.Api.Crm.Controllers
 
             var insightIds = personResult.Data.Insights?.Select(i => i.Id) ?? [];
             var insightsResult = await _insightsService.GetByIdsAsync(insightIds);
-            return insightsResult.ToActionResult(this, i => Ok(Mapper.Map<IEnumerable<Insight>, IEnumerable<InsightDto>>(i)));
+            return insightsResult.ToActionResult(
+                this,
+                i => Ok(Mapper.Map<IEnumerable<Insight>, IEnumerable<InsightDto>>(i))
+            );
         }
 
         [HttpGet("{id:guid}/Relations")]
@@ -88,7 +107,10 @@ namespace Wx1.Unicorn.Api.Crm.Controllers
 
             var relationIds = personResult.Data.Relations?.Select(r => r.Id) ?? [];
             var relationsResult = await _relationsService.GetByIdsAsync(relationIds);
-            return relationsResult.ToActionResult(this, r => Ok(Mapper.Map<IEnumerable<Relation>, IEnumerable<RelationDto>>(r)));
+            return relationsResult.ToActionResult(
+                this,
+                r => Ok(Mapper.Map<IEnumerable<Relation>, IEnumerable<RelationDto>>(r))
+            );
         }
 
         [HttpGet("{id:guid}/Histories")]
@@ -100,7 +122,10 @@ namespace Wx1.Unicorn.Api.Crm.Controllers
 
             var historyIds = personResult.Data.Histories?.Select(h => h.Id) ?? [];
             var historiesResult = await _historiesService.GetByIdsAsync(historyIds);
-            return historiesResult.ToActionResult(this, h => Ok(Mapper.Map<IEnumerable<History>, IEnumerable<HistoryDto>>(h)));
+            return historiesResult.ToActionResult(
+                this,
+                h => Ok(Mapper.Map<IEnumerable<History>, IEnumerable<HistoryDto>>(h))
+            );
         }
     }
 }

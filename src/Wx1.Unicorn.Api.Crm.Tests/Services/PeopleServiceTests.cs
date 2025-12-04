@@ -40,36 +40,20 @@ namespace Wx1.Unicorn.Api.Crm.Tests.Services
             _positionId = Guid.NewGuid();
             _licensePlateId = Guid.NewGuid();
 
-            var department = new Department
-            {
-                Id = _departmentId,
-                Name = "Engineering"
-            };
+            var department = new Department { Id = _departmentId, Name = "Engineering" };
 
             var country = new Country
             {
                 Id = _countryId,
                 Name = "Testland",
-                Abbreviation = "TL"
+                Abbreviation = "TL",
             };
 
-            var clearanceLevel = new ClearanceLevel
-            {
-                Id = _clearanceLevelId,
-                Name = "Top Secret"
-            };
+            var clearanceLevel = new ClearanceLevel { Id = _clearanceLevelId, Name = "Top Secret" };
 
-            var position = new Position
-            {
-                Title = "Developer",
-                Id = _positionId
-            };
+            var position = new Position { Title = "Developer", Id = _positionId };
 
-            var licensePlate = new LicensePlate
-            {
-                Plate = "TEST-123",
-                Id = _licensePlateId
-            };
+            var licensePlate = new LicensePlate { Plate = "TEST-123", Id = _licensePlateId };
 
             _dbContext.Departments.Add(department);
             _dbContext.Countries.Add(country);
@@ -100,15 +84,20 @@ namespace Wx1.Unicorn.Api.Crm.Tests.Services
                     Email = "jane.smith@test.com",
                     DepartmentId = _departmentId,
                     CountryId = _countryId,
-                    ClearanceLevelId = _clearanceLevelId
-                }
+                    ClearanceLevelId = _clearanceLevelId,
+                },
             };
 
             _dbContext.People.AddRange(_people);
             _dbContext.SaveChanges();
 
             // Create service (other dependencies are not used in current implementation)
-            _service = new PeopleService(_dbContext, positions: null, relations: null, documents: null);
+            _service = new PeopleService(
+                _dbContext,
+                positions: null,
+                relations: null,
+                documents: null
+            );
         }
 
         #region Get All
@@ -130,10 +119,10 @@ namespace Wx1.Unicorn.Api.Crm.Tests.Services
                 Assert.Contains(
                     _people,
                     p =>
-                        p.Id == person.Id &&
-                        p.FirstName == person.FirstName &&
-                        p.LastName == person.LastName &&
-                        p.Email == person.Email
+                        p.Id == person.Id
+                        && p.FirstName == person.FirstName
+                        && p.LastName == person.LastName
+                        && p.Email == person.Email
                 );
             }
         }
@@ -217,7 +206,7 @@ namespace Wx1.Unicorn.Api.Crm.Tests.Services
                 CountryId = _countryId,
                 ClearanceLevelId = _clearanceLevelId,
                 PositionIds = new[] { _positionId },
-                LicensePlateIds = new[] { _licensePlateId }
+                LicensePlateIds = new[] { _licensePlateId },
             };
 
             // Act
@@ -231,8 +220,8 @@ namespace Wx1.Unicorn.Api.Crm.Tests.Services
             Assert.Equal(model.Email.ToLower(), result.Data.Email);
 
             // verify it was added to the database
-            var personInDb = await _dbContext.People
-                .Include(p => p.Positions)
+            var personInDb = await _dbContext
+                .People.Include(p => p.Positions)
                 .Include(p => p.LicensePlates)
                 .FirstOrDefaultAsync(p => p.Id == result.Data.Id);
 
@@ -256,7 +245,7 @@ namespace Wx1.Unicorn.Api.Crm.Tests.Services
                 Email = existing.Email, // duplicate email
                 DepartmentId = _departmentId,
                 CountryId = _countryId,
-                ClearanceLevelId = _clearanceLevelId
+                ClearanceLevelId = _clearanceLevelId,
             };
 
             // Act
@@ -280,7 +269,7 @@ namespace Wx1.Unicorn.Api.Crm.Tests.Services
                 Email = "unique.email@test.com",
                 DepartmentId = _departmentId,
                 CountryId = _countryId,
-                ClearanceLevelId = _clearanceLevelId
+                ClearanceLevelId = _clearanceLevelId,
             };
 
             // Act
@@ -302,7 +291,7 @@ namespace Wx1.Unicorn.Api.Crm.Tests.Services
                 Email = "invalid.department@test.com",
                 DepartmentId = Guid.NewGuid(), // does not exist
                 CountryId = _countryId,
-                ClearanceLevelId = _clearanceLevelId
+                ClearanceLevelId = _clearanceLevelId,
             };
 
             // Act
@@ -324,7 +313,7 @@ namespace Wx1.Unicorn.Api.Crm.Tests.Services
                 Email = "invalid.country@test.com",
                 DepartmentId = _departmentId,
                 CountryId = Guid.NewGuid(), // does not exist
-                ClearanceLevelId = _clearanceLevelId
+                ClearanceLevelId = _clearanceLevelId,
             };
 
             // Act
@@ -346,7 +335,7 @@ namespace Wx1.Unicorn.Api.Crm.Tests.Services
                 Email = "invalid.clearance@test.com",
                 DepartmentId = _departmentId,
                 CountryId = _countryId,
-                ClearanceLevelId = Guid.NewGuid() // does not exist
+                ClearanceLevelId = Guid.NewGuid(), // does not exist
             };
 
             // Act
@@ -369,7 +358,7 @@ namespace Wx1.Unicorn.Api.Crm.Tests.Services
                 DepartmentId = _departmentId,
                 CountryId = _countryId,
                 ClearanceLevelId = _clearanceLevelId,
-                PositionIds = new[] { Guid.NewGuid() } // does not exist
+                PositionIds = new[] { Guid.NewGuid() }, // does not exist
             };
 
             // Act
@@ -392,7 +381,7 @@ namespace Wx1.Unicorn.Api.Crm.Tests.Services
                 DepartmentId = _departmentId,
                 CountryId = _countryId,
                 ClearanceLevelId = _clearanceLevelId,
-                LicensePlateIds = new[] { Guid.NewGuid() } // does not exist
+                LicensePlateIds = new[] { Guid.NewGuid() }, // does not exist
             };
 
             // Act
@@ -424,7 +413,7 @@ namespace Wx1.Unicorn.Api.Crm.Tests.Services
                 CountryId = _countryId,
                 ClearanceLevelId = _clearanceLevelId,
                 PositionIds = new[] { _positionId },
-                LicensePlateIds = new[] { _licensePlateId }
+                LicensePlateIds = new[] { _licensePlateId },
             };
 
             // Act
@@ -437,8 +426,8 @@ namespace Wx1.Unicorn.Api.Crm.Tests.Services
             Assert.Equal(model.Email.ToLower(), result.Data.Email);
 
             // Verify in database
-            var personInDb = await _dbContext.People
-                .Include(p => p.Positions)
+            var personInDb = await _dbContext
+                .People.Include(p => p.Positions)
                 .Include(p => p.LicensePlates)
                 .FirstOrDefaultAsync(p => p.Id == person.Id);
 
@@ -467,7 +456,7 @@ namespace Wx1.Unicorn.Api.Crm.Tests.Services
                 Email = other.Email, // duplicate email
                 DepartmentId = _departmentId,
                 CountryId = _countryId,
-                ClearanceLevelId = _clearanceLevelId
+                ClearanceLevelId = _clearanceLevelId,
             };
 
             // Act
@@ -493,7 +482,7 @@ namespace Wx1.Unicorn.Api.Crm.Tests.Services
                 Email = "unique.email@test.com",
                 DepartmentId = _departmentId,
                 CountryId = _countryId,
-                ClearanceLevelId = _clearanceLevelId
+                ClearanceLevelId = _clearanceLevelId,
             };
 
             // Act
@@ -516,7 +505,7 @@ namespace Wx1.Unicorn.Api.Crm.Tests.Services
                 Email = "non.existing@test.com",
                 DepartmentId = _departmentId,
                 CountryId = _countryId,
-                ClearanceLevelId = _clearanceLevelId
+                ClearanceLevelId = _clearanceLevelId,
             };
 
             // Act

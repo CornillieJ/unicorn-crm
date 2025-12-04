@@ -71,9 +71,12 @@ public class PeopleService : BaseService<Person>, IPeopleService
     public async Task<ResultModel<Person>> CreateNewAsync(ICreateRequestModel requestModel)
     {
         if (requestModel is not PersonCreateRequestModel createRequestModel)
-            return ResultModel<Person>.Failure(ErrorType.Forbidden,"Invalid request model");
+            return ResultModel<Person>.Failure(ErrorType.Forbidden, "Invalid request model");
         if (await DoesEntityAlreadyExist(createRequestModel))
-            return ResultModel<Person>.Failure(ErrorType.Conflict,"A person with this first name, last name, or email already exists.");
+            return ResultModel<Person>.Failure(
+                ErrorType.Conflict,
+                "A person with this first name, last name, or email already exists."
+            );
 
         var validationResult = await ValidatePersonRequestAsync(createRequestModel);
         if (!validationResult.IsSuccess)
@@ -82,7 +85,7 @@ public class PeopleService : BaseService<Person>, IPeopleService
         return await ServiceHelper.TryAsync<Person>(async () =>
         {
             var person = new Person()
-            { 
+            {
                 FirstName = createRequestModel.FirstName?.Trim(),
                 LastName = createRequestModel.LastName?.Trim(),
                 Email = createRequestModel.Email?.Trim().ToLower(),
@@ -108,23 +111,29 @@ public class PeopleService : BaseService<Person>, IPeopleService
             await DbContext.SaveChangesAsync();
 
             return entry.Entity;
-        }); 
+        });
     }
 
     public async Task<ResultModel<Person>> UpdateAsync(IUpdateRequestModel requestModel)
     {
         if (requestModel is not PersonUpdateRequestModel updateRequestModel)
-            return ResultModel<Person>.Failure(ErrorType.Forbidden,"Invalid request model");
+            return ResultModel<Person>.Failure(ErrorType.Forbidden, "Invalid request model");
         if (await DoesEntityAlreadyExist(updateRequestModel))
-            return ResultModel<Person>.Failure(ErrorType.Conflict,"A person with this first name, last name, or email already exists.");
-        
+            return ResultModel<Person>.Failure(
+                ErrorType.Conflict,
+                "A person with this first name, last name, or email already exists."
+            );
+
         var validationResult = await ValidatePersonRequestAsync(updateRequestModel);
         if (!validationResult.IsSuccess)
             return ResultModel<Person>.Failure(validationResult.ErrorType, validationResult.Errors);
 
         return await ServiceHelper.TryAsync<Person>(async () =>
         {
-            var person = await DbContext.People.Include(p => p.LicensePlates).Include(p => p.Positions).FirstOrDefaultAsync(x => x.Id == updateRequestModel.Id);
+            var person = await DbContext
+                .People.Include(p => p.LicensePlates)
+                .Include(p => p.Positions)
+                .FirstOrDefaultAsync(x => x.Id == updateRequestModel.Id);
             if (person == null)
                 throw new KeyNotFoundException("Person not found");
 
@@ -157,33 +166,26 @@ public class PeopleService : BaseService<Person>, IPeopleService
         string email = requestModel.Email?.Trim().ToLower();
 
         if (requestModel is PersonUpdateRequestModel updateRequestModel)
-        return await DbContext.People.AnyAsync(
-            p =>
-                (p.FirstName == firstName
-                || p.Email == email)
-                && p.Id != updateRequestModel.Id
-        );
+            return await DbContext.People.AnyAsync(p =>
+                (p.FirstName == firstName || p.Email == email) && p.Id != updateRequestModel.Id
+            );
 
-        return await DbContext.People.AnyAsync(
-            p =>
-                p.FirstName == firstName
-                || p.Email == email
-        );
+        return await DbContext.People.AnyAsync(p => p.FirstName == firstName || p.Email == email);
     }
 
     private async Task<bool> DoesDepartmentExist(Guid? id)
     {
-       return await DbContext.Departments.AnyAsync(d => d.Id == id);
+        return await DbContext.Departments.AnyAsync(d => d.Id == id);
     }
 
     private async Task<bool> DoesCountryExist(Guid? id)
     {
-       return await DbContext.Countries.AnyAsync(c => c.Id == id);
+        return await DbContext.Countries.AnyAsync(c => c.Id == id);
     }
 
     private async Task<bool> DoesClearanceLevelExist(Guid? id)
     {
-       return await DbContext.ClearanceLevels.AnyAsync(c => c.Id == id);
+        return await DbContext.ClearanceLevels.AnyAsync(c => c.Id == id);
     }
 
     private async Task UpdatePersonPositionsAsync(Person person, IEnumerable<Guid> positionIds)
@@ -205,10 +207,12 @@ public class PeopleService : BaseService<Person>, IPeopleService
         }
 
         var idsToAdd = newIds.Except(currentPositionIds).ToList();
-        if (!idsToAdd.Any())
+        if (idsToAdd.Count == 0)
             return;
 
-        var positionsToAdd = await DbContext.Positions.Where(p => idsToAdd.Contains(p.Id)).ToListAsync();
+        var positionsToAdd = await DbContext
+            .Positions.Where(p => idsToAdd.Contains(p.Id))
+            .ToListAsync();
         foreach (var position in positionsToAdd)
         {
             person.Positions.Add(position);
@@ -233,10 +237,12 @@ public class PeopleService : BaseService<Person>, IPeopleService
         }
 
         var idsToAdd = newIds.Except(currentLicensePlateIds).ToList();
-        if (!idsToAdd.Any())
+        if (idsToAdd.Count == 0)
             return;
 
-        var licensePlatesToAdd = await DbContext.LicensePlates.Where(lp => idsToAdd.Contains(lp.Id)).ToListAsync();
+        var licensePlatesToAdd = await DbContext
+            .LicensePlates.Where(lp => idsToAdd.Contains(lp.Id))
+            .ToListAsync();
         foreach (var licensePlate in licensePlatesToAdd)
         {
             person.LicensePlates.Add(licensePlate);
@@ -259,7 +265,9 @@ public class PeopleService : BaseService<Person>, IPeopleService
             return true;
 
         var distinctIds = licensePlateIds.Distinct().ToList();
-        var existingCount = await DbContext.LicensePlates.CountAsync(lp => distinctIds.Contains(lp.Id));
+        var existingCount = await DbContext.LicensePlates.CountAsync(lp =>
+            distinctIds.Contains(lp.Id)
+        );
         return existingCount == distinctIds.Count;
     }
 
@@ -275,16 +283,22 @@ public class PeopleService : BaseService<Person>, IPeopleService
         if (!await DoesCountryExist(model.CountryId))
             return ResultModel<bool>.Failure(ErrorType.Validation, "Country not found.");
 
-        if (model.ClearanceLevelId == Guid.Empty)   
+        if (model.ClearanceLevelId == Guid.Empty)
             return ResultModel<bool>.Failure(ErrorType.Validation, "ClearanceLevelId is required.");
         if (!await DoesClearanceLevelExist(model.ClearanceLevelId))
             return ResultModel<bool>.Failure(ErrorType.Validation, "Clearance level not found.");
 
         if (!await DoPositionsExist(model.PositionIds))
-            return ResultModel<bool>.Failure(ErrorType.Validation,"One or more positions not found.");
+            return ResultModel<bool>.Failure(
+                ErrorType.Validation,
+                "One or more positions not found."
+            );
 
         if (!await DoLicensePlatesExist(model.LicensePlateIds))
-            return ResultModel<bool>.Failure(ErrorType.Validation,"One or more license plates not found.");
+            return ResultModel<bool>.Failure(
+                ErrorType.Validation,
+                "One or more license plates not found."
+            );
 
         return ResultModel<bool>.Success(true);
     }
