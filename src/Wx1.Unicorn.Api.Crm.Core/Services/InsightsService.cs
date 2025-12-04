@@ -1,7 +1,11 @@
+using Microsoft.EntityFrameworkCore;
 using Wx1.Unicorn.Api.Crm.Core.Data;
 using Wx1.Unicorn.Api.Crm.Core.Entities;
 using Wx1.Unicorn.Api.Crm.Core.Services.Base;
 using Wx1.Unicorn.Api.Crm.Core.Services.Interfaces;
+using Wx1.Unicorn.Api.Crm.Core.Services.Models.RequestModels;
+using Wx1.Unicorn.Api.Shared;
+using Wx1.Unicorn.Api.Shared.Helpers;
 using Wx1.Unicorn.Api.Shared.Services.Models.Interfaces;
 using Wx1.Unicorn.Api.Shared.Services.Models.ResultModels;
 
@@ -105,6 +109,19 @@ public class InsightsService : BaseService<Insight>, IInsightsService
         });
     }
 
-    public Task<ResultModel<Insight>> UpdateAsync(IUpdateRequestModel requestModel) =>
-        throw new NotImplementedException();
+    private async Task<bool> DoesEntityAlreadyExist(InsightCreateRequestModel requestModel)
+    {
+        string content = requestModel.Content?.Trim() ?? string.Empty;
+        if (requestModel is InsightUpdateRequestModel updateRequestModel)
+            return await DbContext.Insights.AnyAsync(i =>
+                i.Content == content
+                && i.PersonId == updateRequestModel.PersonId
+                && i.Id != updateRequestModel.Id
+            );
+
+        return await DbContext.Insights.AnyAsync(i =>
+            i.Content == content
+            && i.PersonId == requestModel.PersonId
+        );
+    }
 }
