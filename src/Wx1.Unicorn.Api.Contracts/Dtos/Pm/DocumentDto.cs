@@ -8,6 +8,8 @@ public class DocumentDto : IDto
     public Guid Id { get; set; }
     public string DocumentUrl { get; set; }
     public string Description { get; set; }
+    public string Name { get; set; }
+    public string ContentType { get; set; }
 
     [SwaggerIgnore]
     public DocumentTypeDto Type { get; set; }
