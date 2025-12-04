@@ -7,6 +7,5 @@ namespace Wx1.Unicorn.Api.Crm.Core.Services.Interfaces
     public interface IServicesService : IHasCrud<Service>
     {
         Task<ResultModel<IEnumerable<Service>>> GetByAmenityIds(IEnumerable<Guid> amenityIds);
-
     }
 }

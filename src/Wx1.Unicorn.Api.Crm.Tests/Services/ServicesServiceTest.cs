@@ -193,12 +193,14 @@ namespace Wx1.Unicorn.Api.Crm.Tests.Services
                 PostalCode = "8000",
                 City = "new city",
                 CountryId = _countries[0].Id,
-                AmenitiesIds = new List<Guid> { _amenities[0].Id/*, _amenities[1].Id*/ }
+                AmenitiesIds = new List<Guid>
+                {
+                    _amenities[0].Id, /*, _amenities[1].Id*/
+                },
             };
 
             // Act
             var result = await _serviceService.CreateNewAsync(newService);
-
 
             // Assert
             Assert.True(result.IsSuccess);
@@ -325,7 +327,7 @@ namespace Wx1.Unicorn.Api.Crm.Tests.Services
                 PostalCode = "8000",
                 City = "new city",
                 CountryId = _countries[0].Id,
-                AmenitiesIds = new List<Guid> { _amenities[0].Id, _amenities[1].Id }
+                AmenitiesIds = new List<Guid> { _amenities[0].Id, _amenities[1].Id },
             };
 
             // Act

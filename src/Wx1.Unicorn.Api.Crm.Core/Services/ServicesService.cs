@@ -71,9 +71,9 @@ public class ServicesService : BaseService<Service>, IServicesService
 
         return await ServiceHelper.TryAsync<Service>(async () =>
         {
-            var service = await _dbContext.Services.Include(s => s.Amenities).FirstOrDefaultAsync(s =>
-                s.Id == updateModel.Id
-            );
+            var service = await _dbContext
+                .Services.Include(s => s.Amenities)
+                .FirstOrDefaultAsync(s => s.Id == updateModel.Id);
 
             if (service == null)
                 throw new KeyNotFoundException("Service not found");
@@ -121,7 +121,9 @@ public class ServicesService : BaseService<Service>, IServicesService
         );
     }
 
-    public async Task<ResultModel<IEnumerable<Service>>> GetByAmenityIds(IEnumerable<Guid> amenityIds)
+    public async Task<ResultModel<IEnumerable<Service>>> GetByAmenityIds(
+        IEnumerable<Guid> amenityIds
+    )
     {
         return await ServiceHelper.TryAsync<IEnumerable<Service>>(async () =>
         {
