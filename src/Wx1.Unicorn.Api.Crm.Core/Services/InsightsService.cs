@@ -64,8 +64,46 @@ public class InsightsService : BaseService<Insight>, IInsightsService
         });
     }
 
-    public Task<ResultModel<Insight>> CreateNewAsync(ICreateRequestModel requestModel) =>
-        throw new NotImplementedException();
+    public async Task<ResultModel<Insight>> UpdateAsync(IUpdateRequestModel requestModel)
+    {
+        if (requestModel is not InsightUpdateRequestModel updateRequestModel)
+            return ResultModel<Insight>.Failure(ErrorType.Forbidden, "Invalid request model");
+
+        if (await DoesEntityAlreadyExist(updateRequestModel))
+            return ResultModel<Insight>.Failure(
+                ErrorType.Conflict,
+                "An insight with this content already exists for this person"
+            );
+
+        return await ServiceHelper.TryAsync<Insight>(async () =>
+        {
+            var insight = await DbContext.Insights.FirstOrDefaultAsync(x =>
+                x.Id == updateRequestModel.Id
+            );
+            if (insight == null)
+                throw new KeyNotFoundException("Insight not found");
+
+            // Check related entities
+            var type = await GetRelatedEntityByIdAsync(
+                DbContext.InsightTypes,
+                updateRequestModel.TypeId
+            );
+
+            var person = await GetRelatedEntityByIdAsync(
+                DbContext.People,
+                updateRequestModel.PersonId
+            );
+
+            insight.Content = updateRequestModel.Content?.Trim();
+            insight.TypeId = updateRequestModel.TypeId;
+            insight.PersonId = updateRequestModel.PersonId;
+            insight.UpdatedAt = DateTime.UtcNow;
+
+            var entry = DbContext.Insights.Update(insight);
+            await DbContext.SaveChangesAsync();
+            return entry.Entity;
+        });
+    }
 
     public Task<ResultModel<Insight>> UpdateAsync(IUpdateRequestModel requestModel) =>
         throw new NotImplementedException();
