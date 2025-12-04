@@ -23,10 +23,7 @@ public class InsightsService : BaseService<Insight>, IInsightsService
 
     protected override IQueryable<Insight> IncludeProperties(IQueryable<Insight> dbSet)
     {
-        return dbSet
-            .Include(i => i.Type)
-            .Include(i => i.Person)
-            .AsSplitQuery();
+        return dbSet.Include(i => i.Type).Include(i => i.Person).AsSplitQuery();
     }
 
     public async Task<ResultModel<Insight>> CreateNewAsync(ICreateRequestModel requestModel)
@@ -120,8 +117,7 @@ public class InsightsService : BaseService<Insight>, IInsightsService
             );
 
         return await DbContext.Insights.AnyAsync(i =>
-            i.Content == content
-            && i.PersonId == requestModel.PersonId
+            i.Content == content && i.PersonId == requestModel.PersonId
         );
     }
 }

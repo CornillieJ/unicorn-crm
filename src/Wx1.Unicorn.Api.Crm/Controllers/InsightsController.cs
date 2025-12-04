@@ -10,12 +10,13 @@ namespace Wx1.Unicorn.Api.Crm.Controllers
     [ApiController]
     public class InsightsController : CrudController<Insight, InsightDto, IInsightsService>
     {
-        private readonly IInsightTypesService _insightTypesService ;
+        private readonly IInsightTypesService _insightTypesService;
+
         public InsightsController(
             IInsightsService service,
             IMapper mapper,
             IInsightTypesService insightTypesService
-        ) 
+        )
             : base(service, mapper)
         {
             _insightTypesService = insightTypesService;

@@ -1,9 +1,9 @@
-﻿using Microsoft.EntityFrameworkCore;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Microsoft.EntityFrameworkCore;
 using Wx1.Unicorn.Api.Crm.Core.Data;
 using Wx1.Unicorn.Api.Crm.Core.Entities;
 using Wx1.Unicorn.Api.Crm.Core.Services;
@@ -31,91 +31,91 @@ namespace Wx1.Unicorn.Api.Crm.Tests.Services
 
             // Setup test data
             _insightTypes = new List<InsightType>
-        {
-            new()
             {
-                Id = Guid.Parse("11111111-1111-1111-1111-111111111111"),
-                Name = "Allergieën",
-                Description = "Informatie over allergieën en intoleranties",
-                CreatedAt = DateTime.UtcNow.AddDays(-30),
-                UpdatedAt = DateTime.UtcNow.AddDays(-30),
-            },
-            new()
-            {
-                Id = Guid.Parse("22222222-2222-2222-2222-222222222222"),
-                Name = "Voorkeuren",
-                Description = "Persoonlijke voorkeuren en gewoontes",
-                CreatedAt = DateTime.UtcNow.AddDays(-30),
-                UpdatedAt = DateTime.UtcNow.AddDays(-30),
-            },
-            new()
-            {
-                Id = Guid.Parse("33333333-3333-3333-3333-333333333333"),
-                Name = "Hobby's",
-                Description = "Vrijetijdsbesteding en interesses",
-                CreatedAt = DateTime.UtcNow.AddDays(-30),
-                UpdatedAt = DateTime.UtcNow.AddDays(-30),
-            },
-            new()
-            {
-                Id = Guid.Parse("44444444-4444-4444-4444-444444444444"),
-                Name = "Medisch",
-                Description = "Belangrijke medische informatie",
-                CreatedAt = DateTime.UtcNow.AddDays(-30),
-                UpdatedAt = DateTime.UtcNow.AddDays(-30),
-            }
-        };
+                new()
+                {
+                    Id = Guid.Parse("11111111-1111-1111-1111-111111111111"),
+                    Name = "Allergieën",
+                    Description = "Informatie over allergieën en intoleranties",
+                    CreatedAt = DateTime.UtcNow.AddDays(-30),
+                    UpdatedAt = DateTime.UtcNow.AddDays(-30),
+                },
+                new()
+                {
+                    Id = Guid.Parse("22222222-2222-2222-2222-222222222222"),
+                    Name = "Voorkeuren",
+                    Description = "Persoonlijke voorkeuren en gewoontes",
+                    CreatedAt = DateTime.UtcNow.AddDays(-30),
+                    UpdatedAt = DateTime.UtcNow.AddDays(-30),
+                },
+                new()
+                {
+                    Id = Guid.Parse("33333333-3333-3333-3333-333333333333"),
+                    Name = "Hobby's",
+                    Description = "Vrijetijdsbesteding en interesses",
+                    CreatedAt = DateTime.UtcNow.AddDays(-30),
+                    UpdatedAt = DateTime.UtcNow.AddDays(-30),
+                },
+                new()
+                {
+                    Id = Guid.Parse("44444444-4444-4444-4444-444444444444"),
+                    Name = "Medisch",
+                    Description = "Belangrijke medische informatie",
+                    CreatedAt = DateTime.UtcNow.AddDays(-30),
+                    UpdatedAt = DateTime.UtcNow.AddDays(-30),
+                },
+            };
 
             _people = new List<Person>
-        {
-            new Person()
             {
-                Id = Guid.Parse("55555555-5555-5555-5555-555555555555"),
-                FirstName = "First",
-                LastName = "Last",
-                CreatedAt = DateTime.UtcNow.AddDays(-30),
-                UpdatedAt = DateTime.UtcNow.AddDays(-30),
-            }
-        };
+                new Person()
+                {
+                    Id = Guid.Parse("55555555-5555-5555-5555-555555555555"),
+                    FirstName = "First",
+                    LastName = "Last",
+                    CreatedAt = DateTime.UtcNow.AddDays(-30),
+                    UpdatedAt = DateTime.UtcNow.AddDays(-30),
+                },
+            };
             _insights = new List<Insight>
-        {
-            new()
             {
-                Id = Guid.Parse("672a4ca5-b2a7-43ef-a97c-df104b185051"),
-                Content = "Heeft een ernstige allergie voor pinda's (anafylactische reactie)",
-                TypeId = _insightTypes[0].Id, // Allergieën
-                PersonId = _people[0].Id,
-                CreatedAt = DateTime.UtcNow.AddDays(-5),
-                UpdatedAt = DateTime.UtcNow.AddDays(-5),
-            },
-            new()
-            {
-                Id = Guid.Parse("75378667-821d-47ba-80c8-a355aef8cb02"),
-                Content = "Veganistisch dieet - geen dierlijke producten",
-                TypeId = _insightTypes[1].Id, // Voorkeuren
-                PersonId = _people[0].Id,
-                CreatedAt = DateTime.UtcNow.AddDays(-3),
-                UpdatedAt = DateTime.UtcNow.AddDays(-3),
-            },
-            new()
-            {
-                Id = Guid.Parse("864b9778-932e-48c9-9e5f-b9c6d7e8f9a0"),
-                Content = "Actief in voetbalvereniging - speelt als middenvelder",
-                TypeId = _insightTypes[2].Id, // Hobby's
-                PersonId = _people[0].Id,
-                CreatedAt = DateTime.UtcNow.AddDays(-2),
-                UpdatedAt = DateTime.UtcNow.AddDays(-2),
-            },
-            new()
-            {
-                Id = Guid.Parse("975c0a1b-2d3e-4f5a-b6c7-d8e9f0a1b2c3"),
-                Content = "Diabetes type 1 - gebruikt insuline",
-                TypeId = _insightTypes[3].Id, // Medisch
-                PersonId = _people[0].Id,
-                CreatedAt = DateTime.UtcNow.AddDays(-1),
-                UpdatedAt = DateTime.UtcNow.AddDays(-1),
-            }
-        };
+                new()
+                {
+                    Id = Guid.Parse("672a4ca5-b2a7-43ef-a97c-df104b185051"),
+                    Content = "Heeft een ernstige allergie voor pinda's (anafylactische reactie)",
+                    TypeId = _insightTypes[0].Id, // Allergieën
+                    PersonId = _people[0].Id,
+                    CreatedAt = DateTime.UtcNow.AddDays(-5),
+                    UpdatedAt = DateTime.UtcNow.AddDays(-5),
+                },
+                new()
+                {
+                    Id = Guid.Parse("75378667-821d-47ba-80c8-a355aef8cb02"),
+                    Content = "Veganistisch dieet - geen dierlijke producten",
+                    TypeId = _insightTypes[1].Id, // Voorkeuren
+                    PersonId = _people[0].Id,
+                    CreatedAt = DateTime.UtcNow.AddDays(-3),
+                    UpdatedAt = DateTime.UtcNow.AddDays(-3),
+                },
+                new()
+                {
+                    Id = Guid.Parse("864b9778-932e-48c9-9e5f-b9c6d7e8f9a0"),
+                    Content = "Actief in voetbalvereniging - speelt als middenvelder",
+                    TypeId = _insightTypes[2].Id, // Hobby's
+                    PersonId = _people[0].Id,
+                    CreatedAt = DateTime.UtcNow.AddDays(-2),
+                    UpdatedAt = DateTime.UtcNow.AddDays(-2),
+                },
+                new()
+                {
+                    Id = Guid.Parse("975c0a1b-2d3e-4f5a-b6c7-d8e9f0a1b2c3"),
+                    Content = "Diabetes type 1 - gebruikt insuline",
+                    TypeId = _insightTypes[3].Id, // Medisch
+                    PersonId = _people[0].Id,
+                    CreatedAt = DateTime.UtcNow.AddDays(-1),
+                    UpdatedAt = DateTime.UtcNow.AddDays(-1),
+                },
+            };
 
             // Add test data to inMemory db
             _dbContext.InsightTypes.AddRange(_insightTypes);
@@ -139,8 +139,15 @@ namespace Wx1.Unicorn.Api.Crm.Tests.Services
             Assert.True(result.IsSuccess);
             var insights = result.Data.ToList();
             Assert.Equal(4, insights.Count);
-            Assert.Contains(insights, i => i.Content == "Heeft een ernstige allergie voor pinda's (anafylactische reactie)");
-            Assert.Contains(insights, i => i.Content == "Veganistisch dieet - geen dierlijke producten");
+            Assert.Contains(
+                insights,
+                i =>
+                    i.Content == "Heeft een ernstige allergie voor pinda's (anafylactische reactie)"
+            );
+            Assert.Contains(
+                insights,
+                i => i.Content == "Veganistisch dieet - geen dierlijke producten"
+            );
         }
         #endregion
 
@@ -156,7 +163,10 @@ namespace Wx1.Unicorn.Api.Crm.Tests.Services
 
             // Assert
             Assert.True(result.IsSuccess);
-            Assert.Equal("Heeft een ernstige allergie voor pinda's (anafylactische reactie)", result.Data.Content);
+            Assert.Equal(
+                "Heeft een ernstige allergie voor pinda's (anafylactische reactie)",
+                result.Data.Content
+            );
         }
 
         [Fact]
@@ -219,7 +229,7 @@ namespace Wx1.Unicorn.Api.Crm.Tests.Services
             {
                 Content = existingInsight.Content,
                 TypeId = existingInsight.TypeId,
-                PersonId = existingInsight.PersonId
+                PersonId = existingInsight.PersonId,
             };
 
             // Act
@@ -238,7 +248,7 @@ namespace Wx1.Unicorn.Api.Crm.Tests.Services
             {
                 Content = "Nieuwe allergie: noten",
                 TypeId = Guid.NewGuid(), // Non-existent type
-                PersonId = _insights[0].PersonId
+                PersonId = _insights[0].PersonId,
             };
 
             // Act
@@ -261,7 +271,7 @@ namespace Wx1.Unicorn.Api.Crm.Tests.Services
                 Id = existingInsight.Id,
                 Content = "Bijgewerkte allergie-informatie: nu met epi-pen",
                 TypeId = existingInsight.TypeId,
-                PersonId = existingInsight.PersonId
+                PersonId = existingInsight.PersonId,
             };
 
             // Act
@@ -281,7 +291,7 @@ namespace Wx1.Unicorn.Api.Crm.Tests.Services
                 Id = Guid.NewGuid(), // Non-existent ID
                 Content = "Nieuwe inhoud",
                 TypeId = _insightTypes[0].Id,
-                PersonId = _insights[0].PersonId
+                PersonId = _insights[0].PersonId,
             };
 
             // Act
@@ -302,7 +312,7 @@ namespace Wx1.Unicorn.Api.Crm.Tests.Services
                 Id = existingInsight.Id,
                 Content = existingInsight.Content,
                 TypeId = Guid.NewGuid(), // Non-existent type
-                PersonId = existingInsight.PersonId
+                PersonId = existingInsight.PersonId,
             };
 
             // Act
@@ -324,7 +334,7 @@ namespace Wx1.Unicorn.Api.Crm.Tests.Services
                 Id = insight1.Id,
                 Content = insight2.Content, // Duplicate content
                 TypeId = insight1.TypeId,
-                PersonId = insight1.PersonId
+                PersonId = insight1.PersonId,
             };
 
             // Act
