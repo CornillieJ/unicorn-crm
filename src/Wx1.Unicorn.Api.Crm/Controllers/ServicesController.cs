@@ -42,15 +42,7 @@ namespace Wx1.Unicorn.Api.Crm.Controllers
         [ProducesResponseType(StatusCodes.Status200OK)]
         public async Task<IActionResult> GetServicesFromAmenities([FromQuery] List<Guid> amenityIds)
         {
-            var allservicesResult = await Service.GetAllAsync();
-            if (!allservicesResult.IsSuccess)
-                return allservicesResult.ToActionResult(this, Ok);
-
-            var serviceIds = allservicesResult
-                .Data.Where(s => amenityIds.All(id => s.Amenities.Any(a => a.Id == id)))
-                .Select(s => s.Id)
-                .ToList();
-            var servicesResults = await Service.GetByIdsAsync(serviceIds);
+            var servicesResults = await Service.GetByAmenityIds(amenityIds);
 
             return servicesResults.ToActionResult(
                 this,

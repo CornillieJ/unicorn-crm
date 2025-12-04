@@ -120,4 +120,17 @@ public class ServicesService : BaseService<Service>, IServicesService
             x.Name == name && x.Street == street && x.Number == number
         );
     }
+
+    public async Task<ResultModel<IEnumerable<Service>>> GetByAmenityIds(IEnumerable<Guid> amenityIds)
+    {
+        return await ServiceHelper.TryAsync<IEnumerable<Service>>(async () =>
+        {
+            var allServices = (await GetAllAsync()).Data;
+
+            if (amenityIds is null)
+                return allServices;
+
+            return allServices.Where(s => amenityIds.All(id => s.Amenities.Any(a => a.Id == id)));
+        });
+    }
 }
