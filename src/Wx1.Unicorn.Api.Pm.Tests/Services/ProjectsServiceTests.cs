@@ -24,37 +24,106 @@ namespace Wx1.Unicorn.Api.Pm.Tests.Services
         public ProjectsServiceTests()
         {
             var options = new DbContextOptionsBuilder<ApplicationDbContext>()
-                        .UseInMemoryDatabase(Guid.NewGuid().ToString())
-                        .Options;
-
+                .UseInMemoryDatabase(Guid.NewGuid().ToString())
+                .Options;
 
             _dbContext = new ApplicationDbContext(options);
 
             // Seed lookup tables
             _projectTypes = new List<ProjectType>
             {
-                new() { Id = Guid.Parse("10000000-0000-0000-0000-000000000001"), Name = "Type A", Description = "A", CreatedAt = DateTime.UtcNow.AddDays(-30), UpdatedAt = DateTime.UtcNow.AddDays(-30) },
-                new() { Id = Guid.Parse("10000000-0000-0000-0000-000000000002"), Name = "Type B", Description = "B", CreatedAt = DateTime.UtcNow.AddDays(-30), UpdatedAt = DateTime.UtcNow.AddDays(-30) },
+                new()
+                {
+                    Id = Guid.Parse("10000000-0000-0000-0000-000000000001"),
+                    Name = "Type A",
+                    Description = "A",
+                    CreatedAt = DateTime.UtcNow.AddDays(-30),
+                    UpdatedAt = DateTime.UtcNow.AddDays(-30),
+                },
+                new()
+                {
+                    Id = Guid.Parse("10000000-0000-0000-0000-000000000002"),
+                    Name = "Type B",
+                    Description = "B",
+                    CreatedAt = DateTime.UtcNow.AddDays(-30),
+                    UpdatedAt = DateTime.UtcNow.AddDays(-30),
+                },
             };
             _projectStatuses = new List<ProjectStatus>
             {
-                new() { Id = Guid.Parse("20000000-0000-0000-0000-000000000001"), Name = "Active", Description = "Active", CreatedAt = DateTime.UtcNow.AddDays(-30), UpdatedAt = DateTime.UtcNow.AddDays(-30) },
-                new() { Id = Guid.Parse("20000000-0000-0000-0000-000000000002"), Name = "Closed", Description = "Closed", CreatedAt = DateTime.UtcNow.AddDays(-30), UpdatedAt = DateTime.UtcNow.AddDays(-30) },
+                new()
+                {
+                    Id = Guid.Parse("20000000-0000-0000-0000-000000000001"),
+                    Name = "Active",
+                    Description = "Active",
+                    CreatedAt = DateTime.UtcNow.AddDays(-30),
+                    UpdatedAt = DateTime.UtcNow.AddDays(-30),
+                },
+                new()
+                {
+                    Id = Guid.Parse("20000000-0000-0000-0000-000000000002"),
+                    Name = "Closed",
+                    Description = "Closed",
+                    CreatedAt = DateTime.UtcNow.AddDays(-30),
+                    UpdatedAt = DateTime.UtcNow.AddDays(-30),
+                },
             };
             _requestStatuses = new List<RequestStatus>
             {
-                new() { Id = Guid.Parse("30000000-0000-0000-0000-000000000001"), Name = "Requested", Description = "Requested", CreatedAt = DateTime.UtcNow.AddDays(-30), UpdatedAt = DateTime.UtcNow.AddDays(-30) },
-                new() { Id = Guid.Parse("30000000-0000-0000-0000-000000000002"), Name = "Approved", Description = "Approved", CreatedAt = DateTime.UtcNow.AddDays(-30), UpdatedAt = DateTime.UtcNow.AddDays(-30) },
+                new()
+                {
+                    Id = Guid.Parse("30000000-0000-0000-0000-000000000001"),
+                    Name = "Requested",
+                    Description = "Requested",
+                    CreatedAt = DateTime.UtcNow.AddDays(-30),
+                    UpdatedAt = DateTime.UtcNow.AddDays(-30),
+                },
+                new()
+                {
+                    Id = Guid.Parse("30000000-0000-0000-0000-000000000002"),
+                    Name = "Approved",
+                    Description = "Approved",
+                    CreatedAt = DateTime.UtcNow.AddDays(-30),
+                    UpdatedAt = DateTime.UtcNow.AddDays(-30),
+                },
             };
             _progressStatuses = new List<ProgressStatus>
             {
-                new() { Id = Guid.Parse("40000000-0000-0000-0000-000000000001"), Name = "On Track", Description = "On Track", CreatedAt = DateTime.UtcNow.AddDays(-30), UpdatedAt = DateTime.UtcNow.AddDays(-30) },
-                new() { Id = Guid.Parse("40000000-0000-0000-0000-000000000002"), Name = "Delayed", Description = "Delayed", CreatedAt = DateTime.UtcNow.AddDays(-30), UpdatedAt = DateTime.UtcNow.AddDays(-30) },
+                new()
+                {
+                    Id = Guid.Parse("40000000-0000-0000-0000-000000000001"),
+                    Name = "On Track",
+                    Description = "On Track",
+                    CreatedAt = DateTime.UtcNow.AddDays(-30),
+                    UpdatedAt = DateTime.UtcNow.AddDays(-30),
+                },
+                new()
+                {
+                    Id = Guid.Parse("40000000-0000-0000-0000-000000000002"),
+                    Name = "Delayed",
+                    Description = "Delayed",
+                    CreatedAt = DateTime.UtcNow.AddDays(-30),
+                    UpdatedAt = DateTime.UtcNow.AddDays(-30),
+                },
             };
             _classificationLevels = new List<ClassificationLevel>
             {
-                new() { Id = Guid.Parse("50000000-0000-0000-0000-000000000001"), Name = "Confidential", Description = "Conf", CreatedAt = DateTime.UtcNow.AddDays(-30), UpdatedAt = DateTime.UtcNow.AddDays(-30) },
-                new() { Id = Guid.Parse("50000000-0000-0000-0000-000000000002"), Name = "Secret", Description = "Secret", CreatedAt = DateTime.UtcNow.AddDays(-30), UpdatedAt = DateTime.UtcNow.AddDays(-30) },
+                new()
+                {
+                    Id = Guid.Parse("50000000-0000-0000-0000-000000000001"),
+                    Name = "Confidential",
+                    Description = "Conf",
+                    CreatedAt = DateTime.UtcNow.AddDays(-30),
+                    UpdatedAt = DateTime.UtcNow.AddDays(-30),
+                },
+                new()
+                {
+                    Id = Guid.Parse("50000000-0000-0000-0000-000000000002"),
+                    Name = "Secret",
+                    Description = "Secret",
+                    CreatedAt = DateTime.UtcNow.AddDays(-30),
+                    UpdatedAt = DateTime.UtcNow.AddDays(-30),
+                },
             };
 
             _projects = new List<Project>
@@ -91,14 +160,51 @@ namespace Wx1.Unicorn.Api.Pm.Tests.Services
 
             _events = new List<Event>
             {
-                new() { Id = Guid.Parse("60000000-0000-0000-0000-000000000001"), Name = "Kickoff", Description="kickoff", ProjectId = _projects[0].Id, CreatedAt = DateTime.UtcNow.AddDays(-9), UpdatedAt = DateTime.UtcNow.AddDays(-9) },
-                new() { Id = Guid.Parse("60000000-0000-0000-0000-000000000002"), Name = "Review", Description="review",  ProjectId = _projects[0].Id, CreatedAt = DateTime.UtcNow.AddDays(-8), UpdatedAt = DateTime.UtcNow.AddDays(-8) },
+                new()
+                {
+                    Id = Guid.Parse("60000000-0000-0000-0000-000000000001"),
+                    Name = "Kickoff",
+                    Description = "kickoff",
+                    ProjectId = _projects[0].Id,
+                    CreatedAt = DateTime.UtcNow.AddDays(-9),
+                    UpdatedAt = DateTime.UtcNow.AddDays(-9),
+                },
+                new()
+                {
+                    Id = Guid.Parse("60000000-0000-0000-0000-000000000002"),
+                    Name = "Review",
+                    Description = "review",
+                    ProjectId = _projects[0].Id,
+                    CreatedAt = DateTime.UtcNow.AddDays(-8),
+                    UpdatedAt = DateTime.UtcNow.AddDays(-8),
+                },
             };
             _topics = new List<Topic>
             {
-                new() { Id = Guid.Parse("70000000-0000-0000-0000-000000000001"), Name = "Risk", Description="risk", CreatedAt = DateTime.UtcNow.AddDays(-9), UpdatedAt = DateTime.UtcNow.AddDays(-9) },
-                new() { Id = Guid.Parse("70000000-0000-0000-0000-000000000002"), Name = "Budget", Description="budget", CreatedAt = DateTime.UtcNow.AddDays(-8), UpdatedAt = DateTime.UtcNow.AddDays(-8) },
-                new() { Id = Guid.Parse("70000000-0000-0000-0000-000000000003"), Name = "Stakeholders", Description="stakeholders", CreatedAt = DateTime.UtcNow.AddDays(-7), UpdatedAt = DateTime.UtcNow.AddDays(-7) },
+                new()
+                {
+                    Id = Guid.Parse("70000000-0000-0000-0000-000000000001"),
+                    Name = "Risk",
+                    Description = "risk",
+                    CreatedAt = DateTime.UtcNow.AddDays(-9),
+                    UpdatedAt = DateTime.UtcNow.AddDays(-9),
+                },
+                new()
+                {
+                    Id = Guid.Parse("70000000-0000-0000-0000-000000000002"),
+                    Name = "Budget",
+                    Description = "budget",
+                    CreatedAt = DateTime.UtcNow.AddDays(-8),
+                    UpdatedAt = DateTime.UtcNow.AddDays(-8),
+                },
+                new()
+                {
+                    Id = Guid.Parse("70000000-0000-0000-0000-000000000003"),
+                    Name = "Stakeholders",
+                    Description = "stakeholders",
+                    CreatedAt = DateTime.UtcNow.AddDays(-7),
+                    UpdatedAt = DateTime.UtcNow.AddDays(-7),
+                },
             };
 
             _projects[0].Events = new List<Event> { _events[0], _events[1] };
@@ -225,8 +331,8 @@ namespace Wx1.Unicorn.Api.Pm.Tests.Services
             Assert.Equal("Project Gamma", result.Data.Name);
 
             // Verify persisted in db
-            var projectInDb = await _dbContext.Projects
-                .Include(p => p.Events)
+            var projectInDb = await _dbContext
+                .Projects.Include(p => p.Events)
                 .Include(p => p.Topics)
                 .Include(p => p.Documents)
                 .FirstOrDefaultAsync(p => p.Id == result.Data.Id);

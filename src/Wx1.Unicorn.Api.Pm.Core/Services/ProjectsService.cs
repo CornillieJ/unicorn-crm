@@ -15,7 +15,8 @@ namespace Wx1.Unicorn.Api.Pm.Core.Services
     {
         private readonly ApplicationDbContext _dbContext;
 
-        public ProjectsService(ApplicationDbContext dbContext) : base(dbContext, dbContext.Projects)
+        public ProjectsService(ApplicationDbContext dbContext)
+            : base(dbContext, dbContext.Projects)
         {
             _dbContext = dbContext;
         }
@@ -40,25 +41,48 @@ namespace Wx1.Unicorn.Api.Pm.Core.Services
                 return ResultModel<Project>.Failure(ErrorType.Forbidden, "Invalid request model");
 
             if (await DoesEntityAlreadyExist(createRequestModel))
-                return ResultModel<Project>.Failure(ErrorType.Conflict, "A project with this name already exists");
+                return ResultModel<Project>.Failure(
+                    ErrorType.Conflict,
+                    "A project with this name already exists"
+                );
 
             return await ServiceHelper.TryAsync<Project>(async () =>
             {
                 // Validate related entities
-                var projectType = await GetRelatedEntityByIdAsync(_dbContext.ProjectTypes, createRequestModel.ProjectTypeId);
-                var projectStatus = await GetRelatedEntityByIdAsync(_dbContext.ProjectStatuses, createRequestModel.ProjectStatusId);
-                var requestStatus = await GetRelatedEntityByIdAsync(_dbContext.RequestStatuses, createRequestModel.RequestStatusId);
-                var progressStatus = await GetRelatedEntityByIdAsync(_dbContext.ProgressStatuses, createRequestModel.ProgressStatusId);
+                var projectType = await GetRelatedEntityByIdAsync(
+                    _dbContext.ProjectTypes,
+                    createRequestModel.ProjectTypeId
+                );
+                var projectStatus = await GetRelatedEntityByIdAsync(
+                    _dbContext.ProjectStatuses,
+                    createRequestModel.ProjectStatusId
+                );
+                var requestStatus = await GetRelatedEntityByIdAsync(
+                    _dbContext.RequestStatuses,
+                    createRequestModel.RequestStatusId
+                );
+                var progressStatus = await GetRelatedEntityByIdAsync(
+                    _dbContext.ProgressStatuses,
+                    createRequestModel.ProgressStatusId
+                );
 
-                if (createRequestModel.ClassificationLevelId is Guid id &&
-                    id != Guid.Empty)
+                if (createRequestModel.ClassificationLevelId is Guid id && id != Guid.Empty)
                 {
                     _ = await GetRelatedEntityByIdAsync(_dbContext.ClassificationLevels, id);
                 }
 
-                var events = await GetRelatedEntityByIdsAsync(_dbContext.Events, createRequestModel.EventIds);
-                var topics = await GetRelatedEntityByIdsAsync(_dbContext.Topics, createRequestModel.TopicIds);
-                var documents = await GetRelatedEntityByIdsAsync(_dbContext.Documents, createRequestModel.DocumentIds);
+                var events = await GetRelatedEntityByIdsAsync(
+                    _dbContext.Events,
+                    createRequestModel.EventIds
+                );
+                var topics = await GetRelatedEntityByIdsAsync(
+                    _dbContext.Topics,
+                    createRequestModel.TopicIds
+                );
+                var documents = await GetRelatedEntityByIdsAsync(
+                    _dbContext.Documents,
+                    createRequestModel.DocumentIds
+                );
 
                 var project = new Project
                 {
@@ -81,35 +105,58 @@ namespace Wx1.Unicorn.Api.Pm.Core.Services
                 await _dbContext.SaveChangesAsync();
                 return entry.Entity;
             });
-
         }
 
         public async Task<ResultModel<Project>> UpdateAsync(IUpdateRequestModel requestModel)
         {
-
             if (requestModel is not ProjectUpdateRequestModel updateRequestModel)
                 return ResultModel<Project>.Failure(ErrorType.Forbidden, "Invalid request model");
 
             if (await DoesEntityAlreadyExist(updateRequestModel))
-                return ResultModel<Project>.Failure(ErrorType.Conflict, "A project with this name already exists");
+                return ResultModel<Project>.Failure(
+                    ErrorType.Conflict,
+                    "A project with this name already exists"
+                );
 
             return await ServiceHelper.TryAsync<Project>(async () =>
             {
-                var project = await _dbContext.Projects.FirstOrDefaultAsync(x => x.Id == updateRequestModel.Id);
+                var project = await _dbContext.Projects.FirstOrDefaultAsync(x =>
+                    x.Id == updateRequestModel.Id
+                );
                 if (project == null)
                     throw new KeyNotFoundException("Project not found");
 
                 // Validate related entities
-                var projectType = await GetRelatedEntityByIdAsync(_dbContext.ProjectTypes, updateRequestModel.ProjectTypeId);
-                var projectStatus = await GetRelatedEntityByIdAsync(_dbContext.ProjectStatuses, updateRequestModel.ProjectStatusId);
-                var requestStatus = await GetRelatedEntityByIdAsync(_dbContext.RequestStatuses, updateRequestModel.RequestStatusId);
-                var progressStatus = await GetRelatedEntityByIdAsync(_dbContext.ProgressStatuses, updateRequestModel.ProgressStatusId);
-                var events = await GetRelatedEntityByIdsAsync(_dbContext.Events, updateRequestModel.EventIds);
-                var topics = await GetRelatedEntityByIdsAsync(_dbContext.Topics, updateRequestModel.TopicIds);
-                var documents = await GetRelatedEntityByIdsAsync(_dbContext.Documents, updateRequestModel.DocumentIds);
+                var projectType = await GetRelatedEntityByIdAsync(
+                    _dbContext.ProjectTypes,
+                    updateRequestModel.ProjectTypeId
+                );
+                var projectStatus = await GetRelatedEntityByIdAsync(
+                    _dbContext.ProjectStatuses,
+                    updateRequestModel.ProjectStatusId
+                );
+                var requestStatus = await GetRelatedEntityByIdAsync(
+                    _dbContext.RequestStatuses,
+                    updateRequestModel.RequestStatusId
+                );
+                var progressStatus = await GetRelatedEntityByIdAsync(
+                    _dbContext.ProgressStatuses,
+                    updateRequestModel.ProgressStatusId
+                );
+                var events = await GetRelatedEntityByIdsAsync(
+                    _dbContext.Events,
+                    updateRequestModel.EventIds
+                );
+                var topics = await GetRelatedEntityByIdsAsync(
+                    _dbContext.Topics,
+                    updateRequestModel.TopicIds
+                );
+                var documents = await GetRelatedEntityByIdsAsync(
+                    _dbContext.Documents,
+                    updateRequestModel.DocumentIds
+                );
 
-                if (updateRequestModel.ClassificationLevelId is Guid id &&
-                    id != Guid.Empty)
+                if (updateRequestModel.ClassificationLevelId is Guid id && id != Guid.Empty)
                 {
                     _ = await GetRelatedEntityByIdAsync(_dbContext.ClassificationLevels, id);
                 }
@@ -135,7 +182,6 @@ namespace Wx1.Unicorn.Api.Pm.Core.Services
                 await _dbContext.SaveChangesAsync();
                 return entry.Entity;
             });
-
         }
 
         private async Task<bool> DoesEntityAlreadyExist(ProjectCreateRequestModel requestModel)

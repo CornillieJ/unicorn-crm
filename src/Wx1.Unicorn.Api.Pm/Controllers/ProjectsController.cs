@@ -15,7 +15,15 @@ namespace Wx1.Unicorn.Api.Pm.Controllers
         private readonly IDocumentsService _documentsService;
         private readonly IMeetingsService _meetingsService;
 
-        public ProjectsController(IProjectsService service, IEventService eventService, ITopicsService topicsService, IDocumentsService documentsService, IMeetingsService meetingsService, IMapper mapper) : base(service, mapper)
+        public ProjectsController(
+            IProjectsService service,
+            IEventService eventService,
+            ITopicsService topicsService,
+            IDocumentsService documentsService,
+            IMeetingsService meetingsService,
+            IMapper mapper
+        )
+            : base(service, mapper)
         {
             _eventService = eventService;
             _topicsService = topicsService;
@@ -83,7 +91,13 @@ namespace Wx1.Unicorn.Api.Pm.Controllers
             if (!eventResult.IsSuccess)
                 return eventResult.ToActionResult(this, Ok);
 
-            var meetingIds = eventResult.Data.SelectMany(e => e.Meetings ?? Enumerable.Empty<Meeting>()).Select(m => m.Id).Distinct().ToList() ?? [];
+            var meetingIds =
+                eventResult
+                    .Data.SelectMany(e => e.Meetings ?? Enumerable.Empty<Meeting>())
+                    .Select(m => m.Id)
+                    .Distinct()
+                    .ToList()
+                ?? [];
             var meetingResult = await _eventService.GetByIdsAsync(meetingIds);
 
             return meetingResult.ToActionResult(
