@@ -100,11 +100,9 @@ namespace Wx1.Unicorn.Api.Pm.Tests.Services
                 new() { Id = Guid.Parse("70000000-0000-0000-0000-000000000002"), Name = "Budget", Description="budget", CreatedAt = DateTime.UtcNow.AddDays(-8), UpdatedAt = DateTime.UtcNow.AddDays(-8) },
                 new() { Id = Guid.Parse("70000000-0000-0000-0000-000000000003"), Name = "Stakeholders", Description="stakeholders", CreatedAt = DateTime.UtcNow.AddDays(-7), UpdatedAt = DateTime.UtcNow.AddDays(-7) },
             };
-            _documents = new List<Document>
-            {
-                new() { Id = Guid.Parse("80000000-0000-0000-0000-000000000001"), Name = "Spec.pdf", CreatedAt = DateTime.UtcNow.AddDays(-9), UpdatedAt = DateTime.UtcNow.AddDays(-9) },
-                new() { Id = Guid.Parse("80000000-0000-0000-0000-000000000002"), Name = "Plan.docx", CreatedAt = DateTime.UtcNow.AddDays(-8), UpdatedAt = DateTime.UtcNow.AddDays(-8) },
-            };
+
+            _projects[0].Events = new List<Event> { _events[0], _events[1] };
+            _projects[0].Topics = new List<Topic> { _topics[0], _topics[1] };
 
             // Add to in-memory db
             _dbContext.ProjectTypes.AddRange(_projectTypes);
@@ -115,28 +113,12 @@ namespace Wx1.Unicorn.Api.Pm.Tests.Services
             _dbContext.Projects.AddRange(_projects);
             _dbContext.Events.AddRange(_events);
             _dbContext.Topics.AddRange(_topics);
-            _dbContext.Documents.AddRange(_documents);
             _dbContext.SaveChanges();
 
-            // Create service
-            var projectTypesService = new ProjectTypeService(_dbContext);
-            var projectStatusesService = new ProjectStatusesService(_dbContext);
-            var requestStatusesService = new RequestStatusesService(_dbContext);
-            var progressStatusesService = new ProgressStatusesService(_dbContext);
-            var classificationLevelsService = new ClassificationLevelsService(_dbContext);
-
-            _service = new ProjectsService(
-                _dbContext,
-                projectTypesService,
-                projectStatusesService,
-                requestStatusesService,
-                progressStatusesService,
-                classificationLevelsService
-            );
+            _service = new ProjectsService(_dbContext);
         }
 
         #region Get All
-
         [Fact]
         public async Task GetAllAsync_ReturnsAllProjects()
         {
@@ -150,7 +132,6 @@ namespace Wx1.Unicorn.Api.Pm.Tests.Services
             Assert.Contains(list, p => p.Name == "Project Alpha");
             Assert.Contains(list, p => p.Name == "Project Beta");
         }
-
         #endregion
 
         #region Get by Id
@@ -201,9 +182,6 @@ namespace Wx1.Unicorn.Api.Pm.Tests.Services
 
             Assert.NotNull(project.Topics);
             Assert.Equal(2, project.Topics.Count);
-
-            Assert.NotNull(project.Documents);
-            Assert.Single(project.Documents);
         }
 
         [Fact]
@@ -237,7 +215,6 @@ namespace Wx1.Unicorn.Api.Pm.Tests.Services
                 ClassificationLevelId = _classificationLevels[0].Id,
                 EventIds = new[] { _events[0].Id },
                 TopicIds = new[] { _topics[2].Id },
-                DocumentIds = new[] { _documents[1].Id },
             };
 
             // Act
@@ -255,9 +232,8 @@ namespace Wx1.Unicorn.Api.Pm.Tests.Services
                 .FirstOrDefaultAsync(p => p.Id == result.Data.Id);
 
             Assert.NotNull(projectInDb);
-            Assert.NotNull(projectInDb.Events.Count);
-            Assert.NotNull(projectInDb.Topics.Count);
-            Assert.NotNull(projectInDb.Documents.Count);
+            Assert.Single(projectInDb.Events);
+            Assert.Single(projectInDb.Topics);
         }
 
         [Fact]

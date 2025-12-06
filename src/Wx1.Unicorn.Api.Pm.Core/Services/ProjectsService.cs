@@ -14,27 +14,10 @@ namespace Wx1.Unicorn.Api.Pm.Core.Services
     public class ProjectsService : BaseService<Project>, IProjectsService
     {
         private readonly ApplicationDbContext _dbContext;
-        public IProjectTypeService ProjectTypes { get; }
-        public IProjectStatusService ProjectStatuses { get; }
-        public IRequestStatusService RequestStatuses { get; }
-        public IProgressStatusService ProgressStatuses { get; }
-        public IClassificationService ClassificationLevels { get; }
 
-        public ProjectsService(
-            ApplicationDbContext dbContext,
-            IProjectTypeService projectTypes,
-            IProjectStatusService projectStatuses,
-            IRequestStatusService requestStatuses,
-            IProgressStatusService progressStatuses,
-            IClassificationService classificationLevels
-        ) : base(dbContext, dbContext.Projects)
+        public ProjectsService(ApplicationDbContext dbContext) : base(dbContext, dbContext.Projects)
         {
             _dbContext = dbContext;
-            ProjectTypes = projectTypes;
-            ProjectStatuses = projectStatuses;
-            RequestStatuses = requestStatuses;
-            ProgressStatuses = progressStatuses;
-            ClassificationLevels = classificationLevels;
         }
 
         protected override IQueryable<Project> IncludeProperties(IQueryable<Project> dbSet)
