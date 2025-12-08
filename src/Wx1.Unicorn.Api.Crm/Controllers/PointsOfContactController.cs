@@ -36,9 +36,9 @@ namespace Wx1.Unicorn.Api.Crm.Controllers
             );
         }
 
-        [HttpGet("by-departmentids/{departmentIds:IEnumerable<Guid>}")]
+        [HttpGet("by-departmentids")]
         [ProducesResponseType(StatusCodes.Status200OK)]
-        public async Task<IActionResult> GetPointsOfContactByDepartmentIds(
+        public async Task<IActionResult> GetPointsOfContactByDepartmentIds([FromQuery]
             IEnumerable<Guid> departmentIds
         )
         {

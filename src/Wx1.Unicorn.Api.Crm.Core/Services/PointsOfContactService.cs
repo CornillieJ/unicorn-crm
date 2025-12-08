@@ -53,7 +53,7 @@ public class PointsOfContactService : BaseService<PointOfContact>, IPointsOfCont
             );
 
             if (department == null)
-                throw new KeyNotFoundException("Department not found");
+                ResultModel<PointOfContact>.Failure(ErrorType.NotFound, "Department not found");
 
             var poc = new PointOfContact()
             {
@@ -89,7 +89,7 @@ public class PointsOfContactService : BaseService<PointOfContact>, IPointsOfCont
                 .FirstOrDefaultAsync(poc => poc.Id == updateRequestModel.Id);
 
             if (poc == null)
-                throw new KeyNotFoundException("PointOfContact not found");
+                ResultModel<PointOfContact>.Failure(ErrorType.NotFound, "PointOfContact not found");
 
             Person person = new Person();
 
@@ -110,7 +110,7 @@ public class PointsOfContactService : BaseService<PointOfContact>, IPointsOfCont
             );
 
             if (department == null)
-                throw new KeyNotFoundException("Department not found");
+                ResultModel<PointOfContact>.Failure(ErrorType.NotFound, "Department not found");
 
             poc.Name = updateRequestModel.Name?.Trim();
             poc.EmailAddress = updateRequestModel.EmailAddress?.Trim();
@@ -148,7 +148,7 @@ public class PointsOfContactService : BaseService<PointOfContact>, IPointsOfCont
         if (ids.Length == 0)
             return ResultModel<IEnumerable<PointOfContact>>.Failure(
                 ErrorType.Validation,
-                "Deparment IDs cannot be empty"
+                "Department IDs cannot be empty"
             );
 
         return await ServiceHelper.TryAsync<IEnumerable<PointOfContact>>(async () =>
