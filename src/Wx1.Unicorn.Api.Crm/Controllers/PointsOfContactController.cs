@@ -38,8 +38,8 @@ namespace Wx1.Unicorn.Api.Crm.Controllers
 
         [HttpGet("by-departmentids")]
         [ProducesResponseType(StatusCodes.Status200OK)]
-        public async Task<IActionResult> GetPointsOfContactByDepartmentIds([FromQuery]
-            IEnumerable<Guid> departmentIds
+        public async Task<IActionResult> GetPointsOfContactByDepartmentIds(
+            [FromQuery] IEnumerable<Guid> departmentIds
         )
         {
             var pointsOfContactResult = await _pointsOfContactService.GetByDepartmentIdsAsync(
