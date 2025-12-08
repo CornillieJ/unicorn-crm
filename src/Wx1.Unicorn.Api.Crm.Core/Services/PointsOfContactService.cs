@@ -53,7 +53,7 @@ public class PointsOfContactService : BaseService<PointOfContact>, IPointsOfCont
             );
 
             if (department == null)
-                ResultModel<PointOfContact>.Failure(ErrorType.NotFound, "Department not found");
+                throw new KeyNotFoundException("Department not found");
 
             var poc = new PointOfContact()
             {
@@ -89,7 +89,7 @@ public class PointsOfContactService : BaseService<PointOfContact>, IPointsOfCont
                 .FirstOrDefaultAsync(poc => poc.Id == updateRequestModel.Id);
 
             if (poc == null)
-                ResultModel<PointOfContact>.Failure(ErrorType.NotFound, "PointOfContact not found");
+                throw new KeyNotFoundException("PointOfContact not found");
 
             Person person = new Person();
 
@@ -110,7 +110,7 @@ public class PointsOfContactService : BaseService<PointOfContact>, IPointsOfCont
             );
 
             if (department == null)
-                ResultModel<PointOfContact>.Failure(ErrorType.NotFound, "Department not found");
+                throw new KeyNotFoundException("Department not found");
 
             poc.Name = updateRequestModel.Name?.Trim();
             poc.EmailAddress = updateRequestModel.EmailAddress?.Trim();
