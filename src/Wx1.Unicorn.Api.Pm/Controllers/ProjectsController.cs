@@ -24,7 +24,7 @@ namespace Wx1.Unicorn.Api.Pm.Controllers
         }
 
         [HttpGet("{id:guid}/Events")]
-        public async Task<IActionResult> GetEventsWithProject(Guid id)
+        public async Task<IActionResult> GetEventsWithProjectId(Guid id)
         {
             var projectResult = await Service.GetByIdAsync(id);
             if (!projectResult.IsSuccess)
@@ -40,18 +40,18 @@ namespace Wx1.Unicorn.Api.Pm.Controllers
         }
 
         [HttpGet("{id:guid}/Topics")]
-        public async Task<IActionResult> GetTopicsWithProject(Guid id)
+        public async Task<IActionResult> GetTopicsWithProjectId(Guid id)
         {
             var projectResult = await Service.GetByIdAsync(id);
             if (!projectResult.IsSuccess)
                 return projectResult.ToActionResult(this, Ok);
 
-            var topicIds = projectResult.Data.Topics?.Select(e => e.Id).ToList() ?? [];
-            var topicResult = await _eventService.GetByIdsAsync(topicIds);
+            var topicIds = projectResult.Data.Topics?.Select(t => t.Id).ToList() ?? [];
+            var topicResult = await _topicsService.GetByIdsAsync(topicIds);
 
             return topicResult.ToActionResult(
                 this,
-                t => Ok(Mapper.Map<IEnumerable<Event>, IEnumerable<EventDto>>(t))
+                t => Ok(Mapper.Map<IEnumerable<Topic>, IEnumerable<TopicDto>>(t))
             );
         }
 
@@ -62,17 +62,17 @@ namespace Wx1.Unicorn.Api.Pm.Controllers
             if (!projectResult.IsSuccess)
                 return projectResult.ToActionResult(this, Ok);
 
-            var documentIds = projectResult.Data.Documents?.Select(e => e.Id).ToList() ?? [];
-            var documentResult = await _eventService.GetByIdsAsync(documentIds);
+            var documentIds = projectResult.Data.Documents?.Select(d => d.Id).ToList() ?? [];
+            var documentResult = await _documentsService.GetByIdsAsync(documentIds);
 
             return documentResult.ToActionResult(
                 this,
-                d => Ok(Mapper.Map<IEnumerable<Event>, IEnumerable<EventDto>>(d))
+                d => Ok(Mapper.Map<IEnumerable<Document>, IEnumerable<DocumentDto>>(d))
             );
         }
 
         [HttpGet("{id:guid}/Meetings")]
-        public async Task<IActionResult> GetMeetingsWithProject(Guid id)
+        public async Task<IActionResult> GetMeetingsWithProjectId(Guid id)
         {
             var projectResult = await Service.GetByIdAsync(id);
             if (!projectResult.IsSuccess)
@@ -84,11 +84,11 @@ namespace Wx1.Unicorn.Api.Pm.Controllers
                 return eventResult.ToActionResult(this, Ok);
 
             var meetingIds = eventResult.Data.SelectMany(e => e.Meetings ?? Enumerable.Empty<Meeting>()).Select(m => m.Id).Distinct().ToList() ?? [];
-            var meetingResult = await _eventService.GetByIdsAsync(meetingIds);
+            var meetingResult = await _meetingsService.GetByIdsAsync(meetingIds);
 
             return meetingResult.ToActionResult(
                 this,
-                m => Ok(Mapper.Map<IEnumerable<Event>, IEnumerable<EventDto>>(m))
+                m => Ok(Mapper.Map<IEnumerable<Meeting>, IEnumerable<MeetingDto>>(m))
             );
         }
     }
