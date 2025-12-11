@@ -91,7 +91,13 @@ namespace Wx1.Unicorn.Api.Pm.Controllers
             if (!eventResult.IsSuccess)
                 return eventResult.ToActionResult(this, Ok);
 
-            var meetingIds = eventResult.Data.SelectMany(e => e.Meetings ?? Enumerable.Empty<Meeting>()).Select(m => m.Id).Distinct().ToList() ?? [];
+            var meetingIds =
+                eventResult
+                    .Data.SelectMany(e => e.Meetings ?? Enumerable.Empty<Meeting>())
+                    .Select(m => m.Id)
+                    .Distinct()
+                    .ToList()
+                ?? [];
             var meetingResult = await _meetingsService.GetByIdsAsync(meetingIds);
 
             return meetingResult.ToActionResult(
