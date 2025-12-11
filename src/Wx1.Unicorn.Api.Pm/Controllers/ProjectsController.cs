@@ -15,7 +15,15 @@ namespace Wx1.Unicorn.Api.Pm.Controllers
         private readonly IDocumentsService _documentsService;
         private readonly IMeetingsService _meetingsService;
 
-        public ProjectsController(IProjectsService service, IEventService eventService, ITopicsService topicsService, IDocumentsService documentsService, IMeetingsService meetingsService, IMapper mapper) : base(service, mapper)
+        public ProjectsController(
+            IProjectsService service,
+            IEventService eventService,
+            ITopicsService topicsService,
+            IDocumentsService documentsService,
+            IMeetingsService meetingsService,
+            IMapper mapper
+        )
+            : base(service, mapper)
         {
             _eventService = eventService;
             _topicsService = topicsService;
