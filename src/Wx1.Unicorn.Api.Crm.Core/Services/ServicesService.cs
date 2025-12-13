@@ -1,7 +1,11 @@
-﻿using Wx1.Unicorn.Api.Crm.Core.Data;
+﻿using Microsoft.EntityFrameworkCore;
+using Wx1.Unicorn.Api.Crm.Core.Data;
 using Wx1.Unicorn.Api.Crm.Core.Entities;
 using Wx1.Unicorn.Api.Crm.Core.Services.Base;
 using Wx1.Unicorn.Api.Crm.Core.Services.Interfaces;
+using Wx1.Unicorn.Api.Crm.Core.Services.Models.RequestModels;
+using Wx1.Unicorn.Api.Shared;
+using Wx1.Unicorn.Api.Shared.Helpers;
 using Wx1.Unicorn.Api.Shared.Services.Models.Interfaces;
 using Wx1.Unicorn.Api.Shared.Services.Models.ResultModels;
 
@@ -9,17 +13,126 @@ namespace Wx1.Unicorn.Api.Crm.Core.Services;
 
 public class ServicesService : BaseService<Service>, IServicesService
 {
+    private readonly ApplicationDbContext _dbContext;
+
     public ServicesService(ApplicationDbContext dbContext)
-        : base(dbContext, dbContext.Services) { }
+        : base(dbContext, dbContext.Services)
+    {
+        _dbContext = dbContext;
+    }
 
     protected override IQueryable<Service> IncludeProperties(IQueryable<Service> dbSet)
     {
-        return dbSet;
+        return dbSet.Include(s => s.Amenities).Include(s => s.Country);
     }
 
-    public Task<ResultModel<Service>> CreateNewAsync(ICreateRequestModel requestModel) =>
-        throw new NotImplementedException();
+    public async Task<ResultModel<Service>> CreateNewAsync(ICreateRequestModel requestModel)
+    {
+        if (requestModel is not ServiceCreateRequestModel createModel)
+            return ResultModel<Service>.Failure(ErrorType.Validation, "Invalid request model");
+        if (await DoesEntityAlreadyExistAsync(createModel))
+            return ResultModel<Service>.Failure(ErrorType.Conflict, "Service already exists");
 
-    public Task<ResultModel<Service>> UpdateAsync(IUpdateRequestModel requestModel) =>
-        throw new NotImplementedException();
+        return await ServiceHelper.TryAsync<Service>(async () =>
+        {
+            var amenities = await GetRelatedEntityByIdsAsync(
+                _dbContext.Amenities,
+                createModel.AmenitiesIds ?? Enumerable.Empty<Guid>()
+            );
+
+            if (createModel.CountryId != null && createModel.CountryId != Guid.Empty) //Check country only if provided
+                _ = await GetRelatedEntityByIdAsync(_dbContext.Countries, createModel.CountryId);
+
+            var service = new Service
+            {
+                Name = createModel.Name?.Trim(),
+                Street = createModel.Street?.Trim(),
+                Number = createModel.Number?.Trim(),
+                PostalCode = createModel.PostalCode?.Trim(),
+                City = createModel.City?.Trim(),
+                CountryId = createModel.CountryId,
+                Amenities = amenities ?? [],
+                CreatedAt = DateTime.UtcNow,
+                UpdatedAt = DateTime.UtcNow,
+            };
+
+            var entry = await _dbContext.Services.AddAsync(service);
+            await _dbContext.SaveChangesAsync();
+            return entry.Entity;
+        });
+    }
+
+    public async Task<ResultModel<Service>> UpdateAsync(IUpdateRequestModel requestModel)
+    {
+        if (requestModel is not ServiceUpdateRequestModel updateModel)
+            return ResultModel<Service>.Failure(ErrorType.Validation, "Invalid request model");
+        if (await DoesEntityAlreadyExistAsync(updateModel))
+            return ResultModel<Service>.Failure(ErrorType.Conflict, "Service already exists");
+
+        return await ServiceHelper.TryAsync<Service>(async () =>
+        {
+            var service = await _dbContext
+                .Services.Include(s => s.Amenities)
+                .FirstOrDefaultAsync(s => s.Id == updateModel.Id);
+
+            if (service == null)
+                throw new KeyNotFoundException("Service not found");
+
+            var amenities = await GetRelatedEntityByIdsAsync(
+                _dbContext.Amenities,
+                updateModel.AmenitiesIds
+            );
+
+            if (updateModel.CountryId != null && updateModel.CountryId != Guid.Empty) //Check country only if provided
+                _ = await GetRelatedEntityByIdAsync(_dbContext.Countries, updateModel.CountryId);
+
+            service.Name = updateModel.Name?.Trim();
+            service.Street = updateModel.Street?.Trim();
+            service.Number = updateModel.Number?.Trim();
+            service.PostalCode = updateModel.PostalCode?.Trim();
+            service.City = updateModel.City?.Trim();
+            service.CountryId = updateModel.CountryId;
+            service.UpdatedAt = DateTime.UtcNow;
+            if (amenities is not null)
+                service.Amenities = amenities ?? [];
+
+            _dbContext.Services.Update(service);
+            await _dbContext.SaveChangesAsync();
+            return service;
+        });
+    }
+
+    private async Task<bool> DoesEntityAlreadyExistAsync(ServiceCreateRequestModel requestModel)
+    {
+        string name = requestModel.Name?.Trim() ?? string.Empty;
+        string street = requestModel.Street?.Trim() ?? string.Empty;
+        string number = requestModel.Number?.Trim() ?? string.Empty;
+
+        if (requestModel is ServiceUpdateRequestModel updateRequestModel)
+            return await _dbContext.Services.AnyAsync(x =>
+                x.Name == name
+                && x.Street == street
+                && x.Number == number
+                && x.Id != updateRequestModel.Id
+            );
+
+        return await _dbContext.Services.AnyAsync(x =>
+            x.Name == name && x.Street == street && x.Number == number
+        );
+    }
+
+    public async Task<ResultModel<IEnumerable<Service>>> GetByAmenityIds(
+        IEnumerable<Guid> amenityIds
+    )
+    {
+        return await ServiceHelper.TryAsync<IEnumerable<Service>>(async () =>
+        {
+            var allServices = (await GetAllAsync()).Data;
+
+            if (amenityIds is null)
+                return allServices;
+
+            return allServices.Where(s => amenityIds.All(id => s.Amenities.Any(a => a.Id == id)));
+        });
+    }
 }

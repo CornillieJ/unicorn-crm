@@ -1,5 +1,8 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36511.14 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Wx1.Unicorn.Api.Crm", "Wx1.Unicorn.Api.Crm\Wx1.Unicorn.Api.Crm.csproj", "{901D9236-3B52-401A-8556-BFED6C48BF9E}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Wx1.Unicorn.Api.Crm.Core", "Wx1.Unicorn.Api.Crm.Core\Wx1.Unicorn.Api.Crm.Core.csproj", "{6F6B277F-1EFD-4339-B496-E58C473CAF04}"
@@ -17,6 +20,8 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Wx1.Unicorn.Api.Shared", "Wx1.Unicorn.Api.Shared\Wx1.Unicorn.Api.Shared.csproj", "{08EB5190-E117-4F09-917C-F16093ED9787}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Wx1.Unicorn.Api.Crm.Tests", "Wx1.Unicorn.Api.Crm.Tests\Wx1.Unicorn.Api.Crm.Tests.csproj", "{763B79EB-0611-4A1E-A2EE-8DA5E75DB95A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Wx1.Unicorn.Api.Pm.Tests", "Wx1.Unicorn.Api.Pm.Tests\Wx1.Unicorn.Api.Pm.Tests.csproj", "{F15BAA9E-D345-4914-9B6C-A247B3CCBF8F}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -60,5 +65,15 @@ Global
 		{763B79EB-0611-4A1E-A2EE-8DA5E75DB95A}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{763B79EB-0611-4A1E-A2EE-8DA5E75DB95A}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{763B79EB-0611-4A1E-A2EE-8DA5E75DB95A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F15BAA9E-D345-4914-9B6C-A247B3CCBF8F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F15BAA9E-D345-4914-9B6C-A247B3CCBF8F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F15BAA9E-D345-4914-9B6C-A247B3CCBF8F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F15BAA9E-D345-4914-9B6C-A247B3CCBF8F}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {2025E81D-8619-42D1-A53F-B0D6C6BC3EF7}
 	EndGlobalSection
 EndGlobal
