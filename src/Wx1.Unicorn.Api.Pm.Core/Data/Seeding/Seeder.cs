@@ -48,10 +48,20 @@ public static class Seeder
         modelBuilder.Entity<ApplicationUser>().HasData(users);
         modelBuilder.Entity<IdentityRole>().HasData(roles);
 
-        modelBuilder.Entity<IdentityUserRole<string>>().HasData(
-            new IdentityUserRole<string> { RoleId = roles.First().Id, UserId = users.First().Id },
-            new IdentityUserRole<string> { RoleId = roles.Skip(1).First().Id, UserId = users.Skip(1).First().Id }
-        );
+        modelBuilder
+            .Entity<IdentityUserRole<string>>()
+            .HasData(
+                new IdentityUserRole<string>
+                {
+                    RoleId = roles.First().Id,
+                    UserId = users.First().Id,
+                },
+                new IdentityUserRole<string>
+                {
+                    RoleId = roles.Skip(1).First().Id,
+                    UserId = users.Skip(1).First().Id,
+                }
+            );
 
         modelBuilder.Entity<ClassificationLevel>().HasData(classificationLevels);
         modelBuilder.Entity<SecurityLevel>().HasData(securityLevels);
@@ -147,22 +157,22 @@ public static class Seeder
                 Id = Guid.Parse("11111111-aaaa-aaaa-aaaa-aaaaaaaaa001"),
                 Name = "Publiek",
                 Description = "Publiek toegankelijke informatie",
-                CreatedAt = SeededAt
+                CreatedAt = SeededAt,
             },
             new ClassificationLevel
             {
                 Id = Guid.Parse("11111111-aaaa-aaaa-aaaa-aaaaaaaaa002"),
                 Name = "Vertrouwelijk",
                 Description = "Beperkte distributie binnen organisatie/partners",
-                CreatedAt = SeededAt
+                CreatedAt = SeededAt,
             },
             new ClassificationLevel
             {
                 Id = Guid.Parse("11111111-aaaa-aaaa-aaaa-aaaaaaaaa003"),
                 Name = "Geheim",
                 Description = "Sterk beperkte distributie, streng gecontroleerd",
-                CreatedAt = SeededAt
-            }
+                CreatedAt = SeededAt,
+            },
         };
     }
 
@@ -175,15 +185,15 @@ public static class Seeder
                 Id = Guid.Parse("22222222-bbbb-bbbb-bbbb-bbbbbbbbb001"),
                 Name = "Low",
                 Description = "Standaard beveiliging",
-                CreatedAt = SeededAt
+                CreatedAt = SeededAt,
             },
             new SecurityLevel
             {
                 Id = Guid.Parse("22222222-bbbb-bbbb-bbbb-bbbbbbbbb002"),
                 Name = "High",
                 Description = "Verhoogde beveiliging + checks",
-                CreatedAt = SeededAt
-            }
+                CreatedAt = SeededAt,
+            },
         };
     }
 
@@ -196,22 +206,22 @@ public static class Seeder
                 Id = Guid.Parse("33333333-cccc-cccc-cccc-ccccccccc001"),
                 Name = "Requested",
                 Description = "In aanvraag",
-                CreatedAt = SeededAt
+                CreatedAt = SeededAt,
             },
             new RequestStatus
             {
                 Id = Guid.Parse("33333333-cccc-cccc-cccc-ccccccccc002"),
                 Name = "Approved",
                 Description = "Goedgekeurd",
-                CreatedAt = SeededAt
+                CreatedAt = SeededAt,
             },
             new RequestStatus
             {
                 Id = Guid.Parse("33333333-cccc-cccc-cccc-ccccccccc003"),
                 Name = "Denied",
                 Description = "Afgewezen",
-                CreatedAt = SeededAt
-            }
+                CreatedAt = SeededAt,
+            },
         };
     }
 
@@ -224,36 +234,36 @@ public static class Seeder
                 Id = Guid.Parse("44444444-dddd-dddd-dddd-ddddddddd001"),
                 Name = "ToPlan",
                 Description = "Nog te plannen",
-                CreatedAt = SeededAt
+                CreatedAt = SeededAt,
             },
             new ProgressStatus
             {
                 Id = Guid.Parse("44444444-dddd-dddd-dddd-ddddddddd002"),
                 Name = "Planned",
                 Description = "Gepland",
-                CreatedAt = SeededAt
+                CreatedAt = SeededAt,
             },
             new ProgressStatus
             {
                 Id = Guid.Parse("44444444-dddd-dddd-dddd-ddddddddd003"),
                 Name = "Ongoing",
                 Description = "Bezig",
-                CreatedAt = SeededAt
+                CreatedAt = SeededAt,
             },
             new ProgressStatus
             {
                 Id = Guid.Parse("44444444-dddd-dddd-dddd-ddddddddd004"),
                 Name = "Done",
                 Description = "Afgewerkt",
-                CreatedAt = SeededAt
+                CreatedAt = SeededAt,
             },
             new ProgressStatus
             {
                 Id = Guid.Parse("44444444-dddd-dddd-dddd-ddddddddd005"),
                 Name = "Cancelled",
                 Description = "Geannuleerd",
-                CreatedAt = SeededAt
-            }
+                CreatedAt = SeededAt,
+            },
         };
     }
 
@@ -266,15 +276,15 @@ public static class Seeder
                 Id = Guid.Parse("55555555-eeee-eeee-eeee-eeeeeeeee001"),
                 Name = "Operatie",
                 Description = "Operationele projecten met uitvoering in het veld",
-                CreatedAt = SeededAt
+                CreatedAt = SeededAt,
             },
             new ProjectType
             {
                 Id = Guid.Parse("55555555-eeee-eeee-eeee-eeeeeeeee002"),
                 Name = "Innovatie",
                 Description = "Onderzoek/innovatieprojecten met partners",
-                CreatedAt = SeededAt
-            }
+                CreatedAt = SeededAt,
+            },
         };
     }
 
@@ -287,29 +297,29 @@ public static class Seeder
                 Id = Guid.Parse("66666666-ffff-ffff-ffff-fffffffff001"),
                 Name = "Voorstel",
                 Description = "Voorstel voor project",
-                CreatedAt = SeededAt
+                CreatedAt = SeededAt,
             },
             new ProjectStatus
             {
                 Id = Guid.Parse("66666666-ffff-ffff-ffff-fffffffff002"),
                 Name = "Gepland",
                 Description = "Project is ingepland",
-                CreatedAt = SeededAt
+                CreatedAt = SeededAt,
             },
             new ProjectStatus
             {
                 Id = Guid.Parse("66666666-ffff-ffff-ffff-fffffffff003"),
                 Name = "Aan de gang",
                 Description = "Project loopt",
-                CreatedAt = SeededAt
+                CreatedAt = SeededAt,
             },
             new ProjectStatus
             {
                 Id = Guid.Parse("66666666-ffff-ffff-ffff-fffffffff004"),
                 Name = "Afgehandeld",
                 Description = "Project afgerond",
-                CreatedAt = SeededAt
-            }
+                CreatedAt = SeededAt,
+            },
         };
     }
 
@@ -322,15 +332,15 @@ public static class Seeder
                 Id = Guid.Parse("77777777-1111-1111-1111-111111111001"),
                 Name = "Kick-off",
                 Description = "Startmeeting",
-                CreatedAt = SeededAt
+                CreatedAt = SeededAt,
             },
             new MeetingType
             {
                 Id = Guid.Parse("77777777-1111-1111-1111-111111111002"),
                 Name = "After Action Review",
                 Description = "Evaluatie en lessons learned",
-                CreatedAt = SeededAt
-            }
+                CreatedAt = SeededAt,
+            },
         };
     }
 
@@ -344,7 +354,7 @@ public static class Seeder
                 Name = "HQ - Room A",
                 Description = "HQ - Room A (Secure)",
                 AmountOfSeats = 12,
-                CreatedAt = SeededAt
+                CreatedAt = SeededAt,
             },
             new MeetingRoom
             {
@@ -352,8 +362,8 @@ public static class Seeder
                 Name = "HQ - Room B",
                 Description = "HQ - Room B",
                 AmountOfSeats = 8,
-                CreatedAt = SeededAt
-            }
+                CreatedAt = SeededAt,
+            },
         };
     }
 
@@ -366,15 +376,15 @@ public static class Seeder
                 Id = Guid.Parse("99999999-3333-3333-3333-333333333001"),
                 Name = "Briefing",
                 Description = "Informatie/briefing sessie",
-                CreatedAt = SeededAt
+                CreatedAt = SeededAt,
             },
             new SessionType
             {
                 Id = Guid.Parse("99999999-3333-3333-3333-333333333002"),
                 Name = "Workshop",
                 Description = "Interactieve werksessie",
-                CreatedAt = SeededAt
-            }
+                CreatedAt = SeededAt,
+            },
         };
     }
 
@@ -387,22 +397,22 @@ public static class Seeder
                 Id = Guid.Parse("aaaaaaaa-4444-4444-4444-444444444001"),
                 Name = "Planning",
                 Description = "Planning, timing en deliverables",
-                CreatedAt = SeededAt
+                CreatedAt = SeededAt,
             },
             new Topic
             {
                 Id = Guid.Parse("aaaaaaaa-4444-4444-4444-444444444002"),
                 Name = "Veiligheid",
                 Description = "Security, policies en maatregelen",
-                CreatedAt = SeededAt
+                CreatedAt = SeededAt,
             },
             new Topic
             {
                 Id = Guid.Parse("aaaaaaaa-4444-4444-4444-444444444003"),
                 Name = "Operaties",
                 Description = "Operationele context en uitvoering",
-                CreatedAt = SeededAt
-            }
+                CreatedAt = SeededAt,
+            },
         };
     }
 
@@ -415,15 +425,15 @@ public static class Seeder
                 Id = Guid.Parse("bbbbbbbb-5555-5555-5555-555555555001"),
                 Name = "AAR – After Action Report",
                 Description = "After Action Report",
-                CreatedAt = SeededAt
+                CreatedAt = SeededAt,
             },
             new DocumentType
             {
                 Id = Guid.Parse("bbbbbbbb-5555-5555-5555-555555555002"),
                 Name = "MOU – Memorandum of Understanding",
                 Description = "Memorandum of Understanding",
-                CreatedAt = SeededAt
-            }
+                CreatedAt = SeededAt,
+            },
         };
     }
 
@@ -436,10 +446,11 @@ public static class Seeder
                 Id = Guid.Parse("cccccccc-6666-6666-6666-666666666001"),
                 Name = "AAR Template",
                 DocumentUrl = "https://example.com/templates/aar.docx",
-                ContentType = "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                ContentType =
+                    "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
                 Description = "Template voor AAR",
                 TypeId = Guid.Parse("bbbbbbbb-5555-5555-5555-555555555001"), // AAR – After Action Report
-                CreatedAt = SeededAt
+                CreatedAt = SeededAt,
             },
             new Document
             {
@@ -449,7 +460,7 @@ public static class Seeder
                 ContentType = "application/pdf",
                 Description = "Voorbeeld MOU (draft)",
                 TypeId = Guid.Parse("bbbbbbbb-5555-5555-5555-555555555002"), // MOU – Memorandum of Understanding
-                CreatedAt = SeededAt
+                CreatedAt = SeededAt,
             },
             new Document
             {
@@ -459,18 +470,19 @@ public static class Seeder
                 ContentType = "application/pdf",
                 Description = "Roadmap voor gezamenlijke cyberdefensie",
                 TypeId = Guid.Parse("bbbbbbbb-5555-5555-5555-555555555002"), // MOU – Memorandum of Understanding
-                CreatedAt = SeededAt
+                CreatedAt = SeededAt,
             },
             new Document
             {
                 Id = Guid.Parse("cccccccc-6666-6666-6666-666666666004"),
                 Name = "Exercise scenario draft",
                 DocumentUrl = "https://example.com/docs/exercise-scenario.docx",
-                ContentType = "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                ContentType =
+                    "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
                 Description = "Eerste draft van het oefenscenario",
                 TypeId = Guid.Parse("bbbbbbbb-5555-5555-5555-555555555001"), // AAR – After Action Report
-                CreatedAt = SeededAt
-            }
+                CreatedAt = SeededAt,
+            },
         };
     }
 
@@ -488,8 +500,8 @@ public static class Seeder
                 ProjectStatusId = Guid.Parse("66666666-ffff-ffff-ffff-fffffffff003"), // Aan de gang
                 ClassificationLevelId = Guid.Parse("11111111-aaaa-aaaa-aaaa-aaaaaaaaa002"), // Vertrouwelijk
                 RequestStatusId = Guid.Parse("33333333-cccc-cccc-cccc-ccccccccc002"), // Approved
-            ProgressStatusId = Guid.Parse("44444444-dddd-dddd-dddd-ddddddddd003"), // Ongoing
-                CreatedAt = SeededAt
+                ProgressStatusId = Guid.Parse("44444444-dddd-dddd-dddd-ddddddddd003"), // Ongoing
+                CreatedAt = SeededAt,
             },
             new Project
             {
@@ -502,7 +514,7 @@ public static class Seeder
                 ClassificationLevelId = Guid.Parse("11111111-aaaa-aaaa-aaaa-aaaaaaaaa001"), // Publiek
                 RequestStatusId = Guid.Parse("33333333-cccc-cccc-cccc-ccccccccc002"), // Approved
                 ProgressStatusId = Guid.Parse("44444444-dddd-dddd-dddd-ddddddddd002"), // Planned
-                CreatedAt = SeededAt
+                CreatedAt = SeededAt,
             },
             new Project
             {
@@ -515,8 +527,8 @@ public static class Seeder
                 ClassificationLevelId = Guid.Parse("11111111-aaaa-aaaa-aaaa-aaaaaaaaa003"), // Geheim
                 RequestStatusId = Guid.Parse("33333333-cccc-cccc-cccc-ccccccccc001"), // Requested
                 ProgressStatusId = Guid.Parse("44444444-dddd-dddd-dddd-ddddddddd001"), // ToPlan
-                CreatedAt = SeededAt
-            }
+                CreatedAt = SeededAt,
+            },
         };
     }
 
@@ -532,7 +544,7 @@ public static class Seeder
                 StartDate = new DateTime(2025, 03, 20, 0, 0, 0, DateTimeKind.Utc),
                 EndDate = new DateTime(2025, 03, 27, 0, 0, 0, DateTimeKind.Utc),
                 ProjectId = Guid.Parse("dddddddd-7777-7777-7777-777777777001"),
-                CreatedAt = SeededAt
+                CreatedAt = SeededAt,
             },
             new Event
             {
@@ -542,7 +554,7 @@ public static class Seeder
                 StartDate = new DateTime(2025, 04, 10, 0, 0, 0, DateTimeKind.Utc),
                 EndDate = new DateTime(2025, 04, 20, 0, 0, 0, DateTimeKind.Utc),
                 ProjectId = Guid.Parse("dddddddd-7777-7777-7777-777777777002"),
-                CreatedAt = SeededAt
+                CreatedAt = SeededAt,
             },
             new Event
             {
@@ -552,8 +564,8 @@ public static class Seeder
                 StartDate = new DateTime(2025, 05, 01, 0, 0, 0, DateTimeKind.Utc),
                 EndDate = new DateTime(2025, 05, 15, 0, 0, 0, DateTimeKind.Utc),
                 ProjectId = Guid.Parse("dddddddd-7777-7777-7777-777777777003"),
-                CreatedAt = SeededAt
-            }
+                CreatedAt = SeededAt,
+            },
         };
     }
 
@@ -582,7 +594,7 @@ public static class Seeder
 
                 HostId = Guid.Parse("aaaaaaaa-0000-0000-0000-000000000005"),
 
-                CreatedAt = SeededAt
+                CreatedAt = SeededAt,
             },
             new Meeting
             {
@@ -602,7 +614,7 @@ public static class Seeder
                 ProgressStatusId = Guid.Parse("44444444-dddd-dddd-dddd-ddddddddd002"), // Planned
 
                 HostId = Guid.Parse("aaaaaaaa-0000-0000-0000-000000000006"),
-                CreatedAt = SeededAt
+                CreatedAt = SeededAt,
             },
             new Meeting
             {
@@ -622,8 +634,8 @@ public static class Seeder
                 ProgressStatusId = Guid.Parse("44444444-dddd-dddd-dddd-ddddddddd001"), // ToPlan
 
                 HostId = Guid.Parse("aaaaaaaa-0000-0000-0000-000000000007"),
-                CreatedAt = SeededAt
-            }
+                CreatedAt = SeededAt,
+            },
         };
     }
 
@@ -646,7 +658,7 @@ public static class Seeder
                 RequestStatusId = Guid.Parse("33333333-cccc-cccc-cccc-ccccccccc002"), // Approved
                 ProgressStatusId = Guid.Parse("44444444-dddd-dddd-dddd-ddddddddd002"), // Planned
 
-                CreatedAt = SeededAt
+                CreatedAt = SeededAt,
             },
             new Session
             {
@@ -663,7 +675,7 @@ public static class Seeder
                 RequestStatusId = Guid.Parse("33333333-cccc-cccc-cccc-ccccccccc002"), // Approved
                 ProgressStatusId = Guid.Parse("44444444-dddd-dddd-dddd-ddddddddd002"), // Planned
 
-                CreatedAt = SeededAt
+                CreatedAt = SeededAt,
             },
             new Session
             {
@@ -680,7 +692,7 @@ public static class Seeder
                 RequestStatusId = Guid.Parse("33333333-cccc-cccc-cccc-ccccccccc002"), // Approved
                 ProgressStatusId = Guid.Parse("44444444-dddd-dddd-dddd-ddddddddd002"), // Planned
 
-                CreatedAt = SeededAt
+                CreatedAt = SeededAt,
             },
             new Session
             {
@@ -697,7 +709,7 @@ public static class Seeder
                 RequestStatusId = Guid.Parse("33333333-cccc-cccc-cccc-ccccccccc001"), // Requested
                 ProgressStatusId = Guid.Parse("44444444-dddd-dddd-dddd-ddddddddd001"), // ToPlan
 
-                CreatedAt = SeededAt
+                CreatedAt = SeededAt,
             },
             new Session
             {
@@ -714,8 +726,8 @@ public static class Seeder
                 RequestStatusId = Guid.Parse("33333333-cccc-cccc-cccc-ccccccccc001"), // Requested
                 ProgressStatusId = Guid.Parse("44444444-dddd-dddd-dddd-ddddddddd001"), // ToPlan
 
-                CreatedAt = SeededAt
-            }
+                CreatedAt = SeededAt,
+            },
         };
     }
 
@@ -726,13 +738,13 @@ public static class Seeder
             new
             {
                 ProjectsId = new Guid("dddddddd-7777-7777-7777-777777777001"),
-                TopicsId   = new Guid("aaaaaaaa-4444-4444-4444-444444444001")
+                TopicsId = new Guid("aaaaaaaa-4444-4444-4444-444444444001"),
             },
             new
             {
                 ProjectsId = new Guid("dddddddd-7777-7777-7777-777777777001"),
-                TopicsId   = new Guid("aaaaaaaa-4444-4444-4444-444444444002")
-            }
+                TopicsId = new Guid("aaaaaaaa-4444-4444-4444-444444444002"),
+            },
         };
     }
 
@@ -743,36 +755,36 @@ public static class Seeder
             new
             {
                 MeetingsId = new Guid("ffffffff-9999-9999-9999-999999999001"),
-                TopicsId   = new Guid("aaaaaaaa-4444-4444-4444-444444444001")
+                TopicsId = new Guid("aaaaaaaa-4444-4444-4444-444444444001"),
             },
             new
             {
                 MeetingsId = new Guid("ffffffff-9999-9999-9999-999999999001"),
-                TopicsId   = new Guid("aaaaaaaa-4444-4444-4444-444444444003")
-            }
+                TopicsId = new Guid("aaaaaaaa-4444-4444-4444-444444444003"),
+            },
         };
     }
 
     private static IEnumerable<object> GetProjectDocuments()
     {
         return new[]
-    {
-        new
         {
-            ProjectsId  = new Guid("dddddddd-7777-7777-7777-777777777001"),
-            DocumentsId = new Guid("cccccccc-6666-6666-6666-666666666001")
-        },
-        new
-        {
-            ProjectsId  = new Guid("dddddddd-7777-7777-7777-777777777002"),
-            DocumentsId = new Guid("cccccccc-6666-6666-6666-666666666003") 
-        },
-        new
-        {
-            ProjectsId  = new Guid("dddddddd-7777-7777-7777-777777777003"),
-            DocumentsId = new Guid("cccccccc-6666-6666-6666-666666666004") 
-        }
-    };
+            new
+            {
+                ProjectsId = new Guid("dddddddd-7777-7777-7777-777777777001"),
+                DocumentsId = new Guid("cccccccc-6666-6666-6666-666666666001"),
+            },
+            new
+            {
+                ProjectsId = new Guid("dddddddd-7777-7777-7777-777777777002"),
+                DocumentsId = new Guid("cccccccc-6666-6666-6666-666666666003"),
+            },
+            new
+            {
+                ProjectsId = new Guid("dddddddd-7777-7777-7777-777777777003"),
+                DocumentsId = new Guid("cccccccc-6666-6666-6666-666666666004"),
+            },
+        };
     }
 
     private static IEnumerable<object> GetMeetingDocuments()
@@ -781,9 +793,9 @@ public static class Seeder
         {
             new
             {
-                MeetingsId  = new Guid("ffffffff-9999-9999-9999-999999999001"),
-                DocumentsId = new Guid("cccccccc-6666-6666-6666-666666666002")
-            }
+                MeetingsId = new Guid("ffffffff-9999-9999-9999-999999999001"),
+                DocumentsId = new Guid("cccccccc-6666-6666-6666-666666666002"),
+            },
         };
     }
 }
