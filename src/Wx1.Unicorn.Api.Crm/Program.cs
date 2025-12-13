@@ -1,5 +1,3 @@
-using Microsoft.EntityFrameworkCore;
-using Wx1.Unicorn.Api.Crm.Core.Data;
 using Wx1.Unicorn.Api.Crm.Extensions;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -24,6 +22,7 @@ if (app.Environment.IsDevelopment())
             "/swagger/v1/swagger.json",
             "WorkPlace Experience 1 - Unicorn - Customer Relationship Management"
         );
+        options.DefaultModelExpandDepth(0);
     });
 }
 
