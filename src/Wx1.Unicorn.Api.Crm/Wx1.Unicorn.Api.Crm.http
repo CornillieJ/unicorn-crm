@@ -1,0 +1,6 @@
+@Wx1.Unicorn.Api.Crm_HostAddress = http://localhost:5043
+
+GET {{Wx1.Unicorn.Api.Crm_HostAddress}}/Crm/
+Accept: application/json
+
+###

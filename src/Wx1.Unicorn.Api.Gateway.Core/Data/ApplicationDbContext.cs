@@ -1,0 +1,51 @@
+﻿using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
+using Wx1.Unicorn.Api.Gateway.Core.Data.Seeding;
+using Wx1.Unicorn.Api.Gateway.Core.Entities;
+
+namespace Wx1.Unicorn.Api.Gateway.Core.Data;
+
+public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
+{
+    private const string Schema = "Gateway";
+
+    public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
+        : base(options) { }
+
+    // DbSets
+    public DbSet<ClassificationClearance> ClassificationClearances { get; set; }
+    public DbSet<Encounter> Encounters { get; set; }
+    public DbSet<Location> Locations { get; set; }
+    public DbSet<Logistic> Logistics { get; set; }
+    public DbSet<LogisticType> LogisticTypes { get; set; }
+    public DbSet<LogisticProgressStatus> LogisticsProgressStatuses { get; set; }
+    public DbSet<MeetingAttendee> MeetingAttendees { get; set; }
+    public DbSet<MeetingHost> MeetingHosts { get; set; }
+    public DbSet<MeetingLocation> MeetingLocations { get; set; }
+    public DbSet<PersonProject> PersonProjects { get; set; }
+
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        modelBuilder.HasDefaultSchema(Schema);
+        #region Location
+        modelBuilder.Entity<Location>().Property(l => l.Name).HasMaxLength(200);
+        modelBuilder.Entity<Location>().Property(l => l.Street).HasMaxLength(200);
+        modelBuilder.Entity<Location>().Property(l => l.Number).HasMaxLength(20);
+        modelBuilder.Entity<Location>().Property(l => l.City).HasMaxLength(100);
+        modelBuilder.Entity<Location>().Property(l => l.PostalCode).HasMaxLength(20);
+        #endregion Location
+
+        #region Logistic
+        modelBuilder.Entity<Logistic>().Property(l => l.ProgressStatus).HasMaxLength(50);
+        modelBuilder.Entity<Logistic>().Property(l => l.ExtraInfo).HasMaxLength(1000);
+        modelBuilder.Entity<Logistic>().Property(l => l.Price).HasPrecision(18, 2);
+        #endregion Logistic
+
+        #region LogisticType
+        modelBuilder.Entity<LogisticType>().Property(lt => lt.Name).HasMaxLength(100);
+        #endregion LogisticType
+
+        Seeder.Seed(modelBuilder);
+        base.OnModelCreating(modelBuilder);
+    }
+}
