@@ -46,7 +46,7 @@ public class ClearanceLevelsService : BaseService<ClearanceLevel>, IClearanceLev
         {
             var clearanceLevel = new ClearanceLevel()
             {
-                Name = createRequestModel.Name,
+                Name = createRequestModel.Name?.Trim(),
                 CreatedAt = DateTime.UtcNow,
                 UpdatedAt = DateTime.UtcNow,
             };
@@ -80,7 +80,7 @@ public class ClearanceLevelsService : BaseService<ClearanceLevel>, IClearanceLev
             if (clearanceLevel == null)
                 throw new KeyNotFoundException();
 
-            clearanceLevel.Name = updateRequestModel.Name;
+            clearanceLevel.Name = updateRequestModel.Name?.Trim();
             clearanceLevel.UpdatedAt = DateTime.UtcNow;
 
             var entry = _dbContext.ClearanceLevels.Update(clearanceLevel);
@@ -91,11 +91,13 @@ public class ClearanceLevelsService : BaseService<ClearanceLevel>, IClearanceLev
 
     private async Task<bool> DoesEntityAlreadyExist(ClearanceLevelCreateRequestModel requestModel)
     {
+        string name = requestModel.Name?.Trim() ?? string.Empty;
+
         if (requestModel is ClearanceLevelUpdateRequestModel updateRequestModel)
             return await _dbContext.ClearanceLevels.AnyAsync(x =>
-                x.Name == updateRequestModel.Name && x.Id != updateRequestModel.Id
+                x.Name == name && x.Id != updateRequestModel.Id
             );
 
-        return await _dbContext.ClearanceLevels.AnyAsync(x => x.Name == requestModel.Name);
+        return await _dbContext.ClearanceLevels.AnyAsync(x => x.Name == name);
     }
 }
