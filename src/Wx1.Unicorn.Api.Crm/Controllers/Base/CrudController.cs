@@ -30,8 +30,11 @@ public abstract class CrudController<TEntity, TDto, TService> : BaseController
             result = await Service.GetByIdsAsync(ids);
         else
             result = await Service.GetAllAsync();
-        
-        return result.ToActionResult(this, item => Ok(Mapper.Map<IEnumerable<TEntity>, IEnumerable<TDto>>(item)));
+
+        return result.ToActionResult(
+            this,
+            item => Ok(Mapper.Map<IEnumerable<TEntity>, IEnumerable<TDto>>(item))
+        );
     }
 
     [HttpGet("{id:guid}")]
