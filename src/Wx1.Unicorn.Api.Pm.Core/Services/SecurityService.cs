@@ -10,15 +10,14 @@ namespace Wx1.Unicorn.Api.Pm.Core.Services;
 
 public class SecurityService : BaseService<SecurityLevel>, ISecurityService
 {
-    public SecurityService(ApplicationDbContext dbContext) : base(dbContext, dbContext.SecurityLevels)
-    {
-    }
-    
+    public SecurityService(ApplicationDbContext dbContext)
+        : base(dbContext, dbContext.SecurityLevels) { }
+
     public Task<ResultModel<SecurityLevel>> CreateNewAsync(ICreateRequestModel requestModel)
     {
         throw new NotImplementedException();
     }
-    
+
     public Task<ResultModel<SecurityLevel>> UpdateAsync(IUpdateRequestModel requestModel)
     {
         throw new NotImplementedException();

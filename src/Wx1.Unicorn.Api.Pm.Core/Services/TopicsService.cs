@@ -10,15 +10,14 @@ namespace Wx1.Unicorn.Api.Pm.Core.Services;
 
 public class TopicsService : BaseService<Topic>, ITopicsService
 {
-    public TopicsService(ApplicationDbContext dbContext) : base(dbContext, dbContext.Topics)
-    {
-    }
-    
+    public TopicsService(ApplicationDbContext dbContext)
+        : base(dbContext, dbContext.Topics) { }
+
     public Task<ResultModel<Topic>> CreateNewAsync(ICreateRequestModel requestModel)
     {
         throw new NotImplementedException();
     }
-    
+
     public Task<ResultModel<Topic>> UpdateAsync(IUpdateRequestModel requestModel)
     {
         throw new NotImplementedException();

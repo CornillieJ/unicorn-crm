@@ -10,15 +10,14 @@ namespace Wx1.Unicorn.Api.Pm.Core.Services;
 
 public class DocumentsService : BaseService<Document>, IDocumentsService
 {
-    public DocumentsService(ApplicationDbContext dbContext) : base(dbContext, dbContext.Documents)
-    {
-    }
-    
+    public DocumentsService(ApplicationDbContext dbContext)
+        : base(dbContext, dbContext.Documents) { }
+
     public Task<ResultModel<Document>> CreateNewAsync(ICreateRequestModel requestModel)
     {
         throw new NotImplementedException();
     }
-    
+
     public Task<ResultModel<Document>> UpdateAsync(IUpdateRequestModel requestModel)
     {
         throw new NotImplementedException();

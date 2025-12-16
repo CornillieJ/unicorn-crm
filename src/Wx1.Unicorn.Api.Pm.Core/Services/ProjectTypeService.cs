@@ -10,15 +10,14 @@ namespace Wx1.Unicorn.Api.Pm.Core.Services;
 
 public class ProjectTypeService : BaseService<ProjectType>, IProjectTypeService
 {
-    public ProjectTypeService(ApplicationDbContext dbContext) : base(dbContext, dbContext.ProjectTypes)
-    {
-    }
-    
+    public ProjectTypeService(ApplicationDbContext dbContext)
+        : base(dbContext, dbContext.ProjectTypes) { }
+
     public Task<ResultModel<ProjectType>> CreateNewAsync(ICreateRequestModel requestModel)
     {
         throw new NotImplementedException();
     }
-    
+
     public Task<ResultModel<ProjectType>> UpdateAsync(IUpdateRequestModel requestModel)
     {
         throw new NotImplementedException();

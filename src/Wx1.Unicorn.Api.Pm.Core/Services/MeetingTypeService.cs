@@ -10,15 +10,14 @@ namespace Wx1.Unicorn.Api.Pm.Core.Services;
 
 public class MeetingTypeService : BaseService<MeetingType>, IMeetingTypeService
 {
-    public MeetingTypeService(ApplicationDbContext dbContext) : base(dbContext, dbContext.MeetingTypes)
-    {
-    }
-    
+    public MeetingTypeService(ApplicationDbContext dbContext)
+        : base(dbContext, dbContext.MeetingTypes) { }
+
     public Task<ResultModel<MeetingType>> CreateNewAsync(ICreateRequestModel requestModel)
     {
         throw new NotImplementedException();
     }
-    
+
     public Task<ResultModel<MeetingType>> UpdateAsync(IUpdateRequestModel requestModel)
     {
         throw new NotImplementedException();

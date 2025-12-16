@@ -10,15 +10,14 @@ namespace Wx1.Unicorn.Api.Pm.Core.Services;
 
 public class ClassificationService : BaseService<ClassificationLevel>, IClassificationService
 {
-    public ClassificationService(ApplicationDbContext dbContext) : base(dbContext, dbContext.ClassificationLevels)
-    {
-    }
-    
+    public ClassificationService(ApplicationDbContext dbContext)
+        : base(dbContext, dbContext.ClassificationLevels) { }
+
     public Task<ResultModel<ClassificationLevel>> CreateNewAsync(ICreateRequestModel requestModel)
     {
         throw new NotImplementedException();
     }
-    
+
     public Task<ResultModel<ClassificationLevel>> UpdateAsync(IUpdateRequestModel requestModel)
     {
         throw new NotImplementedException();

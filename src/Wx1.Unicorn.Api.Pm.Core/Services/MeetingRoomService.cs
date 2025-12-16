@@ -10,15 +10,14 @@ namespace Wx1.Unicorn.Api.Pm.Core.Services;
 
 public class MeetingRoomService : BaseService<MeetingRoom>, IMeetingRoomService
 {
-    public MeetingRoomService(ApplicationDbContext dbContext) : base(dbContext, dbContext.MeetingRooms)
-    {
-    }
-    
+    public MeetingRoomService(ApplicationDbContext dbContext)
+        : base(dbContext, dbContext.MeetingRooms) { }
+
     public Task<ResultModel<MeetingRoom>> CreateNewAsync(ICreateRequestModel requestModel)
     {
         throw new NotImplementedException();
     }
-    
+
     public Task<ResultModel<MeetingRoom>> UpdateAsync(IUpdateRequestModel requestModel)
     {
         throw new NotImplementedException();

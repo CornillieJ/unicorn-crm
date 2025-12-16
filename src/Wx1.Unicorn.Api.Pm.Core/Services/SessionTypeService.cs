@@ -10,15 +10,14 @@ namespace Wx1.Unicorn.Api.Pm.Core.Services;
 
 public class SessionTypeService : BaseService<SessionType>, ISessionTypeService
 {
-    public SessionTypeService(ApplicationDbContext dbContext) : base(dbContext, dbContext.SessionTypes)
-    {
-    }
-    
+    public SessionTypeService(ApplicationDbContext dbContext)
+        : base(dbContext, dbContext.SessionTypes) { }
+
     public Task<ResultModel<SessionType>> CreateNewAsync(ICreateRequestModel requestModel)
     {
         throw new NotImplementedException();
     }
-    
+
     public Task<ResultModel<SessionType>> UpdateAsync(IUpdateRequestModel requestModel)
     {
         throw new NotImplementedException();

@@ -10,15 +10,14 @@ namespace Wx1.Unicorn.Api.Pm.Core.Services;
 
 public class RequestStatusService : BaseService<RequestStatus>, IRequestStatusService
 {
-    public RequestStatusService(ApplicationDbContext dbContext) : base(dbContext, dbContext.RequestStatuses)
-    {
-    }
-    
+    public RequestStatusService(ApplicationDbContext dbContext)
+        : base(dbContext, dbContext.RequestStatuses) { }
+
     public Task<ResultModel<RequestStatus>> CreateNewAsync(ICreateRequestModel requestModel)
     {
         throw new NotImplementedException();
     }
-    
+
     public Task<ResultModel<RequestStatus>> UpdateAsync(IUpdateRequestModel requestModel)
     {
         throw new NotImplementedException();
