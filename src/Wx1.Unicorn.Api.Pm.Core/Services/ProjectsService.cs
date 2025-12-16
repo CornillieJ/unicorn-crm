@@ -13,7 +13,7 @@ namespace Wx1.Unicorn.Api.Pm.Core.Services
 {
     public class ProjectsService : BaseService<Project>, IProjectsService
     {
-        public IProjectStatusesService Statuses { get; set; }
+        public IProjectStatusesService Statuses { get; }
         private readonly ApplicationDbContext _dbContext;
 
         public ProjectsService(ApplicationDbContext dbContext, IProjectStatusesService statuses)
