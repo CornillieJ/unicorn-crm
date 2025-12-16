@@ -136,7 +136,7 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
             .Entity<Meeting>()
             .HasOne(m => m.MeetingRoom)
             .WithMany(mr => mr.Meetings)
-            .HasForeignKey(m => m.RoomId)
+            .HasForeignKey(m => m.MeetingRoomId)
             .OnDelete(DeleteBehavior.SetNull);
 
         modelBuilder
