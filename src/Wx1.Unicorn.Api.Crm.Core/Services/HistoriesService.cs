@@ -154,7 +154,7 @@ public class HistoriesService : BaseService<History>, IHistoriesService
             foreach (var historyType in typeResult.Data)
             {
                 var historiesWithType = await IncludeProperties(_dbContext.Histories)
-                    .Where(h => h.Id == historyType.Id)
+                    .Where(h => h.HistoryTypeId == historyType.Id)
                     .ToListAsync();
 
                 histories.AddRange(historiesWithType);
