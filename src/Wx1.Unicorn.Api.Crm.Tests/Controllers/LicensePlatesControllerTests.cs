@@ -35,6 +35,45 @@ public class LicensePlatesControllerTests
 
     #region Get
     [Fact]
+    public async Task GetAll_WithSpecificIds_ReturnsOkResult_WithMappedLicensePlates()
+    {
+        // Arrange
+        var ids = new List<Guid>
+        {
+            Guid.Parse("09ae5103-853b-4302-a887-f1b7404b2618"),
+            Guid.Parse("1bf5353d-4fa2-41a3-87a6-8aacec9ac01a")
+        };
+        var licensePlates = new List<LicensePlate>
+        {
+            new() { Id = ids[0], Plate = "ABC-123" },
+            new() { Id = ids[1], Plate = "DEF-456" },
+        };
+        var licensePlateDtos = new List<LicensePlateDto>
+        {
+            new() { Id = licensePlates[0].Id, Plate = "ABC-123" },
+            new() { Id = licensePlates[1].Id, Plate = "DEF-456" },
+        };
+        var resultModel = ResultModel<IEnumerable<LicensePlate>>.Success(licensePlates);
+
+        _serviceMock.Setup(s => s.GetByIdsAsync(ids)).ReturnsAsync(resultModel);
+        _mapperMock
+            .Setup(m =>
+                m.Map<IEnumerable<LicensePlate>, IEnumerable<LicensePlateDto>>(licensePlates)
+            )
+            .Returns(licensePlateDtos);
+
+        // Act
+        var result = await _controller.GetAll(ids);
+
+        // Assert
+        var okResult = Assert.IsType<OkObjectResult>(result);
+        var returnedDtos = Assert.IsAssignableFrom<IEnumerable<LicensePlateDto>>(okResult.Value);
+        Assert.Equal(2, returnedDtos.Count());
+        Assert.Contains(returnedDtos, dto => dto.Id == ids[0] && dto.Plate == "ABC-123");
+        Assert.Contains(returnedDtos, dto => dto.Id == ids[1] && dto.Plate == "DEF-456");
+    }
+
+    [Fact]
     public async Task GetAll_ReturnsOkResult_WithMappedLicensePlates()
     {
         // Arrange
@@ -58,7 +97,7 @@ public class LicensePlatesControllerTests
             .Returns(licensePlateDtos);
 
         // Act
-        var result = await _controller.GetAll();
+        var result = await _controller.GetAll(null);
 
         // Assert
         var okResult = Assert.IsType<OkObjectResult>(result);
