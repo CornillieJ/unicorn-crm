@@ -11,6 +11,7 @@ namespace Wx1.Unicorn.Api.Pm.Core.Services;
 public class MeetingsService : BaseService<Meeting>, IMeetingsService
 {
     public IMeetingRoomService Rooms { get; }
+
     public MeetingsService(ApplicationDbContext dbContext, IMeetingRoomService rooms)
         : base(dbContext, dbContext.Meetings)
     {
