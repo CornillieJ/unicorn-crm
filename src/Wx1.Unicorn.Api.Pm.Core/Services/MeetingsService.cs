@@ -65,44 +65,44 @@ public class MeetingsService : BaseService<Meeting>, IMeetingsService
             meeting.SecurityLevel = await GetRelatedEntityByIdAsync(
                 _dbContext.SecurityLevels,
                 createRequestModel.SecurityLevelId
-            );
+            )?? meeting.SecurityLevel;
             meeting.ClassificationLevel = await GetRelatedEntityByIdAsync(
                 _dbContext.ClassificationLevels,
                 createRequestModel.ClassificationLevelId
-            );
+            )?? meeting.ClassificationLevel;
             meeting.RequestStatus = await GetRelatedEntityByIdAsync(
                 _dbContext.RequestStatuses,
                 createRequestModel.RequestStatusId
-            );
+            )?? meeting.RequestStatus;
             meeting.ProgressStatus = await GetRelatedEntityByIdAsync(
                 _dbContext.ProgressStatuses,
                 createRequestModel.ProgressStatusId
-            );
+            )?? meeting.ProgressStatus;
             meeting.Event = await GetRelatedEntityByIdAsync(
                 _dbContext.Events,
                 createRequestModel.EventId
-            );
+            )?? meeting.Event;
             meeting.MeetingType = await GetRelatedEntityByIdAsync(
                 _dbContext.MeetingTypes,
                 createRequestModel.MeetingTypeId
-            );
+            )?? meeting.MeetingType;
             meeting.MeetingRoom = await GetRelatedEntityByIdAsync(
                 _dbContext.MeetingRooms,
                 createRequestModel.MeetingRoomId ?? Guid.Empty
-            );
+            )?? meeting.MeetingRoom;
 
             meeting.Topics = await GetRelatedEntityByIdsAsync(
                 _dbContext.Topics,
                 createRequestModel.TopicIds
-            );
+            )?? meeting.Topics;
             meeting.Sessions = await GetRelatedEntityByIdsAsync(
                 _dbContext.Sessions,
                 createRequestModel.SessionIds
-            );
+            )?? meeting.Sessions;
             meeting.Documents = await GetRelatedEntityByIdsAsync(
                 _dbContext.Documents,
                 createRequestModel.DocumentIds
-            );
+            )??meeting.Documents;
 
             var entry = await _dbContext.Meetings.AddAsync(meeting);
             await _dbContext.SaveChangesAsync();
@@ -123,8 +123,7 @@ public class MeetingsService : BaseService<Meeting>, IMeetingsService
 
         return await ServiceHelper.TryAsync<Meeting>(async () =>
         {
-            var meeting = await _dbContext
-                .Meetings.Include(m => m.Documents)
+            var meeting = await IncludeProperties(_dbContext.Meetings)
                 .FirstOrDefaultAsync(m => m.Id == updateRequestModel.Id);
 
             if (meeting == null)
@@ -132,6 +131,7 @@ public class MeetingsService : BaseService<Meeting>, IMeetingsService
 
             meeting.Name = updateRequestModel.Name?.Trim() ?? meeting.Name;
             meeting.Description = updateRequestModel.Description?.Trim() ?? meeting.Description;
+            meeting.ExtraRequirements = updateRequestModel.ExtraRequirements?.Trim() ?? meeting.ExtraRequirements;
             meeting.StartDate = updateRequestModel.StartDate;
             meeting.EndDate = updateRequestModel.EndDate;
             meeting.UpdatedAt = DateTime.UtcNow;
@@ -139,44 +139,44 @@ public class MeetingsService : BaseService<Meeting>, IMeetingsService
             meeting.SecurityLevel = await GetRelatedEntityByIdAsync(
                 _dbContext.SecurityLevels,
                 updateRequestModel.SecurityLevelId
-            );
+            )?? meeting.SecurityLevel;
             meeting.ClassificationLevel = await GetRelatedEntityByIdAsync(
                 _dbContext.ClassificationLevels,
                 updateRequestModel.ClassificationLevelId
-            );
+            )?? meeting.ClassificationLevel;
             meeting.RequestStatus = await GetRelatedEntityByIdAsync(
                 _dbContext.RequestStatuses,
                 updateRequestModel.RequestStatusId
-            );
+            )?? meeting.RequestStatus;
             meeting.ProgressStatus = await GetRelatedEntityByIdAsync(
                 _dbContext.ProgressStatuses,
                 updateRequestModel.ProgressStatusId
-            );
+            )?? meeting.ProgressStatus;
             meeting.Event = await GetRelatedEntityByIdAsync(
                 _dbContext.Events,
                 updateRequestModel.EventId
-            );
+            )?? meeting.Event;
             meeting.MeetingType = await GetRelatedEntityByIdAsync(
                 _dbContext.MeetingTypes,
                 updateRequestModel.MeetingTypeId
-            );
+            )?? meeting.MeetingType;
             meeting.MeetingRoom = await GetRelatedEntityByIdAsync(
                 _dbContext.MeetingRooms,
                 updateRequestModel.MeetingRoomId ?? Guid.Empty
-            );
+            )?? meeting.MeetingRoom;
 
             meeting.Topics = await GetRelatedEntityByIdsAsync(
                 _dbContext.Topics,
                 updateRequestModel.TopicIds
-            );
+            )?? meeting.Topics;
             meeting.Sessions = await GetRelatedEntityByIdsAsync(
                 _dbContext.Sessions,
                 updateRequestModel.SessionIds
-            );
+            )?? meeting.Sessions;
             meeting.Documents = await GetRelatedEntityByIdsAsync(
                 _dbContext.Documents,
                 updateRequestModel.DocumentIds
-            );
+            )?? meeting.Documents;
 
             var entry = _dbContext.Meetings.Update(meeting);
             await _dbContext.SaveChangesAsync();
