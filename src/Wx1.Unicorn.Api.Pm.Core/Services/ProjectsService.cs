@@ -17,7 +17,11 @@ namespace Wx1.Unicorn.Api.Pm.Core.Services
         public IProjectTypesService Types { get; }
         private readonly ApplicationDbContext _dbContext;
 
-        public ProjectsService(ApplicationDbContext dbContext, IProjectStatusesService statuses, IProjectTypesService types)
+        public ProjectsService(
+            ApplicationDbContext dbContext,
+            IProjectStatusesService statuses,
+            IProjectTypesService types
+        )
             : base(dbContext, dbContext.Projects)
         {
             _dbContext = dbContext;
