@@ -58,9 +58,9 @@ namespace Wx1.Unicorn.Api.Pm.Controllers
             var meetingResult = await Service.GetByIdAsync(id);
             if (!meetingResult.IsSuccess)
                 return meetingResult.ToActionResult(this, null);
-            
+
             var projectId = meetingResult.Data.Event?.ProjectId ?? Guid.Empty;
-            
+
             //Maybe Event is not included. Then get it separately and get the project from there.
             if (projectId == Guid.Empty)
             {
@@ -68,12 +68,13 @@ namespace Wx1.Unicorn.Api.Pm.Controllers
                 var eventResult = await _eventsService.GetByIdAsync(eventId);
                 projectId = eventResult.Data.ProjectId;
             }
-            
+
             var projectResult = await _projectsService.GetByIdAsync(projectId);
-            
+
             return projectResult.ToActionResult(this, p => Ok(Mapper.Map<Project, ProjectDto>(p)));
         }
-        [HttpGet( "{id:guid}/Sessions")]
+
+        [HttpGet("{id:guid}/Sessions")]
         public async Task<IActionResult> GetSessionsByMeetingId(Guid id)
         {
             var meetingResult = await Service.GetByIdAsync(id);
@@ -82,22 +83,30 @@ namespace Wx1.Unicorn.Api.Pm.Controllers
 
             var sessionIds = meetingResult.Data.Sessions?.Select(d => d.Id).ToList() ?? [];
             var sessionResult = await _sessionService.GetByIdsAsync(sessionIds);
-            
-            return sessionResult.ToActionResult(this, s => Ok(Mapper.Map<IEnumerable<Session>, IEnumerable<SessionDto>>(s)));
+
+            return sessionResult.ToActionResult(
+                this,
+                s => Ok(Mapper.Map<IEnumerable<Session>, IEnumerable<SessionDto>>(s))
+            );
         }
-        [HttpGet( "{id:guid}/MeetingRoom")]
+
+        [HttpGet("{id:guid}/MeetingRoom")]
         public async Task<IActionResult> GetMeetingRoomByMeetingId(Guid id)
         {
             var meetingResult = await Service.GetByIdAsync(id);
             if (!meetingResult.IsSuccess)
                 return meetingResult.ToActionResult(this, null);
-            
+
             var roomId = meetingResult.Data.MeetingRoomId;
-            if (roomId == Guid.Empty) return Ok();
-            
-            var roomResult = await _meetingRoomService.GetByIdAsync(roomId??Guid.Empty);
-            
-            return roomResult.ToActionResult(this, r => Ok(Mapper.Map<MeetingRoom, MeetingRoomDto>(r)) );
+            if (roomId == Guid.Empty)
+                return Ok();
+
+            var roomResult = await _meetingRoomService.GetByIdAsync(roomId ?? Guid.Empty);
+
+            return roomResult.ToActionResult(
+                this,
+                r => Ok(Mapper.Map<MeetingRoom, MeetingRoomDto>(r))
+            );
         }
     }
 }
