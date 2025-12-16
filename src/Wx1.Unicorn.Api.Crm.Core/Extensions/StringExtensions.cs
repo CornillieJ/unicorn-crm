@@ -2,6 +2,7 @@
 
 public static class StringExtensions
 {
-    public static bool IsLongerThan(this string str, int length) => str?.Trim().Length > length; 
+    public static bool IsLongerThan(this string str, int length) => str?.Trim().Length > length;
+
     public static bool IsShorterThan(this string str, int length) => str?.Trim().Length < length;
 }

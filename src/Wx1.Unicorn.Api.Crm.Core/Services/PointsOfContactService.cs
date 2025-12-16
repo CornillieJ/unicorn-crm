@@ -35,19 +35,31 @@ public class PointsOfContactService : BaseService<PointOfContact>, IPointsOfCont
                 ErrorType.Forbidden,
                 "Invalid request model"
             );
-            
+
         // Validate string properties
         if (createRequestModel.Name?.IsShorterThan(3) ?? true)
-            return ResultModel<PointOfContact>.Failure(ErrorType.Validation, "Name must be at least 3 characters long");
-            
+            return ResultModel<PointOfContact>.Failure(
+                ErrorType.Validation,
+                "Name must be at least 3 characters long"
+            );
+
         if (createRequestModel.EmailAddress?.IsShorterThan(5) ?? false)
-            return ResultModel<PointOfContact>.Failure(ErrorType.Validation, "Email address must be at least 5 characters long or null");
-            
+            return ResultModel<PointOfContact>.Failure(
+                ErrorType.Validation,
+                "Email address must be at least 5 characters long or null"
+            );
+
         if (createRequestModel.Phone?.IsShorterThan(5) ?? false)
-            return ResultModel<PointOfContact>.Failure(ErrorType.Validation, "Phone must be at least 5 characters long or null");
-            
+            return ResultModel<PointOfContact>.Failure(
+                ErrorType.Validation,
+                "Phone must be at least 5 characters long or null"
+            );
+
         if (createRequestModel.Mobile?.IsShorterThan(5) ?? false)
-            return ResultModel<PointOfContact>.Failure(ErrorType.Validation, "Mobile must be at least 5 characters long or null");
+            return ResultModel<PointOfContact>.Failure(
+                ErrorType.Validation,
+                "Mobile must be at least 5 characters long or null"
+            );
 
         return await ServiceHelper.TryAsync<PointOfContact>(async () =>
         {
@@ -93,19 +105,31 @@ public class PointsOfContactService : BaseService<PointOfContact>, IPointsOfCont
                 ErrorType.Forbidden,
                 "Invalid request model"
             );
-            
+
         // Validate string properties
         if (updateRequestModel.Name?.IsShorterThan(3) ?? true)
-            return ResultModel<PointOfContact>.Failure(ErrorType.Validation, "Name must be at least 3 characters long");
-            
+            return ResultModel<PointOfContact>.Failure(
+                ErrorType.Validation,
+                "Name must be at least 3 characters long"
+            );
+
         if (updateRequestModel.EmailAddress?.IsShorterThan(5) ?? false)
-            return ResultModel<PointOfContact>.Failure(ErrorType.Validation, "Email address must be at least 5 characters long or null");
-            
+            return ResultModel<PointOfContact>.Failure(
+                ErrorType.Validation,
+                "Email address must be at least 5 characters long or null"
+            );
+
         if (updateRequestModel.Phone?.IsShorterThan(5) ?? false)
-            return ResultModel<PointOfContact>.Failure(ErrorType.Validation, "Phone must be at least 5 characters long or null");
-            
+            return ResultModel<PointOfContact>.Failure(
+                ErrorType.Validation,
+                "Phone must be at least 5 characters long or null"
+            );
+
         if (updateRequestModel.Mobile?.IsShorterThan(5) ?? false)
-            return ResultModel<PointOfContact>.Failure(ErrorType.Validation, "Mobile must be at least 5 characters long or null");
+            return ResultModel<PointOfContact>.Failure(
+                ErrorType.Validation,
+                "Mobile must be at least 5 characters long or null"
+            );
 
         return await ServiceHelper.TryAsync<PointOfContact>(async () =>
         {

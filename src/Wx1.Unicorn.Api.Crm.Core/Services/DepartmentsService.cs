@@ -47,25 +47,43 @@ public class DepartmentsService : BaseService<Department>, IDepartmentsService
                 ErrorType.Conflict,
                 "A department with this name already exists"
             );
-            
+
         // Validate string properties
-        if (createRequestModel.Name?.IsShorterThan(3) ?? true) 
-            return ResultModel<Department>.Failure(ErrorType.Validation, "Name must be at least 3 characters long");
-            
-        if (createRequestModel.Description?.IsShorterThan(3) ?? false) 
-            return ResultModel<Department>.Failure(ErrorType.Validation, "Description must be at least 3 characters long or null");
-            
-        if (createRequestModel.Street?.IsShorterThan(3) ?? false) 
-            return ResultModel<Department>.Failure(ErrorType.Validation, "Street must be at least 3 characters long or null");
-            
-        if (createRequestModel.Number?.IsShorterThan(1) ?? false) 
-            return ResultModel<Department>.Failure(ErrorType.Validation, "Number must be at least 1 character long or null");
-            
-        if (createRequestModel.PostalCode?.IsShorterThan(1) ?? false) 
-            return ResultModel<Department>.Failure(ErrorType.Validation, "Postal code must be at least 1 character long or null");
-            
-        if (createRequestModel.City?.IsShorterThan(2) ?? false) 
-            return ResultModel<Department>.Failure(ErrorType.Validation, "City must be at least 2 characters long or null");
+        if (createRequestModel.Name?.IsShorterThan(3) ?? true)
+            return ResultModel<Department>.Failure(
+                ErrorType.Validation,
+                "Name must be at least 3 characters long"
+            );
+
+        if (createRequestModel.Description?.IsShorterThan(3) ?? false)
+            return ResultModel<Department>.Failure(
+                ErrorType.Validation,
+                "Description must be at least 3 characters long or null"
+            );
+
+        if (createRequestModel.Street?.IsShorterThan(3) ?? false)
+            return ResultModel<Department>.Failure(
+                ErrorType.Validation,
+                "Street must be at least 3 characters long or null"
+            );
+
+        if (createRequestModel.Number?.IsShorterThan(1) ?? false)
+            return ResultModel<Department>.Failure(
+                ErrorType.Validation,
+                "Number must be at least 1 character long or null"
+            );
+
+        if (createRequestModel.PostalCode?.IsShorterThan(1) ?? false)
+            return ResultModel<Department>.Failure(
+                ErrorType.Validation,
+                "Postal code must be at least 1 character long or null"
+            );
+
+        if (createRequestModel.City?.IsShorterThan(2) ?? false)
+            return ResultModel<Department>.Failure(
+                ErrorType.Validation,
+                "City must be at least 2 characters long or null"
+            );
 
         return await ServiceHelper.TryAsync<Department>(async () =>
         {
@@ -120,25 +138,43 @@ public class DepartmentsService : BaseService<Department>, IDepartmentsService
                 ErrorType.Conflict,
                 "A department with this name already exists"
             );
-            
+
         // Validate string properties
-        if (updateRequestModel.Name?.IsShorterThan(3) ?? true) 
-            return ResultModel<Department>.Failure(ErrorType.Validation, "Name must be at least 3 characters long");
-            
-        if (updateRequestModel.Description?.IsShorterThan(3) ?? false) 
-            return ResultModel<Department>.Failure(ErrorType.Validation, "Description must be at least 3 characters long or null");
-            
-        if (updateRequestModel.Street?.IsShorterThan(3) ?? false) 
-            return ResultModel<Department>.Failure(ErrorType.Validation, "Street must be at least 3 characters long or null");
-            
-        if (updateRequestModel.Number?.IsShorterThan(1) ?? false) 
-            return ResultModel<Department>.Failure(ErrorType.Validation, "Number must be at least 1 character long or null");
-            
-        if (updateRequestModel.PostalCode?.IsShorterThan(1) ?? false) 
-            return ResultModel<Department>.Failure(ErrorType.Validation, "Postal code must be at least 1 character long or null");
-            
-        if (updateRequestModel.City?.IsShorterThan(2) ?? false) 
-            return ResultModel<Department>.Failure(ErrorType.Validation, "City must be at least 2 characters long or null");
+        if (updateRequestModel.Name?.IsShorterThan(3) ?? true)
+            return ResultModel<Department>.Failure(
+                ErrorType.Validation,
+                "Name must be at least 3 characters long"
+            );
+
+        if (updateRequestModel.Description?.IsShorterThan(3) ?? false)
+            return ResultModel<Department>.Failure(
+                ErrorType.Validation,
+                "Description must be at least 3 characters long or null"
+            );
+
+        if (updateRequestModel.Street?.IsShorterThan(3) ?? false)
+            return ResultModel<Department>.Failure(
+                ErrorType.Validation,
+                "Street must be at least 3 characters long or null"
+            );
+
+        if (updateRequestModel.Number?.IsShorterThan(1) ?? false)
+            return ResultModel<Department>.Failure(
+                ErrorType.Validation,
+                "Number must be at least 1 character long or null"
+            );
+
+        if (updateRequestModel.PostalCode?.IsShorterThan(1) ?? false)
+            return ResultModel<Department>.Failure(
+                ErrorType.Validation,
+                "Postal code must be at least 1 character long or null"
+            );
+
+        if (updateRequestModel.City?.IsShorterThan(2) ?? false)
+            return ResultModel<Department>.Failure(
+                ErrorType.Validation,
+                "City must be at least 2 characters long or null"
+            );
 
         return await ServiceHelper.TryAsync<Department>(async () =>
         {

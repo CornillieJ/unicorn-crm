@@ -46,14 +46,20 @@ public class CountriesService : BaseService<Country>, ICountriesService
                 ErrorType.Conflict,
                 "A country with this name or abbreviation already exists"
             );
-            
+
         // Validate string properties
         if (createRequestModel.Name?.IsShorterThan(3) ?? true)
-            return ResultModel<Country>.Failure(ErrorType.Validation, "Name must be at least 3 characters long");
-            
+            return ResultModel<Country>.Failure(
+                ErrorType.Validation,
+                "Name must be at least 3 characters long"
+            );
+
         if (createRequestModel.Abbreviation?.IsShorterThan(2) ?? true)
-            return ResultModel<Country>.Failure(ErrorType.Validation, "Abbreviation must be at least 2 characters long");
-            
+            return ResultModel<Country>.Failure(
+                ErrorType.Validation,
+                "Abbreviation must be at least 2 characters long"
+            );
+
         if (IsAbbreviationTooLong(createRequestModel.Abbreviation))
             return ResultModel<Country>.Failure(
                 ErrorType.Validation,
@@ -79,20 +85,26 @@ public class CountriesService : BaseService<Country>, ICountriesService
     {
         if (requestModel is not CountryUpdateRequestModel updateRequestModel)
             return ResultModel<Country>.Failure(ErrorType.Forbidden, "Invalid Request Model");
-            
+
         if (await DoesEntityAlreadyExist(updateRequestModel))
             return ResultModel<Country>.Failure(
                 ErrorType.Conflict,
                 "A country with this name or abbreviation already exists"
             );
-            
+
         // Validate string properties
         if (updateRequestModel.Name?.IsShorterThan(3) ?? true)
-            return ResultModel<Country>.Failure(ErrorType.Validation, "Name must be at least 3 characters long");
-            
+            return ResultModel<Country>.Failure(
+                ErrorType.Validation,
+                "Name must be at least 3 characters long"
+            );
+
         if (updateRequestModel.Abbreviation?.IsShorterThan(2) ?? true)
-            return ResultModel<Country>.Failure(ErrorType.Validation, "Abbreviation must be at least 2 characters long");
-            
+            return ResultModel<Country>.Failure(
+                ErrorType.Validation,
+                "Abbreviation must be at least 2 characters long"
+            );
+
         if (IsAbbreviationTooLong(updateRequestModel.Abbreviation))
             return ResultModel<Country>.Failure(
                 ErrorType.Validation,
