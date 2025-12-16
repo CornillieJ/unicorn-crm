@@ -8,14 +8,12 @@ using Wx1.Unicorn.Api.Shared.Extensions;
 
 namespace Wx1.Unicorn.Api.Pm.Controllers;
 
-public class ProjectTypesController : CrudController<ProjectType, ProjectTypeDto, IProjectTypesService>
+public class ProjectTypesController
+    : CrudController<ProjectType, ProjectTypeDto, IProjectTypesService>
 {
     private readonly IProjectsService _projectsService;
 
-    public ProjectTypesController(
-        IProjectsService projectsService,
-        IMapper mapper
-    )
+    public ProjectTypesController(IProjectsService projectsService, IMapper mapper)
         : base(projectsService.Types, mapper)
     {
         _projectsService = projectsService;
@@ -27,13 +25,12 @@ public class ProjectTypesController : CrudController<ProjectType, ProjectTypeDto
         var typeResult = await _projectsService.Types.GetByIdAsync(id);
         if (!typeResult.IsSuccess)
             return typeResult.ToActionResult(this, null);
-        var projectIds = typeResult.Data.Projects?.Select(p => p.Id)??[];
-        
+        var projectIds = typeResult.Data.Projects?.Select(p => p.Id) ?? [];
+
         var result = await _projectsService.GetByIdsAsync(projectIds);
         return result.ToActionResult(
             this,
-            p =>
-                Ok(Mapper.Map<IEnumerable<Project>, IEnumerable<ProjectDto>>(p))
+            p => Ok(Mapper.Map<IEnumerable<Project>, IEnumerable<ProjectDto>>(p))
         );
     }
 }

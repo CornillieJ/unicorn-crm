@@ -21,22 +21,15 @@ public class ProjectTypesService : BaseService<ProjectType>, IProjectTypesServic
         _dbContext = dbContext;
     }
 
-    protected override IQueryable<ProjectType> IncludeProperties(
-        IQueryable<ProjectType> dbSet
-    )
+    protected override IQueryable<ProjectType> IncludeProperties(IQueryable<ProjectType> dbSet)
     {
         return dbSet.Include(pt => pt.Projects);
     }
 
-    public async Task<ResultModel<ProjectType>> CreateNewAsync(
-        ICreateRequestModel requestModel
-    )
+    public async Task<ResultModel<ProjectType>> CreateNewAsync(ICreateRequestModel requestModel)
     {
         if (requestModel is not ProjectTypeCreateRequestModel createRequestModel)
-            return ResultModel<ProjectType>.Failure(
-                ErrorType.Forbidden,
-                "Invalid request model"
-            );
+            return ResultModel<ProjectType>.Failure(ErrorType.Forbidden, "Invalid request model");
 
         if (await DoesEntityAlreadyExist(createRequestModel))
             return ResultModel<ProjectType>.Failure(
@@ -63,10 +56,7 @@ public class ProjectTypesService : BaseService<ProjectType>, IProjectTypesServic
     public async Task<ResultModel<ProjectType>> UpdateAsync(IUpdateRequestModel requestModel)
     {
         if (requestModel is not ProjectTypeUpdateRequestModel updateRequestModel)
-            return ResultModel<ProjectType>.Failure(
-                ErrorType.Forbidden,
-                "Invalid request model"
-            );
+            return ResultModel<ProjectType>.Failure(ErrorType.Forbidden, "Invalid request model");
 
         if (await DoesEntityAlreadyExist(updateRequestModel))
             return ResultModel<ProjectType>.Failure(
