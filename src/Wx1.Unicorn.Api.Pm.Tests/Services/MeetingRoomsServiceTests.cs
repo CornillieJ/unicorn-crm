@@ -110,7 +110,7 @@ namespace Wx1.Unicorn.Api.Pm.Tests.Services
                 Name = "New Meeting Room",
                 Description = "Brand new room",
                 AmountOfSeats = 15,
-                MeetingIds = new List<Guid>()
+                MeetingIds = new List<Guid>(),
             };
 
             // Act
@@ -142,7 +142,7 @@ namespace Wx1.Unicorn.Api.Pm.Tests.Services
                 Name = "Meeting Room A", // Already exists
                 Description = "Duplicate room",
                 AmountOfSeats = 10,
-                MeetingIds = new List<Guid>()
+                MeetingIds = new List<Guid>(),
             };
 
             // Act
@@ -162,7 +162,7 @@ namespace Wx1.Unicorn.Api.Pm.Tests.Services
                 Name = "Invalid Room",
                 Description = "Room with invalid seat count",
                 AmountOfSeats = 0, // Invalid
-                MeetingIds = new List<Guid>()
+                MeetingIds = new List<Guid>(),
             };
 
             // Act
@@ -184,7 +184,7 @@ namespace Wx1.Unicorn.Api.Pm.Tests.Services
                 Name = "Updated Board Room",
                 Description = "Renovated executive room",
                 AmountOfSeats = 25,
-                MeetingIds = new List<Guid>()
+                MeetingIds = new List<Guid>(),
             };
 
             // Act
@@ -214,7 +214,7 @@ namespace Wx1.Unicorn.Api.Pm.Tests.Services
                 Name = "Meeting Room A", // Already exists
                 Description = roomToUpdate.Description,
                 AmountOfSeats = roomToUpdate.AmountOfSeats,
-                MeetingIds = new List<Guid>()
+                MeetingIds = new List<Guid>(),
             };
 
             // Act
@@ -236,7 +236,7 @@ namespace Wx1.Unicorn.Api.Pm.Tests.Services
                 Name = roomToUpdate.Name,
                 Description = roomToUpdate.Description,
                 AmountOfSeats = 0, // Invalid
-                MeetingIds = new List<Guid>()
+                MeetingIds = new List<Guid>(),
             };
 
             // Act

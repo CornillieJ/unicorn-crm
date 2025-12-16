@@ -21,29 +21,22 @@ public class MeetingRoomsService : BaseService<MeetingRoom>, IMeetingRoomService
         _dbContext = dbContext;
     }
 
-    protected override IQueryable<MeetingRoom> IncludeProperties(
-        IQueryable<MeetingRoom> dbSet
-    )
+    protected override IQueryable<MeetingRoom> IncludeProperties(IQueryable<MeetingRoom> dbSet)
     {
         return dbSet.Include(mr => mr.Meetings);
     }
 
-    public async Task<ResultModel<MeetingRoom>> CreateNewAsync(
-        ICreateRequestModel requestModel
-    )
+    public async Task<ResultModel<MeetingRoom>> CreateNewAsync(ICreateRequestModel requestModel)
     {
         if (requestModel is not MeetingRoomCreateRequestModel createRequestModel)
-            return ResultModel<MeetingRoom>.Failure(
-                ErrorType.Forbidden,
-                "Invalid request model"
-            );
+            return ResultModel<MeetingRoom>.Failure(ErrorType.Forbidden, "Invalid request model");
 
         if (createRequestModel.AmountOfSeats <= 0)
             return ResultModel<MeetingRoom>.Failure(
                 ErrorType.Validation,
                 "Capacity must be greater than 0"
             );
-        
+
         if (await DoesEntityAlreadyExist(createRequestModel))
             return ResultModel<MeetingRoom>.Failure(
                 ErrorType.Conflict,
@@ -56,12 +49,13 @@ public class MeetingRoomsService : BaseService<MeetingRoom>, IMeetingRoomService
             {
                 Name = createRequestModel.Name?.Trim(),
                 Description = createRequestModel.Description?.Trim(),
-                AmountOfSeats = createRequestModel.AmountOfSeats, 
+                AmountOfSeats = createRequestModel.AmountOfSeats,
                 CreatedAt = DateTime.UtcNow,
                 UpdatedAt = DateTime.UtcNow,
             };
-            meetingRoom.Meetings = await GetRelatedEntityByIdsAsync(_dbContext.Meetings,createRequestModel.MeetingIds)?? meetingRoom.Meetings;
-            
+            meetingRoom.Meetings =
+                await GetRelatedEntityByIdsAsync(_dbContext.Meetings, createRequestModel.MeetingIds)
+                ?? meetingRoom.Meetings;
 
             var entry = await _dbContext.MeetingRooms.AddAsync(meetingRoom);
             await _dbContext.SaveChangesAsync();
@@ -72,17 +66,14 @@ public class MeetingRoomsService : BaseService<MeetingRoom>, IMeetingRoomService
     public async Task<ResultModel<MeetingRoom>> UpdateAsync(IUpdateRequestModel requestModel)
     {
         if (requestModel is not MeetingRoomUpdateRequestModel updateRequestModel)
-            return ResultModel<MeetingRoom>.Failure(
-                ErrorType.Forbidden,
-                "Invalid request model"
-            );
+            return ResultModel<MeetingRoom>.Failure(ErrorType.Forbidden, "Invalid request model");
 
         if (updateRequestModel.AmountOfSeats <= 0)
             return ResultModel<MeetingRoom>.Failure(
-            ErrorType.Validation,
-            "Capacity must be greater than 0"
+                ErrorType.Validation,
+                "Capacity must be greater than 0"
             );
-        
+
         if (await DoesEntityAlreadyExist(updateRequestModel))
             return ResultModel<MeetingRoom>.Failure(
                 ErrorType.Conflict,
@@ -101,7 +92,9 @@ public class MeetingRoomsService : BaseService<MeetingRoom>, IMeetingRoomService
             meetingRoom.Description = updateRequestModel.Description?.Trim();
             meetingRoom.AmountOfSeats = updateRequestModel.AmountOfSeats;
             meetingRoom.UpdatedAt = DateTime.UtcNow;
-            meetingRoom.Meetings = await GetRelatedEntityByIdsAsync(_dbContext.Meetings,updateRequestModel.MeetingIds)?? meetingRoom.Meetings;
+            meetingRoom.Meetings =
+                await GetRelatedEntityByIdsAsync(_dbContext.Meetings, updateRequestModel.MeetingIds)
+                ?? meetingRoom.Meetings;
 
             var entry = _dbContext.MeetingRooms.Update(meetingRoom);
             await _dbContext.SaveChangesAsync();
