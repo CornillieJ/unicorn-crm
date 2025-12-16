@@ -47,13 +47,19 @@ public class OrganisationsService : BaseService<Organisation>, IOrganisationsSer
                 ErrorType.Conflict,
                 "An organisation with this name already exists"
             );
-            
+
         // Validate string properties
         if (createRequestModel.Name?.IsShorterThan(3) ?? true)
-            return ResultModel<Organisation>.Failure(ErrorType.Validation, "Name must be at least 3 characters long");
-            
+            return ResultModel<Organisation>.Failure(
+                ErrorType.Validation,
+                "Name must be at least 3 characters long"
+            );
+
         if (createRequestModel.Description?.IsShorterThan(3) ?? false)
-            return ResultModel<Organisation>.Failure(ErrorType.Validation, "Description must be at least 3 characters long or null");
+            return ResultModel<Organisation>.Failure(
+                ErrorType.Validation,
+                "Description must be at least 3 characters long or null"
+            );
 
         return await ServiceHelper.TryAsync<Organisation>(async () =>
         {
@@ -105,13 +111,19 @@ public class OrganisationsService : BaseService<Organisation>, IOrganisationsSer
                 ErrorType.Conflict,
                 "An organisation with this name already exists"
             );
-            
+
         // Validate string properties
         if (updateRequestModel.Name?.IsShorterThan(3) ?? true)
-            return ResultModel<Organisation>.Failure(ErrorType.Validation, "Name must be at least 3 characters long");
-            
+            return ResultModel<Organisation>.Failure(
+                ErrorType.Validation,
+                "Name must be at least 3 characters long"
+            );
+
         if (updateRequestModel.Description?.IsShorterThan(3) ?? false)
-            return ResultModel<Organisation>.Failure(ErrorType.Validation, "Description must be at least 3 characters long or null");
+            return ResultModel<Organisation>.Failure(
+                ErrorType.Validation,
+                "Description must be at least 3 characters long or null"
+            );
 
         return await ServiceHelper.TryAsync<Organisation>(async () =>
         {

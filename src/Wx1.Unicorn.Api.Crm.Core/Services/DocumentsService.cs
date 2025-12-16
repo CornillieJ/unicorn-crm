@@ -36,19 +36,31 @@ public class DocumentsService : BaseService<Document>, IDocumentsService
     {
         if (requestModel is not DocumentCreateRequestModel createRequestModel)
             return ResultModel<Document>.Failure(ErrorType.Forbidden, "Invalid request model");
-            
+
         // Validate string properties
         if (createRequestModel.Name?.IsShorterThan(3) ?? true)
-            return ResultModel<Document>.Failure(ErrorType.Validation, "Name must be at least 3 characters long");
-            
+            return ResultModel<Document>.Failure(
+                ErrorType.Validation,
+                "Name must be at least 3 characters long"
+            );
+
         if (createRequestModel.DocumentUrl?.IsShorterThan(3) ?? true)
-            return ResultModel<Document>.Failure(ErrorType.Validation, "Document URL must be at least 3 characters long");
-            
+            return ResultModel<Document>.Failure(
+                ErrorType.Validation,
+                "Document URL must be at least 3 characters long"
+            );
+
         if (createRequestModel.ContentType?.IsShorterThan(3) ?? true)
-            return ResultModel<Document>.Failure(ErrorType.Validation, "Content type must be at least 3 characters long");
-            
+            return ResultModel<Document>.Failure(
+                ErrorType.Validation,
+                "Content type must be at least 3 characters long"
+            );
+
         if (createRequestModel.Description?.IsShorterThan(3) ?? false)
-            return ResultModel<Document>.Failure(ErrorType.Validation, "Description must be at least 3 characters long or null");
+            return ResultModel<Document>.Failure(
+                ErrorType.Validation,
+                "Description must be at least 3 characters long or null"
+            );
 
         return await ServiceHelper.TryAsync<Document>(async () =>
         {
@@ -80,19 +92,31 @@ public class DocumentsService : BaseService<Document>, IDocumentsService
     {
         if (requestModel is not DocumentUpdateRequestModel updateRequestModel)
             return ResultModel<Document>.Failure(ErrorType.Forbidden, "Invalid request model");
-            
+
         // Validate string properties
         if (updateRequestModel.Name?.IsShorterThan(3) ?? true)
-            return ResultModel<Document>.Failure(ErrorType.Validation, "Name must be at least 3 characters long");
-            
+            return ResultModel<Document>.Failure(
+                ErrorType.Validation,
+                "Name must be at least 3 characters long"
+            );
+
         if (updateRequestModel.DocumentUrl?.IsShorterThan(3) ?? true)
-            return ResultModel<Document>.Failure(ErrorType.Validation, "Document URL must be at least 3 characters long");
-            
+            return ResultModel<Document>.Failure(
+                ErrorType.Validation,
+                "Document URL must be at least 3 characters long"
+            );
+
         if (updateRequestModel.ContentType?.IsShorterThan(3) ?? true)
-            return ResultModel<Document>.Failure(ErrorType.Validation, "Content type must be at least 3 characters long");
-            
+            return ResultModel<Document>.Failure(
+                ErrorType.Validation,
+                "Content type must be at least 3 characters long"
+            );
+
         if (updateRequestModel.Description?.IsShorterThan(3) ?? false)
-            return ResultModel<Document>.Failure(ErrorType.Validation, "Description must be at least 3 characters long or null");
+            return ResultModel<Document>.Failure(
+                ErrorType.Validation,
+                "Description must be at least 3 characters long or null"
+            );
 
         return await ServiceHelper.TryAsync<Document>(async () =>
         {

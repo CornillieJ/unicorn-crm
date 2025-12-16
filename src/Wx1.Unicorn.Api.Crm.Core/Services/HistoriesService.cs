@@ -36,13 +36,19 @@ public class HistoriesService : BaseService<History>, IHistoriesService
 
         if (DoesEntityAlreadyExist(createRequestModel))
             return ResultModel<History>.Failure(ErrorType.Conflict, "History already exists");
-            
+
         // Validate string properties
         if (createRequestModel.Title?.IsShorterThan(3) ?? true)
-            return ResultModel<History>.Failure(ErrorType.Validation, "Title must be at least 3 characters long");
-            
+            return ResultModel<History>.Failure(
+                ErrorType.Validation,
+                "Title must be at least 3 characters long"
+            );
+
         if (createRequestModel.Description?.IsShorterThan(3) ?? false)
-            return ResultModel<History>.Failure(ErrorType.Validation, "Description must be at least 3 characters long or null");
+            return ResultModel<History>.Failure(
+                ErrorType.Validation,
+                "Description must be at least 3 characters long or null"
+            );
 
         return await ServiceHelper.TryAsync<History>(async () =>
         {
@@ -84,13 +90,19 @@ public class HistoriesService : BaseService<History>, IHistoriesService
 
         if (DoesEntityAlreadyExist(updateRequestModel))
             return ResultModel<History>.Failure(ErrorType.Conflict, "History already exists");
-            
+
         // Validate string properties
         if (updateRequestModel.Title?.IsShorterThan(3) ?? true)
-            return ResultModel<History>.Failure(ErrorType.Validation, "Title must be at least 3 characters long");
-            
+            return ResultModel<History>.Failure(
+                ErrorType.Validation,
+                "Title must be at least 3 characters long"
+            );
+
         if (updateRequestModel.Description?.IsShorterThan(3) ?? false)
-            return ResultModel<History>.Failure(ErrorType.Validation, "Description must be at least 3 characters long or null");
+            return ResultModel<History>.Failure(
+                ErrorType.Validation,
+                "Description must be at least 3 characters long or null"
+            );
 
         return await ServiceHelper.TryAsync<History>(async () =>
         {
@@ -182,9 +194,7 @@ public class HistoriesService : BaseService<History>, IHistoriesService
     {
         string title = requestModel.Title?.Trim();
         if (requestModel is HistoryUpdateRequestModel updateRequestModel)
-            return _dbContext.Histories.Any(x =>
-                x.Title == title && x.Id != updateRequestModel.Id
-            );
+            return _dbContext.Histories.Any(x => x.Title == title && x.Id != updateRequestModel.Id);
 
         return _dbContext.Histories.Any(x => x.Title == title);
     }

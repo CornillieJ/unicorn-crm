@@ -32,22 +32,37 @@ public class ServicesService : BaseService<Service>, IServicesService
             return ResultModel<Service>.Failure(ErrorType.Validation, "Invalid request model");
         if (await DoesEntityAlreadyExistAsync(createModel))
             return ResultModel<Service>.Failure(ErrorType.Conflict, "Service already exists");
-            
+
         // Validate string properties
         if (createModel.Name?.IsShorterThan(3) ?? true)
-            return ResultModel<Service>.Failure(ErrorType.Validation, "Name must be at least 3 characters long");
-            
+            return ResultModel<Service>.Failure(
+                ErrorType.Validation,
+                "Name must be at least 3 characters long"
+            );
+
         if (createModel.Street?.IsShorterThan(3) ?? false)
-            return ResultModel<Service>.Failure(ErrorType.Validation, "Street must be at least 3 characters long or null");
-            
+            return ResultModel<Service>.Failure(
+                ErrorType.Validation,
+                "Street must be at least 3 characters long or null"
+            );
+
         if (createModel.Number?.IsShorterThan(1) ?? false)
-            return ResultModel<Service>.Failure(ErrorType.Validation, "Number must be at least 1 character long or null");
-            
+            return ResultModel<Service>.Failure(
+                ErrorType.Validation,
+                "Number must be at least 1 character long or null"
+            );
+
         if (createModel.PostalCode?.IsShorterThan(1) ?? false)
-            return ResultModel<Service>.Failure(ErrorType.Validation, "Postal code must be at least 1 character long or null");
-            
+            return ResultModel<Service>.Failure(
+                ErrorType.Validation,
+                "Postal code must be at least 1 character long or null"
+            );
+
         if (createModel.City?.IsShorterThan(2) ?? false)
-            return ResultModel<Service>.Failure(ErrorType.Validation, "City must be at least 2 characters long or null");
+            return ResultModel<Service>.Failure(
+                ErrorType.Validation,
+                "City must be at least 2 characters long or null"
+            );
 
         return await ServiceHelper.TryAsync<Service>(async () =>
         {
@@ -84,22 +99,37 @@ public class ServicesService : BaseService<Service>, IServicesService
             return ResultModel<Service>.Failure(ErrorType.Validation, "Invalid request model");
         if (await DoesEntityAlreadyExistAsync(updateModel))
             return ResultModel<Service>.Failure(ErrorType.Conflict, "Service already exists");
-            
+
         // Validate string properties
         if (updateModel.Name?.IsShorterThan(3) ?? true)
-            return ResultModel<Service>.Failure(ErrorType.Validation, "Name must be at least 3 characters long");
-            
+            return ResultModel<Service>.Failure(
+                ErrorType.Validation,
+                "Name must be at least 3 characters long"
+            );
+
         if (updateModel.Street?.IsShorterThan(3) ?? false)
-            return ResultModel<Service>.Failure(ErrorType.Validation, "Street must be at least 3 characters long or null");
-            
+            return ResultModel<Service>.Failure(
+                ErrorType.Validation,
+                "Street must be at least 3 characters long or null"
+            );
+
         if (updateModel.Number?.IsShorterThan(1) ?? false)
-            return ResultModel<Service>.Failure(ErrorType.Validation, "Number must be at least 1 character long or null");
-            
+            return ResultModel<Service>.Failure(
+                ErrorType.Validation,
+                "Number must be at least 1 character long or null"
+            );
+
         if (updateModel.PostalCode?.IsShorterThan(1) ?? false)
-            return ResultModel<Service>.Failure(ErrorType.Validation, "Postal code must be at least 1 character long or null");
-            
+            return ResultModel<Service>.Failure(
+                ErrorType.Validation,
+                "Postal code must be at least 1 character long or null"
+            );
+
         if (updateModel.City?.IsShorterThan(2) ?? false)
-            return ResultModel<Service>.Failure(ErrorType.Validation, "City must be at least 2 characters long or null");
+            return ResultModel<Service>.Failure(
+                ErrorType.Validation,
+                "City must be at least 2 characters long or null"
+            );
 
         return await ServiceHelper.TryAsync<Service>(async () =>
         {

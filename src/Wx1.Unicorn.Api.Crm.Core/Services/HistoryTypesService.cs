@@ -38,13 +38,19 @@ namespace Wx1.Unicorn.Api.Crm.Core.Services
                     ErrorType.Validation,
                     "Name already exists"
                 );
-                
+
             // Validate string properties
             if (createModel.Name?.IsShorterThan(3) ?? true)
-                return ResultModel<HistoryType>.Failure(ErrorType.Validation, "Name must be at least 3 characters long");
-                
+                return ResultModel<HistoryType>.Failure(
+                    ErrorType.Validation,
+                    "Name must be at least 3 characters long"
+                );
+
             if (createModel.Description?.IsShorterThan(3) ?? false)
-                return ResultModel<HistoryType>.Failure(ErrorType.Validation, "Description must be at least 3 characters long or null");
+                return ResultModel<HistoryType>.Failure(
+                    ErrorType.Validation,
+                    "Description must be at least 3 characters long or null"
+                );
 
             return await ServiceHelper.TryAsync<HistoryType>(async () =>
             {
@@ -74,13 +80,19 @@ namespace Wx1.Unicorn.Api.Crm.Core.Services
                     ErrorType.Validation,
                     "Name already exists"
                 );
-                
+
             // Validate string properties
             if (updateModel.Name?.IsShorterThan(3) ?? true)
-                return ResultModel<HistoryType>.Failure(ErrorType.Validation, "Name must be at least 3 characters long");
-                
+                return ResultModel<HistoryType>.Failure(
+                    ErrorType.Validation,
+                    "Name must be at least 3 characters long"
+                );
+
             if (updateModel.Description?.IsShorterThan(3) ?? false)
-                return ResultModel<HistoryType>.Failure(ErrorType.Validation, "Description must be at least 3 characters long or null");
+                return ResultModel<HistoryType>.Failure(
+                    ErrorType.Validation,
+                    "Description must be at least 3 characters long or null"
+                );
 
             return await ServiceHelper.TryAsync<HistoryType>(async () =>
             {
