@@ -10,8 +10,12 @@ namespace Wx1.Unicorn.Api.Pm.Core.Services;
 
 public class DocumentsService : BaseService<Document>, IDocumentsService
 {
-    public DocumentsService(ApplicationDbContext dbContext)
-        : base(dbContext, dbContext.Documents) { }
+    public IDocumentTypesService Types { get; }
+    public DocumentsService(ApplicationDbContext dbContext, IDocumentTypesService documentTypes)
+        : base(dbContext, dbContext.Documents)
+    {
+        Types = documentTypes;
+    }
 
     public Task<ResultModel<Document>> CreateNewAsync(ICreateRequestModel requestModel)
     {
