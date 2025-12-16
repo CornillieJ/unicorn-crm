@@ -200,7 +200,8 @@ public class DepartmentsService : BaseService<Department>, IDepartmentsService
             );
 
             department.Name = updateRequestModel.Name?.Trim() ?? department.Name;
-            department.Description = updateRequestModel.Description?.Trim() ?? department.Description;
+            department.Description =
+                updateRequestModel.Description?.Trim() ?? department.Description;
             department.Street = updateRequestModel.Street?.Trim() ?? department.Street;
             department.Number = updateRequestModel.Number?.Trim() ?? department.Number;
             department.PostalCode = updateRequestModel.PostalCode?.Trim() ?? department.PostalCode;

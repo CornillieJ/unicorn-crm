@@ -152,7 +152,8 @@ public class OrganisationsService : BaseService<Organisation>, IOrganisationsSer
                 );
 
             organisation.Name = updateRequestModel.Name?.Trim() ?? organisation.Name;
-            organisation.Description = updateRequestModel.Description?.Trim() ?? organisation.Description;
+            organisation.Description =
+                updateRequestModel.Description?.Trim() ?? organisation.Description;
             organisation.TypeId = type.Id;
             organisation.UpdatedAt = DateTime.UtcNow;
             organisation.CountryId = updateRequestModel.CountryId; //overwrite countryId even if it is null (remove country association)

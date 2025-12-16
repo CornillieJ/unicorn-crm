@@ -104,7 +104,8 @@ namespace Wx1.Unicorn.Api.Crm.Core.Services
                     throw new KeyNotFoundException("History type not found");
 
                 historyType.Name = updateModel.Name?.Trim() ?? historyType.Name;
-                historyType.Description = updateModel.Description?.Trim() ?? historyType.Description;
+                historyType.Description =
+                    updateModel.Description?.Trim() ?? historyType.Description;
                 historyType.UpdatedAt = DateTime.UtcNow;
 
                 _dbContext.HistoryTypes.Update(historyType);

@@ -135,7 +135,7 @@ public class DocumentsService : BaseService<Document>, IDocumentsService
                 throw new KeyNotFoundException("Person or DocumentType not found");
 
             //only change metadata here, not the file itself, responsibility of fileService
-            document.Description = updateRequestModel.Description?.Trim()?? document.Description ;
+            document.Description = updateRequestModel.Description?.Trim() ?? document.Description;
             document.Name = updateRequestModel.Name?.Trim() ?? document.Name;
             document.PersonId = person.Id;
             document.TypeId = documentType.Id;

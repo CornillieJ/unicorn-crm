@@ -120,8 +120,8 @@ namespace Wx1.Unicorn.Api.Pm.Core.Services
 
             return await ServiceHelper.TryAsync<Project>(async () =>
             {
-                var project = await _dbContext.Projects
-                    .Include(project => project.Events)
+                var project = await _dbContext
+                    .Projects.Include(project => project.Events)
                     .Include(project => project.Topics)
                     .Include(project => project.Documents)
                     .FirstOrDefaultAsync(x => x.Id == updateRequestModel.Id);
@@ -165,7 +165,8 @@ namespace Wx1.Unicorn.Api.Pm.Core.Services
 
                 project.Name = updateRequestModel.Name?.Trim() ?? project.Name;
                 project.Description = updateRequestModel.Description?.Trim() ?? project.Description;
-                project.GeographicZone = updateRequestModel.GeographicZone?.Trim() ?? project.GeographicZone;
+                project.GeographicZone =
+                    updateRequestModel.GeographicZone?.Trim() ?? project.GeographicZone;
                 project.ProjectTypeId = projectType.Id;
                 project.ProjectStatusId = projectStatus.Id;
                 project.RequestStatusId = requestStatus.Id;
