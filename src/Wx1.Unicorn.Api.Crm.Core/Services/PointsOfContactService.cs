@@ -91,13 +91,9 @@ public class PointsOfContactService : BaseService<PointOfContact>, IPointsOfCont
             if (poc == null)
                 throw new KeyNotFoundException("PointOfContact not found");
 
-            Person person = new Person();
-
             // Check related entities
-            if (
-                updateRequestModel.PersonId is not null
-                && updateRequestModel.PersonId != Guid.Empty
-            ) //Check person only if provided
+            Person person = null;
+            if (updateRequestModel.PersonId is not null && updateRequestModel.PersonId != Guid.Empty) //Check person only if provided
             {
                 person = await GetRelatedEntityByIdAsync(
                     _dbContext.People,
@@ -112,11 +108,11 @@ public class PointsOfContactService : BaseService<PointOfContact>, IPointsOfCont
             if (department == null)
                 throw new KeyNotFoundException("Department not found");
 
-            poc.Name = updateRequestModel.Name?.Trim();
-            poc.EmailAddress = updateRequestModel.EmailAddress?.Trim();
-            poc.Phone = updateRequestModel.Phone?.Trim();
-            poc.Mobile = updateRequestModel.Mobile?.Trim();
-            poc.PersonId = person.Id;
+            poc.Name = updateRequestModel.Name?.Trim()?? poc.Name;
+            poc.EmailAddress = updateRequestModel.EmailAddress?.Trim() ?? poc.EmailAddress;
+            poc.Phone = updateRequestModel.Phone?.Trim() ?? poc.Phone;
+            poc.Mobile = updateRequestModel.Mobile?.Trim() ?? poc.Mobile;
+            poc.PersonId = person?.Id?? poc.PersonId;
             poc.DepartmentId = department.Id;
             poc.UpdatedAt = DateTime.UtcNow;
 
