@@ -100,7 +100,7 @@ namespace Wx1.Unicorn.Api.Pm.Controllers
                 return meetingResult.ToActionResult(this, null);
 
             var roomId = meetingResult.Data.MeetingRoomId;
-            if (roomId is null || roomId == Guid.Empty )
+            if (roomId is null || roomId == Guid.Empty)
                 return Ok();
 
             var roomResult = await _meetingRoomService.GetByIdAsync(roomId.Value);
