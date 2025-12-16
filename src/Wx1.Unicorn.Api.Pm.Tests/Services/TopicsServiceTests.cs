@@ -36,7 +36,7 @@ namespace Wx1.Unicorn.Api.Pm.Tests.Services
                     Name = "Project Planning",
                     Description = "Planning related topics",
                     CreatedAt = DateTime.UtcNow.AddDays(-7),
-                    UpdatedAt = DateTime.UtcNow.AddDays(-7)
+                    UpdatedAt = DateTime.UtcNow.AddDays(-7),
                 },
                 new()
                 {
@@ -44,8 +44,8 @@ namespace Wx1.Unicorn.Api.Pm.Tests.Services
                     Name = "Technical Discussion",
                     Description = "Technical topics and discussions",
                     CreatedAt = DateTime.UtcNow.AddDays(-5),
-                    UpdatedAt = DateTime.UtcNow.AddDays(-5)
-                }
+                    UpdatedAt = DateTime.UtcNow.AddDays(-5),
+                },
             };
 
             _dbContext.Topics.AddRange(_topics);
@@ -101,7 +101,7 @@ namespace Wx1.Unicorn.Api.Pm.Tests.Services
             var newTopic = new TopicCreateRequestModel
             {
                 Name = "New Topic",
-                Description = "New topic description"
+                Description = "New topic description",
             };
 
             // Act
@@ -110,7 +110,6 @@ namespace Wx1.Unicorn.Api.Pm.Tests.Services
             // Assert
             Assert.True(result.IsSuccess);
             Assert.Equal("New Topic", result.Data.Name);
-            Assert.NotNull(result.Data.Id);
             Assert.NotEqual(Guid.Empty, result.Data.Id);
         }
 
@@ -124,7 +123,7 @@ namespace Wx1.Unicorn.Api.Pm.Tests.Services
             {
                 Id = topicToUpdate.Id,
                 Name = "Updated Topic Name",
-                Description = "Updated description"
+                Description = "Updated description",
             };
 
             // Act
