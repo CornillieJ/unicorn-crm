@@ -95,7 +95,7 @@ public class MeetingRoomsService : BaseService<MeetingRoom>, IMeetingRoomService
                 .FirstOrDefaultAsync(mr => mr.Id == updateRequestModel.Id);
 
             if (meetingRoom == null)
-                throw new KeyNotFoundException();
+                throw new KeyNotFoundException("Meeting room not found");
 
             meetingRoom.Name = updateRequestModel.Name?.Trim();
             meetingRoom.Description = updateRequestModel.Description?.Trim();
