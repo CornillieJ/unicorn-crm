@@ -35,7 +35,11 @@ public class MeetingRoomsController
     }
 
     [HttpGet("{id:guid}/Meetings/on-date/{date:datetime}")]
-    public async Task<IActionResult> GetMeetingsInRoomAtDate(Guid id, System.DateTime date, DateTime dateTime)
+    public async Task<IActionResult> GetMeetingsInRoomAtDate(
+        Guid id,
+        System.DateTime date,
+        DateTime dateTime
+    )
     {
         var roomResult = await Service.GetByIdAsync(id);
         if (!roomResult.IsSuccess)
