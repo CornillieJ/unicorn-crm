@@ -47,16 +47,7 @@ public class OrganisationsController
     [HttpGet("{id:guid}/People")]
     public async Task<IActionResult> GetPeopleWithOrganisation(Guid id)
     {
-        var organisationResult = await Service.GetByIdAsync(id);
-        if (!organisationResult.IsSuccess)
-            return organisationResult.ToActionResult(this, null);
-
-        var peopleIds =
-            organisationResult
-                .Data.Departments?.SelectMany(d => d.People?.Select(p => p.Id) ?? [])
-                .ToList() ?? [];
-
-        var peopleResult = await _peopleService.GetByIdsAsync(peopleIds);
+        var peopleResult = await _peopleService.GetByOrganisationId(id);
 
         return peopleResult.ToActionResult(
             this,
