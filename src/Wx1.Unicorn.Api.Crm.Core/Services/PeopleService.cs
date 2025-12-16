@@ -21,6 +21,7 @@ public class PeopleService : BaseService<Person>, IPeopleService
     public IDocumentsService Documents { get; set; }
     public IHistoriesService Histories { get; set; }
     public IClearanceLevelService ClearanceLevels { get; set; }
+
     public PeopleService(
         ApplicationDbContext dbContext,
         IPositionsService positions,
@@ -72,9 +73,13 @@ public class PeopleService : BaseService<Person>, IPeopleService
     {
         return await ServiceHelper.TryAsync<IEnumerable<Person>>(async () =>
         {
-            var people = await DbContext.People
-                .Where(p => p.DepartmentId != null && 
-                            DbContext.Departments.Any(d => d.Id == p.DepartmentId && d.OrganisationId == id))
+            var people = await DbContext
+                .People.Where(p =>
+                    p.DepartmentId != null
+                    && DbContext.Departments.Any(d =>
+                        d.Id == p.DepartmentId && d.OrganisationId == id
+                    )
+                )
                 .ToListAsync();
 
             return people;
@@ -85,7 +90,7 @@ public class PeopleService : BaseService<Person>, IPeopleService
     {
         if (requestModel is not PersonCreateRequestModel createRequestModel)
             return ResultModel<Person>.Failure(ErrorType.Forbidden, "Invalid request model");
-        
+
         if (await DoesEntityAlreadyExist(createRequestModel))
             return ResultModel<Person>.Failure(
                 ErrorType.Conflict,
