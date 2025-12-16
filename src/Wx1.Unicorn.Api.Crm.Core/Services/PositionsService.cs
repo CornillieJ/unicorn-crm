@@ -84,11 +84,12 @@ public class PositionsService : BaseService<Position>, IPositionsService
 
     private async Task<bool> DoesEntityAlreadyExist(PositionCreateRequestModel requestModel)
     {
+        string title = requestModel.Title?.Trim();
         if (requestModel is PositionUpdateRequestModel updateRequestModel)
             return await _dbContext.Positions.AnyAsync(x =>
-                x.Title == updateRequestModel.Title && x.Id != updateRequestModel.Id
+                x.Title == title && x.Id != updateRequestModel.Id
             );
 
-        return await _dbContext.Positions.AnyAsync(x => x.Title == requestModel.Title);
+        return await _dbContext.Positions.AnyAsync(x => x.Title == title);
     }
 }

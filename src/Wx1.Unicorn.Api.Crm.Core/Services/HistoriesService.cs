@@ -54,8 +54,8 @@ public class HistoriesService : BaseService<History>, IHistoriesService
 
             var history = new History()
             {
-                Description = createRequestModel.Description,
-                Title = createRequestModel.Title,
+                Description = createRequestModel.Description?.Trim(),
+                Title = createRequestModel.Title?.Trim(),
                 StartDate = createRequestModel.StartDate,
                 EndDate = createRequestModel.EndDate,
                 PersonId = person.Id,
@@ -102,8 +102,8 @@ public class HistoriesService : BaseService<History>, IHistoriesService
                 throw new KeyNotFoundException("Person or HistoryType not found");
 
             //only change metadata here, not the file itself, responsibility of fileService
-            history.Description = updateRequestModel.Description;
-            history.Title = updateRequestModel.Title;
+            history.Description = updateRequestModel.Description.Trim();
+            history.Title = updateRequestModel.Title.Trim();
             history.StartDate = updateRequestModel.StartDate;
             history.EndDate = updateRequestModel.EndDate;
             history.PersonId = person.Id;
@@ -166,11 +166,12 @@ public class HistoriesService : BaseService<History>, IHistoriesService
 
     private bool DoesEntityAlreadyExist(HistoryCreateRequestModel requestModel)
     {
+        string title = requestModel.Title?.Trim();
         if (requestModel is HistoryUpdateRequestModel updateRequestModel)
             return _dbContext.Histories.Any(x =>
-                x.Title == updateRequestModel.Title && x.Id != updateRequestModel.Id
+                x.Title == title && x.Id != updateRequestModel.Id
             );
 
-        return _dbContext.Histories.Any(x => x.Title == requestModel.Title);
+        return _dbContext.Histories.Any(x => x.Title == title);
     }
 }
