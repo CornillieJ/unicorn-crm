@@ -21,22 +21,15 @@ public class ProjectStatusesService : BaseService<ProjectStatus>, IProjectStatus
         _dbContext = dbContext;
     }
 
-    protected override IQueryable<ProjectStatus> IncludeProperties(
-        IQueryable<ProjectStatus> dbSet
-    )
+    protected override IQueryable<ProjectStatus> IncludeProperties(IQueryable<ProjectStatus> dbSet)
     {
         return dbSet.Include(ps => ps.Projects);
     }
 
-    public async Task<ResultModel<ProjectStatus>> CreateNewAsync(
-        ICreateRequestModel requestModel
-    )
+    public async Task<ResultModel<ProjectStatus>> CreateNewAsync(ICreateRequestModel requestModel)
     {
         if (requestModel is not ProjectStatusCreateRequestModel createRequestModel)
-            return ResultModel<ProjectStatus>.Failure(
-                ErrorType.Forbidden,
-                "Invalid request model"
-            );
+            return ResultModel<ProjectStatus>.Failure(ErrorType.Forbidden, "Invalid request model");
 
         if (await DoesEntityAlreadyExist(createRequestModel))
             return ResultModel<ProjectStatus>.Failure(
@@ -63,10 +56,7 @@ public class ProjectStatusesService : BaseService<ProjectStatus>, IProjectStatus
     public async Task<ResultModel<ProjectStatus>> UpdateAsync(IUpdateRequestModel requestModel)
     {
         if (requestModel is not ProjectStatusUpdateRequestModel updateRequestModel)
-            return ResultModel<ProjectStatus>.Failure(
-                ErrorType.Forbidden,
-                "Invalid request model"
-            );
+            return ResultModel<ProjectStatus>.Failure(ErrorType.Forbidden, "Invalid request model");
 
         if (await DoesEntityAlreadyExist(updateRequestModel))
             return ResultModel<ProjectStatus>.Failure(
