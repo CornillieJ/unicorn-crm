@@ -3,9 +3,12 @@ using Wx1.Unicorn.Api.Pm.Core.Data;
 using Wx1.Unicorn.Api.Pm.Core.Entities;
 using Wx1.Unicorn.Api.Pm.Core.Services.Base;
 using Wx1.Unicorn.Api.Pm.Core.Services.Interfaces;
+<<<<<<< 82-meetingscontroller-en-services-aanmaken
 using Wx1.Unicorn.Api.Pm.Core.Services.Models.RequestModels;
 using Wx1.Unicorn.Api.Shared;
 using Wx1.Unicorn.Api.Shared.Helpers;
+=======
+>>>>>>> dev
 using Wx1.Unicorn.Api.Shared.Services.Models.Interfaces;
 using Wx1.Unicorn.Api.Shared.Services.Models.ResultModels;
 
@@ -13,6 +16,7 @@ namespace Wx1.Unicorn.Api.Pm.Core.Services;
 
 public class MeetingsService : BaseService<Meeting>, IMeetingsService
 {
+<<<<<<< 82-meetingscontroller-en-services-aanmaken
     private readonly ApplicationDbContext _dbContext;
 
     public MeetingsService(ApplicationDbContext dbContext)
@@ -206,5 +210,18 @@ public class MeetingsService : BaseService<Meeting>, IMeetingsService
         return await _dbContext.Meetings.AnyAsync(m =>
             m.Name == name && m.StartDate == requestModel.StartDate
         );
+=======
+    public MeetingsService(ApplicationDbContext dbContext)
+        : base(dbContext, dbContext.Meetings) { }
+
+    public Task<ResultModel<Meeting>> CreateNewAsync(ICreateRequestModel requestModel)
+    {
+        throw new NotImplementedException();
+    }
+
+    public Task<ResultModel<Meeting>> UpdateAsync(IUpdateRequestModel requestModel)
+    {
+        throw new NotImplementedException();
+>>>>>>> dev
     }
 }
