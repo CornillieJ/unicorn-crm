@@ -61,11 +61,13 @@ namespace Wx1.Unicorn.Api.Pm.Controllers
 
             var projectId = meetingResult.Data.Event?.ProjectId ?? Guid.Empty;
 
-            //Maybe Event is not included. Then get it separately and get the project from there.
+            //Maybe Event is not included. Then get the event separately and get the project from there.
             if (projectId == Guid.Empty)
             {
                 var eventId = meetingResult.Data.EventId;
                 var eventResult = await _eventsService.GetByIdAsync(eventId);
+                if (!eventResult.IsSuccess)
+                    return eventResult.ToActionResult(this, null);
                 projectId = eventResult.Data.ProjectId;
             }
 
@@ -98,10 +100,10 @@ namespace Wx1.Unicorn.Api.Pm.Controllers
                 return meetingResult.ToActionResult(this, null);
 
             var roomId = meetingResult.Data.MeetingRoomId;
-            if (roomId == Guid.Empty)
+            if (roomId is null || roomId == Guid.Empty )
                 return Ok();
 
-            var roomResult = await _meetingRoomService.GetByIdAsync(roomId ?? Guid.Empty);
+            var roomResult = await _meetingRoomService.GetByIdAsync(roomId.Value);
 
             return roomResult.ToActionResult(
                 this,
