@@ -34,6 +34,7 @@ public class DepartmentsService : BaseService<Department>, IDepartmentsService
             .Include(d => d.People)
             .Include(d => d.PointsOfContact)
             .Include(d => d.LicensePlates)
+            .Include(d => d.Organisation)
             .AsSplitQuery();
     }
 
