@@ -21,6 +21,5 @@ internal static class ServiceRegistration
         services.AddMapster();
         // Register services
         services.AddScoped<IMeetingsService, MeetingsService>();
-        
     }
 }
