@@ -129,7 +129,7 @@ namespace Wx1.Unicorn.Api.Crm.Core.Services
 
             if (requestModel is AmenityUpdateRequestModel updateRequestModel)
                 return _dbContext.Amenities.Any(x =>
-                    x.Name == updateRequestModel.Name.Trim() && x.Id != updateRequestModel.Id
+                    x.Name == name && x.Id != updateRequestModel.Id
                 );
 
             return _dbContext.Amenities.Any(x => x.Name == name);
