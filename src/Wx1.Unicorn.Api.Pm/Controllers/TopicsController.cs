@@ -69,7 +69,7 @@ namespace Wx1.Unicorn.Api.Pm.Controllers
             if (!topicResult.IsSuccess)
                 return topicResult.ToActionResult(this, null);
 
-            var sessionIds = topicResult.Data.Sessions?.Select(p => p.Id) ?? [];
+            var sessionIds = topicResult.Data.Sessions?.Select(s => s.Id) ?? [];
             var sessionsResult = await _sessionsService.GetByIdsAsync(sessionIds);
 
             return sessionsResult.ToActionResult(
