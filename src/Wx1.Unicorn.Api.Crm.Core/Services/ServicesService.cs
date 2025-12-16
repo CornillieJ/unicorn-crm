@@ -191,7 +191,7 @@ public class ServicesService : BaseService<Service>, IServicesService
                 .ToList();
         });
     }
-    
+
     public async Task<ResultModel<IEnumerable<Service>>> GetByAmenityIds(
         IEnumerable<Guid> amenityIds
     )
