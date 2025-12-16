@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Wx1.Unicorn.Api.Crm.Core.Data;
 using Wx1.Unicorn.Api.Crm.Core.Entities;
+using Wx1.Unicorn.Api.Crm.Core.Extensions;
 using Wx1.Unicorn.Api.Crm.Core.Services.Base;
 using Wx1.Unicorn.Api.Crm.Core.Services.Interfaces;
 using Wx1.Unicorn.Api.Crm.Core.Services.Models.RequestModels;
@@ -273,28 +274,64 @@ public class PeopleService : BaseService<Person>, IPeopleService
 
     private async Task<ResultModel<bool>> ValidatePersonRequestAsync(PersonCreateRequestModel model)
     {
+        // Validate required string properties
+        if (model.FirstName?.IsShorterThan(2) ?? true)
+            return ResultModel<bool>.Failure(ErrorType.Validation, "First name must be at least 2 characters long.");
+            
+        if (model.LastName?.IsShorterThan(2) ?? true)
+            return ResultModel<bool>.Failure(ErrorType.Validation, "Last name must be at least 2 characters long.");
+            
+        if (model.Email?.IsShorterThan(3) ?? true)
+            return ResultModel<bool>.Failure(ErrorType.Validation, "Email must be at least 3 characters long.");
+            
+        // Validate optional string properties
+        if (model.Phone?.IsShorterThan(5) ?? false)
+            return ResultModel<bool>.Failure(ErrorType.Validation, "Phone must be at least 5 characters long or null.");
+            
+        if (model.Mobile?.IsShorterThan(5) ?? false)
+            return ResultModel<bool>.Failure(ErrorType.Validation, "Mobile must be at least 5 characters long or null.");
+            
+        if (model.Street?.IsShorterThan(3) ?? false)
+            return ResultModel<bool>.Failure(ErrorType.Validation, "Street must be at least 3 characters long or null.");
+            
+        if (model.Number?.IsShorterThan(1) ?? false)
+            return ResultModel<bool>.Failure(ErrorType.Validation, "Number must be at least 1 character long or null.");
+            
+        if (model.PostalCode?.IsShorterThan(1) ?? false)
+            return ResultModel<bool>.Failure(ErrorType.Validation, "Postal code must be at least 1 character long or null.");
+            
+        if (model.City?.IsShorterThan(2) ?? false)
+            return ResultModel<bool>.Failure(ErrorType.Validation, "City must be at least 2 characters long or null.");
+            
+        if (model.Website?.IsShorterThan(5) ?? false)
+            return ResultModel<bool>.Failure(ErrorType.Validation, "Website must be at least 5 characters long or null.");
+
+        // Validate related entities
         if (model.DepartmentId == Guid.Empty)
             return ResultModel<bool>.Failure(ErrorType.Validation, "DepartmentId is required.");
+            
         if (!await DoesDepartmentExist(model.DepartmentId))
             return ResultModel<bool>.Failure(ErrorType.Validation, "Department not found.");
 
         if (model.CountryId == Guid.Empty)
             return ResultModel<bool>.Failure(ErrorType.Validation, "CountryId is required.");
+            
         if (!await DoesCountryExist(model.CountryId))
             return ResultModel<bool>.Failure(ErrorType.Validation, "Country not found.");
 
         if (model.ClearanceLevelId == Guid.Empty)
             return ResultModel<bool>.Failure(ErrorType.Validation, "ClearanceLevelId is required.");
+            
         if (!await DoesClearanceLevelExist(model.ClearanceLevelId))
             return ResultModel<bool>.Failure(ErrorType.Validation, "Clearance level not found.");
 
-        if (!await DoPositionsExist(model.PositionIds))
+        if (model.PositionIds != null && model.PositionIds.Any() && !await DoPositionsExist(model.PositionIds))
             return ResultModel<bool>.Failure(
                 ErrorType.Validation,
                 "One or more positions not found."
             );
 
-        if (!await DoLicensePlatesExist(model.LicensePlateIds))
+        if (model.LicensePlateIds != null && model.LicensePlateIds.Any() && !await DoLicensePlatesExist(model.LicensePlateIds))
             return ResultModel<bool>.Failure(
                 ErrorType.Validation,
                 "One or more license plates not found."

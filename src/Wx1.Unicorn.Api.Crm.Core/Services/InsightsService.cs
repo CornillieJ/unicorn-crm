@@ -36,6 +36,10 @@ public class InsightsService : BaseService<Insight>, IInsightsService
                 ErrorType.Conflict,
                 "An insight with this content already exists for this person"
             );
+            
+        // Validate string properties
+        if (createRequestModel.Content?.IsShorterThan(5) ?? true)
+            return ResultModel<Insight>.Failure(ErrorType.Validation, "Content must be at least 5 characters long");
 
         return await ServiceHelper.TryAsync<Insight>(async () =>
         {
@@ -75,6 +79,10 @@ public class InsightsService : BaseService<Insight>, IInsightsService
                 ErrorType.Conflict,
                 "An insight with this content already exists for this person"
             );
+            
+        // Validate string properties
+        if (updateRequestModel.Content?.IsShorterThan(5) ?? true)
+            return ResultModel<Insight>.Failure(ErrorType.Validation, "Content must be at least 5 characters long");
 
         return await ServiceHelper.TryAsync<Insight>(async () =>
         {

@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Wx1.Unicorn.Api.Crm.Core.Data;
 using Wx1.Unicorn.Api.Crm.Core.Entities;
+using Wx1.Unicorn.Api.Crm.Core.Extensions;
 using Wx1.Unicorn.Api.Crm.Core.Services.Base;
 using Wx1.Unicorn.Api.Crm.Core.Services.Interfaces;
 using Wx1.Unicorn.Api.Crm.Core.Services.Models.RequestModels;
@@ -36,7 +37,9 @@ public class PositionsService : BaseService<Position>, IPositionsService
                 ErrorType.Conflict,
                 "A position with this title already exists"
             );
-
+        
+        if (createRequestModel.Title.IsShorterThan(3)) return ResultModel<Position>.Failure(ErrorType.Validation, "Title must be at least 3 characters long");
+        
         return await ServiceHelper.TryAsync<Position>(async () =>
         {
             var position = new Position()
@@ -63,6 +66,8 @@ public class PositionsService : BaseService<Position>, IPositionsService
                 "A position with this title already exists"
             );
 
+        if (updateRequestModel.Title?.IsShorterThan(3)??true) return ResultModel<Position>.Failure(ErrorType.Validation, "Title must be at least 3 characters long");
+        
         return await ServiceHelper.TryAsync<Position>(async () =>
         {
             var position = await _dbContext.Positions.FirstOrDefaultAsync(x =>
@@ -85,6 +90,7 @@ public class PositionsService : BaseService<Position>, IPositionsService
     private async Task<bool> DoesEntityAlreadyExist(PositionCreateRequestModel requestModel)
     {
         string title = requestModel.Title?.Trim();
+        
         if (requestModel is PositionUpdateRequestModel updateRequestModel)
             return await _dbContext.Positions.AnyAsync(x =>
                 x.Title == title && x.Id != updateRequestModel.Id

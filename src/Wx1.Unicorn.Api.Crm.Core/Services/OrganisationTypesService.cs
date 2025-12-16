@@ -43,6 +43,13 @@ public class OrganisationTypesService : BaseService<OrganisationType>, IOrganisa
                 ErrorType.Conflict,
                 "An organisationtype with this name already exists"
             );
+            
+        // Validate string properties
+        if (createRequestModel.Name?.IsShorterThan(3) ?? true)
+            return ResultModel<OrganisationType>.Failure(ErrorType.Validation, "Name must be at least 3 characters long");
+            
+        if (createRequestModel.Description?.IsShorterThan(3) ?? false)
+            return ResultModel<OrganisationType>.Failure(ErrorType.Validation, "Description must be at least 3 characters long or null");
 
         return await ServiceHelper.TryAsync<OrganisationType>(async () =>
         {
@@ -73,6 +80,13 @@ public class OrganisationTypesService : BaseService<OrganisationType>, IOrganisa
                 ErrorType.Conflict,
                 "An organisationtype with this name already exists"
             );
+            
+        // Validate string properties
+        if (updateRequestModel.Name?.IsShorterThan(3) ?? true)
+            return ResultModel<OrganisationType>.Failure(ErrorType.Validation, "Name must be at least 3 characters long");
+            
+        if (updateRequestModel.Description?.IsShorterThan(3) ?? false)
+            return ResultModel<OrganisationType>.Failure(ErrorType.Validation, "Description must be at least 3 characters long or null");
 
         return await ServiceHelper.TryAsync<OrganisationType>(async () =>
         {
