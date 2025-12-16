@@ -41,7 +41,7 @@ public class LicensePlatesControllerTests
         var ids = new List<Guid>
         {
             Guid.Parse("09ae5103-853b-4302-a887-f1b7404b2618"),
-            Guid.Parse("1bf5353d-4fa2-41a3-87a6-8aacec9ac01a")
+            Guid.Parse("1bf5353d-4fa2-41a3-87a6-8aacec9ac01a"),
         };
         var licensePlates = new List<LicensePlate>
         {
