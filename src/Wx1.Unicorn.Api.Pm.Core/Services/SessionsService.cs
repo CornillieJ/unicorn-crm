@@ -8,9 +8,9 @@ using Wx1.Unicorn.Api.Shared.Services.Models.ResultModels;
 
 namespace Wx1.Unicorn.Api.Pm.Core.Services;
 
-public class SessionService : BaseService<Session>, ISessionService
+public class SessionsService : BaseService<Session>, ISessionsService
 {
-    public SessionService(ApplicationDbContext dbContext)
+    public SessionsService(ApplicationDbContext dbContext)
         : base(dbContext, dbContext.Sessions) { }
 
     public Task<ResultModel<Session>> CreateNewAsync(ICreateRequestModel requestModel)
