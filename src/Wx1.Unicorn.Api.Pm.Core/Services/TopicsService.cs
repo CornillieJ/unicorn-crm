@@ -54,9 +54,9 @@ namespace Wx1.Unicorn.Api.Pm.Core.Services
                     UpdatedAt = DateTime.UtcNow
                 };
 
-                topic.Sessions = await GetRelatedEntityByIdsAsync(_dbContext.Sessions, createRequestModel.SessionIds);
-                topic.Projects = await GetRelatedEntityByIdsAsync(_dbContext.Projects, createRequestModel.ProjectIds);
-                topic.Meetings = await GetRelatedEntityByIdsAsync(_dbContext.Meetings, createRequestModel.MeetingIds);
+                topic.Sessions = await GetRelatedEntityByIdsAsync(_dbContext.Sessions, createRequestModel.SessionIds)?? topic.Sessions;
+                topic.Projects = await GetRelatedEntityByIdsAsync(_dbContext.Projects, createRequestModel.ProjectIds)?? topic.Projects;
+                topic.Meetings = await GetRelatedEntityByIdsAsync(_dbContext.Meetings, createRequestModel.MeetingIds)?? topic.Meetings;
 
                 var entry = await _dbContext.Topics.AddAsync(topic);
                 await _dbContext.SaveChangesAsync();
@@ -81,9 +81,9 @@ namespace Wx1.Unicorn.Api.Pm.Core.Services
                 topic.Description = updateRequestModel.Description?.Trim() ?? topic.Description;
                 topic.UpdatedAt = DateTime.UtcNow;
 
-                topic.Sessions = await GetRelatedEntityByIdsAsync(_dbContext.Sessions, updateRequestModel.SessionIds);
-                topic.Projects = await GetRelatedEntityByIdsAsync(_dbContext.Projects, updateRequestModel.ProjectIds);
-                topic.Meetings = await GetRelatedEntityByIdsAsync(_dbContext.Meetings, updateRequestModel.MeetingIds);
+                topic.Sessions = await GetRelatedEntityByIdsAsync(_dbContext.Sessions, updateRequestModel.SessionIds)?? topic.Sessions;
+                topic.Projects = await GetRelatedEntityByIdsAsync(_dbContext.Projects, updateRequestModel.ProjectIds)?? topic.Projects;
+                topic.Meetings = await GetRelatedEntityByIdsAsync(_dbContext.Meetings, updateRequestModel.MeetingIds)?? topic.Meetings;
 
                 var entry = _dbContext.Topics.Update(topic);
                 await _dbContext.SaveChangesAsync();
