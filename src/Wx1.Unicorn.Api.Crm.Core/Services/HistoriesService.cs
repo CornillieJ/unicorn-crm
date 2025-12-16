@@ -128,8 +128,8 @@ public class HistoriesService : BaseService<History>, IHistoriesService
                 throw new KeyNotFoundException("Person or HistoryType not found");
 
             //only change metadata here, not the file itself, responsibility of fileService
-            history.Description = updateRequestModel.Description.Trim();
-            history.Title = updateRequestModel.Title.Trim();
+            history.Description = updateRequestModel.Description.Trim() ?? history.Description;
+            history.Title = updateRequestModel.Title.Trim() ?? history.Title;
             history.StartDate = updateRequestModel.StartDate;
             history.EndDate = updateRequestModel.EndDate;
             history.PersonId = person.Id;

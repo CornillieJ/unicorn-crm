@@ -91,8 +91,8 @@ public class InsightTypesService : BaseService<InsightType>, IInsightTypesServic
             if (insightType == null)
                 throw new KeyNotFoundException("Insight type not found");
 
-            insightType.Name = updateModel.Name?.Trim();
-            insightType.Description = updateModel.Description?.Trim();
+            insightType.Name = updateModel.Name?.Trim() ?? insightType.Name;
+            insightType.Description = updateModel.Description?.Trim() ?? insightType.Description;
             insightType.UpdatedAt = DateTime.UtcNow;
 
             _dbContext.InsightTypes.Update(insightType);

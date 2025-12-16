@@ -122,7 +122,7 @@ namespace Wx1.Unicorn.Api.Crm.Core.Services
                     throw new KeyNotFoundException();
 
                 //overwrite properties
-                amenity.Name = updateRequestModel.Name?.Trim();
+                amenity.Name = updateRequestModel.Name?.Trim() ?? amenity.Name;
                 amenity.UpdatedAt = DateTime.UtcNow;
                 if (services is not null)
                 {

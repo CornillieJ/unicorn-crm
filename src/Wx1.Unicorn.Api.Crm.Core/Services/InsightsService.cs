@@ -109,7 +109,7 @@ public class InsightsService : BaseService<Insight>, IInsightsService
                 updateRequestModel.PersonId
             );
 
-            insight.Content = updateRequestModel.Content?.Trim();
+            insight.Content = updateRequestModel.Content?.Trim() ?? insight.Content;
             insight.TypeId = updateRequestModel.TypeId;
             insight.PersonId = updateRequestModel.PersonId;
             insight.UpdatedAt = DateTime.UtcNow;

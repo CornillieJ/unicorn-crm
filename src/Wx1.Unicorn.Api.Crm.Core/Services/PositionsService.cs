@@ -85,7 +85,7 @@ public class PositionsService : BaseService<Position>, IPositionsService
             if (position == null)
                 throw new KeyNotFoundException();
 
-            position.Title = updateRequestModel.Title?.Trim();
+            position.Title = updateRequestModel.Title?.Trim() ?? position.Title;
             position.UpdatedAt = DateTime.UtcNow;
             //Updating people's position is responsibility of Person update
 

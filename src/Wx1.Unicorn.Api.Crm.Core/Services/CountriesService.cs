@@ -119,8 +119,8 @@ public class CountriesService : BaseService<Country>, ICountriesService
             if (country is null)
                 throw new KeyNotFoundException("Country not found");
 
-            country.Name = updateRequestModel.Name?.Trim();
-            country.Abbreviation = updateRequestModel.Abbreviation?.Trim();
+            country.Name = updateRequestModel.Name?.Trim() ?? country.Name;
+            country.Abbreviation = updateRequestModel.Abbreviation?.Trim() ?? country.Abbreviation;
             country.UpdatedAt = DateTime.UtcNow;
 
             var entry = _dbContext.Countries.Update(country);

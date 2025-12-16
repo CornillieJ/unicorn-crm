@@ -156,16 +156,16 @@ public class PeopleService : BaseService<Person>, IPeopleService
             if (person == null)
                 throw new KeyNotFoundException("Person not found");
 
-            person.FirstName = updateRequestModel.FirstName?.Trim();
-            person.LastName = updateRequestModel.LastName?.Trim();
-            person.Email = updateRequestModel.Email?.Trim().ToLower();
-            person.Phone = updateRequestModel.Phone?.Trim();
-            person.Mobile = updateRequestModel.Mobile?.Trim();
-            person.Street = updateRequestModel.Street?.Trim();
-            person.Number = updateRequestModel.Number?.Trim();
-            person.PostalCode = updateRequestModel.PostalCode?.Trim();
-            person.City = updateRequestModel.City?.Trim();
-            person.Website = updateRequestModel.Website?.Trim();
+            person.FirstName = updateRequestModel.FirstName?.Trim() ?? person.FirstName;
+            person.LastName = updateRequestModel.LastName?.Trim() ?? person.LastName;
+            person.Email = updateRequestModel.Email?.Trim().ToLower() ?? person.Email;
+            person.Phone = updateRequestModel.Phone?.Trim() ?? person.Phone;
+            person.Mobile = updateRequestModel.Mobile?.Trim() ?? person.Mobile;
+            person.Street = updateRequestModel.Street?.Trim() ?? person.Street;
+            person.Number = updateRequestModel.Number?.Trim() ?? person.Number;
+            person.PostalCode = updateRequestModel.PostalCode?.Trim() ?? person.PostalCode;
+            person.City = updateRequestModel.City?.Trim() ?? person.City;
+            person.Website = updateRequestModel.Website?.Trim() ?? person.Website;
             person.DepartmentId = updateRequestModel.DepartmentId;
             person.CountryId = updateRequestModel.CountryId;
             person.ClearanceLevelId = updateRequestModel.ClearanceLevelId;

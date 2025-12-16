@@ -109,8 +109,8 @@ public class OrganisationTypesService : BaseService<OrganisationType>, IOrganisa
             if (organisationType == null)
                 throw new KeyNotFoundException();
 
-            organisationType.Name = updateRequestModel.Name?.Trim();
-            organisationType.Description = updateRequestModel.Description?.Trim();
+            organisationType.Name = updateRequestModel.Name?.Trim() ?? organisationType.Name;
+            organisationType.Description = updateRequestModel.Description?.Trim() ?? organisationType.Description;
             organisationType.UpdatedAt = DateTime.UtcNow;
 
             var entry = _dbContext.OrganisationTypes.Update(organisationType);

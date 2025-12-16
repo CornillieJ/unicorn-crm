@@ -93,8 +93,8 @@ public class DocumentTypesService : BaseService<DocumentType>, IDocumentTypesSer
             if (documentType == null)
                 throw new KeyNotFoundException("Document type not found");
 
-            documentType.Name = updateModel.Name?.Trim();
-            documentType.Description = updateModel.Description?.Trim();
+            documentType.Name = updateModel.Name?.Trim() ?? documentType.Name;
+            documentType.Description = updateModel.Description?.Trim() ?? documentType.Description;
             documentType.UpdatedAt = DateTime.UtcNow;
 
             _dbContext.DocumentTypes.Update(documentType);

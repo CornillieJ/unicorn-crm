@@ -148,15 +148,14 @@ public class ServicesService : BaseService<Service>, IServicesService
             if (updateModel.CountryId != null && updateModel.CountryId != Guid.Empty) //Check country only if provided
                 _ = await GetRelatedEntityByIdAsync(_dbContext.Countries, updateModel.CountryId);
 
-            service.Name = updateModel.Name?.Trim();
-            service.Street = updateModel.Street?.Trim();
-            service.Number = updateModel.Number?.Trim();
-            service.PostalCode = updateModel.PostalCode?.Trim();
-            service.City = updateModel.City?.Trim();
+            service.Name = updateModel.Name?.Trim() ?? service.Name;
+            service.Street = updateModel.Street?.Trim() ?? service.Street;
+            service.Number = updateModel.Number?.Trim() ?? service.Number;
+            service.PostalCode = updateModel.PostalCode?.Trim() ?? service.PostalCode;
+            service.City = updateModel.City?.Trim() ?? service.City;
             service.CountryId = updateModel.CountryId;
             service.UpdatedAt = DateTime.UtcNow;
-            if (amenities is not null)
-                service.Amenities = amenities ?? [];
+            service.Amenities = amenities ?? service.Amenities;
 
             _dbContext.Services.Update(service);
             await _dbContext.SaveChangesAsync();

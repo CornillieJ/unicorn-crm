@@ -199,12 +199,12 @@ public class DepartmentsService : BaseService<Department>, IDepartmentsService
                 updateRequestModel.PeopleIds
             );
 
-            department.Name = updateRequestModel.Name?.Trim();
-            department.Description = updateRequestModel.Description?.Trim();
-            department.Street = updateRequestModel.Street?.Trim();
-            department.Number = updateRequestModel.Number?.Trim();
-            department.PostalCode = updateRequestModel.PostalCode?.Trim();
-            department.City = updateRequestModel.City?.Trim();
+            department.Name = updateRequestModel.Name?.Trim() ?? department.Name;
+            department.Description = updateRequestModel.Description?.Trim() ?? department.Description;
+            department.Street = updateRequestModel.Street?.Trim() ?? department.Street;
+            department.Number = updateRequestModel.Number?.Trim() ?? department.Number;
+            department.PostalCode = updateRequestModel.PostalCode?.Trim() ?? department.PostalCode;
+            department.City = updateRequestModel.City?.Trim() ?? department.City;
             department.OrganisationId = updateRequestModel.OrganisationId;
             department.UpdatedAt = DateTime.UtcNow;
             if (licensePlates is not null)
