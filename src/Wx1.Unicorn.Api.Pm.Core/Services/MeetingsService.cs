@@ -8,6 +8,7 @@ using Wx1.Unicorn.Api.Shared;
 using Wx1.Unicorn.Api.Shared.Helpers;
 using Wx1.Unicorn.Api.Shared.Services.Models.Interfaces;
 using Wx1.Unicorn.Api.Shared.Services.Models.ResultModels;
+
 namespace Wx1.Unicorn.Api.Pm.Core.Services;
 
 public class MeetingsService : BaseService<Meeting>, IMeetingsService
