@@ -1,6 +1,8 @@
 using Mapster;
 using Wx1.Unicorn.Api.Crm.Core.Services;
 using Wx1.Unicorn.Api.Crm.Core.Services.Interfaces;
+using Wx1.Unicorn.Api.Crm.Services;
+using Wx1.Unicorn.Api.Crm.Services.Interfaces;
 
 namespace Wx1.Unicorn.Api.Crm.Helpers;
 
@@ -14,10 +16,12 @@ internal static class ServiceRegistration
     /// <returns>The builder to allow method chaining</returns>
     internal static void RegisterServices(IServiceCollection services)
     {
-        // Register services
+        // Register mappers
         RegisterMappers(services);
 
         // Register services
+        services.AddScoped<IFileService, FileService>();
+        
         services.AddScoped<ILicensePlatesService, LicensePlatesService>();
         services.AddScoped<IClearanceLevelService, ClearanceLevelsService>();
         services.AddScoped<ICountriesService, CountriesService>();
