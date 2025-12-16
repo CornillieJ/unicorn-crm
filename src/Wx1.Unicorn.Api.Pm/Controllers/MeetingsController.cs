@@ -90,10 +90,12 @@ namespace Wx1.Unicorn.Api.Pm.Controllers
         {
             var meetingResult = await Service.GetByIdAsync(id);
             if (!meetingResult.IsSuccess)
-                return meetingResult.ToActionResult(this, Ok);
+                return meetingResult.ToActionResult(this, null);
             
             var roomId = meetingResult.Data.MeetingRoomId;
-            var roomResult = await _meetingRoomService.GetByIdAsync(roomId);
+            if (roomId == Guid.Empty) return Ok();
+            
+            var roomResult = await _meetingRoomService.GetByIdAsync(roomId??Guid.Empty);
             
             return roomResult.ToActionResult(this, r => Ok(Mapper.Map<MeetingRoom, MeetingRoomDto>(r)) );
         }
