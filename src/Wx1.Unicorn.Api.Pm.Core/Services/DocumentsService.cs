@@ -11,6 +11,7 @@ namespace Wx1.Unicorn.Api.Pm.Core.Services;
 public class DocumentsService : BaseService<Document>, IDocumentsService
 {
     public IDocumentTypesService Types { get; }
+
     public DocumentsService(ApplicationDbContext dbContext, IDocumentTypesService documentTypes)
         : base(dbContext, dbContext.Documents)
     {
