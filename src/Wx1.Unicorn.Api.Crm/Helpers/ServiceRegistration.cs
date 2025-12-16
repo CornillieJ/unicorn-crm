@@ -21,7 +21,7 @@ internal static class ServiceRegistration
 
         // Register services
         services.AddScoped<IFileService, FileService>();
-        
+
         services.AddScoped<ILicensePlatesService, LicensePlatesService>();
         services.AddScoped<IClearanceLevelService, ClearanceLevelsService>();
         services.AddScoped<ICountriesService, CountriesService>();
