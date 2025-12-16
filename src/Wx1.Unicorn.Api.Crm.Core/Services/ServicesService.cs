@@ -182,6 +182,16 @@ public class ServicesService : BaseService<Service>, IServicesService
         );
     }
 
+    public async Task<ResultModel<IEnumerable<Service>>> GetByAmenityId(Guid amenityId)
+    {
+        return await ServiceHelper.TryAsync<IEnumerable<Service>>(async () =>
+        {
+            return IncludeProperties(_dbContext.Services)
+                .Where(s => s.Amenities.Any(a => a.Id == amenityId))
+                .ToList();
+        });
+    }
+    
     public async Task<ResultModel<IEnumerable<Service>>> GetByAmenityIds(
         IEnumerable<Guid> amenityIds
     )
