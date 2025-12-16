@@ -67,7 +67,7 @@ public class DocumentsController : BaseController
         //Get doc
         var documentResult = await _service.GetByIdAsync(id);
         if (!documentResult.IsSuccess)
-            return documentResult.ToActionResult(this, Ok);
+            return documentResult.ToActionResult(this, null);
 
         //Try to delete from files
         var fileResult = _fileService.DeleteFile(documentResult.Data.DocumentUrl);

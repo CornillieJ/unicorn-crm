@@ -32,7 +32,7 @@ public class OrganisationsController
     {
         var organisationResult = await Service.GetByIdAsync(id);
         if (!organisationResult.IsSuccess)
-            return organisationResult.ToActionResult(this, Ok);
+            return organisationResult.ToActionResult(this, null);
 
         var departmentIds = organisationResult.Data.Departments?.Select(d => d.Id).ToList() ?? [];
 
@@ -49,7 +49,7 @@ public class OrganisationsController
     {
         var organisationResult = await Service.GetByIdAsync(id);
         if (!organisationResult.IsSuccess)
-            return organisationResult.ToActionResult(this, Ok);
+            return organisationResult.ToActionResult(this, null);
 
         var peopleIds =
             organisationResult
