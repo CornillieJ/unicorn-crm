@@ -186,7 +186,7 @@ public static class ToRequestModelExtensions
         {
             Name = dto.Name,
             Description = dto.Description,
-            Capacity = dto.Capacity,
+            AmountOfSeats = dto.Capacity,
             MeetingIds = dto.Meetings?.Select(m => m.Id) ?? [],
         };
     }
@@ -201,7 +201,7 @@ public static class ToRequestModelExtensions
             Id = dto.Id,
             Name = dto.Name,
             Description = dto.Description,
-            Capacity = dto.Capacity,
+            AmountOfSeats = dto.Capacity,
             MeetingIds = dto.Meetings?.Select(m => m.Id) ?? [],
         };
     }
