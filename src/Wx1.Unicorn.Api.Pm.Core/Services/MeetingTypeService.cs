@@ -51,9 +51,32 @@ public class MeetingTypeService : BaseService<MeetingType>, IMeetingTypeService
         });
     }
 
-    public Task<ResultModel<MeetingType>> UpdateAsync(IUpdateRequestModel requestModel)
+    public async Task<ResultModel<MeetingType>> UpdateAsync(IUpdateRequestModel requestModel)
     {
-        throw new NotImplementedException();
+        if (requestModel is not MeetingTypeUpdateRequestModel updateRequestModel)
+            return ResultModel<MeetingType>.Failure(ErrorType.Forbidden, "Invalid request model");
+
+        if(await DoesEntityAlreadyExist(updateRequestModel))
+            return ResultModel<MeetingType>.Failure(
+                ErrorType.Conflict,
+                "A meeting type with this name already exists"
+            );
+
+        return await ServiceHelper.TryAsync<MeetingType>(async () =>
+        {
+            var meetingType = await _dbContext.MeetingTypes.FirstOrDefaultAsync(m => m.Id == updateRequestModel.Id);
+
+            if (meetingType == null)
+                throw new Exception("Meeting type not found");
+
+            meetingType.Name = updateRequestModel.Name?.Trim();
+            meetingType.Description = updateRequestModel.Description?.Trim();
+            meetingType.UpdatedAt = DateTime.UtcNow;
+
+            var entry = _dbContext.MeetingTypes.Update(meetingType);
+            await _dbContext.SaveChangesAsync();
+            return entry.Entity;
+        });
     }
 
     private async Task<bool> DoesEntityAlreadyExist(MeetingTypeCreateRequestModel requestModel)
