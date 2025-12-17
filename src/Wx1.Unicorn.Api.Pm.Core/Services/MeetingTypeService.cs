@@ -4,6 +4,8 @@ using Wx1.Unicorn.Api.Pm.Core.Entities;
 using Wx1.Unicorn.Api.Pm.Core.Services.Base;
 using Wx1.Unicorn.Api.Pm.Core.Services.Interfaces;
 using Wx1.Unicorn.Api.Pm.Core.Services.Models.RequestModels;
+using Wx1.Unicorn.Api.Shared;
+using Wx1.Unicorn.Api.Shared.Helpers;
 using Wx1.Unicorn.Api.Shared.Services.Models.Interfaces;
 using Wx1.Unicorn.Api.Shared.Services.Models.ResultModels;
 
@@ -23,9 +25,30 @@ public class MeetingTypeService : BaseService<MeetingType>, IMeetingTypeService
         return dbSet.Include(m => m.Meetings).AsSplitQuery();
     }
 
-    public Task<ResultModel<MeetingType>> CreateNewAsync(ICreateRequestModel requestModel)
+    public async Task<ResultModel<MeetingType>> CreateNewAsync(ICreateRequestModel requestModel)
     {
-        throw new NotImplementedException();
+        if (requestModel is not MeetingTypeCreateRequestModel createRequestModel)
+            return ResultModel<MeetingType>.Failure(ErrorType.Forbidden, "Invalid request model");
+
+        if (await DoesEntityAlreadyExist(createRequestModel))
+            return ResultModel<MeetingType>.Failure(
+                ErrorType.Conflict,
+                "A meeting type with this name already exists"
+            );
+
+        return await ServiceHelper.TryAsync<MeetingType>(async () =>
+        {
+            var meetingType = new MeetingType()
+            {
+                Name = createRequestModel.Name?.Trim(),
+                Description = createRequestModel.Description?.Trim(),
+                CreatedAt = DateTime.UtcNow,
+                UpdatedAt = DateTime.UtcNow,
+            };
+            var entry = await _dbContext.MeetingTypes.AddAsync(meetingType);
+            await _dbContext.SaveChangesAsync();
+            return entry.Entity;
+        });
     }
 
     public Task<ResultModel<MeetingType>> UpdateAsync(IUpdateRequestModel requestModel)
