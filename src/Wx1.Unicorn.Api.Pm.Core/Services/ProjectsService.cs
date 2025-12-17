@@ -14,11 +14,13 @@ namespace Wx1.Unicorn.Api.Pm.Core.Services
     public class ProjectsService : BaseService<Project>, IProjectsService
     {
         private readonly ApplicationDbContext _dbContext;
+        public IProjectTypesService Types { get; }
 
-        public ProjectsService(ApplicationDbContext dbContext)
+        public ProjectsService(ApplicationDbContext dbContext, IProjectTypesService types)
             : base(dbContext, dbContext.Projects)
         {
             _dbContext = dbContext;
+            Types = types;
         }
 
         protected override IQueryable<Project> IncludeProperties(IQueryable<Project> dbSet)
