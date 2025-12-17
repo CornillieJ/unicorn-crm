@@ -12,8 +12,11 @@ public class MeetingsService : BaseService<Meeting>, IMeetingsService
 {
     public IMeetingTypesService Types { get; }
 
-    public MeetingsService(ApplicationDbContext dbContext)
-        : base(dbContext, dbContext.Meetings) { }
+    public MeetingsService(ApplicationDbContext dbContext, IMeetingTypesService types)
+        : base(dbContext, dbContext.Meetings) 
+    {
+        Types = types;
+    }
 
 
 
