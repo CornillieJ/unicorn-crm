@@ -11,10 +11,10 @@ using Wx1.Unicorn.Api.Shared.Services.Models.ResultModels;
 
 namespace Wx1.Unicorn.Api.Pm.Core.Services;
 
-public class MeetingTypeService : BaseService<MeetingType>, IMeetingTypeService
+public class MeetingTypesService : BaseService<MeetingType>, IMeetingTypesService
 {
     private readonly ApplicationDbContext _dbContext;
-    public MeetingTypeService(ApplicationDbContext dbContext)
+    public MeetingTypesService(ApplicationDbContext dbContext)
         : base(dbContext, dbContext.MeetingTypes) 
     {
         _dbContext = dbContext;

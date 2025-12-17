@@ -11,7 +11,7 @@ namespace Wx1.Unicorn.Api.Pm.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class MeetingTypesController : CrudController<MeetingType, MeetingTypeDto, IMeetingTypeService>
+    public class MeetingTypesController : CrudController<MeetingType, MeetingTypeDto, IMeetingTypesService>
     {
         private readonly IMeetingsService _meetingsService;
 

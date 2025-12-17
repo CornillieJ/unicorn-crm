@@ -10,8 +10,12 @@ namespace Wx1.Unicorn.Api.Pm.Core.Services;
 
 public class MeetingsService : BaseService<Meeting>, IMeetingsService
 {
+    public IMeetingTypesService Types { get; }
+
     public MeetingsService(ApplicationDbContext dbContext)
         : base(dbContext, dbContext.Meetings) { }
+
+
 
     public Task<ResultModel<Meeting>> CreateNewAsync(ICreateRequestModel requestModel)
     {
