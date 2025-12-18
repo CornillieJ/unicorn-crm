@@ -91,6 +91,62 @@ namespace Wx1.Unicorn.Api.Pm.Tests.Services
         }
 
         #endregion
+
+        #region Create
+
+        [Fact]
+        public async Task CreateNewAsync_ValidData_CreatesMeetingType()
+        {
+            var newType = new MeetingTypeCreateRequestModel
+            {
+                Name = "New Type",
+                Description = "Description",
+            };
+
+            var result = await _service.CreateNewAsync(newType);
+
+            Assert.True(result.IsSuccess);
+            Assert.NotNull(result.Data);
+            Assert.Equal(newType.Name.Trim(), result.Data.Name);
+            Assert.Equal(newType.Description.Trim(), result.Data.Description);
+            Assert.NotEqual(Guid.Empty, result.Data.Id);
+            Assert.True(result.Data.CreatedAt > DateTime.UtcNow.AddMinutes(-1));
+            Assert.True(result.Data.UpdatedAt > DateTime.UtcNow.AddMinutes(-1));
+
+            var inDb = await _dbContext.MeetingTypes.FindAsync(result.Data.Id);
+            Assert.NotNull(inDb);
+            Assert.Equal(newType.Name.Trim(), inDb.Name);
+        }
+
+        [Fact]
+        public async Task CreateNewAsync_DuplicateName_ReturnsValidationFailure()
+        {
+            var duplicate = new MeetingTypeCreateRequestModel
+            {
+                Name = "Standup",
+                Description = "Duplicate",
+            };
+
+            var result = await _service.CreateNewAsync(duplicate);
+
+            Assert.False(result.IsSuccess);
+            Assert.Null(result.Data);
+            Assert.Equal(ErrorType.Validation, result.ErrorType);
+        }
+
+        [Fact]
+        public async Task CreateNewAsync_InvalidRequestModel_ReturnsValidationFailure()
+        {
+            ICreateRequestModel invalid = new FakeCreateRequestModel();
+
+            var result = await _service.CreateNewAsync(invalid);
+
+            Assert.False(result.IsSuccess);
+            Assert.Null(result.Data);
+            Assert.Equal(ErrorType.Validation, result.ErrorType);
+        }
+
+        #endregion
             Assert.False(result.IsSuccess);
             Assert.Null(result.Data);
         }
