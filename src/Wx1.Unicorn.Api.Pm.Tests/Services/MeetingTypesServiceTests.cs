@@ -73,7 +73,7 @@ namespace Wx1.Unicorn.Api.Pm.Tests.Services
 
         [Fact]
         public async Task GetByIdAsync_ExistingId_ReturnsMeetingType()
-    {
+        {
             var expected = _meetingTypes[0];
 
             var result = await _service.GetByIdAsync(expected.Id);
