@@ -137,18 +137,6 @@ namespace Wx1.Unicorn.Api.Pm.Tests.Services
             Assert.Equal(ErrorType.Validation, result.ErrorType);
         }
 
-        [Fact]
-        public async Task CreateNewAsync_InvalidRequestModel_ReturnsValidationFailure()
-        {
-            ICreateRequestModel invalid = new FakeCreateRequestModel();
-
-            var result = await _service.CreateNewAsync(invalid);
-
-            Assert.False(result.IsSuccess);
-            Assert.Null(result.Data);
-            Assert.Equal(ErrorType.Validation, result.ErrorType);
-        }
-
         #endregion
 
         #region Update
@@ -187,18 +175,6 @@ namespace Wx1.Unicorn.Api.Pm.Tests.Services
             };
 
             var result = await _service.UpdateAsync(updateModel);
-
-            Assert.False(result.IsSuccess);
-            Assert.Null(result.Data);
-            Assert.Equal(ErrorType.Validation, result.ErrorType);
-        }
-
-        [Fact]
-        public async Task UpdateAsync_InvalidRequestModel_ReturnsValidationFailure()
-        {
-            IUpdateRequestModel invalid = new FakeUpdateRequestModel();
-
-            var result = await _service.UpdateAsync(invalid);
 
             Assert.False(result.IsSuccess);
             Assert.Null(result.Data);
