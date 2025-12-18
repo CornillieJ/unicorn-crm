@@ -198,5 +198,32 @@ namespace Wx1.Unicorn.Api.Pm.Tests.Services
         }
 
         #endregion
+
+        #region Delete
+
+        [Fact]
+        public async Task DeleteAsync_ExistingId_DeletesMeetingType()
+        {
+            var toDelete = _meetingTypes[0];
+
+            var result = await _service.DeleteAsync(toDelete.Id);
+
+            Assert.True(result.IsSuccess);
+            Assert.True(result.Data);
+
+            var inDb = await _dbContext.MeetingTypes.FindAsync(toDelete.Id);
+            Assert.Null(inDb);
+        }
+
+        [Fact]
+        public async Task DeleteAsync_NonExistentId_ReturnsFailure()
+        {
+            var result = await _service.DeleteAsync(Guid.NewGuid());
+
+            Assert.False(result.IsSuccess);
+            Assert.False(result.Data);
+        }
+
+        #endregion
     }
 }
