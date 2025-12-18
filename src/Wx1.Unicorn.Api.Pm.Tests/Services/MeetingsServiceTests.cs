@@ -275,7 +275,8 @@ namespace Wx1.Unicorn.Api.Pm.Tests.Services
             _dbContext.Meetings.AddRange(_meetings);
             _dbContext.SaveChanges();
 
-            _service = new MeetingsService(_dbContext);
+            var meetingRoomService = new MeetingRoomsService(_dbContext);
+            _service = new MeetingsService(_dbContext, meetingRoomService);
         }
 
         public void Dispose()
