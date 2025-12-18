@@ -14,11 +14,13 @@ namespace Wx1.Unicorn.Api.Pm.Core.Services;
 public class MeetingsService : BaseService<Meeting>, IMeetingsService
 {
     private readonly ApplicationDbContext _dbContext;
+    public IMeetingRoomService Rooms { get; }
 
-    public MeetingsService(ApplicationDbContext dbContext)
+    public MeetingsService(ApplicationDbContext dbContext, IMeetingRoomService meetingRoomService)
         : base(dbContext, dbContext.Meetings)
     {
         _dbContext = dbContext;
+        Rooms = meetingRoomService;
     }
 
     protected override IQueryable<Meeting> IncludeProperties(IQueryable<Meeting> dbSet)
