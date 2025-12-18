@@ -1,9 +1,9 @@
-﻿using Microsoft.EntityFrameworkCore;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Microsoft.EntityFrameworkCore;
 using Wx1.Unicorn.Api.Pm.Core.Data;
 using Wx1.Unicorn.Api.Pm.Core.Entities;
 using Wx1.Unicorn.Api.Pm.Core.Services;
@@ -109,7 +109,7 @@ namespace Wx1.Unicorn.Api.Pm.Tests.Services
                     UpdatedAt = DateTime.UtcNow.AddDays(-30),
                 },
             };
-            
+
             _projects = new List<Project>
             {
                 new()
@@ -160,7 +160,7 @@ namespace Wx1.Unicorn.Api.Pm.Tests.Services
                     CreatedAt = DateTime.UtcNow.AddDays(-8),
                     UpdatedAt = DateTime.UtcNow.AddDays(-8),
                 },
-            };            
+            };
 
             _projects[0].Events = new List<Event> { _events[0], _events[1] };
 
@@ -256,7 +256,7 @@ namespace Wx1.Unicorn.Api.Pm.Tests.Services
                 StartDate = DateTime.Now,
                 EndDate = DateTime.Now,
                 ProjectId = _projects[0].Id,
-                MeetingIds = []
+                MeetingIds = [],
             };
 
             // Act
@@ -288,7 +288,7 @@ namespace Wx1.Unicorn.Api.Pm.Tests.Services
                 StartDate = DateTime.Now,
                 EndDate = DateTime.Now,
                 ProjectId = _projects[0].Id,
-                MeetingIds = []
+                MeetingIds = [],
             };
 
             // Act
@@ -297,7 +297,7 @@ namespace Wx1.Unicorn.Api.Pm.Tests.Services
             // Assert
             Assert.False(result.IsSuccess);
             Assert.Equal(ErrorType.Conflict, result.ErrorType);
-        }        
+        }
         #endregion
 
         #region Update
@@ -313,7 +313,7 @@ namespace Wx1.Unicorn.Api.Pm.Tests.Services
                 StartDate = DateTime.Now,
                 EndDate = DateTime.Now,
                 ProjectId = _projects[0].Id,
-                MeetingIds = []
+                MeetingIds = [],
             };
 
             //Act
@@ -338,7 +338,7 @@ namespace Wx1.Unicorn.Api.Pm.Tests.Services
                 StartDate = DateTime.Now,
                 EndDate = DateTime.Now,
                 ProjectId = _projects[0].Id,
-                MeetingIds = []
+                MeetingIds = [],
             };
 
             //Act
@@ -361,7 +361,7 @@ namespace Wx1.Unicorn.Api.Pm.Tests.Services
                 StartDate = DateTime.Now,
                 EndDate = DateTime.Now,
                 ProjectId = _projects[0].Id,
-                MeetingIds = []
+                MeetingIds = [],
             };
 
             //Act
@@ -370,7 +370,7 @@ namespace Wx1.Unicorn.Api.Pm.Tests.Services
             //Assert
             Assert.False(result.IsSuccess);
             Assert.Equal(ErrorType.NotFound, result.ErrorType);
-        }        
+        }
         #endregion
 
         #region Delete

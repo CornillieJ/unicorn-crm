@@ -1,9 +1,9 @@
-﻿using Microsoft.EntityFrameworkCore;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Microsoft.EntityFrameworkCore;
 using Wx1.Unicorn.Api.Pm.Core.Data;
 using Wx1.Unicorn.Api.Pm.Core.Entities;
 using Wx1.Unicorn.Api.Pm.Core.Services.Base;
@@ -73,7 +73,7 @@ namespace Wx1.Unicorn.Api.Pm.Core.Services
                     UpdatedAt = DateTime.UtcNow,
                     Project = project,
                     Meetings = meetings,
-                    ProjectId = project.Id
+                    ProjectId = project.Id,
                 };
 
                 var entry = await _dbContext.Events.AddAsync(_event);
