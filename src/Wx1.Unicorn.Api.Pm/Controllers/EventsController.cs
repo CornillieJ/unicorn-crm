@@ -23,7 +23,7 @@ namespace Wx1.Unicorn.Api.Pm.Controllers
         }
 
         [HttpGet("by-project/{projectId:guid}")]
-        public async Task<IActionResult> GetProjectByEventId(Guid id)
+        public async Task<IActionResult> GetProjectByEventId(System.Guid projectId, Guid id)
         {
             var eventResult = await Service.GetByIdAsync(id);
             if (!eventResult.IsSuccess)
@@ -31,10 +31,7 @@ namespace Wx1.Unicorn.Api.Pm.Controllers
 
             var projectId = eventResult.Data.ProjectId;
             var projectResult = await _projectsService.GetByIdAsync(projectId);
-            return projectResult.ToActionResult(
-                this,
-                p => Ok(Mapper.Map<Project, ProjectDto>(p))
-            );
+            return projectResult.ToActionResult(this, p => Ok(Mapper.Map<Project, ProjectDto>(p)));
         }
     }
 }
