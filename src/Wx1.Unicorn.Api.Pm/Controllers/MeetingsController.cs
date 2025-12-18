@@ -15,7 +15,7 @@ namespace Wx1.Unicorn.Api.Pm.Controllers
         private readonly IDocumentsService _documentsService;
         private readonly ISessionService _sessionService;
         private readonly IMeetingRoomService _meetingRoomService;
-        private readonly IEventService _eventsService;
+        private readonly IEventsService _eventsService;
         private readonly IProjectsService _projectsService;
 
         public MeetingsController(
@@ -23,7 +23,7 @@ namespace Wx1.Unicorn.Api.Pm.Controllers
             IDocumentsService documentsService,
             ISessionService sessionService,
             IMeetingRoomService meetingRoomService,
-            IEventService eventsService,
+            IEventsService eventsService,
             IProjectsService projectsService,
             IMapper mapper
         )
