@@ -52,6 +52,49 @@ namespace Wx1.Unicorn.Api.Pm.Tests.Services
             _dbContext.MeetingTypes.AddRange(_meetingTypes);
             _dbContext.SaveChanges();
         }
+
+        #region Gets
+
+        [Fact]
+        public async Task GetAllAsync_ReturnsAllMeetingTypes()
+        {
+            var result = await _service.GetAllAsync();
+
+            Assert.True(result.IsSuccess);
+            var meetingTypes = result.Data.ToList();
+            Assert.Equal(3, meetingTypes.Count);
+            Assert.Contains(meetingTypes, mt => mt.Name == "Standup");
+            Assert.Contains(meetingTypes, mt => mt.Name == "Planning");
+            Assert.Contains(meetingTypes, mt => mt.Name == "Retro");
+        }
+
+        [Fact]
+        public async Task GetByIdAsync_ExistingId_ReturnsMeetingType()
     {
+            var expected = _meetingTypes[0];
+
+            var result = await _service.GetByIdAsync(expected.Id);
+
+            Assert.True(result.IsSuccess);
+            Assert.Equal(expected.Id, result.Data.Id);
+            Assert.Equal(expected.Name, result.Data.Name);
+            Assert.Equal(expected.Description, result.Data.Description);
+        }
+
+        [Fact]
+        public async Task GetByIdAsync_NonExistentId_ReturnsFailure()
+        {
+            var result = await _service.GetByIdAsync(Guid.NewGuid());
+
+            Assert.False(result.IsSuccess);
+            Assert.Null(result.Data);
+        }
+
+        #endregion
+            Assert.False(result.IsSuccess);
+            Assert.Null(result.Data);
+        }
+
+        #endregion
     }
 }
