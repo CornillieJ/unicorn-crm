@@ -22,8 +22,8 @@ namespace Wx1.Unicorn.Api.Pm.Controllers
             _projectsService = projectsService;
         }
 
-        [HttpGet("{id}/project")]
-        public async Task<IActionResult> GetProjectByEventId(Guid id)
+        [HttpGet("by-project/{projectId:guid}")]
+        public async Task<IActionResult> GetProjectByEventId(System.Guid projectId, Guid id)
         {
             var eventResult = await Service.GetByIdAsync(id);
             if (!eventResult.IsSuccess)
