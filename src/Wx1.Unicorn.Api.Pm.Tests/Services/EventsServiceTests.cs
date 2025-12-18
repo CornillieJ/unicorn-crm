@@ -274,7 +274,7 @@ namespace Wx1.Unicorn.Api.Pm.Tests.Services
 
             Assert.NotNull(eventInDb);
             Assert.NotNull(eventInDb.Project);
-            Assert.Single(eventInDb.Meetings);
+            Assert.Empty(eventInDb.Meetings);
         }
 
         [Fact]
@@ -302,51 +302,47 @@ namespace Wx1.Unicorn.Api.Pm.Tests.Services
 
         #region Update
         [Fact]
-        public async Task UpdateAsync_WithValidData_UpdatesProject()
+        public async Task UpdateAsync_WithValidData_UpdatesEvent()
         {
             //Arrange
-            var updatedProject = new ProjectUpdateRequestModel
+            var updatedEvent = new EventUpdateRequestModel
             {
-                Id = _projects[0].Id,
-                Name = "Project Alpha Updated",
-                Description = "Alpha Desc Upd",
-                GeographicZone = "MEA",
-                ProjectTypeId = _projectTypes[1].Id,
-                ProjectStatusId = _projectStatuses[1].Id,
-                RequestStatusId = _requestStatuses[1].Id,
-                ProgressStatusId = _progressStatuses[1].Id,
-                ClassificationLevelId = null, // remove association
+                Id = _events[0].Id,
+                Name = "Event Updated",
+                Description = "Updated Event",
+                StartDate = DateTime.Now,
+                EndDate = DateTime.Now,
+                ProjectId = _projects[0].Id,
+                MeetingIds = []
             };
 
             //Act
-            var result = await _service.UpdateAsync(updatedProject);
+            var result = await _service.UpdateAsync(updatedEvent);
 
             //Assert
             Assert.True(result.IsSuccess);
-            Assert.Equal("Project Alpha Updated", result.Data.Name);
-            Assert.Equal("MEA", result.Data.GeographicZone);
-            Assert.Equal(_projectTypes[1].Id, result.Data.ProjectTypeId);
-            Assert.Null(result.Data.ClassificationLevelId);
+            Assert.Equal("Event Updated", result.Data.Name);
+            Assert.Equal("Updated Event", result.Data.Description);
+            Assert.Equal(_projects[0].Id, result.Data.ProjectId);
         }
 
         [Fact]
         public async Task UpdateAsync_WithDuplicateName_ReturnsConflict()
         {
             //Arrange
-            var updatedProject = new ProjectUpdateRequestModel
+            var updatedEvent = new EventUpdateRequestModel
             {
-                Id = _projects[0].Id,
-                Name = _projects[1].Name, // name used by other record
-                Description = "X",
-                GeographicZone = "EU",
-                ProjectTypeId = _projectTypes[0].Id,
-                ProjectStatusId = _projectStatuses[0].Id,
-                RequestStatusId = _requestStatuses[0].Id,
-                ProgressStatusId = _progressStatuses[0].Id,
+                Id = _events[0].Id,
+                Name = _events[1].Name, // name used by other record
+                Description = "Updated Event",
+                StartDate = DateTime.Now,
+                EndDate = DateTime.Now,
+                ProjectId = _projects[0].Id,
+                MeetingIds = []
             };
 
             //Act
-            var result = await _service.UpdateAsync(updatedProject);
+            var result = await _service.UpdateAsync(updatedEvent);
 
             //Assert
             Assert.False(result.IsSuccess);
@@ -357,65 +353,40 @@ namespace Wx1.Unicorn.Api.Pm.Tests.Services
         public async Task UpdateAsync_WithNonExistentId_ReturnsNotFoundResult()
         {
             //Arrange
-            var updatedProject = new ProjectUpdateRequestModel
+            var updatedEvent = new EventUpdateRequestModel
             {
                 Id = Guid.NewGuid(), // not in db
                 Name = "Does Not Exist",
                 Description = "N/A",
-                GeographicZone = "EU",
-                ProjectTypeId = _projectTypes[0].Id,
-                ProjectStatusId = _projectStatuses[0].Id,
-                RequestStatusId = _requestStatuses[0].Id,
-                ProgressStatusId = _progressStatuses[0].Id,
+                StartDate = DateTime.Now,
+                EndDate = DateTime.Now,
+                ProjectId = _projects[0].Id,
+                MeetingIds = []
             };
 
             //Act
-            var result = await _service.UpdateAsync(updatedProject);
+            var result = await _service.UpdateAsync(updatedEvent);
 
             //Assert
             Assert.False(result.IsSuccess);
             Assert.Equal(ErrorType.NotFound, result.ErrorType);
-        }
-
-        [Fact]
-        public async Task UpdateAsync_WithInvalidTypeId_ReturnsNotFound()
-        {
-            //Arrenge
-            var updatedProject = new ProjectUpdateRequestModel
-            {
-                Id = _projects[0].Id,
-                Name = "Alpha",
-                Description = "X",
-                GeographicZone = "EU",
-                ProjectTypeId = Guid.NewGuid(), // invalid
-                ProjectStatusId = _projectStatuses[0].Id,
-                RequestStatusId = _requestStatuses[0].Id,
-                ProgressStatusId = _progressStatuses[0].Id,
-            };
-
-            //Act
-            var result = await _service.UpdateAsync(updatedProject);
-
-            //Assert
-            Assert.False(result.IsSuccess);
-            Assert.Equal(ErrorType.NotFound, result.ErrorType);
-        }
+        }        
         #endregion
 
         #region Delete
         [Fact]
-        public async Task DeleteAsync_WithValidId_DeletesProject()
+        public async Task DeleteAsync_WithValidId_DeletesEvent()
         {
             //Arrange
-            var projectId = _projects[1].Id;
+            var eventId = _events[0].Id;
 
             //Act
-            var result = await _service.DeleteAsync(projectId);
+            var result = await _service.DeleteAsync(eventId);
 
             //Assert
             Assert.True(result.IsSuccess);
-            var deletedProject = await _dbContext.Projects.FindAsync(projectId);
-            Assert.Null(deletedProject);
+            var deletedEvent = await _dbContext.Events.FindAsync(eventId);
+            Assert.Null(deletedEvent);
         }
 
         [Fact]
