@@ -147,6 +147,73 @@ namespace Wx1.Unicorn.Api.Pm.Tests.Services
         }
 
         #endregion
+
+        #region Update
+
+        [Fact]
+        public async Task UpdateAsync_ValidData_UpdatesMeetingType()
+        {
+            var toUpdate = _meetingTypes[0];
+            var updateModel = new MeetingTypeUpdateRequestModel
+            {
+                Id = toUpdate.Id,
+                Name = "Updated Standup",
+                Description = "Updated description",
+            };
+
+            var result = await _service.UpdateAsync(updateModel);
+
+            Assert.True(result.IsSuccess);
+            Assert.Equal(updateModel.Name.Trim(), result.Data.Name);
+            Assert.Equal(updateModel.Description.Trim(), result.Data.Description);
+
+            var inDb = await _dbContext.MeetingTypes.FindAsync(toUpdate.Id);
+            Assert.NotNull(inDb);
+            Assert.Equal(updateModel.Name.Trim(), inDb.Name);
+        }
+
+        [Fact]
+        public async Task UpdateAsync_DuplicateName_ReturnsValidationFailure()
+        {
+            var toUpdate = _meetingTypes[1]; // Planning
+            var updateModel = new MeetingTypeUpdateRequestModel
+            {
+                Id = toUpdate.Id,
+                Name = "Standup", // exists
+                Description = toUpdate.Description,
+            };
+
+            var result = await _service.UpdateAsync(updateModel);
+
+            Assert.False(result.IsSuccess);
+            Assert.Null(result.Data);
+            Assert.Equal(ErrorType.Validation, result.ErrorType);
+        }
+
+        [Fact]
+        public async Task UpdateAsync_InvalidRequestModel_ReturnsValidationFailure()
+        {
+            IUpdateRequestModel invalid = new FakeUpdateRequestModel();
+
+            var result = await _service.UpdateAsync(invalid);
+
+            Assert.False(result.IsSuccess);
+            Assert.Null(result.Data);
+            Assert.Equal(ErrorType.Validation, result.ErrorType);
+        }
+
+        [Fact]
+        public async Task UpdateAsync_NonExistentId_ReturnsFailure()
+        {
+            var updateModel = new MeetingTypeUpdateRequestModel
+            {
+                Id = Guid.NewGuid(),
+                Name = "Does not exist",
+                Description = "N/A",
+            };
+
+            var result = await _service.UpdateAsync(updateModel);
+
             Assert.False(result.IsSuccess);
             Assert.Null(result.Data);
         }
