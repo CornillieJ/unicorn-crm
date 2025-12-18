@@ -12,14 +12,18 @@ namespace Wx1.Unicorn.Api.Pm.Controllers
     {
         private readonly IProjectsService _projectsService;
 
-        public EventsController(IEventsService service, IMapper mapper, IProjectsService projectsService)
-            : base(service, mapper) 
+        public EventsController(
+            IEventsService service,
+            IMapper mapper,
+            IProjectsService projectsService
+        )
+            : base(service, mapper)
         {
             _projectsService = projectsService;
         }
 
         [HttpGet("by-project/{projectId:guid}")]
-        public async Task<IActionResult> GetProjectByEventId(Guid id)
+        public async Task<IActionResult> GetProjectByEventId(System.Guid projectId, Guid id)
         {
             var eventResult = await Service.GetByIdAsync(id);
             if (!eventResult.IsSuccess)
