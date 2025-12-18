@@ -29,7 +29,7 @@ namespace Wx1.Unicorn.Api.Pm.Controllers
             var projectResult = await _projectsService.GetByIdAsync(projectId);
             return projectResult.ToActionResult(
                 this,
-                p => Ok(Mapper.Map<IEnumerable<Project>, IEnumerable<ProjectDto>>(p))
+                p => Ok(Mapper.Map<Project, ProjectDto>(p))
             );
         }
     }
