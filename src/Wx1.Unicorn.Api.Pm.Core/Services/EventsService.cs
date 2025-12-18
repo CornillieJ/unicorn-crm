@@ -16,7 +16,7 @@ using Wx1.Unicorn.Api.Shared.Services.Models.ResultModels;
 
 namespace Wx1.Unicorn.Api.Pm.Core.Services
 {
-    public class EventsService : BaseService<Event>, IEventService
+    public class EventsService : BaseService<Event>, IEventsService
     {
         private readonly ApplicationDbContext _dbContext;
 

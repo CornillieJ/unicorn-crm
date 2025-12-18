@@ -22,7 +22,7 @@ internal static class ServiceRegistration
         services.AddScoped<IProjectsService, ProjectsService>();
         services.AddScoped<IClassificationService, ClassificationService>();
         services.AddScoped<IDocumentsService, DocumentsService>();
-        services.AddScoped<IEventService, EventService>();
+        services.AddScoped<IEventsService, EventService>();
         services.AddScoped<IMeetingRoomService, MeetingRoomService>();
         services.AddScoped<IMeetingTypeService, MeetingTypeService>();
         services.AddScoped<IMeetingsService, MeetingsService>();

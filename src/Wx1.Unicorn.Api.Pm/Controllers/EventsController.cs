@@ -1,6 +1,5 @@
 ﻿using MapsterMapper;
 using Microsoft.AspNetCore.Mvc;
-using Wx1.Unicorn.Api.Contracts.Dtos.Crm;
 using Wx1.Unicorn.Api.Contracts.Dtos.Pm;
 using Wx1.Unicorn.Api.Pm.Controllers.Base;
 using Wx1.Unicorn.Api.Pm.Core.Entities;
@@ -8,18 +7,18 @@ using Wx1.Unicorn.Api.Pm.Core.Services.Interfaces;
 
 namespace Wx1.Unicorn.Api.Pm.Controllers
 {
-    public class EventsController : CrudController<Event, EventDto, IEventService>
+    public class EventsController : CrudController<Event, EventDto, IEventsService>
     {
         private readonly IProjectsService _projectsService;
 
-        public EventsController(IEventService service, IMapper mapper, IProjectsService projectsService)
+        public EventsController(IEventsService service, IMapper mapper, IProjectsService projectsService)
             : base(service, mapper) 
         {
             _projectsService = projectsService;
         }
 
         [HttpGet("by-project/{projectId:guid}")]
-        public async Task<IActionResult> GetEventsByProjectId(Guid id)
+        public async Task<IActionResult> GetProjectByEventId(Guid id)
         {
             var eventResult = await Service.GetByIdAsync(id);
             if (!eventResult.IsSuccess)
