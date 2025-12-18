@@ -3,8 +3,9 @@ using Wx1.Unicorn.Api.Shared.Services.Interfaces;
 
 namespace Wx1.Unicorn.Api.Pm.Core.Services.Interfaces
 {
-    public interface IMeetingsService : IHasCrud<Meeting> 
+    public interface IMeetingsService : IHasCrud<Meeting>
     {
-        IMeetingTypesService Types { get;}
+        IMeetingRoomService Rooms { get; }
+        IMeetingTypesService Types { get; }
     }
 }
