@@ -28,11 +28,11 @@ public class MeetingTypesService : BaseService<MeetingType>, IMeetingTypesServic
     public async Task<ResultModel<MeetingType>> CreateNewAsync(ICreateRequestModel requestModel)
     {
         if (requestModel is not MeetingTypeCreateRequestModel createRequestModel)
-            return ResultModel<MeetingType>.Failure(ErrorType.Forbidden, "Invalid request model");
+            return ResultModel<MeetingType>.Failure(ErrorType.Validation, "Invalid request model");
 
         if (await DoesEntityAlreadyExist(createRequestModel))
             return ResultModel<MeetingType>.Failure(
-                ErrorType.Conflict,
+                ErrorType.Validation,
                 "A meeting type with this name already exists"
             );
 
@@ -54,11 +54,11 @@ public class MeetingTypesService : BaseService<MeetingType>, IMeetingTypesServic
     public async Task<ResultModel<MeetingType>> UpdateAsync(IUpdateRequestModel requestModel)
     {
         if (requestModel is not MeetingTypeUpdateRequestModel updateRequestModel)
-            return ResultModel<MeetingType>.Failure(ErrorType.Forbidden, "Invalid request model");
+            return ResultModel<MeetingType>.Failure(ErrorType.Validation, "Invalid request model");
 
         if(await DoesEntityAlreadyExist(updateRequestModel))
             return ResultModel<MeetingType>.Failure(
-                ErrorType.Conflict,
+                ErrorType.Validation,
                 "A meeting type with this name already exists"
             );
 
