@@ -76,8 +76,8 @@ public static class Seeder
 
         modelBuilder.Entity(nameof(Project) + nameof(Topic)).HasData(projectTopics);
         modelBuilder.Entity(nameof(Meeting) + nameof(Topic)).HasData(meetingTopics);
-        modelBuilder.Entity(nameof(Project) + nameof(Document)).HasData(projectDocuments);
-        modelBuilder.Entity(nameof(Meeting) + nameof(Document)).HasData(meetingDocuments);
+        modelBuilder.Entity(nameof(Document) + nameof(Project)).HasData(projectDocuments);
+        modelBuilder.Entity(nameof(Document) + nameof(Meeting)).HasData(meetingDocuments);
 
         #endregion hasData methods
     }
