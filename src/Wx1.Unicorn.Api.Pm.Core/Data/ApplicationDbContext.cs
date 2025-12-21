@@ -161,22 +161,7 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
 
         modelBuilder.Entity<Meeting>().HasMany(m => m.Topics).WithMany(t => t.Meetings);
 
-        modelBuilder.Entity<Meeting>().HasMany(m => m.Documents).WithMany(d => d.Meetings)
-            .UsingEntity<Dictionary<string, object>>(
-        "MeetingDocument",
-        j => j.HasOne<Document>()
-              .WithMany()
-              .HasForeignKey("DocumentsId")
-              .OnDelete(DeleteBehavior.Cascade),
-        j => j.HasOne<Meeting>()
-              .WithMany()
-              .HasForeignKey("MeetingsId")
-              .OnDelete(DeleteBehavior.Cascade),
-        j =>
-        {
-            j.HasKey("MeetingsId", "DocumentsId");
-            j.ToTable("MeetingDocument", Schema);
-        }); ;
+        modelBuilder.Entity<Meeting>().HasMany(m => m.Documents).WithMany(d => d.Meetings);
         #endregion Meeting
 
         #region MeetingRoom
@@ -232,22 +217,7 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
 
         modelBuilder.Entity<Project>().HasMany(p => p.Topics).WithMany(t => t.Projects);
 
-        modelBuilder.Entity<Project>().HasMany(p => p.Documents).WithMany(d => d.Projects)
-            .UsingEntity<Dictionary<string, object>>(
-        "ProjectDocument",
-        j => j.HasOne<Document>()
-              .WithMany()
-              .HasForeignKey("DocumentsId")
-              .OnDelete(DeleteBehavior.Cascade),
-        j => j.HasOne<Project>()
-              .WithMany()
-              .HasForeignKey("ProjectsId")
-              .OnDelete(DeleteBehavior.Cascade),
-        j =>
-        {
-            j.HasKey("ProjectsId", "DocumentsId");
-            j.ToTable("ProjectDocument", Schema);
-        }); ;
+        modelBuilder.Entity<Project>().HasMany(p => p.Documents).WithMany(d => d.Projects);
         #endregion Project
 
         #region ProjectStatus
