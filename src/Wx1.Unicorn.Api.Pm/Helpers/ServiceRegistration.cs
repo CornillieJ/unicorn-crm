@@ -1,5 +1,7 @@
 ﻿using Mapster;
 using Microsoft.AspNetCore.Authentication;
+using Wx1.Unicorn.Api.Pm.Core.Services;
+using Wx1.Unicorn.Api.Pm.Core.Services.Interfaces;
 using Wx1.Unicorn.Api.Pm.Mappers;
 
 namespace Wx1.Unicorn.Api.Pm.Helpers;
@@ -16,7 +18,23 @@ internal static class ServiceRegistration
     {
         // Register Mapper
         MappingConfig.RegisterMappings();
-        services.AddMapster();
         // Register services
+        services.AddScoped<IProjectsService, ProjectsService>();
+        services.AddScoped<IClassificationService, ClassificationService>();
+        services.AddScoped<IDocumentsService, DocumentsService>();
+        services.AddScoped<IDocumentTypesService, DocumentTypesService>();
+        services.AddScoped<IEventService, EventService>();
+        services.AddScoped<IMeetingRoomService, MeetingRoomService>();
+        services.AddScoped<IMeetingTypeService, MeetingTypeService>();
+        services.AddScoped<IMeetingsService, MeetingsService>();
+        services.AddScoped<IProgressStatusService, ProgressStatusService>();
+        services.AddScoped<IProjectStatusesService, ProjectStatusesService>();
+        services.AddScoped<IProjectTypesService, ProjectTypesService>();
+        services.AddScoped<IRequestStatusService, RequestStatusService>();
+        services.AddScoped<ISecurityService, SecurityService>();
+        services.AddScoped<ISessionService, SessionService>();
+        services.AddScoped<ISessionTypeService, SessionTypeService>();
+        services.AddScoped<ITopicsService, TopicsService>();
+        services.AddMapster();
     }
 }
