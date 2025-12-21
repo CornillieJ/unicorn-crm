@@ -10,7 +10,13 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
     /// <inheritdoc />
     public partial class SeedPmData : Migration
     {
-        private static readonly string[] columns = new[] { "Id", "ConcurrencyStamp", "Name", "NormalizedName" };
+        private static readonly string[] columns = new[]
+        {
+            "Id",
+            "ConcurrencyStamp",
+            "Name",
+            "NormalizedName",
+        };
 
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -798,160 +804,160 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
 
         private static readonly string[] keyColumns = new[] { "RoleId", "UserId" };
         private static readonly string[] columnsArray = new[]
-                {
-                    "Id",
-                    "AccessFailedCount",
-                    "ConcurrencyStamp",
-                    "Email",
-                    "EmailConfirmed",
-                    "LockoutEnabled",
-                    "LockoutEnd",
-                    "NormalizedEmail",
-                    "NormalizedUserName",
-                    "PasswordHash",
-                    "PhoneNumber",
-                    "PhoneNumberConfirmed",
-                    "SecurityStamp",
-                    "TwoFactorEnabled",
-                    "UserName",
-                };
+        {
+            "Id",
+            "AccessFailedCount",
+            "ConcurrencyStamp",
+            "Email",
+            "EmailConfirmed",
+            "LockoutEnabled",
+            "LockoutEnd",
+            "NormalizedEmail",
+            "NormalizedUserName",
+            "PasswordHash",
+            "PhoneNumber",
+            "PhoneNumberConfirmed",
+            "SecurityStamp",
+            "TwoFactorEnabled",
+            "UserName",
+        };
         private static readonly string[] columnsArray0 = new[]
-                {
-                    "Id",
-                    "CreatedAt",
-                    "DeletedAt",
-                    "Description",
-                    "Name",
-                    "UpdatedAt",
-                };
+        {
+            "Id",
+            "CreatedAt",
+            "DeletedAt",
+            "Description",
+            "Name",
+            "UpdatedAt",
+        };
         private static readonly string[] columnsArray1 = new[]
-                {
-                    "Id",
-                    "AmountOfSeats",
-                    "CreatedAt",
-                    "DeletedAt",
-                    "Description",
-                    "Name",
-                    "UpdatedAt",
-                };
+        {
+            "Id",
+            "AmountOfSeats",
+            "CreatedAt",
+            "DeletedAt",
+            "Description",
+            "Name",
+            "UpdatedAt",
+        };
         private static readonly string[] columnsArray2 = new[]
-                {
-                    "Id",
-                    "CreatedAt",
-                    "DeletedAt",
-                    "Description",
-                    "Name",
-                    "UpdatedAt",
-                };
+        {
+            "Id",
+            "CreatedAt",
+            "DeletedAt",
+            "Description",
+            "Name",
+            "UpdatedAt",
+        };
         private static readonly string[] columnsArray3 = new[]
-                {
-                    "Id",
-                    "CreatedAt",
-                    "DeletedAt",
-                    "Description",
-                    "Name",
-                    "UpdatedAt",
-                };
+        {
+            "Id",
+            "CreatedAt",
+            "DeletedAt",
+            "Description",
+            "Name",
+            "UpdatedAt",
+        };
         private static readonly string[] columnsArray4 = new[]
-                {
-                    "Id",
-                    "CreatedAt",
-                    "DeletedAt",
-                    "Description",
-                    "Name",
-                    "UpdatedAt",
-                };
+        {
+            "Id",
+            "CreatedAt",
+            "DeletedAt",
+            "Description",
+            "Name",
+            "UpdatedAt",
+        };
         private static readonly string[] columnsArray5 = new[]
-                {
-                    "Id",
-                    "CreatedAt",
-                    "DeletedAt",
-                    "Description",
-                    "Name",
-                    "UpdatedAt",
-                };
+        {
+            "Id",
+            "CreatedAt",
+            "DeletedAt",
+            "Description",
+            "Name",
+            "UpdatedAt",
+        };
         private static readonly string[] columnsArray6 = new[] { "RoleId", "UserId" };
         private static readonly string[] columnsArray7 = new[]
-                {
-                    "Id",
-                    "ContentType",
-                    "CreatedAt",
-                    "DeletedAt",
-                    "Description",
-                    "DocumentUrl",
-                    "Name",
-                    "TypeId",
-                    "UpdatedAt",
-                };
+        {
+            "Id",
+            "ContentType",
+            "CreatedAt",
+            "DeletedAt",
+            "Description",
+            "DocumentUrl",
+            "Name",
+            "TypeId",
+            "UpdatedAt",
+        };
         private static readonly string[] columnsArray8 = new[]
-                {
-                    "Id",
-                    "ClassificationLevelId",
-                    "CreatedAt",
-                    "DeletedAt",
-                    "Description",
-                    "GeographicZone",
-                    "Name",
-                    "ProgressStatusId",
-                    "ProjectStatusId",
-                    "ProjectTypeId",
-                    "RequestStatusId",
-                    "UpdatedAt",
-                };
+        {
+            "Id",
+            "ClassificationLevelId",
+            "CreatedAt",
+            "DeletedAt",
+            "Description",
+            "GeographicZone",
+            "Name",
+            "ProgressStatusId",
+            "ProjectStatusId",
+            "ProjectTypeId",
+            "RequestStatusId",
+            "UpdatedAt",
+        };
         private static readonly string[] columnsArray9 = new[] { "DocumentsId", "ProjectsId" };
         private static readonly string[] columnsArray10 = new[]
-                {
-                    "Id",
-                    "CreatedAt",
-                    "DeletedAt",
-                    "Description",
-                    "EndDate",
-                    "Name",
-                    "ProgressStatusId",
-                    "ProjectId",
-                    "RequestStatusId",
-                    "StartDate",
-                    "UpdatedAt",
-                };
+        {
+            "Id",
+            "CreatedAt",
+            "DeletedAt",
+            "Description",
+            "EndDate",
+            "Name",
+            "ProgressStatusId",
+            "ProjectId",
+            "RequestStatusId",
+            "StartDate",
+            "UpdatedAt",
+        };
         private static readonly string[] columnsArray11 = new[] { "ProjectsId", "TopicsId" };
         private static readonly string[] columnsArray12 = new[]
-                {
-                    "Id",
-                    "ClassificationLevelId",
-                    "CreatedAt",
-                    "DeletedAt",
-                    "Description",
-                    "EndDate",
-                    "EventId",
-                    "ExtraRequirements",
-                    "HostId",
-                    "MeetingTypeId",
-                    "Name",
-                    "ProgressStatusId",
-                    "RequestStatusId",
-                    "RoomId",
-                    "SecurityLevelId",
-                    "StartDate",
-                    "UpdatedAt",
-                };
+        {
+            "Id",
+            "ClassificationLevelId",
+            "CreatedAt",
+            "DeletedAt",
+            "Description",
+            "EndDate",
+            "EventId",
+            "ExtraRequirements",
+            "HostId",
+            "MeetingTypeId",
+            "Name",
+            "ProgressStatusId",
+            "RequestStatusId",
+            "RoomId",
+            "SecurityLevelId",
+            "StartDate",
+            "UpdatedAt",
+        };
         private static readonly string[] columnsArray13 = new[] { "DocumentsId", "MeetingsId" };
         private static readonly string[] columnsArray14 = new[] { "MeetingsId", "TopicsId" };
         private static readonly string[] columnsArray15 = new[]
-                {
-                    "Id",
-                    "CreatedAt",
-                    "DeletedAt",
-                    "Description",
-                    "EndDateTime",
-                    "MeetingId",
-                    "Name",
-                    "ProgressStatusId",
-                    "RequestStatusId",
-                    "SessionTypeId",
-                    "StartDateTime",
-                    "TopicId",
-                    "UpdatedAt",
-                };
+        {
+            "Id",
+            "CreatedAt",
+            "DeletedAt",
+            "Description",
+            "EndDateTime",
+            "MeetingId",
+            "Name",
+            "ProgressStatusId",
+            "RequestStatusId",
+            "SessionTypeId",
+            "StartDateTime",
+            "TopicId",
+            "UpdatedAt",
+        };
         private static readonly string[] keyColumnsArray = new[] { "DocumentsId", "MeetingsId" };
         private static readonly string[] keyColumnsArray0 = new[] { "DocumentsId", "ProjectsId" };
         private static readonly string[] keyColumnsArray1 = new[] { "DocumentsId", "ProjectsId" };
