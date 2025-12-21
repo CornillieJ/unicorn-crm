@@ -584,15 +584,13 @@ public static class Seeder
 
                 MeetingTypeId = Guid.Parse("77777777-1111-1111-1111-111111111001"), // Kick-off
                 EventId = Guid.Parse("eeeeeeee-8888-8888-8888-888888888001"),
-                RoomId = Guid.Parse("88888888-2222-2222-2222-222222222001"),
+                MeetingRoomId = Guid.Parse("88888888-2222-2222-2222-222222222001"),
 
                 SecurityLevelId = Guid.Parse("22222222-bbbb-bbbb-bbbb-bbbbbbbbb002"), // High
                 ClassificationLevelId = Guid.Parse("11111111-aaaa-aaaa-aaaa-aaaaaaaaa002"), // Vertrouwelijk
 
                 RequestStatusId = Guid.Parse("33333333-cccc-cccc-cccc-ccccccccc002"), // Approved
                 ProgressStatusId = Guid.Parse("44444444-dddd-dddd-dddd-ddddddddd002"), // Planned
-
-                HostId = Guid.Parse("aaaaaaaa-0000-0000-0000-000000000005"),
 
                 CreatedAt = SeededAt,
             },
@@ -606,14 +604,13 @@ public static class Seeder
 
                 MeetingTypeId = Guid.Parse("77777777-1111-1111-1111-111111111002"), // After Action Review
                 EventId = Guid.Parse("eeeeeeee-8888-8888-8888-888888888002"),
-                RoomId = null, // 👈 zonder room
+                MeetingRoomId = null, // Without room
 
                 SecurityLevelId = Guid.Parse("22222222-bbbb-bbbb-bbbb-bbbbbbbbb001"), // Low
                 ClassificationLevelId = Guid.Parse("11111111-aaaa-aaaa-aaaa-aaaaaaaaa001"), // Publiek
                 RequestStatusId = Guid.Parse("33333333-cccc-cccc-cccc-ccccccccc002"), // Approved
                 ProgressStatusId = Guid.Parse("44444444-dddd-dddd-dddd-ddddddddd002"), // Planned
 
-                HostId = Guid.Parse("aaaaaaaa-0000-0000-0000-000000000006"),
                 CreatedAt = SeededAt,
             },
             new Meeting
@@ -626,14 +623,12 @@ public static class Seeder
 
                 MeetingTypeId = Guid.Parse("77777777-1111-1111-1111-111111111001"),
                 EventId = Guid.Parse("eeeeeeee-8888-8888-8888-888888888003"),
-                RoomId = Guid.Parse("88888888-2222-2222-2222-222222222001"),
+                MeetingRoomId = Guid.Parse("88888888-2222-2222-2222-222222222001"),
 
                 SecurityLevelId = Guid.Parse("22222222-bbbb-bbbb-bbbb-bbbbbbbbb002"), // High
                 ClassificationLevelId = Guid.Parse("11111111-aaaa-aaaa-aaaa-aaaaaaaaa003"), // Geheim
                 RequestStatusId = Guid.Parse("33333333-cccc-cccc-cccc-ccccccccc001"), // Requested
                 ProgressStatusId = Guid.Parse("44444444-dddd-dddd-dddd-ddddddddd001"), // ToPlan
-
-                HostId = Guid.Parse("aaaaaaaa-0000-0000-0000-000000000007"),
                 CreatedAt = SeededAt,
             },
         };

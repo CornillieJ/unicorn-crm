@@ -369,7 +369,7 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                             LockoutEnabled = false,
                             NormalizedEmail = "ADMIN@HOWEST.BE",
                             NormalizedUserName = "ADMIN",
-                            PasswordHash = "AQAAAAIAAYagAAAAEMs3pg0sTsn0xCNAGEP3Y3quiZig58eHr0DiKcdt6nTny6FQUgzU9+grvQLvK7+gEg==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEIu/xfnazM9e6/pxwaP4J9ZxZkHhEAHDZ8ZzZRdjbUQXjQbkGs4uEenrUTgjRATF3g==",
                             PhoneNumberConfirmed = false,
                             SecurityStamp = "MQJ6FFIGKZG6HDXPLT2ZKZ7RY9AK1LMN",
                             TwoFactorEnabled = false,
@@ -385,7 +385,7 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                             LockoutEnabled = false,
                             NormalizedEmail = "USER@HOWEST.BE",
                             NormalizedUserName = "USER",
-                            PasswordHash = "AQAAAAIAAYagAAAAECYjKZujg/pV4v6df1ZeyP1B6+X2iQBOICxwvPpPttINFxA/Etsw63cbtxj/qyWeXA==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEMyuhQ0GuX0/ezuU5mPGIsYEGB3O21tUyNm4OJPyMavhfDUDlAtYpN/O4iDjwvsitQ==",
                             PhoneNumberConfirmed = false,
                             SecurityStamp = "MQJ6FFIGKZG6HDXPLT2ZKZ7RY9AK1LMN",
                             TwoFactorEnabled = false,
@@ -685,7 +685,7 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                         .HasMaxLength(2000)
                         .HasColumnType("nvarchar(2000)");
 
-                    b.Property<Guid>("HostId")
+                    b.Property<Guid?>("MeetingRoomId")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<Guid>("MeetingTypeId")
@@ -700,9 +700,6 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<Guid>("RequestStatusId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<Guid?>("RoomId")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<Guid>("SecurityLevelId")
@@ -720,13 +717,13 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
 
                     b.HasIndex("EventId");
 
+                    b.HasIndex("MeetingRoomId");
+
                     b.HasIndex("MeetingTypeId");
 
                     b.HasIndex("ProgressStatusId");
 
                     b.HasIndex("RequestStatusId");
-
-                    b.HasIndex("RoomId");
 
                     b.HasIndex("SecurityLevelId");
 
@@ -742,12 +739,11 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                             EndDate = new DateTime(2025, 3, 27, 12, 0, 0, 0, DateTimeKind.Utc),
                             EventId = new Guid("eeeeeeee-8888-8888-8888-888888888001"),
                             ExtraRequirements = "Geen smartphones in de zaal",
-                            HostId = new Guid("aaaaaaaa-0000-0000-0000-000000000005"),
+                            MeetingRoomId = new Guid("88888888-2222-2222-2222-222222222001"),
                             MeetingTypeId = new Guid("77777777-1111-1111-1111-111111111001"),
                             Name = "Kick-off partneroverleg",
                             ProgressStatusId = new Guid("44444444-dddd-dddd-dddd-ddddddddd002"),
                             RequestStatusId = new Guid("33333333-cccc-cccc-cccc-ccccccccc002"),
-                            RoomId = new Guid("88888888-2222-2222-2222-222222222001"),
                             SecurityLevelId = new Guid("22222222-bbbb-bbbb-bbbb-bbbbbbbbb002"),
                             StartDate = new DateTime(2025, 3, 27, 9, 0, 0, 0, DateTimeKind.Utc)
                         },
@@ -759,7 +755,6 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                             Description = "Online overleg zonder fysieke locatie",
                             EndDate = new DateTime(2025, 4, 15, 15, 0, 0, 0, DateTimeKind.Utc),
                             EventId = new Guid("eeeeeeee-8888-8888-8888-888888888002"),
-                            HostId = new Guid("aaaaaaaa-0000-0000-0000-000000000006"),
                             MeetingTypeId = new Guid("77777777-1111-1111-1111-111111111002"),
                             Name = "Virtueel overleg cyber partners",
                             ProgressStatusId = new Guid("44444444-dddd-dddd-dddd-ddddddddd002"),
@@ -775,12 +770,11 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                             Description = "Gesloten planning met beperkte toegang",
                             EndDate = new DateTime(2025, 5, 5, 11, 30, 0, 0, DateTimeKind.Utc),
                             EventId = new Guid("eeeeeeee-8888-8888-8888-888888888003"),
-                            HostId = new Guid("aaaaaaaa-0000-0000-0000-000000000007"),
+                            MeetingRoomId = new Guid("88888888-2222-2222-2222-222222222001"),
                             MeetingTypeId = new Guid("77777777-1111-1111-1111-111111111001"),
                             Name = "Classified planning session",
                             ProgressStatusId = new Guid("44444444-dddd-dddd-dddd-ddddddddd001"),
                             RequestStatusId = new Guid("33333333-cccc-cccc-cccc-ccccccccc001"),
-                            RoomId = new Guid("88888888-2222-2222-2222-222222222001"),
                             SecurityLevelId = new Guid("22222222-bbbb-bbbb-bbbb-bbbbbbbbb002"),
                             StartDate = new DateTime(2025, 5, 5, 9, 0, 0, 0, DateTimeKind.Utc)
                         });
@@ -1631,6 +1625,11 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("Wx1.Unicorn.Api.Pm.Core.Entities.MeetingRoom", "MeetingRoom")
+                        .WithMany("Meetings")
+                        .HasForeignKey("MeetingRoomId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
                     b.HasOne("Wx1.Unicorn.Api.Pm.Core.Entities.MeetingType", "MeetingType")
                         .WithMany("Meetings")
                         .HasForeignKey("MeetingTypeId")
@@ -1648,11 +1647,6 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                         .HasForeignKey("RequestStatusId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
-
-                    b.HasOne("Wx1.Unicorn.Api.Pm.Core.Entities.MeetingRoom", "MeetingRoom")
-                        .WithMany("Meetings")
-                        .HasForeignKey("RoomId")
-                        .OnDelete(DeleteBehavior.SetNull);
 
                     b.HasOne("Wx1.Unicorn.Api.Pm.Core.Entities.SecurityLevel", "SecurityLevel")
                         .WithMany("Meetings")
