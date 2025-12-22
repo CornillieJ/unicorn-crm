@@ -13,7 +13,11 @@ public class SecurityLevelsController
 {
     private readonly IMeetingsService _meetingsService;
 
-    public SecurityLevelsController(IMeetingsService meetingsService, ISecurityLevelsService securityLevelsService, IMapper mapper)
+    public SecurityLevelsController(
+        IMeetingsService meetingsService,
+        ISecurityLevelsService securityLevelsService,
+        IMapper mapper
+    )
         : base(securityLevelsService, mapper)
     {
         _meetingsService = meetingsService;

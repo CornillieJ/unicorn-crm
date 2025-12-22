@@ -74,7 +74,8 @@ public class SecurityLevelsService : BaseService<SecurityLevel>, ISecurityLevels
                 throw new KeyNotFoundException("Security level not found");
 
             securityLevel.Name = updateRequestModel.Name?.Trim() ?? securityLevel.Name;
-            securityLevel.Description = updateRequestModel.Description?.Trim() ?? securityLevel.Description;
+            securityLevel.Description =
+                updateRequestModel.Description?.Trim() ?? securityLevel.Description;
             securityLevel.UpdatedAt = DateTime.UtcNow;
 
             var entry = _dbContext.SecurityLevels.Update(securityLevel);
