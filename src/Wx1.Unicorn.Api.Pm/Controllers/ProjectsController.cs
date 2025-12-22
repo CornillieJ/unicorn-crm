@@ -82,25 +82,9 @@ namespace Wx1.Unicorn.Api.Pm.Controllers
         [HttpGet("{id:guid}/Meetings")]
         public async Task<IActionResult> GetMeetingsWithProjectId(Guid id)
         {
-            var projectResult = await Service.GetByIdAsync(id);
-            if (!projectResult.IsSuccess)
-                return projectResult.ToActionResult(this, Ok);
+            var result = await _meetingsService.GetByProjectId(id);
 
-            var eventIds = projectResult.Data.Events?.Select(e => e.Id).ToList() ?? [];
-            var eventResult = await _eventService.GetByIdsAsync(eventIds);
-            if (!eventResult.IsSuccess)
-                return eventResult.ToActionResult(this, Ok);
-
-            var meetingIds =
-                eventResult
-                    .Data.SelectMany(e => e.Meetings ?? Enumerable.Empty<Meeting>())
-                    .Select(m => m.Id)
-                    .Distinct()
-                    .ToList()
-                ?? [];
-            var meetingResult = await _meetingsService.GetByIdsAsync(meetingIds);
-
-            return meetingResult.ToActionResult(
+            return result.ToActionResult(
                 this,
                 m => Ok(Mapper.Map<IEnumerable<Meeting>, IEnumerable<MeetingDto>>(m))
             );
