@@ -24,7 +24,7 @@ public class ClassificationLevelsController
     [HttpGet("{id:guid}/Projects")]
     public async Task<IActionResult> GetProjectsWithClassificationLevel(Guid id)
     {
-        var result = await _projectsService.GetByClassificationLevelId(id);
+        var result = await _projectsService.GetByClassificationLevelIdAsync(id);
         return result.ToActionResult(
             this,
             p => Ok(Mapper.Map<IEnumerable<Project>, IEnumerable<ProjectDto>>(p))
