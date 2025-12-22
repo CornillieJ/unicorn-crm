@@ -195,6 +195,56 @@ public class MeetingsService : BaseService<Meeting>, IMeetingsService
         });
     }
 
+    public async Task<ResultModel<IEnumerable<Meeting>>> GetByTypeId(Guid meetingTypeId)
+    {
+        return await ServiceHelper.TryAsync<IEnumerable<Meeting>>(async () => {
+            return await _dbContext.Meetings
+                .Where(m => m.MeetingTypeId == meetingTypeId)
+                .ToListAsync();
+        });
+    }
+
+    public async Task<ResultModel<IEnumerable<Meeting>>> GetBySecurityLevelId(Guid securityLevelId)
+    {
+        return await ServiceHelper.TryAsync<IEnumerable<Meeting>>(async () => {
+            return await _dbContext.Meetings
+                .Where(m => m.SecurityLevelId == securityLevelId)
+                .ToListAsync();
+        });
+    }
+    public async Task<ResultModel<IEnumerable<Meeting>>> GetByProjectId(Guid projectId)
+    {
+        return await ServiceHelper.TryAsync<IEnumerable<Meeting>>(async () => {
+            return await IncludeProperties(_dbContext.Meetings)
+                .Where(m => m.Event.ProjectId == projectId)
+                .ToListAsync();
+        });
+    }
+    public async Task<ResultModel<IEnumerable<Meeting>>> GetByProgressStatusId(Guid progressStatusId)
+    {
+        return await ServiceHelper.TryAsync<IEnumerable<Meeting>>(async () => {
+            return await IncludeProperties(_dbContext.Meetings)
+                .Where(m => m.ProgressStatusId == progressStatusId)
+                .ToListAsync();
+        });
+    }
+    public async Task<ResultModel<IEnumerable<Meeting>>> GetByEventId(Guid eventId)
+    {
+        return await ServiceHelper.TryAsync<IEnumerable<Meeting>>(async () => {
+            return await IncludeProperties(_dbContext.Meetings)
+                .Where(m => m.EventId == eventId)
+                .ToListAsync();
+        });
+    }
+    public async Task<ResultModel<IEnumerable<Meeting>>> GetByDate(DateTime date)
+    {
+        return await ServiceHelper.TryAsync<IEnumerable<Meeting>>(async () => {
+            return await IncludeProperties(_dbContext.Meetings)
+                .Where(m => m. StartDate <= date && m.EndDate >= date)
+                .ToListAsync();
+        });
+    }
+
     private async Task<bool> DoesEntityAlreadyExist(MeetingCreateRequestModel requestModel)
     {
         string name = requestModel.Name?.Trim() ?? string.Empty;
