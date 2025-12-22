@@ -134,9 +134,7 @@ public class FileService : IFileService
         try
         {
             using var httpClient = new HttpClient();
-            httpClient.DefaultRequestHeaders.UserAgent.ParseAdd(
-            "Unicorn/1.0"
-            );
+            httpClient.DefaultRequestHeaders.UserAgent.ParseAdd("Unicorn/1.0");
             var response = await httpClient.GetAsync(url);
 
             if (!response.IsSuccessStatusCode)

@@ -116,7 +116,7 @@ public class DocumentsController : BaseController
 
         //Save to db if file saved
         var dbResult = await _service.CreateNewAsync(saveResult.Data);
-        
+
         if (!dbResult.IsSuccess)
             _fileService.DeleteFile(saveResult.Data.DocumentUrl);
 

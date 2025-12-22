@@ -230,7 +230,7 @@ public static class ToRequestModelExtensions
             TypeId = dto.TypeId,
         };
     }
-    
+
     // SimpleDocumentDto
     public static ICreateRequestModel ToCreateRequestModel(this SimpleDocumentDto dto)
     {
@@ -242,7 +242,7 @@ public static class ToRequestModelExtensions
             Name = dto.Name,
             Description = dto.Description,
             PersonId = dto.PersonId,
-            TypeId = dto.TypeId
+            TypeId = dto.TypeId,
         };
     }
 
