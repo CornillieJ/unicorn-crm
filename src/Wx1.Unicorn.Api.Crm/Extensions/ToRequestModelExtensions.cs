@@ -208,9 +208,10 @@ public static class ToRequestModelExtensions
 
         return new DocumentCreateRequestModel
         {
+            Name = dto.Name,
             Description = dto.Description,
             PersonId = dto.PersonId,
-            TypeId = dto.TypeId,
+            TypeId = dto.TypeId
         };
     }
 
