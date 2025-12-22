@@ -15,14 +15,20 @@ namespace Wx1.Unicorn.Api.Pm.Controllers
         private readonly ITopicsService _topicsService;
         private readonly IMeetingsService _meetingsService;
 
-        public SessionsController(ISessionService service, ITopicsService topicsService, IMeetingsService meetingsService, IMapper mapper) : base(service, mapper)
+        public SessionsController(
+            ISessionService service,
+            ITopicsService topicsService,
+            IMeetingsService meetingsService,
+            IMapper mapper
+        )
+            : base(service, mapper)
         {
             _topicsService = topicsService;
             _meetingsService = meetingsService;
         }
 
         [HttpGet("{id:guid}/Topics")]
-        public async Task<IActionResult> GetTopicBySession(Guid sessionId)
+        public async Task<IActionResult> GetTopicBySession(System.Guid id, Guid sessionId)
         {
             var sessionResult = await Service.GetByIdAsync(sessionId);
             if (!sessionResult.IsSuccess)
@@ -37,7 +43,7 @@ namespace Wx1.Unicorn.Api.Pm.Controllers
         }
 
         [HttpGet("{id:guid}/Meetings")]
-        public async Task<IActionResult> GetMeetingsBySession(Guid sessionId)
+        public async Task<IActionResult> GetMeetingsBySession(System.Guid id, Guid sessionId)
         {
             var sessionResult = await Service.GetByIdAsync(sessionId);
             if (!sessionResult.IsSuccess)

@@ -38,7 +38,10 @@ public class SessionService : BaseService<Session>, ISessionService
             return ResultModel<Session>.Failure(ErrorType.Forbidden, "Invalid request model");
 
         if (await DoesEntityAlreadyExist(createRequestModel))
-            return ResultModel<Session>.Failure(ErrorType.Conflict, "A session with this name at this time already exists");
+            return ResultModel<Session>.Failure(
+                ErrorType.Conflict,
+                "A session with this name at this time already exists"
+            );
 
         return await ServiceHelper.TryAsync<Session>(async () =>
         {
@@ -52,11 +55,27 @@ public class SessionService : BaseService<Session>, ISessionService
                 UpdatedAt = DateTime.UtcNow,
             };
 
-            session.SessionType = await GetRelatedEntityByIdAsync(_dbContext.SessionTypes, createRequestModel.SessionTypeId) ?? session.SessionType;
-            session.Meeting = await GetRelatedEntityByIdAsync(_dbContext.Meetings, createRequestModel.MeetingId) ?? session.Meeting;
-            session.Topic = await GetRelatedEntityByIdAsync(_dbContext.Topics, createRequestModel.TopicId) ?? session.Topic;
-            session.RequestStatus = await GetRelatedEntityByIdAsync(_dbContext.RequestStatuses, createRequestModel.RequestStatusId) ?? session.RequestStatus;
-            session.ProgressStatus = await GetRelatedEntityByIdAsync(_dbContext.ProgressStatuses, createRequestModel.ProgressStatusId) ?? session.ProgressStatus;
+            session.SessionType =
+                await GetRelatedEntityByIdAsync(
+                    _dbContext.SessionTypes,
+                    createRequestModel.SessionTypeId
+                ) ?? session.SessionType;
+            session.Meeting =
+                await GetRelatedEntityByIdAsync(_dbContext.Meetings, createRequestModel.MeetingId)
+                ?? session.Meeting;
+            session.Topic =
+                await GetRelatedEntityByIdAsync(_dbContext.Topics, createRequestModel.TopicId)
+                ?? session.Topic;
+            session.RequestStatus =
+                await GetRelatedEntityByIdAsync(
+                    _dbContext.RequestStatuses,
+                    createRequestModel.RequestStatusId
+                ) ?? session.RequestStatus;
+            session.ProgressStatus =
+                await GetRelatedEntityByIdAsync(
+                    _dbContext.ProgressStatuses,
+                    createRequestModel.ProgressStatusId
+                ) ?? session.ProgressStatus;
 
             var entry = await _dbContext.Sessions.AddAsync(session);
             await _dbContext.SaveChangesAsync();
@@ -70,11 +89,15 @@ public class SessionService : BaseService<Session>, ISessionService
             return ResultModel<Session>.Failure(ErrorType.Forbidden, "Invalid request model");
 
         if (await DoesEntityAlreadyExist(updateRequestModel))
-            return ResultModel<Session>.Failure(ErrorType.Conflict, "A session with this name at this time already exists");
+            return ResultModel<Session>.Failure(
+                ErrorType.Conflict,
+                "A session with this name at this time already exists"
+            );
 
         return await ServiceHelper.TryAsync<Session>(async () =>
         {
-            var session = await IncludeProperties(_dbContext.Sessions).FirstOrDefaultAsync(s => s.Id == updateRequestModel.Id);
+            var session = await IncludeProperties(_dbContext.Sessions)
+                .FirstOrDefaultAsync(s => s.Id == updateRequestModel.Id);
 
             if (session == null)
                 throw new KeyNotFoundException("Session not found");
@@ -84,11 +107,27 @@ public class SessionService : BaseService<Session>, ISessionService
             session.StartDateTime = updateRequestModel.StartDate;
             session.EndDateTime = updateRequestModel.EndDate;
             session.UpdatedAt = DateTime.UtcNow;
-            session.SessionType = await GetRelatedEntityByIdAsync(_dbContext.SessionTypes, updateRequestModel.SessionTypeId) ?? session.SessionType;
-            session.Meeting = await GetRelatedEntityByIdAsync(_dbContext.Meetings, updateRequestModel.MeetingId) ?? session.Meeting;
-            session.Topic = await GetRelatedEntityByIdAsync(_dbContext.Topics, updateRequestModel.TopicId) ?? session.Topic;
-            session.RequestStatus = await GetRelatedEntityByIdAsync(_dbContext.RequestStatuses, updateRequestModel.RequestStatusId) ?? session.RequestStatus;
-            session.ProgressStatus = await GetRelatedEntityByIdAsync(_dbContext.ProgressStatuses, updateRequestModel.ProgressStatusId) ?? session.ProgressStatus;
+            session.SessionType =
+                await GetRelatedEntityByIdAsync(
+                    _dbContext.SessionTypes,
+                    updateRequestModel.SessionTypeId
+                ) ?? session.SessionType;
+            session.Meeting =
+                await GetRelatedEntityByIdAsync(_dbContext.Meetings, updateRequestModel.MeetingId)
+                ?? session.Meeting;
+            session.Topic =
+                await GetRelatedEntityByIdAsync(_dbContext.Topics, updateRequestModel.TopicId)
+                ?? session.Topic;
+            session.RequestStatus =
+                await GetRelatedEntityByIdAsync(
+                    _dbContext.RequestStatuses,
+                    updateRequestModel.RequestStatusId
+                ) ?? session.RequestStatus;
+            session.ProgressStatus =
+                await GetRelatedEntityByIdAsync(
+                    _dbContext.ProgressStatuses,
+                    updateRequestModel.ProgressStatusId
+                ) ?? session.ProgressStatus;
 
             var entry = _dbContext.Sessions.Update(session);
             await _dbContext.SaveChangesAsync();
