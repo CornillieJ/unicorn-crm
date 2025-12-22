@@ -37,8 +37,9 @@ public class MeetingRoomsController
             return roomResult.ToActionResult(this, null);
 
         var meetingIds =
-            roomResult.Data.Meetings?.Where(m => m.StartDate <= dateTime && m.EndDate > dateTime).Select(m => m.Id)
-            ?? [];
+            roomResult
+                .Data.Meetings?.Where(m => m.StartDate <= dateTime && m.EndDate > dateTime)
+                .Select(m => m.Id) ?? [];
 
         var meetingsResult = await _meetingsService.GetByIdsAsync(meetingIds);
         return meetingsResult.ToActionResult(

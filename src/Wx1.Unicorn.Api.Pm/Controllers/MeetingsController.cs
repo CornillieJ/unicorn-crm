@@ -116,8 +116,8 @@ namespace Wx1.Unicorn.Api.Pm.Controllers
         {
             var result = await Service.GetByDateAsync(dateTime);
             return result.ToActionResult(
-            this,
-            m => Ok(Mapper.Map<IEnumerable<Meeting>, IEnumerable<MeetingDto>>(m))
+                this,
+                m => Ok(Mapper.Map<IEnumerable<Meeting>, IEnumerable<MeetingDto>>(m))
             );
         }
     }
