@@ -47,7 +47,7 @@ namespace Wx1.Unicorn.Api.Pm.Controllers
             if (meetingId == Guid.Empty)
                 return Ok();
 
-            var meetingResult = await _topicsService.GetByIdAsync(meetingId);
+            var meetingResult = await _meetingsService.GetByIdAsync(meetingId);
             return meetingResult.ToActionResult(this, m => Ok(Mapper.Map<Meeting, MeetingDto>(m)));
         }
     }
