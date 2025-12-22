@@ -63,7 +63,7 @@ public class SessionTypeService : BaseService<SessionType>, ISessionTypeService
             var sessionType = await _dbContext.SessionTypes.FirstOrDefaultAsync(st => st.Id == updateRequestModel.Id);
 
             if (sessionType == null)
-                throw new KeyNotFoundException();
+                throw new KeyNotFoundException("Session type not found");
 
             sessionType.Name = updateRequestModel.Name?.Trim() ?? sessionType.Name;
             sessionType.Description = updateRequestModel.Description?.Trim() ?? sessionType.Description;
