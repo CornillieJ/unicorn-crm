@@ -10,6 +10,7 @@ namespace Wx1.Unicorn.Api.Pm.Core.Services.Interfaces
         Task<ResultModel<IEnumerable<Meeting>>> GetByTypeId(Guid meetingTypeId);
         Task<ResultModel<IEnumerable<Meeting>>> GetBySecurityLevelId(Guid securityLevelId);
         Task<ResultModel<IEnumerable<Meeting>>> GetByProjectId(Guid projectId);
+        Task<ResultModel<IEnumerable<Meeting>>> GetByRoomId(Guid roomId);
         Task<ResultModel<IEnumerable<Meeting>>> GetByEventId(Guid eventId);
         Task<ResultModel<IEnumerable<Meeting>>> GetByDate(DateTime date);
     }

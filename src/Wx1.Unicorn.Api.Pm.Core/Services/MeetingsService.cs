@@ -220,6 +220,14 @@ public class MeetingsService : BaseService<Meeting>, IMeetingsService
                 .ToListAsync();
         });
     }
+    public async Task<ResultModel<IEnumerable<Meeting>>> GetByRoomId(Guid roomId)
+    {
+        return await ServiceHelper.TryAsync<IEnumerable<Meeting>>(async () => {
+            return await IncludeProperties(_dbContext.Meetings)
+                .Where(m => m.MeetingRoomId == roomId)
+                .ToListAsync();
+        });
+    }
     public async Task<ResultModel<IEnumerable<Meeting>>> GetByProgressStatusId(Guid progressStatusId)
     {
         return await ServiceHelper.TryAsync<IEnumerable<Meeting>>(async () => {
