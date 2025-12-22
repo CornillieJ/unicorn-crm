@@ -15,14 +15,15 @@ namespace Wx1.Unicorn.Api.Pm.Tests.Services
         public SessionTypesServiceTests()
         {
             var options = new DbContextOptionsBuilder<ApplicationDbContext>()
-                .UseInMemoryDatabase(databaseName: Guid.NewGuid().ToString()).Options;
+                .UseInMemoryDatabase(databaseName: Guid.NewGuid().ToString())
+                .Options;
 
             _dbContext = new ApplicationDbContext(options);
             _service = new SessionTypeService(_dbContext);
 
             _sessionTypes = new List<SessionType>
             {
-                new ()
+                new()
                 {
                     Id = Guid.Parse("99999999-3333-3333-3333-333333333001"),
                     Name = "Briefing",
@@ -30,7 +31,7 @@ namespace Wx1.Unicorn.Api.Pm.Tests.Services
                     CreatedAt = DateTime.UtcNow.AddDays(-30),
                     UpdatedAt = DateTime.UtcNow.AddDays(-30),
                 },
-                new ()
+                new()
                 {
                     Id = Guid.Parse("99999999-3333-3333-3333-333333333002"),
                     Name = "Workshop",
@@ -43,7 +44,6 @@ namespace Wx1.Unicorn.Api.Pm.Tests.Services
             _dbContext.SessionTypes.AddRange(_sessionTypes);
             _dbContext.SaveChanges();
         }
-
 
         [Fact]
         public async Task GetAllAsync_ReturnsAllSessionTypes()

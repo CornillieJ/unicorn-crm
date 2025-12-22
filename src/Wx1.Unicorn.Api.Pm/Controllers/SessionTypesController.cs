@@ -10,11 +10,13 @@ namespace Wx1.Unicorn.Api.Pm.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class SessionTypesController : CrudController<SessionType, SessionTypeDto, ISessionTypeService>
+    public class SessionTypesController
+        : CrudController<SessionType, SessionTypeDto, ISessionTypeService>
     {
         private readonly ISessionService _sessionService;
 
-        public SessionTypesController(ISessionService sessionService, IMapper mapper) : base(sessionService.Types, mapper)
+        public SessionTypesController(ISessionService sessionService, IMapper mapper)
+            : base(sessionService.Types, mapper)
         {
             _sessionService = sessionService;
         }
@@ -28,7 +30,10 @@ namespace Wx1.Unicorn.Api.Pm.Controllers
             var sessionIds = typeResult.Data.Sessions?.Select(s => s.Id) ?? [];
 
             var result = await _sessionService.GetByIdsAsync(sessionIds);
-            return result.ToActionResult(this, s => Ok(Mapper.Map<IEnumerable<Session>, IEnumerable<SessionDto>>(s)));
+            return result.ToActionResult(
+                this,
+                s => Ok(Mapper.Map<IEnumerable<Session>, IEnumerable<SessionDto>>(s))
+            );
         }
     }
 }

@@ -32,7 +32,10 @@ public class SessionTypeService : BaseService<SessionType>, ISessionTypeService
             return ResultModel<SessionType>.Failure(ErrorType.Forbidden, "Invalid request model");
 
         if (await DoesEntityAlreadyExist(createRequestModel))
-            return ResultModel<SessionType>.Failure(ErrorType.Conflict, "A session type with this name already exists");
+            return ResultModel<SessionType>.Failure(
+                ErrorType.Conflict,
+                "A session type with this name already exists"
+            );
 
         return await ServiceHelper.TryAsync<SessionType>(async () =>
         {
@@ -56,17 +59,23 @@ public class SessionTypeService : BaseService<SessionType>, ISessionTypeService
             return ResultModel<SessionType>.Failure(ErrorType.Forbidden, "Invalid request model");
 
         if (await DoesEntityAlreadyExist(updateRequestModel))
-            return ResultModel<SessionType>.Failure(ErrorType.Conflict, "A session type with this name already exists");
+            return ResultModel<SessionType>.Failure(
+                ErrorType.Conflict,
+                "A session type with this name already exists"
+            );
 
         return await ServiceHelper.TryAsync<SessionType>(async () =>
         {
-            var sessionType = await _dbContext.SessionTypes.FirstOrDefaultAsync(st => st.Id == updateRequestModel.Id);
+            var sessionType = await _dbContext.SessionTypes.FirstOrDefaultAsync(st =>
+                st.Id == updateRequestModel.Id
+            );
 
             if (sessionType == null)
                 throw new KeyNotFoundException("Session type not found");
 
             sessionType.Name = updateRequestModel.Name?.Trim() ?? sessionType.Name;
-            sessionType.Description = updateRequestModel.Description?.Trim() ?? sessionType.Description;
+            sessionType.Description =
+                updateRequestModel.Description?.Trim() ?? sessionType.Description;
             sessionType.UpdatedAt = DateTime.UtcNow;
 
             var entry = _dbContext.SessionTypes.Update(sessionType);
