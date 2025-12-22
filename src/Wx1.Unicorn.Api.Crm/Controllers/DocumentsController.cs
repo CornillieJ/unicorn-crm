@@ -17,7 +17,6 @@ public class DocumentsController : BaseController
     private readonly IFileService _fileService;
     private readonly IMapper _mapper;
 
-
     public DocumentsController(
         IPeopleService peopleService,
         IFileService fileService,
@@ -36,7 +35,10 @@ public class DocumentsController : BaseController
     public virtual async Task<IActionResult> GetAll()
     {
         var result = await _service.GetAllAsync();
-        return result.ToActionResult(this, items => Ok(_mapper.Map<IEnumerable<Document>, IEnumerable<DocumentDto>>(items)));
+        return result.ToActionResult(
+            this,
+            items => Ok(_mapper.Map<IEnumerable<Document>, IEnumerable<DocumentDto>>(items))
+        );
     }
 
     [HttpGet("{id:guid}")]
@@ -44,7 +46,7 @@ public class DocumentsController : BaseController
     public virtual async Task<IActionResult> GetById(Guid id)
     {
         var result = await _service.GetByIdAsync(id);
-        return result.ToActionResult(this, item => Ok(_mapper.Map<Document,DocumentDto>(item)));
+        return result.ToActionResult(this, item => Ok(_mapper.Map<Document, DocumentDto>(item)));
     }
 
     [HttpPut]
@@ -52,7 +54,10 @@ public class DocumentsController : BaseController
     public virtual async Task<IActionResult> Update([FromBody] DocumentDto dto)
     {
         var result = await _service.UpdateAsync(dto.ToUpdateRequestModel());
-        return result.ToActionResult(this, updated => Ok(_mapper.Map<Document,DocumentDto>(updated)));
+        return result.ToActionResult(
+            this,
+            updated => Ok(_mapper.Map<Document, DocumentDto>(updated))
+        );
     }
     #endregion Normal endpoints
 
@@ -117,7 +122,11 @@ public class DocumentsController : BaseController
         return dbResult.ToActionResult(
             this,
             created =>
-                CreatedAtAction(nameof(GetById), new { id = created.Id }, _mapper.Map<Document,DocumentDto>(created))
+                CreatedAtAction(
+                    nameof(GetById),
+                    new { id = created.Id },
+                    _mapper.Map<Document, DocumentDto>(created)
+                )
         );
     }
     #endregion Endpoints with file management
@@ -127,7 +136,10 @@ public class DocumentsController : BaseController
     public async Task<IActionResult> GetDocumentByTypeIds([FromQuery] Guid[] typeIds)
     {
         var result = await _service.GetByTypeIdsAsync(typeIds);
-        return result.ToActionResult(this, p => Ok(_mapper.Map<IEnumerable<Document>,IEnumerable<DocumentDto>>(p)));
+        return result.ToActionResult(
+            this,
+            p => Ok(_mapper.Map<IEnumerable<Document>, IEnumerable<DocumentDto>>(p))
+        );
     }
 
     [HttpGet("{id:guid}/person")]
@@ -149,7 +161,10 @@ public class DocumentsController : BaseController
             return documentResult.ToActionResult(this, _ => NoContent());
 
         var typeResult = await _service.Types.GetByIdAsync(documentResult.Data.TypeId);
-        return typeResult.ToActionResult(this, t => Ok(_mapper.Map<DocumentType, DocumentTypeDto>(t)));
+        return typeResult.ToActionResult(
+            this,
+            t => Ok(_mapper.Map<DocumentType, DocumentTypeDto>(t))
+        );
     }
     #endregion Subendpoints
 }

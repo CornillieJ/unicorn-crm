@@ -65,8 +65,7 @@ public class FileService : IFileService
                 await content.CopyToAsync(fileStream);
             }
 
-            var requestModel =
-                documentDto.ToCreateRequestModel() as DocumentCreateRequestModel;
+            var requestModel = documentDto.ToCreateRequestModel() as DocumentCreateRequestModel;
             requestModel!.DocumentUrl = relativePath;
             requestModel.ContentType = fileType.MimeType;
 
