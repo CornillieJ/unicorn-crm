@@ -20,7 +20,9 @@ namespace Wx1.Unicorn.Api.Pm.Tests.Services
 
         public sessionsServiceTest()
         {
-            var options = new DbContextOptionsBuilder<ApplicationDbContext>().UseInMemoryDatabase(Guid.NewGuid().ToString()).Options;
+            var options = new DbContextOptionsBuilder<ApplicationDbContext>()
+                .UseInMemoryDatabase(Guid.NewGuid().ToString())
+                .Options;
             _dbContext = new ApplicationDbContext(options);
 
             _sessionTypes = new List<SessionType>
@@ -300,7 +302,9 @@ namespace Wx1.Unicorn.Api.Pm.Tests.Services
             Assert.Equal("New Session", result.Data.Name);
 
             // Verify persisted in db
-            var sessionInDb = await _dbContext.Sessions.FirstOrDefaultAsync(s => s.Id == result.Data.Id);
+            var sessionInDb = await _dbContext.Sessions.FirstOrDefaultAsync(s =>
+                s.Id == result.Data.Id
+            );
 
             Assert.NotNull(sessionInDb);
         }
