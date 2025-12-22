@@ -10,11 +10,13 @@ namespace Wx1.Unicorn.Api.Pm.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class DocumentTypesController : CrudController<DocumentType, DocumentTypeDto, IDocumentTypesService>
+    public class DocumentTypesController
+        : CrudController<DocumentType, DocumentTypeDto, IDocumentTypesService>
     {
         private readonly IDocumentsService _documentsService;
 
-        public DocumentTypesController(IDocumentsService documentsService, IMapper mapper) : base(documentsService.Types, mapper)
+        public DocumentTypesController(IDocumentsService documentsService, IMapper mapper)
+            : base(documentsService.Types, mapper)
         {
             _documentsService = documentsService;
         }
@@ -30,7 +32,10 @@ namespace Wx1.Unicorn.Api.Pm.Controllers
             var documentIds = typeResult.Data.Documents?.Select(d => d.Id) ?? [];
 
             var result = await _documentsService.GetByIdsAsync(documentIds);
-            return result.ToActionResult(this, d => Ok(Mapper.Map<IEnumerable<Document>, IEnumerable<DocumentDto>>(d)));
+            return result.ToActionResult(
+                this,
+                d => Ok(Mapper.Map<IEnumerable<Document>, IEnumerable<DocumentDto>>(d))
+            );
         }
     }
 }

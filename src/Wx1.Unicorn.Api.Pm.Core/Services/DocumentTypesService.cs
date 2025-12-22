@@ -31,7 +31,10 @@ public class DocumentTypesService : BaseService<DocumentType>, IDocumentTypesSer
         if (requestModel is not DocumentTypeCreateRequestModel createModel)
             return ResultModel<DocumentType>.Failure(ErrorType.Forbidden, "Invalid request model");
         if (await DoesEntityAlreadyExistAsync(createModel))
-            return ResultModel<DocumentType>.Failure(ErrorType.Conflict, "A document type with this name already exists");
+            return ResultModel<DocumentType>.Failure(
+                ErrorType.Conflict,
+                "A document type with this name already exists"
+            );
 
         return await ServiceHelper.TryAsync<DocumentType>(async () =>
         {
@@ -54,7 +57,10 @@ public class DocumentTypesService : BaseService<DocumentType>, IDocumentTypesSer
         if (requestModel is not DocumentTypeUpdateRequestModel updateModel)
             return ResultModel<DocumentType>.Failure(ErrorType.Forbidden, "Invalid request model");
         if (await DoesEntityAlreadyExistAsync(updateModel))
-            return ResultModel<DocumentType>.Failure(ErrorType.Conflict, "A document type with this name already exists");
+            return ResultModel<DocumentType>.Failure(
+                ErrorType.Conflict,
+                "A document type with this name already exists"
+            );
 
         return await ServiceHelper.TryAsync<DocumentType>(async () =>
         {
@@ -75,11 +81,15 @@ public class DocumentTypesService : BaseService<DocumentType>, IDocumentTypesSer
         });
     }
 
-    private async Task<bool> DoesEntityAlreadyExistAsync(DocumentTypeCreateRequestModel requestModel)
+    private async Task<bool> DoesEntityAlreadyExistAsync(
+        DocumentTypeCreateRequestModel requestModel
+    )
     {
         string name = requestModel.Name?.Trim();
         if (requestModel is DocumentTypeUpdateRequestModel updateRequestModel)
-            return await _dbContext.DocumentTypes.AnyAsync(dt => dt.Name == name && dt.Id != updateRequestModel.Id);
+            return await _dbContext.DocumentTypes.AnyAsync(dt =>
+                dt.Name == name && dt.Id != updateRequestModel.Id
+            );
 
         return await _dbContext.DocumentTypes.AnyAsync(dt => dt.Name == name);
     }
