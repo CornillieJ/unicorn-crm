@@ -168,6 +168,46 @@ namespace Wx1.Unicorn.Api.Pm.Tests.Services
             Assert.Equal(ErrorType.NotFound, result.ErrorType);
         }
 
+        [Fact]
+        public async Task CreateNewAsync_WithDuplicateName_ReturnsFailure()
+        {
+            // Arrange
+            var duplicateTopic = new TopicCreateRequestModel
+            {
+                Name = "Project Planning", // Already exists
+                Description = "Duplicate topic description",
+            };
+
+            // Act
+            var result = await _service.CreateNewAsync(duplicateTopic);
+
+            // Assert
+            Assert.False(result.IsSuccess);
+            Assert.Equal(ErrorType.Conflict, result.ErrorType);
+            Assert.Null(result.Data);
+        }
+
+        [Fact]
+        public async Task UpdateAsync_WithDuplicateName_ReturnsFailure()
+        {
+            // Arrange
+            var topicToUpdate = _topics[0];
+            var updateRequest = new TopicUpdateRequestModel
+            {
+                Id = topicToUpdate.Id,
+                Name = "Technical Discussion", // Already exists
+                Description = topicToUpdate.Description,
+            };
+
+            // Act
+            var result = await _service.UpdateAsync(updateRequest);
+
+            // Assert
+            Assert.False(result.IsSuccess);
+            Assert.Equal(ErrorType.Conflict, result.ErrorType);
+            Assert.Null(result.Data);
+        }
+
         public void Dispose()
         {
             _dbContext?.Dispose();
