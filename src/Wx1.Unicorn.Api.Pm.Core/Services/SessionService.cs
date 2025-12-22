@@ -1,4 +1,3 @@
-using Microsoft.EntityFrameworkCore;
 using Wx1.Unicorn.Api.Pm.Core.Data;
 using Wx1.Unicorn.Api.Pm.Core.Entities;
 using Wx1.Unicorn.Api.Pm.Core.Services.Base;
@@ -10,8 +9,14 @@ namespace Wx1.Unicorn.Api.Pm.Core.Services;
 
 public class SessionService : BaseService<Session>, ISessionService
 {
-    public SessionService(ApplicationDbContext dbContext)
-        : base(dbContext, dbContext.Sessions) { }
+    public ISessionTypeService Types { get; }
+
+    public SessionService(ApplicationDbContext dbContext, ISessionTypeService types)
+        : base(dbContext, dbContext.Sessions)
+    {
+        Types = types;
+    }
+
 
     public Task<ResultModel<Session>> CreateNewAsync(ICreateRequestModel requestModel)
     {
