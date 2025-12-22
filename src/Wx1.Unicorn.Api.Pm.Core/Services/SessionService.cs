@@ -104,6 +104,10 @@ public class SessionService : BaseService<Session>, ISessionService
 
             session.Name = updateRequestModel.Name?.Trim() ?? session.Name;
             session.Description = updateRequestModel.Description?.Trim() ?? session.Description;
+
+            if (updateRequestModel.EndDate < updateRequestModel.StartDate)
+                throw new ArgumentException("De einddatum kan niet voor de startdatum liggen");
+
             session.StartDateTime = updateRequestModel.StartDate;
             session.EndDateTime = updateRequestModel.EndDate;
             session.UpdatedAt = DateTime.UtcNow;
