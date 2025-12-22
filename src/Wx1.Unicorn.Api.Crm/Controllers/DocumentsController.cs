@@ -1,5 +1,7 @@
+using MapsterMapper;
 using Microsoft.AspNetCore.Mvc;
 using Wx1.Unicorn.Api.Crm.Core.Services.Interfaces;
+using Wx1.Unicorn.Api.Crm.Extensions;
 using Wx1.Unicorn.Api.Crm.Services.Interfaces;
 using Wx1.Unicorn.Api.Shared.Mappers.Interfaces;
 using Wx1.Unicorn.Api.Shared.Services.Models.ResultModels;
@@ -13,23 +15,18 @@ public class DocumentsController : BaseController
     private readonly IDocumentsService _service;
     private readonly IPeopleService _peopleService;
     private readonly IFileService _fileService;
-    private readonly IMapper<Document, DocumentDto> _mapper;
-    private readonly IMapper<Person, PersonDto> _personMapper;
-    private readonly IMapper<DocumentType, DocumentTypeDto> _documentTypeMapper;
+    private readonly IMapper _mapper;
+
 
     public DocumentsController(
         IPeopleService peopleService,
         IFileService fileService,
-        IMapper<Document, DocumentDto> mapper,
-        IMapper<Person, PersonDto> personMapper,
-        IMapper<DocumentType, DocumentTypeDto> documentTypeMapper
+        IMapper mapper
     )
     {
         _service = peopleService.Documents;
         _fileService = fileService;
         _peopleService = peopleService;
-        _personMapper = personMapper;
-        _documentTypeMapper = documentTypeMapper;
         _mapper = mapper;
     }
 
@@ -39,7 +36,7 @@ public class DocumentsController : BaseController
     public virtual async Task<IActionResult> GetAll()
     {
         var result = await _service.GetAllAsync();
-        return result.ToActionResult(this, items => Ok(_mapper.ToDto(items)));
+        return result.ToActionResult(this, items => Ok(_mapper.Map<IEnumerable<Document>, IEnumerable<DocumentDto>>(items)));
     }
 
     [HttpGet("{id:guid}")]
@@ -47,15 +44,15 @@ public class DocumentsController : BaseController
     public virtual async Task<IActionResult> GetById(Guid id)
     {
         var result = await _service.GetByIdAsync(id);
-        return result.ToActionResult(this, item => Ok(_mapper.ToDto(item)));
+        return result.ToActionResult(this, item => Ok(_mapper.Map<Document,DocumentDto>(item)));
     }
 
     [HttpPut]
     [ProducesResponseType(StatusCodes.Status200OK)]
     public virtual async Task<IActionResult> Update([FromBody] DocumentDto dto)
     {
-        var result = await _service.UpdateAsync(_mapper.ToUpdateRequestModel(dto));
-        return result.ToActionResult(this, updated => Ok(_mapper.ToDto(updated)));
+        var result = await _service.UpdateAsync(dto.ToUpdateRequestModel());
+        return result.ToActionResult(this, updated => Ok(_mapper.Map<Document,DocumentDto>(updated)));
     }
     #endregion Normal endpoints
 
@@ -67,7 +64,7 @@ public class DocumentsController : BaseController
         //Get doc
         var documentResult = await _service.GetByIdAsync(id);
         if (!documentResult.IsSuccess)
-            return documentResult.ToActionResult(this, Ok);
+            return documentResult.ToActionResult(this, null);
 
         //Try to delete from files
         var fileResult = _fileService.DeleteFile(documentResult.Data.DocumentUrl);
@@ -120,7 +117,7 @@ public class DocumentsController : BaseController
         return dbResult.ToActionResult(
             this,
             created =>
-                CreatedAtAction(nameof(GetById), new { id = created.Id }, _mapper.ToDto(created))
+                CreatedAtAction(nameof(GetById), new { id = created.Id }, _mapper.Map<Document,DocumentDto>(created))
         );
     }
     #endregion Endpoints with file management
@@ -130,7 +127,7 @@ public class DocumentsController : BaseController
     public async Task<IActionResult> GetDocumentByTypeIds([FromQuery] Guid[] typeIds)
     {
         var result = await _service.GetByTypeIdsAsync(typeIds);
-        return result.ToActionResult(this, p => Ok(p.Select(_mapper.ToDto)));
+        return result.ToActionResult(this, p => Ok(_mapper.Map<IEnumerable<Document>,IEnumerable<DocumentDto>>(p)));
     }
 
     [HttpGet("{id:guid}/person")]
@@ -141,7 +138,7 @@ public class DocumentsController : BaseController
             return documentResult.ToActionResult(this, _ => NoContent());
 
         var personResult = await _peopleService.GetByIdAsync(documentResult.Data.PersonId);
-        return personResult.ToActionResult(this, p => Ok(_personMapper.ToDto(p)));
+        return personResult.ToActionResult(this, p => Ok(_mapper.Map<Person, PersonDto>(p)));
     }
 
     [HttpGet("{id:guid}/type")]
@@ -152,7 +149,7 @@ public class DocumentsController : BaseController
             return documentResult.ToActionResult(this, _ => NoContent());
 
         var typeResult = await _service.Types.GetByIdAsync(documentResult.Data.TypeId);
-        return typeResult.ToActionResult(this, t => Ok(_documentTypeMapper.ToDto(t)));
+        return typeResult.ToActionResult(this, t => Ok(_mapper.Map<DocumentType, DocumentTypeDto>(t)));
     }
     #endregion Subendpoints
 }
