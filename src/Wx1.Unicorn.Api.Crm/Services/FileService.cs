@@ -1,6 +1,7 @@
 using FileTypeChecker;
 using FileTypeChecker.Abstracts;
 using Wx1.Unicorn.Api.Crm.Core.Services.Models.RequestModels;
+using Wx1.Unicorn.Api.Crm.Extensions;
 using Wx1.Unicorn.Api.Crm.Services.Interfaces;
 using Wx1.Unicorn.Api.Shared;
 using Wx1.Unicorn.Api.Shared.Services.Models.ResultModels;
@@ -9,14 +10,12 @@ namespace Wx1.Unicorn.Api.Crm.Services;
 
 public class FileService : IFileService
 {
-    private readonly IMapper<Document, DocumentDto> _mapper;
     private readonly IFileSystem _fileSystem;
     private const string DocumentRoot = "wwwRoot/Documents";
     private readonly string _documentDirectory;
 
-    public FileService(IMapper<Document, DocumentDto> mapper, IFileSystem fileSystem)
+    public FileService(IFileSystem fileSystem)
     {
-        _mapper = mapper;
         _fileSystem = fileSystem;
         _documentDirectory = Path.Combine(Directory.GetCurrentDirectory(), DocumentRoot);
         if (!Directory.Exists(_documentDirectory))
@@ -67,7 +66,7 @@ public class FileService : IFileService
             }
 
             var requestModel =
-                _mapper.ToCreateRequestModel(documentDto) as DocumentCreateRequestModel;
+                documentDto.ToCreateRequestModel() as DocumentCreateRequestModel;
             requestModel!.DocumentUrl = relativePath;
             requestModel.ContentType = fileType.MimeType;
 
