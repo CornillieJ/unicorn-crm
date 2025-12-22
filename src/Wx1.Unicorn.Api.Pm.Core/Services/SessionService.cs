@@ -17,7 +17,6 @@ public class SessionService : BaseService<Session>, ISessionService
         Types = types;
     }
 
-
     public Task<ResultModel<Session>> CreateNewAsync(ICreateRequestModel requestModel)
     {
         throw new NotImplementedException();
