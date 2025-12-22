@@ -73,8 +73,6 @@ public class DocumentsController : BaseController
 
         //Try to delete from files
         var fileResult = _fileService.DeleteFile(documentResult.Data.DocumentUrl);
-        if (!fileResult.IsSuccess)
-            return fileResult.ToActionResult(this, _ => NoContent());
 
         //Delete from DB
         var result = await _service.DeleteAsync(id);
@@ -118,6 +116,9 @@ public class DocumentsController : BaseController
 
         //Save to db if file saved
         var dbResult = await _service.CreateNewAsync(saveResult.Data);
+        
+        if (!dbResult.IsSuccess)
+            _fileService.DeleteFile(saveResult.Data.DocumentUrl);
 
         return dbResult.ToActionResult(
             this,

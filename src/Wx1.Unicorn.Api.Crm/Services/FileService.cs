@@ -29,7 +29,7 @@ public class FileService : IFileService
     }
 
     public async Task<ResultModel<DocumentCreateRequestModel>> SaveFileAndGetRequestModelAsync(
-        DocumentDto documentDto,
+        SimpleDocumentDto documentDto,
         Stream content
     )
     {
@@ -41,7 +41,7 @@ public class FileService : IFileService
 
         try
         {
-            // Reset stream position in case it was read before
+            //Reset stream position
             if (content.CanSeek)
                 content.Position = 0;
 
@@ -54,12 +54,15 @@ public class FileService : IFileService
             IFileType fileType = await FileTypeValidator.GetFileTypeAsync(content);
             string extension = fileType.Extension;
 
-            // Create unique file name
+            //Create unique file name
             string fileName = $"{Guid.NewGuid()}.{extension}";
             string relativePath = Path.Combine(DocumentRoot, fileName);
             string fullPath = Path.Combine(_documentDirectory, fileName);
 
-            // Save file
+            //Reset stream position
+            if (content.CanSeek)
+                content.Position = 0;
+            //Save file
             await using (var fileStream = _fileSystem.Create(fullPath))
             {
                 await content.CopyToAsync(fileStream);
@@ -131,10 +134,13 @@ public class FileService : IFileService
         try
         {
             using var httpClient = new HttpClient();
+            httpClient.DefaultRequestHeaders.UserAgent.ParseAdd(
+            "Unicorn/1.0"
+            );
             var response = await httpClient.GetAsync(url);
 
             if (!response.IsSuccessStatusCode)
-                return ResultModel<Stream>.Failure(ErrorType.NotFound, "Remote resource not found");
+                return ResultModel<Stream>.Failure(ErrorType.NotFound, response.ReasonPhrase);
 
             var ms = new MemoryStream();
             await (await response.Content.ReadAsStreamAsync()).CopyToAsync(ms);
