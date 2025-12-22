@@ -83,7 +83,7 @@ public class SessionService : BaseService<Session>, ISessionService
             session.Description = updateRequestModel.Description?.Trim() ?? session.Description;
             session.StartDateTime = updateRequestModel.StartDate;
             session.EndDateTime = updateRequestModel.EndDate;
-
+            session.UpdatedAt = DateTime.UtcNow;
             session.SessionType = await GetRelatedEntityByIdAsync(_dbContext.SessionTypes, updateRequestModel.SessionTypeId) ?? session.SessionType;
             session.Meeting = await GetRelatedEntityByIdAsync(_dbContext.Meetings, updateRequestModel.MeetingId) ?? session.Meeting;
             session.Topic = await GetRelatedEntityByIdAsync(_dbContext.Topics, updateRequestModel.TopicId) ?? session.Topic;
