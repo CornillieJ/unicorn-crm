@@ -56,17 +56,17 @@ namespace Wx1.Unicorn.Api.Pm.Core.Services
                     await GetRelatedEntityByIdsAsync(
                         _dbContext.Sessions,
                         createRequestModel.SessionIds
-                    ) ?? topic.Sessions;
+                    );
                 topic.Projects =
                     await GetRelatedEntityByIdsAsync(
                         _dbContext.Projects,
                         createRequestModel.ProjectIds
-                    ) ?? topic.Projects;
+                    );
                 topic.Meetings =
                     await GetRelatedEntityByIdsAsync(
                         _dbContext.Meetings,
                         createRequestModel.MeetingIds
-                    ) ?? topic.Meetings;
+                    );
 
                 var entry = await _dbContext.Topics.AddAsync(topic);
                 await _dbContext.SaveChangesAsync();
@@ -78,6 +78,13 @@ namespace Wx1.Unicorn.Api.Pm.Core.Services
         {
             if (requestModel is not TopicUpdateRequestModel updateRequestModel)
                 return ResultModel<Topic>.Failure(ErrorType.Validation, "Invalid request model");
+
+
+            if (await DoesEntityAlreadyExist(updateRequestModel))
+                return ResultModel<Topic>.Failure(
+                ErrorType.Conflict,
+                "A topic with this name already exists"
+                );
 
             return await ServiceHelper.TryAsync<Topic>(async () =>
             {
