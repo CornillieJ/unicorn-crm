@@ -82,7 +82,7 @@ namespace Wx1.Unicorn.Api.Pm.Controllers
         [HttpGet("{id:guid}/Meetings")]
         public async Task<IActionResult> GetMeetingsWithProjectId(Guid id)
         {
-            var result = await _meetingsService.GetByProjectId(id);
+            var result = await _meetingsService.GetByProjectIdAsync(id);
 
             return result.ToActionResult(
                 this,

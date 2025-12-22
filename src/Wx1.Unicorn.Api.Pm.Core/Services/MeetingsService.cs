@@ -195,7 +195,7 @@ public class MeetingsService : BaseService<Meeting>, IMeetingsService
         });
     }
 
-    public async Task<ResultModel<IEnumerable<Meeting>>> GetByTypeId(Guid meetingTypeId)
+    public async Task<ResultModel<IEnumerable<Meeting>>> GetByTypeIdAsync(Guid meetingTypeId)
     {
         return await ServiceHelper.TryAsync<IEnumerable<Meeting>>(async () => {
             return await _dbContext.Meetings
@@ -204,7 +204,7 @@ public class MeetingsService : BaseService<Meeting>, IMeetingsService
         });
     }
 
-    public async Task<ResultModel<IEnumerable<Meeting>>> GetBySecurityLevelId(Guid securityLevelId)
+    public async Task<ResultModel<IEnumerable<Meeting>>> GetBySecurityLevelIdAsync(Guid securityLevelId)
     {
         return await ServiceHelper.TryAsync<IEnumerable<Meeting>>(async () => {
             return await _dbContext.Meetings
@@ -212,7 +212,7 @@ public class MeetingsService : BaseService<Meeting>, IMeetingsService
                 .ToListAsync();
         });
     }
-    public async Task<ResultModel<IEnumerable<Meeting>>> GetByProjectId(Guid projectId)
+    public async Task<ResultModel<IEnumerable<Meeting>>> GetByProjectIdAsync(Guid projectId)
     {
         return await ServiceHelper.TryAsync<IEnumerable<Meeting>>(async () => {
             return await IncludeProperties(_dbContext.Meetings)
@@ -220,7 +220,7 @@ public class MeetingsService : BaseService<Meeting>, IMeetingsService
                 .ToListAsync();
         });
     }
-    public async Task<ResultModel<IEnumerable<Meeting>>> GetByRoomId(Guid roomId)
+    public async Task<ResultModel<IEnumerable<Meeting>>> GetByRoomIdAsync(Guid roomId)
     {
         return await ServiceHelper.TryAsync<IEnumerable<Meeting>>(async () => {
             return await IncludeProperties(_dbContext.Meetings)
@@ -236,7 +236,7 @@ public class MeetingsService : BaseService<Meeting>, IMeetingsService
                 .ToListAsync();
         });
     }
-    public async Task<ResultModel<IEnumerable<Meeting>>> GetByEventId(Guid eventId)
+    public async Task<ResultModel<IEnumerable<Meeting>>> GetByEventIdAsync(Guid eventId)
     {
         return await ServiceHelper.TryAsync<IEnumerable<Meeting>>(async () => {
             return await IncludeProperties(_dbContext.Meetings)
@@ -244,7 +244,7 @@ public class MeetingsService : BaseService<Meeting>, IMeetingsService
                 .ToListAsync();
         });
     }
-    public async Task<ResultModel<IEnumerable<Meeting>>> GetByDate(DateTime date)
+    public async Task<ResultModel<IEnumerable<Meeting>>> GetByDateAsync(DateTime date)
     {
         return await ServiceHelper.TryAsync<IEnumerable<Meeting>>(async () => {
             return await IncludeProperties(_dbContext.Meetings)

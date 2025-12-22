@@ -110,5 +110,15 @@ namespace Wx1.Unicorn.Api.Pm.Controllers
                 r => Ok(Mapper.Map<MeetingRoom, MeetingRoomDto>(r))
             );
         }
+
+        [HttpGet("/on-date/{dateTime:datetime}")]
+        public async Task<IActionResult> GetMeetingsAtDate(Guid id, DateTime dateTime)
+        {
+            var result = await Service.GetByDateAsync(dateTime);
+            return result.ToActionResult(
+            this,
+            m => Ok(Mapper.Map<IEnumerable<Meeting>, IEnumerable<MeetingDto>>(m))
+            );
+        }
     }
 }

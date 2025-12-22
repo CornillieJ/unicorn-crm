@@ -22,7 +22,7 @@ public class MeetingRoomsController
     [HttpGet("{id:guid}/Meetings")]
     public async Task<IActionResult> GetMeetingsInRoom(Guid id)
     {
-        var result = await _meetingsService.GetByRoomId(id);
+        var result = await _meetingsService.GetByRoomIdAsync(id);
         return result.ToActionResult(
             this,
             m => Ok(Mapper.Map<IEnumerable<Meeting>, IEnumerable<MeetingDto>>(m))

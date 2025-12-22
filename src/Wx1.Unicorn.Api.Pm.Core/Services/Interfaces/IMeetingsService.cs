@@ -7,11 +7,11 @@ namespace Wx1.Unicorn.Api.Pm.Core.Services.Interfaces
     public interface IMeetingsService : IHasCrud<Meeting>
     {
         IMeetingRoomService Rooms { get; }
-        Task<ResultModel<IEnumerable<Meeting>>> GetByTypeId(Guid meetingTypeId);
-        Task<ResultModel<IEnumerable<Meeting>>> GetBySecurityLevelId(Guid securityLevelId);
-        Task<ResultModel<IEnumerable<Meeting>>> GetByProjectId(Guid projectId);
-        Task<ResultModel<IEnumerable<Meeting>>> GetByRoomId(Guid roomId);
-        Task<ResultModel<IEnumerable<Meeting>>> GetByEventId(Guid eventId);
-        Task<ResultModel<IEnumerable<Meeting>>> GetByDate(DateTime date);
+        Task<ResultModel<IEnumerable<Meeting>>> GetByTypeIdAsync(Guid meetingTypeId);
+        Task<ResultModel<IEnumerable<Meeting>>> GetBySecurityLevelIdAsync(Guid securityLevelId);
+        Task<ResultModel<IEnumerable<Meeting>>> GetByProjectIdAsync(Guid projectId);
+        Task<ResultModel<IEnumerable<Meeting>>> GetByRoomIdAsync(Guid roomId);
+        Task<ResultModel<IEnumerable<Meeting>>> GetByEventIdAsync(Guid eventId);
+        Task<ResultModel<IEnumerable<Meeting>>> GetByDateAsync(DateTime date);
     }
 }
