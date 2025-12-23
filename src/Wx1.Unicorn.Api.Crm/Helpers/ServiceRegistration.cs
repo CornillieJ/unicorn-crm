@@ -1,6 +1,8 @@
 using Mapster;
 using Wx1.Unicorn.Api.Crm.Core.Services;
 using Wx1.Unicorn.Api.Crm.Core.Services.Interfaces;
+using Wx1.Unicorn.Api.Crm.Services;
+using Wx1.Unicorn.Api.Crm.Services.Interfaces;
 
 namespace Wx1.Unicorn.Api.Crm.Helpers;
 
@@ -18,6 +20,8 @@ internal static class ServiceRegistration
         RegisterMappers(services);
 
         // Register services
+        services.AddScoped<IFileService, FileService>();
+        services.AddScoped<IFileSystem, FileSystem>();
         services.AddScoped<ILicensePlatesService, LicensePlatesService>();
         services.AddScoped<IClearanceLevelService, ClearanceLevelsService>();
         services.AddScoped<ICountriesService, CountriesService>();
