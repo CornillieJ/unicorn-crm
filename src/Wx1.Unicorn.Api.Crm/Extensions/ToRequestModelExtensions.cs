@@ -225,6 +225,7 @@ public static class ToRequestModelExtensions
         return new DocumentUpdateRequestModel
         {
             Id = dto.Id,
+            Name = dto.Name,    
             Description = dto.Description,
             PersonId = dto.PersonId,
             TypeId = dto.TypeId,
