@@ -199,7 +199,7 @@ public class MeetingsService : BaseService<Meeting>, IMeetingsService
     {
         return await ServiceHelper.TryAsync<IEnumerable<Meeting>>(async () =>
         {
-            return await _dbContext
+            return await IncludeProperties(_dbContext.Meetings)
                 .Meetings.Where(m => m.MeetingTypeId == meetingTypeId)
                 .ToListAsync();
         });
@@ -211,8 +211,8 @@ public class MeetingsService : BaseService<Meeting>, IMeetingsService
     {
         return await ServiceHelper.TryAsync<IEnumerable<Meeting>>(async () =>
         {
-            return await _dbContext
-                .Meetings.Where(m => m.SecurityLevelId == securityLevelId)
+            return await IncludeProperties(_dbContext.Meetings)
+                .Where(m => m.SecurityLevelId == securityLevelId)
                 .ToListAsync();
         });
     }
