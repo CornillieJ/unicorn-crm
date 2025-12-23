@@ -13,13 +13,19 @@ namespace Wx1.Unicorn.Api.Pm.Core.Services
 {
     public class ProjectsService : BaseService<Project>, IProjectsService
     {
-        private readonly ApplicationDbContext _dbContext;
+        public IProjectStatusesService Statuses { get; }
         public IProjectTypesService Types { get; }
+        private readonly ApplicationDbContext _dbContext;
 
-        public ProjectsService(ApplicationDbContext dbContext, IProjectTypesService types)
+        public ProjectsService(
+            ApplicationDbContext dbContext,
+            IProjectStatusesService statuses,
+            IProjectTypesService types
+        )
             : base(dbContext, dbContext.Projects)
         {
             _dbContext = dbContext;
+            Statuses = statuses;
             Types = types;
         }
 

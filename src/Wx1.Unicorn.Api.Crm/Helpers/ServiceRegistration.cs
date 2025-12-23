@@ -16,12 +16,12 @@ internal static class ServiceRegistration
     /// <returns>The builder to allow method chaining</returns>
     internal static void RegisterServices(IServiceCollection services)
     {
-        // Register mappers
+        // Register services
         RegisterMappers(services);
 
         // Register services
         services.AddScoped<IFileService, FileService>();
-
+        services.AddScoped<IFileSystem, FileSystem>();
         services.AddScoped<ILicensePlatesService, LicensePlatesService>();
         services.AddScoped<IClearanceLevelService, ClearanceLevelsService>();
         services.AddScoped<ICountriesService, CountriesService>();

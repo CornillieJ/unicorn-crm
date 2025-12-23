@@ -22,12 +22,13 @@ internal static class ServiceRegistration
         services.AddScoped<IProjectsService, ProjectsService>();
         services.AddScoped<IClassificationService, ClassificationService>();
         services.AddScoped<IDocumentsService, DocumentsService>();
+        services.AddScoped<IDocumentTypesService, DocumentTypesService>();
         services.AddScoped<IEventService, EventService>();
         services.AddScoped<IMeetingRoomService, MeetingRoomService>();
         services.AddScoped<IMeetingTypeService, MeetingTypeService>();
         services.AddScoped<IMeetingsService, MeetingsService>();
         services.AddScoped<IProgressStatusService, ProgressStatusService>();
-        services.AddScoped<IProjectStatusService, ProjectStatusService>();
+        services.AddScoped<IProjectStatusesService, ProjectStatusesService>();
         services.AddScoped<IProjectTypesService, ProjectTypesService>();
         services.AddScoped<IRequestStatusService, RequestStatusService>();
         services.AddScoped<ISecurityService, SecurityService>();
