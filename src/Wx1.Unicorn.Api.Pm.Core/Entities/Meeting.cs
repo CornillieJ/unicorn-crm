@@ -24,11 +24,10 @@ public class Meeting : BaseEntity
 
     // Unshadowed Ids
     public Guid MeetingTypeId { get; set; }
-    public Guid HostId { get; set; }
     public Guid EventId { get; set; }
-    public Guid? RoomId { get; set; }
     public Guid SecurityLevelId { get; set; }
     public Guid ClassificationLevelId { get; set; }
     public Guid RequestStatusId { get; set; }
     public Guid ProgressStatusId { get; set; }
+    public Guid? MeetingRoomId { get; set; }
 }

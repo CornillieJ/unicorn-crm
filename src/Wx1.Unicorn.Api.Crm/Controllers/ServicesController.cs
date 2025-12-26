@@ -28,7 +28,7 @@ namespace Wx1.Unicorn.Api.Crm.Controllers
         {
             var serviceResult = await Service.GetByIdAsync(id);
             if (!serviceResult.IsSuccess)
-                return serviceResult.ToActionResult(this, Ok);
+                return serviceResult.ToActionResult(this, null);
 
             var amenitiesIds = serviceResult.Data.Amenities.Select(a => a.Id);
             var amenitiesResults = await _amenitiesService.GetByIdsAsync(amenitiesIds);

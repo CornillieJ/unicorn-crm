@@ -60,6 +60,13 @@ public class LicensePlatesService : BaseService<LicensePlate>, ILicensePlatesSer
                 "License plate already exists"
             );
 
+        // Validate string properties
+        if (createRequestModel.Plate?.IsShorterThan(3) ?? true)
+            return ResultModel<LicensePlate>.Failure(
+                ErrorType.Validation,
+                "License plate must be at least 3 characters long"
+            );
+
         return await ServiceHelper.TryAsync<LicensePlate>(async () =>
         {
             //get navigation props (will probably have to update the requestModel here)
@@ -98,6 +105,13 @@ public class LicensePlatesService : BaseService<LicensePlate>, ILicensePlatesSer
             return ResultModel<LicensePlate>.Failure(
                 ErrorType.Conflict,
                 "License plate already exists"
+            );
+
+        // Validate string properties
+        if (updateRequestModel.Plate?.IsShorterThan(3) ?? true)
+            return ResultModel<LicensePlate>.Failure(
+                ErrorType.Validation,
+                "License plate must be at least 3 characters long"
             );
 
         return await ServiceHelper.TryAsync<LicensePlate>(async () =>
