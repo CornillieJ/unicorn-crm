@@ -17,7 +17,7 @@ public class MeetingsService : BaseService<Meeting>, IMeetingsService
     public IMeetingRoomService Rooms { get; }
     public IMeetingTypesService Types { get; }
 
-    public MeetingsService(ApplicationDbContext dbContext, IMeetingRoomService rooms, IMeetingTypesService types)
+    public MeetingsService(ApplicationDbContext dbContext, IMeetingRoomService meetingRoomService, IMeetingTypesService types)
         : base(dbContext, dbContext.Meetings)
     {
         _dbContext = dbContext;
