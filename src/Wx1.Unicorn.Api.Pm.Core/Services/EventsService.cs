@@ -43,27 +43,14 @@ namespace Wx1.Unicorn.Api.Pm.Core.Services
             {
                 List<Meeting> meetings = new List<Meeting>();
 
-                if (
-                    createRequestModel.MeetingIds is not null
-                    && createRequestModel.MeetingIds.Any()
-                ) //Check MeetingIds only if provided
-                {
-                    foreach (var meetingId in createRequestModel.MeetingIds)
-                    {
-                        var meeting = await GetRelatedEntityByIdAsync(
-                            _dbContext.Meetings,
-                            meetingId
-                        );
-                        meetings.Add(meeting);
-                    }
-                }
+                meetings = await GetRelatedEntityByIdsAsync(_dbContext.Meetings, createRequestModel.MeetingIds) ?? meetings;
 
                 var project = await GetRelatedEntityByIdAsync(
                     _dbContext.Projects,
                     createRequestModel.ProjectId
                 );
 
-                var _event = new Event()
+                var event_ = new Event()
                 {
                     Name = createRequestModel.Name?.Trim(),
                     Description = createRequestModel.Description?.Trim(),
@@ -76,7 +63,7 @@ namespace Wx1.Unicorn.Api.Pm.Core.Services
                     ProjectId = project.Id,
                 };
 
-                var entry = await _dbContext.Events.AddAsync(_event);
+                var entry = await _dbContext.Events.AddAsync(event_);
                 await _dbContext.SaveChangesAsync();
                 return entry.Entity;
             });
@@ -94,20 +81,7 @@ namespace Wx1.Unicorn.Api.Pm.Core.Services
             {
                 List<Meeting> meetings = new List<Meeting>();
 
-                if (
-                    updateRequestModel.MeetingIds is not null
-                    && updateRequestModel.MeetingIds.Any()
-                ) //Check MeetingIds only if provided
-                {
-                    foreach (var meetingId in updateRequestModel.MeetingIds)
-                    {
-                        var meeting = await GetRelatedEntityByIdAsync(
-                            _dbContext.Meetings,
-                            meetingId
-                        );
-                        meetings.Add(meeting);
-                    }
-                }
+                meetings = await GetRelatedEntityByIdsAsync(_dbContext.Meetings, updateRequestModel.MeetingIds) ?? meetings;
 
                 var project = await GetRelatedEntityByIdAsync(
                     _dbContext.Projects,
@@ -115,30 +89,30 @@ namespace Wx1.Unicorn.Api.Pm.Core.Services
                 );
 
                 //get the entity
-                var _event = await _dbContext
+                var event_ = await _dbContext
                     .Events.Include(x => x.Meetings)
                     .Include(x => x.Project)
                     .FirstOrDefaultAsync(x => x.Id == updateRequestModel.Id);
 
-                if (_event == null)
+                if (event_ == null)
                     throw new KeyNotFoundException();
 
                 //overwrite properties
-                _event.Name = updateRequestModel.Name?.Trim();
-                _event.Description = updateRequestModel.Description?.Trim();
-                _event.StartDate = updateRequestModel.StartDate;
-                _event.EndDate = updateRequestModel.EndDate;
-                _event.Project = project;
-                _event.ProjectId = updateRequestModel.ProjectId;
+                event_.Name = updateRequestModel.Name?.Trim()?? event_.Name;
+                event_.Description = updateRequestModel.Description?.Trim()?? event_.Description;
+                event_.StartDate = updateRequestModel.StartDate;
+                event_.EndDate = updateRequestModel.EndDate;
+                event_.Project = project;
+                event_.ProjectId = updateRequestModel.ProjectId;
                 if (meetings is not null)
                 {
-                    _event.Meetings?.Clear();
-                    _event.Meetings = meetings;
+                    event_.Meetings?.Clear();
+                    event_.Meetings = meetings;
                 }
-                _event.UpdatedAt = DateTime.UtcNow;
+                event_.UpdatedAt = DateTime.UtcNow;
 
                 //update in db
-                var entry = _dbContext.Events.Update(_event);
+                var entry = _dbContext.Events.Update(event_);
                 await _dbContext.SaveChangesAsync();
                 return entry.Entity;
             });
