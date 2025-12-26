@@ -174,7 +174,7 @@ namespace Wx1.Unicorn.Api.Pm.Tests.Services
             _dbContext.SaveChanges();
 
             var typeService = new ProjectTypesService(_dbContext);
-            var statusService = new ProjectStatusService(_dbContext);
+            var statusService = new ProjectStatusesService(_dbContext);
             _projectService = new ProjectsService(_dbContext, statusService, typeService);
 
             _service = new EventsService(_dbContext);
