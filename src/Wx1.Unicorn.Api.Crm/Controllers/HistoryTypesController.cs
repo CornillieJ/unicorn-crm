@@ -12,13 +12,8 @@ namespace Wx1.Unicorn.Api.Crm.Controllers
         private readonly IHistoriesService _historyService;
 
         public HistoryTypesController(IHistoriesService historiesService, IMapper mapper)
-<<<<<<< HEAD
             : base(historiesService.HistoryTypes, mapper) 
         { 
-=======
-            : base(historiesService.HistoryTypes, mapper)
-        {
->>>>>>> d96e4e1b5d3a12577e673ff5015dec7df37d4739
             _historyService = historiesService;
         }
 
