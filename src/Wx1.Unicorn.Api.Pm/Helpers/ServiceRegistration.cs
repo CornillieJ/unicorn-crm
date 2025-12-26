@@ -28,7 +28,7 @@ internal static class ServiceRegistration
         services.AddScoped<IMeetingTypesService, MeetingTypesService>();
         services.AddScoped<IMeetingsService, MeetingsService>();
         services.AddScoped<IProgressStatusService, ProgressStatusService>();
-        services.AddScoped<IProjectStatusService, ProjectStatusService>();
+        services.AddScoped<IProjectStatusesService, ProjectStatusesService>();
         services.AddScoped<IProjectTypesService, ProjectTypesService>();
         services.AddScoped<IRequestStatusService, RequestStatusService>();
         services.AddScoped<ISecurityService, SecurityService>();

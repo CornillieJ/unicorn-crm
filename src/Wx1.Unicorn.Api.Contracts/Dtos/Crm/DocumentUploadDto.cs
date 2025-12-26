@@ -4,6 +4,6 @@ namespace Wx1.Unicorn.Api.Contracts.Dtos.Crm;
 
 public class DocumentUploadDto
 {
-    public DocumentDto DocumentDto { get; set; }
+    public SimpleDocumentDto DocumentDto { get; set; }
     public IFormFile File { get; set; }
 }
