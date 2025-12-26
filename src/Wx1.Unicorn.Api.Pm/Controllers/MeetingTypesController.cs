@@ -11,11 +11,13 @@ namespace Wx1.Unicorn.Api.Pm.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class MeetingTypesController : CrudController<MeetingType, MeetingTypeDto, IMeetingTypesService>
+    public class MeetingTypesController
+        : CrudController<MeetingType, MeetingTypeDto, IMeetingTypesService>
     {
         private readonly IMeetingsService _meetingsService;
 
-        public MeetingTypesController(IMeetingsService meetingsService, IMapper mapper) : base(meetingsService.Types, mapper)
+        public MeetingTypesController(IMeetingsService meetingsService, IMapper mapper)
+            : base(meetingsService.Types, mapper)
         {
             _meetingsService = meetingsService;
         }
@@ -29,7 +31,10 @@ namespace Wx1.Unicorn.Api.Pm.Controllers
             var meetingIds = typeResult.Data.Meetings?.Select(m => m.Id) ?? [];
 
             var reult = await _meetingsService.GetByIdsAsync(meetingIds);
-            return reult.ToActionResult(this, m => Ok(Mapper.Map<IEnumerable<Meeting>, IEnumerable<MeetingDto>>(m)));
+            return reult.ToActionResult(
+                this,
+                m => Ok(Mapper.Map<IEnumerable<Meeting>, IEnumerable<MeetingDto>>(m))
+            );
         }
     }
 }

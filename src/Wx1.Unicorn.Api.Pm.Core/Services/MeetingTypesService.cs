@@ -14,8 +14,9 @@ namespace Wx1.Unicorn.Api.Pm.Core.Services;
 public class MeetingTypesService : BaseService<MeetingType>, IMeetingTypesService
 {
     private readonly ApplicationDbContext _dbContext;
+
     public MeetingTypesService(ApplicationDbContext dbContext)
-        : base(dbContext, dbContext.MeetingTypes) 
+        : base(dbContext, dbContext.MeetingTypes)
     {
         _dbContext = dbContext;
     }
@@ -56,7 +57,7 @@ public class MeetingTypesService : BaseService<MeetingType>, IMeetingTypesServic
         if (requestModel is not MeetingTypeUpdateRequestModel updateRequestModel)
             return ResultModel<MeetingType>.Failure(ErrorType.Validation, "Invalid request model");
 
-        if(await DoesEntityAlreadyExist(updateRequestModel))
+        if (await DoesEntityAlreadyExist(updateRequestModel))
             return ResultModel<MeetingType>.Failure(
                 ErrorType.Validation,
                 "A meeting type with this name already exists"
@@ -64,7 +65,9 @@ public class MeetingTypesService : BaseService<MeetingType>, IMeetingTypesServic
 
         return await ServiceHelper.TryAsync<MeetingType>(async () =>
         {
-            var meetingType = await _dbContext.MeetingTypes.FirstOrDefaultAsync(m => m.Id == updateRequestModel.Id);
+            var meetingType = await _dbContext.MeetingTypes.FirstOrDefaultAsync(m =>
+                m.Id == updateRequestModel.Id
+            );
 
             if (meetingType == null)
                 throw new Exception("Meeting type not found");
@@ -85,12 +88,9 @@ public class MeetingTypesService : BaseService<MeetingType>, IMeetingTypesServic
 
         if (requestModel is MeetingTypeUpdateRequestModel createRequestModel)
             return await _dbContext.MeetingTypes.AnyAsync(mt =>
-                mt.Id != createRequestModel.Id &&
-                mt.Name == name
+                mt.Id != createRequestModel.Id && mt.Name == name
             );
 
         return await _dbContext.MeetingTypes.AnyAsync(mt => mt.Name == name);
     }
 }
-
-
