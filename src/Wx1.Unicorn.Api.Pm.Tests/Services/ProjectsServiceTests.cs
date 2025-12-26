@@ -222,7 +222,8 @@ namespace Wx1.Unicorn.Api.Pm.Tests.Services
             _dbContext.SaveChanges();
 
             var typeService = new ProjectTypesService(_dbContext);
-            _service = new ProjectsService(_dbContext, typeService);
+            var statusService = new ProjectStatusesService(_dbContext);
+            _service = new ProjectsService(_dbContext, statusService, typeService);
         }
 
         #region Get All
