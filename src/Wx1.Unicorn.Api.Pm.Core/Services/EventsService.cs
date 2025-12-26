@@ -43,7 +43,11 @@ namespace Wx1.Unicorn.Api.Pm.Core.Services
             {
                 List<Meeting> meetings = new List<Meeting>();
 
-                meetings = await GetRelatedEntityByIdsAsync(_dbContext.Meetings, createRequestModel.MeetingIds) ?? meetings;
+                meetings =
+                    await GetRelatedEntityByIdsAsync(
+                        _dbContext.Meetings,
+                        createRequestModel.MeetingIds
+                    ) ?? meetings;
 
                 var project = await GetRelatedEntityByIdAsync(
                     _dbContext.Projects,
@@ -81,7 +85,11 @@ namespace Wx1.Unicorn.Api.Pm.Core.Services
             {
                 List<Meeting> meetings = new List<Meeting>();
 
-                meetings = await GetRelatedEntityByIdsAsync(_dbContext.Meetings, updateRequestModel.MeetingIds) ?? meetings;
+                meetings =
+                    await GetRelatedEntityByIdsAsync(
+                        _dbContext.Meetings,
+                        updateRequestModel.MeetingIds
+                    ) ?? meetings;
 
                 var project = await GetRelatedEntityByIdAsync(
                     _dbContext.Projects,
@@ -98,8 +106,8 @@ namespace Wx1.Unicorn.Api.Pm.Core.Services
                     throw new KeyNotFoundException();
 
                 //overwrite properties
-                event_.Name = updateRequestModel.Name?.Trim()?? event_.Name;
-                event_.Description = updateRequestModel.Description?.Trim()?? event_.Description;
+                event_.Name = updateRequestModel.Name?.Trim() ?? event_.Name;
+                event_.Description = updateRequestModel.Description?.Trim() ?? event_.Description;
                 event_.StartDate = updateRequestModel.StartDate;
                 event_.EndDate = updateRequestModel.EndDate;
                 event_.Project = project;
