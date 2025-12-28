@@ -12,12 +12,17 @@ using Xunit;
 
 namespace Wx1.Unicorn.Api.Crm.Tests.Services
 {
-    public class ClearanceLevelsServiceTests
+    public class ClearanceLevelsServiceTests : IDisposable
     {
         private readonly ApplicationDbContext _dbContext;
         private readonly ClearanceLevelsService _service;
         private readonly List<ClearanceLevel> _clearanceLevels;
         private readonly List<Person> _people;
+
+        public void Dispose()
+        {
+            throw new NotImplementedException();
+        }
 
         public ClearanceLevelsServiceTests()
         {
