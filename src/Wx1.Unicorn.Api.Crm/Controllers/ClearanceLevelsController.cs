@@ -8,7 +8,7 @@ namespace Wx1.Unicorn.Api.Crm.Controllers
     public class ClearanceLevelsController
         : CrudController<ClearanceLevel, ClearanceLevelDto, IClearanceLevelService>
     {
-        private readonly IPeopleService _peopleSevice;
+        private readonly IPeopleService _peopleService;
 
         public ClearanceLevelsController(
             IClearanceLevelService clearanceLevelService,
@@ -17,7 +17,7 @@ namespace Wx1.Unicorn.Api.Crm.Controllers
         )
             : base(clearanceLevelService, mapper)
         {
-            _peopleSevice = peopleService;
+            _peopleService = peopleService;
         }
 
         [HttpGet("{id:guid}/People")]
@@ -27,8 +27,9 @@ namespace Wx1.Unicorn.Api.Crm.Controllers
             if (!clearanceLevelResult.IsSuccess)
                 return clearanceLevelResult.ToActionResult(this, Ok);
 
-            var peopleIds = clearanceLevelResult.Data.People.Select(p => p.Id);
-            var peopleResult = await _peopleSevice.GetByIdsAsync(peopleIds);
+            var peopleIds = clearanceLevelResult.Data.People.Select(p => p.Id)
+                ?? Enumerable.Empty<Guid>();
+            var peopleResult = await _peopleService.GetByIdsAsync(peopleIds);
 
             return peopleResult.ToActionResult(
                 this,
