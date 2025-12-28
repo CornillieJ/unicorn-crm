@@ -27,8 +27,8 @@ namespace Wx1.Unicorn.Api.Crm.Controllers
             if (!clearanceLevelResult.IsSuccess)
                 return clearanceLevelResult.ToActionResult(this, Ok);
 
-            var peopleIds = clearanceLevelResult.Data.People.Select(p => p.Id)
-                ?? Enumerable.Empty<Guid>();
+            var peopleIds =
+                clearanceLevelResult.Data.People.Select(p => p.Id) ?? Enumerable.Empty<Guid>();
             var peopleResult = await _peopleService.GetByIdsAsync(peopleIds);
 
             return peopleResult.ToActionResult(
