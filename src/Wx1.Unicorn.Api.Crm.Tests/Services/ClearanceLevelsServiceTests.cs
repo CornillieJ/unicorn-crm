@@ -21,7 +21,7 @@ namespace Wx1.Unicorn.Api.Crm.Tests.Services
 
         public void Dispose()
         {
-            throw new NotImplementedException();
+            _dbContext.Dispose();
         }
 
         public ClearanceLevelsServiceTests()
