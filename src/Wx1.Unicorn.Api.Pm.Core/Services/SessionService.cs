@@ -42,7 +42,9 @@ public class SessionService : BaseService<Session>, ISessionService
             if (!typeResult.IsSuccess)
                 throw new KeyNotFoundException("Sessiontype not found");
 
-            var sessions = await IncludeProperties(_dbContext.Sessions).Where(s => s.SessionTypeId == typeId).ToListAsync();
+            var sessions = await IncludeProperties(_dbContext.Sessions)
+                .Where(s => s.SessionTypeId == typeId)
+                .ToListAsync();
             return sessions;
         });
     }
