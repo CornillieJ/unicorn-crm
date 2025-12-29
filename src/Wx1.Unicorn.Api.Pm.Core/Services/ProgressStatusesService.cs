@@ -21,9 +21,12 @@ public class ProgressStatusesService : BaseService<ProgressStatus>, IProgressSta
         _dbContext = dbContext;
     }
 
-    protected override IQueryable<ProgressStatus> IncludeProperties(IQueryable<ProgressStatus> dbSet)
+    protected override IQueryable<ProgressStatus> IncludeProperties(
+        IQueryable<ProgressStatus> dbSet
+    )
     {
-        return dbSet.Include(ps => ps.Projects)
+        return dbSet
+            .Include(ps => ps.Projects)
             .Include(ps => ps.Meetings)
             .Include(ps => ps.Sessions)
             .Include(ps => ps.Events)
@@ -33,7 +36,10 @@ public class ProgressStatusesService : BaseService<ProgressStatus>, IProgressSta
     public async Task<ResultModel<ProgressStatus>> CreateNewAsync(ICreateRequestModel requestModel)
     {
         if (requestModel is not ProgressStatusCreateRequestModel createRequestModel)
-            return ResultModel<ProgressStatus>.Failure(ErrorType.Forbidden, "Invalid request model");
+            return ResultModel<ProgressStatus>.Failure(
+                ErrorType.Forbidden,
+                "Invalid request model"
+            );
 
         if (await DoesEntityAlreadyExist(createRequestModel))
             return ResultModel<ProgressStatus>.Failure(
@@ -43,20 +49,32 @@ public class ProgressStatusesService : BaseService<ProgressStatus>, IProgressSta
 
         return await ServiceHelper.TryAsync<ProgressStatus>(async () =>
         {
-            var projects = await GetRelatedEntityByIdsAsync(_dbContext.Projects, createRequestModel.ProjectIds);
-            var meetings = await GetRelatedEntityByIdsAsync(_dbContext.Meetings, createRequestModel.MeetingIds);
-            var sessions = await GetRelatedEntityByIdsAsync(_dbContext.Sessions, createRequestModel.SessionIds);
-            var events = await GetRelatedEntityByIdsAsync(_dbContext.Events, createRequestModel.EventIds);
+            var projects = await GetRelatedEntityByIdsAsync(
+                _dbContext.Projects,
+                createRequestModel.ProjectIds
+            );
+            var meetings = await GetRelatedEntityByIdsAsync(
+                _dbContext.Meetings,
+                createRequestModel.MeetingIds
+            );
+            var sessions = await GetRelatedEntityByIdsAsync(
+                _dbContext.Sessions,
+                createRequestModel.SessionIds
+            );
+            var events = await GetRelatedEntityByIdsAsync(
+                _dbContext.Events,
+                createRequestModel.EventIds
+            );
             var progressStatus = new ProgressStatus()
             {
                 Name = createRequestModel.Name?.Trim(),
                 Description = createRequestModel.Description?.Trim(),
                 CreatedAt = DateTime.UtcNow,
                 UpdatedAt = DateTime.UtcNow,
-                Projects = projects??[],
-                Meetings = meetings??[],
-                Sessions = sessions??[],
-                Events = events??[]
+                Projects = projects ?? [],
+                Meetings = meetings ?? [],
+                Sessions = sessions ?? [],
+                Events = events ?? [],
             };
 
             var entry = await _dbContext.ProgressStatuses.AddAsync(progressStatus);
@@ -68,7 +86,10 @@ public class ProgressStatusesService : BaseService<ProgressStatus>, IProgressSta
     public async Task<ResultModel<ProgressStatus>> UpdateAsync(IUpdateRequestModel requestModel)
     {
         if (requestModel is not ProgressStatusUpdateRequestModel updateRequestModel)
-            return ResultModel<ProgressStatus>.Failure(ErrorType.Forbidden, "Invalid request model");
+            return ResultModel<ProgressStatus>.Failure(
+                ErrorType.Forbidden,
+                "Invalid request model"
+            );
 
         if (await DoesEntityAlreadyExist(updateRequestModel))
             return ResultModel<ProgressStatus>.Failure(
@@ -78,28 +99,39 @@ public class ProgressStatusesService : BaseService<ProgressStatus>, IProgressSta
 
         return await ServiceHelper.TryAsync<ProgressStatus>(async () =>
         {
-            var progressStatus = await _dbContext.ProgressStatuses.Include(progressStatus => progressStatus.Projects)
+            var progressStatus = await _dbContext
+                .ProgressStatuses.Include(progressStatus => progressStatus.Projects)
                 .Include(progressStatus => progressStatus.Meetings)
                 .Include(progressStatus => progressStatus.Sessions)
                 .Include(progressStatus => progressStatus.Events)
-                .FirstOrDefaultAsync(ps =>
-                ps.Id == updateRequestModel.Id
-            );
+                .FirstOrDefaultAsync(ps => ps.Id == updateRequestModel.Id);
 
             if (progressStatus == null)
                 throw new KeyNotFoundException("Progress status not found");
 
-            var projects = await GetRelatedEntityByIdsAsync(_dbContext.Projects, updateRequestModel.ProjectIds);
-            var meetings = await GetRelatedEntityByIdsAsync(_dbContext.Meetings, updateRequestModel.MeetingIds);
-            var sessions = await GetRelatedEntityByIdsAsync(_dbContext.Sessions, updateRequestModel.SessionIds);
-            var events = await GetRelatedEntityByIdsAsync(_dbContext.Events, updateRequestModel.EventIds);
-            
+            var projects = await GetRelatedEntityByIdsAsync(
+                _dbContext.Projects,
+                updateRequestModel.ProjectIds
+            );
+            var meetings = await GetRelatedEntityByIdsAsync(
+                _dbContext.Meetings,
+                updateRequestModel.MeetingIds
+            );
+            var sessions = await GetRelatedEntityByIdsAsync(
+                _dbContext.Sessions,
+                updateRequestModel.SessionIds
+            );
+            var events = await GetRelatedEntityByIdsAsync(
+                _dbContext.Events,
+                updateRequestModel.EventIds
+            );
+
             progressStatus.Name = updateRequestModel.Name?.Trim();
             progressStatus.Description = updateRequestModel.Description?.Trim();
-            progressStatus.Projects = projects??progressStatus.Projects;
-            progressStatus.Meetings = meetings??progressStatus.Meetings;
-            progressStatus.Sessions = sessions??progressStatus.Sessions;
-            progressStatus.Events = events??progressStatus.Events;
+            progressStatus.Projects = projects ?? progressStatus.Projects;
+            progressStatus.Meetings = meetings ?? progressStatus.Meetings;
+            progressStatus.Sessions = sessions ?? progressStatus.Sessions;
+            progressStatus.Events = events ?? progressStatus.Events;
             progressStatus.UpdatedAt = DateTime.UtcNow;
 
             var entry = _dbContext.ProgressStatuses.Update(progressStatus);
