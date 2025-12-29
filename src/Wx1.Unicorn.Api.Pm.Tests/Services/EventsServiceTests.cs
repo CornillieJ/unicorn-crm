@@ -279,14 +279,14 @@ namespace Wx1.Unicorn.Api.Pm.Tests.Services
         }
 
         [Fact]
-        public async Task CreateNewAsync_WithDuplicateName_ReturnsConflict()
+        public async Task CreateNewAsync_WithDuplicateNameAndStartDate_ReturnsConflict()
         {
             // Arrange
             var newProject = new EventCreateRequestModel
             {
                 Name = _events[0].Name, // duplicate
                 Description = "Dup",
-                StartDate = DateTime.Now,
+                StartDate = _events[0].StartDate, //duplicate
                 EndDate = DateTime.Now,
                 ProjectId = _projects[0].Id,
                 MeetingIds = [],
