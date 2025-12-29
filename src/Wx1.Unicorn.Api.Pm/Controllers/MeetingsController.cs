@@ -13,7 +13,7 @@ namespace Wx1.Unicorn.Api.Pm.Controllers
     public class MeetingsController : CrudController<Meeting, MeetingDto, IMeetingsService>
     {
         private readonly IDocumentsService _documentsService;
-        private readonly ISessionService _sessionService;
+        private readonly ISessionsService _sessionService;
         private readonly IMeetingRoomService _meetingRoomService;
         private readonly IEventsService _eventsService;
         private readonly IProjectsService _projectsService;
@@ -21,7 +21,7 @@ namespace Wx1.Unicorn.Api.Pm.Controllers
         public MeetingsController(
             IMeetingsService service,
             IDocumentsService documentsService,
-            ISessionService sessionService,
+            ISessionsService sessionService,
             IMeetingRoomService meetingRoomService,
             IEventsService eventsService,
             IProjectsService projectsService,
