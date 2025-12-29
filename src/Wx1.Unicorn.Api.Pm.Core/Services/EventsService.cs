@@ -49,7 +49,7 @@ namespace Wx1.Unicorn.Api.Pm.Core.Services
                     createRequestModel.ProjectId
                 );
 
-                var newEvent = new Event()
+                var eventNew = new Event()
                 {
                     Name = createRequestModel.Name?.Trim(),
                     Description = createRequestModel.Description?.Trim(),
@@ -62,7 +62,7 @@ namespace Wx1.Unicorn.Api.Pm.Core.Services
                     ProjectId = project.Id,
                 };
 
-                var entry = await _dbContext.Events.AddAsync(newEvent);
+                var entry = await _dbContext.Events.AddAsync(eventNew);
                 await _dbContext.SaveChangesAsync();
                 return entry.Entity;
             });
