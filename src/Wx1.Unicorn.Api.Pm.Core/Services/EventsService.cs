@@ -36,7 +36,10 @@ namespace Wx1.Unicorn.Api.Pm.Core.Services
                 return ResultModel<Event>.Failure(ErrorType.Conflict, "Amenity already exists");
 
             if (createRequestModel.EndDate < createRequestModel.StartDate)
-                return ResultModel<Event>.Failure(ErrorType.Conflict, "Enddate can't be before startdate");
+                return ResultModel<Event>.Failure(
+                    ErrorType.Conflict,
+                    "Enddate can't be before startdate"
+                );
 
             return await ServiceHelper.TryAsync<Event>(async () =>
             {
@@ -81,7 +84,10 @@ namespace Wx1.Unicorn.Api.Pm.Core.Services
                 return ResultModel<Event>.Failure(ErrorType.Conflict, "Event already exists");
 
             if (updateRequestModel.EndDate < updateRequestModel.StartDate)
-                return ResultModel<Event>.Failure(ErrorType.Conflict, "Enddate can't be before startdate");
+                return ResultModel<Event>.Failure(
+                    ErrorType.Conflict,
+                    "Enddate can't be before startdate"
+                );
 
             return await ServiceHelper.TryAsync<Event>(async () =>
             {
@@ -136,9 +142,7 @@ namespace Wx1.Unicorn.Api.Pm.Core.Services
 
             if (requestModel is EventUpdateRequestModel updateRequestModel)
                 return _dbContext.Events.Any(x =>
-                    x.Name == name
-                    && x.StartDate == startDate
-                    && x.Id != updateRequestModel.Id
+                    x.Name == name && x.StartDate == startDate && x.Id != updateRequestModel.Id
                 );
 
             return _dbContext.Events.Any(x => x.Name == name && x.StartDate == startDate);
