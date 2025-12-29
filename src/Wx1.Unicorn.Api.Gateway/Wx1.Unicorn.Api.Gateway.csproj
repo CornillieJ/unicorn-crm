@@ -5,6 +5,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
   <ItemGroup>
+    <PackageReference Include="Mapster" Version="7.4.0" />
     <PackageReference Include="Microsoft.EntityFrameworkCore" Version="8.0.20" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="8.0.20">
       <PrivateAssets>all</PrivateAssets>
@@ -15,6 +16,7 @@
     <PackageReference Include="Swashbuckle.AspNetCore" Version="6.6.2" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\Wx1.Unicorn.Api.Contracts\Wx1.Unicorn.Api.Contracts.csproj" />
     <ProjectReference Include="..\Wx1.Unicorn.Api.Gateway.Core\Wx1.Unicorn.Api.Gateway.Core.csproj" />
     <ProjectReference Include="..\Wx1.Unicorn.Api.Shared\Wx1.Unicorn.Api.Shared.csproj" />
   </ItemGroup>

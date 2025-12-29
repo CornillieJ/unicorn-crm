@@ -1,6 +1,7 @@
 ﻿using MapsterMapper;
 using Microsoft.AspNetCore.Mvc;
 using Wx1.Unicorn.Api.Contracts.Dtos;
+using Wx1.Unicorn.Api.Gateway.Core.Services.Base;
 using Wx1.Unicorn.Api.Shared.Controllers.Base;
 using Wx1.Unicorn.Api.Shared.Entities.Base;
 using Wx1.Unicorn.Api.Shared.Extensions;
