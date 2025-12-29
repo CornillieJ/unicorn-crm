@@ -54,7 +54,7 @@ namespace Wx1.Unicorn.Api.Pm.Core.Services
                     createRequestModel.ProjectId
                 );
 
-                var event_ = new Event()
+                var newEvent = new Event()
                 {
                     Name = createRequestModel.Name?.Trim(),
                     Description = createRequestModel.Description?.Trim(),
@@ -67,7 +67,7 @@ namespace Wx1.Unicorn.Api.Pm.Core.Services
                     ProjectId = project.Id,
                 };
 
-                var entry = await _dbContext.Events.AddAsync(event_);
+                var entry = await _dbContext.Events.AddAsync(newEvent);
                 await _dbContext.SaveChangesAsync();
                 return entry.Entity;
             });
@@ -97,30 +97,30 @@ namespace Wx1.Unicorn.Api.Pm.Core.Services
                 );
 
                 //get the entity
-                var event_ = await _dbContext
+                var eventToUpdate = await _dbContext
                     .Events.Include(x => x.Meetings)
                     .Include(x => x.Project)
                     .FirstOrDefaultAsync(x => x.Id == updateRequestModel.Id);
 
-                if (event_ == null)
+                if (eventToUpdate == null)
                     throw new KeyNotFoundException();
 
                 //overwrite properties
-                event_.Name = updateRequestModel.Name?.Trim() ?? event_.Name;
-                event_.Description = updateRequestModel.Description?.Trim() ?? event_.Description;
-                event_.StartDate = updateRequestModel.StartDate;
-                event_.EndDate = updateRequestModel.EndDate;
-                event_.Project = project;
-                event_.ProjectId = updateRequestModel.ProjectId;
+                eventToUpdate.Name = updateRequestModel.Name?.Trim() ?? eventToUpdate.Name;
+                eventToUpdate.Description = updateRequestModel.Description?.Trim() ?? eventToUpdate.Description;
+                eventToUpdate.StartDate = updateRequestModel.StartDate;
+                eventToUpdate.EndDate = updateRequestModel.EndDate;
+                eventToUpdate.Project = project;
+                eventToUpdate.ProjectId = updateRequestModel.ProjectId;
                 if (meetings is not null)
                 {
-                    event_.Meetings?.Clear();
-                    event_.Meetings = meetings;
+                    eventToUpdate.Meetings?.Clear();
+                    eventToUpdate.Meetings = meetings;
                 }
-                event_.UpdatedAt = DateTime.UtcNow;
+                eventToUpdate.UpdatedAt = DateTime.UtcNow;
 
                 //update in db
-                var entry = _dbContext.Events.Update(event_);
+                var entry = _dbContext.Events.Update(eventToUpdate);
                 await _dbContext.SaveChangesAsync();
                 return entry.Entity;
             });
