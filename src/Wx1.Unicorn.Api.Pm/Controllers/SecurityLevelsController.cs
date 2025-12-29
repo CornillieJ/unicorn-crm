@@ -26,7 +26,7 @@ public class SecurityLevelsController
     [HttpGet("{id:guid}/Meetings")]
     public async Task<IActionResult> GetMeetingsWithSecurityLevel(Guid id)
     {
-        var result = await _meetingsService.GetBySecurityLevelId(id);
+        var result = await _meetingsService.GetBySecurityLevelIdAsync(id);
         return result.ToActionResult(
             this,
             m => Ok(Mapper.Map<IEnumerable<Meeting>, IEnumerable<MeetingDto>>(m))
