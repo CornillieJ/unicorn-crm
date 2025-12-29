@@ -1,6 +1,7 @@
 using FileTypeChecker;
 using FileTypeChecker.Abstracts;
 using Wx1.Unicorn.Api.Crm.Core.Services.Models.RequestModels;
+using Wx1.Unicorn.Api.Crm.Extensions;
 using Wx1.Unicorn.Api.Crm.Services.Interfaces;
 using Wx1.Unicorn.Api.Shared;
 using Wx1.Unicorn.Api.Shared.Services.Models.ResultModels;
@@ -9,14 +10,12 @@ namespace Wx1.Unicorn.Api.Crm.Services;
 
 public class FileService : IFileService
 {
-    private readonly IMapper<Document, DocumentDto> _mapper;
     private readonly IFileSystem _fileSystem;
     private const string DocumentRoot = "wwwRoot/Documents";
     private readonly string _documentDirectory;
 
-    public FileService(IMapper<Document, DocumentDto> mapper, IFileSystem fileSystem)
+    public FileService(IFileSystem fileSystem)
     {
-        _mapper = mapper;
         _fileSystem = fileSystem;
         _documentDirectory = Path.Combine(Directory.GetCurrentDirectory(), DocumentRoot);
         if (!Directory.Exists(_documentDirectory))
@@ -30,7 +29,7 @@ public class FileService : IFileService
     }
 
     public async Task<ResultModel<DocumentCreateRequestModel>> SaveFileAndGetRequestModelAsync(
-        DocumentDto documentDto,
+        SimpleDocumentDto documentDto,
         Stream content
     )
     {
@@ -42,7 +41,7 @@ public class FileService : IFileService
 
         try
         {
-            // Reset stream position in case it was read before
+            //Reset stream position
             if (content.CanSeek)
                 content.Position = 0;
 
@@ -55,19 +54,21 @@ public class FileService : IFileService
             IFileType fileType = await FileTypeValidator.GetFileTypeAsync(content);
             string extension = fileType.Extension;
 
-            // Create unique file name
+            //Create unique file name
             string fileName = $"{Guid.NewGuid()}.{extension}";
             string relativePath = Path.Combine(DocumentRoot, fileName);
             string fullPath = Path.Combine(_documentDirectory, fileName);
 
-            // Save file
+            //Reset stream position
+            if (content.CanSeek)
+                content.Position = 0;
+            //Save file
             await using (var fileStream = _fileSystem.Create(fullPath))
             {
                 await content.CopyToAsync(fileStream);
             }
 
-            var requestModel =
-                _mapper.ToCreateRequestModel(documentDto) as DocumentCreateRequestModel;
+            var requestModel = documentDto.ToCreateRequestModel() as DocumentCreateRequestModel;
             requestModel!.DocumentUrl = relativePath;
             requestModel.ContentType = fileType.MimeType;
 
@@ -133,10 +134,11 @@ public class FileService : IFileService
         try
         {
             using var httpClient = new HttpClient();
+            httpClient.DefaultRequestHeaders.UserAgent.ParseAdd("Unicorn/1.0");
             var response = await httpClient.GetAsync(url);
 
             if (!response.IsSuccessStatusCode)
-                return ResultModel<Stream>.Failure(ErrorType.NotFound, "Remote resource not found");
+                return ResultModel<Stream>.Failure(ErrorType.NotFound, response.ReasonPhrase);
 
             var ms = new MemoryStream();
             await (await response.Content.ReadAsStreamAsync()).CopyToAsync(ms);
