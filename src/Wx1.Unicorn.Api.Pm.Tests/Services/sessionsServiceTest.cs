@@ -16,7 +16,7 @@ namespace Wx1.Unicorn.Api.Pm.Tests.Services
         private readonly List<Topic> _topics;
         private readonly List<Session> _sessions;
         private readonly List<Meeting> _meetings;
-        private readonly SessionService _service;
+        private readonly SessionsService _service;
 
         public sessionsServiceTest()
         {
@@ -187,7 +187,7 @@ namespace Wx1.Unicorn.Api.Pm.Tests.Services
             _dbContext.SaveChanges();
 
             var meetingRoomService = new MeetingRoomsService(_dbContext);
-            _service = new SessionService(_dbContext);
+            _service = new SessionsService(_dbContext);
         }
 
         public void Dispose()

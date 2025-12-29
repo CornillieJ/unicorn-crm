@@ -15,12 +15,18 @@ public class MeetingsService : BaseService<Meeting>, IMeetingsService
 {
     private readonly ApplicationDbContext _dbContext;
     public IMeetingRoomService Rooms { get; }
+    public IMeetingTypesService Types { get; }
 
-    public MeetingsService(ApplicationDbContext dbContext, IMeetingRoomService meetingRoomService)
+    public MeetingsService(
+        ApplicationDbContext dbContext,
+        IMeetingRoomService meetingRoomService,
+        IMeetingTypesService types
+    )
         : base(dbContext, dbContext.Meetings)
     {
         _dbContext = dbContext;
         Rooms = meetingRoomService;
+        Types = types;
     }
 
     protected override IQueryable<Meeting> IncludeProperties(IQueryable<Meeting> dbSet)
