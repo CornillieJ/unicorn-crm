@@ -8,6 +8,8 @@ namespace Wx1.Unicorn.Api.Pm.Core.Services.Interfaces
     {
         IProjectStatusesService Statuses { get; }
         IProjectTypesService Types { get; }
-        Task<ResultModel<IEnumerable<Project>>> GetByClassificationLevelIdAsync(Guid classificationId);
+        Task<ResultModel<IEnumerable<Project>>> GetByClassificationLevelIdAsync(
+            Guid classificationId
+        );
     }
 }

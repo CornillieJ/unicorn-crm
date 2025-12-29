@@ -11,7 +11,9 @@ using Wx1.Unicorn.Api.Shared.Services.Models.ResultModels;
 
 namespace Wx1.Unicorn.Api.Pm.Core.Services;
 
-public class ClassificationLevelsService : BaseService<ClassificationLevel>, IClassificationLevelsService
+public class ClassificationLevelsService
+    : BaseService<ClassificationLevel>,
+        IClassificationLevelsService
 {
     private readonly ApplicationDbContext _dbContext;
 
@@ -21,15 +23,22 @@ public class ClassificationLevelsService : BaseService<ClassificationLevel>, ICl
         _dbContext = dbContext;
     }
 
-    protected override IQueryable<ClassificationLevel> IncludeProperties(IQueryable<ClassificationLevel> dbSet)
+    protected override IQueryable<ClassificationLevel> IncludeProperties(
+        IQueryable<ClassificationLevel> dbSet
+    )
     {
         return dbSet.Include(cl => cl.Projects).Include(cl => cl.Meetings);
     }
 
-    public async Task<ResultModel<ClassificationLevel>> CreateNewAsync(ICreateRequestModel requestModel)
+    public async Task<ResultModel<ClassificationLevel>> CreateNewAsync(
+        ICreateRequestModel requestModel
+    )
     {
         if (requestModel is not ClassificationLevelCreateRequestModel createRequestModel)
-            return ResultModel<ClassificationLevel>.Failure(ErrorType.Forbidden, "Invalid request model");
+            return ResultModel<ClassificationLevel>.Failure(
+                ErrorType.Forbidden,
+                "Invalid request model"
+            );
 
         if (await DoesEntityAlreadyExist(createRequestModel))
             return ResultModel<ClassificationLevel>.Failure(
@@ -53,10 +62,15 @@ public class ClassificationLevelsService : BaseService<ClassificationLevel>, ICl
         });
     }
 
-    public async Task<ResultModel<ClassificationLevel>> UpdateAsync(IUpdateRequestModel requestModel)
+    public async Task<ResultModel<ClassificationLevel>> UpdateAsync(
+        IUpdateRequestModel requestModel
+    )
     {
         if (requestModel is not ClassificationLevelUpdateRequestModel updateRequestModel)
-            return ResultModel<ClassificationLevel>.Failure(ErrorType.Forbidden, "Invalid request model");
+            return ResultModel<ClassificationLevel>.Failure(
+                ErrorType.Forbidden,
+                "Invalid request model"
+            );
 
         if (await DoesEntityAlreadyExist(updateRequestModel))
             return ResultModel<ClassificationLevel>.Failure(
@@ -66,8 +80,8 @@ public class ClassificationLevelsService : BaseService<ClassificationLevel>, ICl
 
         return await ServiceHelper.TryAsync<ClassificationLevel>(async () =>
         {
-            var classificationLevel = await _dbContext.ClassificationLevels.FirstOrDefaultAsync(cl =>
-                cl.Id == updateRequestModel.Id
+            var classificationLevel = await _dbContext.ClassificationLevels.FirstOrDefaultAsync(
+                cl => cl.Id == updateRequestModel.Id
             );
 
             if (classificationLevel == null)
@@ -83,7 +97,9 @@ public class ClassificationLevelsService : BaseService<ClassificationLevel>, ICl
         });
     }
 
-    private async Task<bool> DoesEntityAlreadyExist(ClassificationLevelCreateRequestModel requestModel)
+    private async Task<bool> DoesEntityAlreadyExist(
+        ClassificationLevelCreateRequestModel requestModel
+    )
     {
         string name = requestModel.Name?.Trim();
         if (requestModel is ClassificationLevelUpdateRequestModel updateRequestModel)

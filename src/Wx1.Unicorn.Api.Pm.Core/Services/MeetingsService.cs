@@ -234,6 +234,7 @@ public class MeetingsService : BaseService<Meeting>, IMeetingsService
                 .ToListAsync();
         });
     }
+
     public async Task<ResultModel<IEnumerable<Meeting>>> GetByProjectIdAsync(Guid projectId)
     {
         return await ServiceHelper.TryAsync<IEnumerable<Meeting>>(async () =>

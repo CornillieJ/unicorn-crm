@@ -191,10 +191,16 @@ namespace Wx1.Unicorn.Api.Pm.Core.Services
                 return entry.Entity;
             });
         }
-        public async Task<ResultModel<IEnumerable<Project>>> GetByClassificationLevelIdAsync(Guid classificationId)
+
+        public async Task<ResultModel<IEnumerable<Project>>> GetByClassificationLevelIdAsync(
+            Guid classificationId
+        )
         {
-            return await ServiceHelper.TryAsync<IEnumerable<Project>>(async () => {
-                return await _dbContext.Projects.Where(x => x.ClassificationLevelId == classificationId).ToListAsync();
+            return await ServiceHelper.TryAsync<IEnumerable<Project>>(async () =>
+            {
+                return await _dbContext
+                    .Projects.Where(x => x.ClassificationLevelId == classificationId)
+                    .ToListAsync();
             });
         }
 

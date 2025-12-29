@@ -14,7 +14,12 @@ public class ClassificationLevelsController
     private readonly IProjectsService _projectsService;
     private readonly IMeetingsService _meetingsService;
 
-    public ClassificationLevelsController(IProjectsService projectsService, IMeetingsService meetingsService, IClassificationLevelsService classificationLevelsService, IMapper mapper)
+    public ClassificationLevelsController(
+        IProjectsService projectsService,
+        IMeetingsService meetingsService,
+        IClassificationLevelsService classificationLevelsService,
+        IMapper mapper
+    )
         : base(classificationLevelsService, mapper)
     {
         _projectsService = projectsService;
