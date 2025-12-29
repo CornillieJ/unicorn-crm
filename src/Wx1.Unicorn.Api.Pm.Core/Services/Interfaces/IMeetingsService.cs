@@ -6,5 +6,6 @@ namespace Wx1.Unicorn.Api.Pm.Core.Services.Interfaces
     public interface IMeetingsService : IHasCrud<Meeting>
     {
         IMeetingRoomService Rooms { get; }
+        IMeetingTypesService Types { get; }
     }
 }
