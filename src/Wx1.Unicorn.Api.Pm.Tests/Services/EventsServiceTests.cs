@@ -328,7 +328,7 @@ namespace Wx1.Unicorn.Api.Pm.Tests.Services
         }
 
         [Fact]
-        public async Task UpdateAsync_WithDuplicateName_ReturnsConflict()
+        public async Task UpdateAsync_WithDuplicateNameAndStartDate_ReturnsConflict()
         {
             //Arrange
             var updatedEvent = new EventUpdateRequestModel
@@ -336,7 +336,7 @@ namespace Wx1.Unicorn.Api.Pm.Tests.Services
                 Id = _events[0].Id,
                 Name = _events[1].Name, // name used by other record
                 Description = "Updated Event",
-                StartDate = DateTime.Now,
+                StartDate = _events[1].StartDate, //startdate used by other record
                 EndDate = DateTime.Now,
                 ProjectId = _projects[0].Id,
                 MeetingIds = [],
