@@ -1,4 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
 using Wx1.Unicorn.Api.Pm.Core.Data;
 using Wx1.Unicorn.Api.Pm.Core.Entities;
 using Wx1.Unicorn.Api.Pm.Core.Services.Base;
@@ -34,6 +35,9 @@ namespace Wx1.Unicorn.Api.Pm.Core.Services
             if (DoesEntityAlreadyExist(createRequestModel))
                 return ResultModel<Event>.Failure(ErrorType.Conflict, "Amenity already exists");
 
+            if (createRequestModel.EndDate < createRequestModel.StartDate)
+                return ResultModel<Event>.Failure(ErrorType.Conflict, "Enddate can't be before startdate");
+
             return await ServiceHelper.TryAsync<Event>(async () =>
             {
                 List<Meeting> meetings = new List<Meeting>();
@@ -53,8 +57,8 @@ namespace Wx1.Unicorn.Api.Pm.Core.Services
                 {
                     Name = createRequestModel.Name?.Trim(),
                     Description = createRequestModel.Description?.Trim(),
-                    StartDate = DateTime.UtcNow,
-                    EndDate = DateTime.UtcNow,
+                    StartDate = createRequestModel.StartDate,
+                    EndDate = createRequestModel.EndDate,
                     CreatedAt = DateTime.UtcNow,
                     UpdatedAt = DateTime.UtcNow,
                     Project = project,
@@ -75,6 +79,9 @@ namespace Wx1.Unicorn.Api.Pm.Core.Services
 
             if (DoesEntityAlreadyExist(updateRequestModel))
                 return ResultModel<Event>.Failure(ErrorType.Conflict, "Event already exists");
+
+            if (updateRequestModel.EndDate < updateRequestModel.StartDate)
+                return ResultModel<Event>.Failure(ErrorType.Conflict, "Enddate can't be before startdate");
 
             return await ServiceHelper.TryAsync<Event>(async () =>
             {
@@ -98,7 +105,7 @@ namespace Wx1.Unicorn.Api.Pm.Core.Services
                     .FirstOrDefaultAsync(x => x.Id == updateRequestModel.Id);
 
                 if (eventToUpdate == null)
-                    throw new KeyNotFoundException();
+                    throw new KeyNotFoundException("Could not find event");
 
                 //overwrite properties
                 eventToUpdate.Name = updateRequestModel.Name?.Trim() ?? eventToUpdate.Name;
@@ -106,7 +113,7 @@ namespace Wx1.Unicorn.Api.Pm.Core.Services
                     updateRequestModel.Description?.Trim() ?? eventToUpdate.Description;
                 eventToUpdate.StartDate = updateRequestModel.StartDate;
                 eventToUpdate.EndDate = updateRequestModel.EndDate;
-                eventToUpdate.Project = project;
+                eventToUpdate.Project = project ?? eventToUpdate.Project;
                 eventToUpdate.ProjectId = updateRequestModel.ProjectId;
                 if (meetings is not null)
                 {
@@ -129,12 +136,12 @@ namespace Wx1.Unicorn.Api.Pm.Core.Services
 
             if (requestModel is EventUpdateRequestModel updateRequestModel)
                 return _dbContext.Events.Any(x =>
-                    x.Name == updateRequestModel.Name.Trim()
-                    && x.StartDate == updateRequestModel.StartDate
+                    x.Name == name
+                    && x.StartDate == startDate
                     && x.Id != updateRequestModel.Id
                 );
 
-            return _dbContext.Events.Any(x => x.Name == name);
+            return _dbContext.Events.Any(x => x.Name == name && x.StartDate == startDate);
         }
     }
 }
