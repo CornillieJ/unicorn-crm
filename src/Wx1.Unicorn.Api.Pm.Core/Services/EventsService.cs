@@ -129,10 +129,11 @@ namespace Wx1.Unicorn.Api.Pm.Core.Services
         private bool DoesEntityAlreadyExist(EventCreateRequestModel requestModel)
         {
             string name = requestModel.Name?.Trim() ?? string.Empty;
+            DateTime startDate = requestModel.StartDate;
 
             if (requestModel is EventUpdateRequestModel updateRequestModel)
                 return _dbContext.Events.Any(x =>
-                    x.Name == updateRequestModel.Name.Trim() && x.Id != updateRequestModel.Id
+                    x.Name == updateRequestModel.Name.Trim() && x.StartDate == updateRequestModel.StartDate && x.Id != updateRequestModel.Id
                 );
 
             return _dbContext.Events.Any(x => x.Name == name);
