@@ -34,7 +34,7 @@ public class ClassificationLevelsController
     [HttpGet("{id:guid}/Meetings")]
     public async Task<IActionResult> GetMeetingsWithClassificationLevel(Guid id)
     {
-        var result = await _meetingsService.GetByClassificationLevelId(id);
+        var result = await _meetingsService.GetByClassificationLevelIdAsync(id);
         return result.ToActionResult(
             this,
             m => Ok(Mapper.Map<IEnumerable<Meeting>, IEnumerable<MeetingDto>>(m))

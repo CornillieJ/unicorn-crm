@@ -223,6 +223,17 @@ public class MeetingsService : BaseService<Meeting>, IMeetingsService
         });
     }
 
+    public async Task<ResultModel<IEnumerable<Meeting>>> GetByClassificationLevelIdAsync(
+        Guid classificationLevelId
+    )
+    {
+        return await ServiceHelper.TryAsync<IEnumerable<Meeting>>(async () =>
+        {
+            return await IncludeProperties(_dbContext.Meetings)
+                .Where(m => m.ClassificationLevelId == classificationLevelId)
+                .ToListAsync();
+        });
+    }
     public async Task<ResultModel<IEnumerable<Meeting>>> GetByProjectIdAsync(Guid projectId)
     {
         return await ServiceHelper.TryAsync<IEnumerable<Meeting>>(async () =>
