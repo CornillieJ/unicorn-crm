@@ -13,17 +13,17 @@ namespace Wx1.Unicorn.Api.Pm.Controllers
     public class MeetingsController : CrudController<Meeting, MeetingDto, IMeetingsService>
     {
         private readonly IDocumentsService _documentsService;
-        private readonly ISessionService _sessionService;
+        private readonly ISessionsService _sessionService;
         private readonly IMeetingRoomService _meetingRoomService;
-        private readonly IEventService _eventsService;
+        private readonly IEventsService _eventsService;
         private readonly IProjectsService _projectsService;
 
         public MeetingsController(
             IMeetingsService service,
             IDocumentsService documentsService,
-            ISessionService sessionService,
+            ISessionsService sessionService,
             IMeetingRoomService meetingRoomService,
-            IEventService eventsService,
+            IEventsService eventsService,
             IProjectsService projectsService,
             IMapper mapper
         )
@@ -108,6 +108,16 @@ namespace Wx1.Unicorn.Api.Pm.Controllers
             return roomResult.ToActionResult(
                 this,
                 r => Ok(Mapper.Map<MeetingRoom, MeetingRoomDto>(r))
+            );
+        }
+
+        [HttpGet("/on-date/{dateTime:datetime}")]
+        public async Task<IActionResult> GetMeetingsAtDate(Guid id, DateTime dateTime)
+        {
+            var result = await Service.GetByDateAsync(dateTime);
+            return result.ToActionResult(
+                this,
+                m => Ok(Mapper.Map<IEnumerable<Meeting>, IEnumerable<MeetingDto>>(m))
             );
         }
     }
