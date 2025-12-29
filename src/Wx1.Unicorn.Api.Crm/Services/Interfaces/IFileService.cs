@@ -12,7 +12,7 @@ public interface IFileService
     /// <param name="content">Stream of the file content to save.</param>
     /// <returns>Task representing the async operation.</returns>
     Task<ResultModel<DocumentCreateRequestModel>> SaveFileAndGetRequestModelAsync(
-        DocumentDto documentDto,
+        SimpleDocumentDto documentDto,
         Stream content
     );
 

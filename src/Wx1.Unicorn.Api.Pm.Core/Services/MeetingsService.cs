@@ -15,12 +15,18 @@ public class MeetingsService : BaseService<Meeting>, IMeetingsService
 {
     private readonly ApplicationDbContext _dbContext;
     public IMeetingRoomService Rooms { get; }
+    public IMeetingTypesService Types { get; }
 
-    public MeetingsService(ApplicationDbContext dbContext, IMeetingRoomService meetingRoomService)
+    public MeetingsService(
+        ApplicationDbContext dbContext,
+        IMeetingRoomService meetingRoomService,
+        IMeetingTypesService types
+    )
         : base(dbContext, dbContext.Meetings)
     {
         _dbContext = dbContext;
         Rooms = meetingRoomService;
+        Types = types;
     }
 
     protected override IQueryable<Meeting> IncludeProperties(IQueryable<Meeting> dbSet)
@@ -192,6 +198,80 @@ public class MeetingsService : BaseService<Meeting>, IMeetingsService
             var entry = _dbContext.Meetings.Update(meeting);
             await _dbContext.SaveChangesAsync();
             return entry.Entity;
+        });
+    }
+
+    public async Task<ResultModel<IEnumerable<Meeting>>> GetByTypeIdAsync(Guid meetingTypeId)
+    {
+        return await ServiceHelper.TryAsync<IEnumerable<Meeting>>(async () =>
+        {
+            return await IncludeProperties(_dbContext.Meetings)
+                .Where(m => m.MeetingTypeId == meetingTypeId)
+                .ToListAsync();
+        });
+    }
+
+    public async Task<ResultModel<IEnumerable<Meeting>>> GetBySecurityLevelIdAsync(
+        Guid securityLevelId
+    )
+    {
+        return await ServiceHelper.TryAsync<IEnumerable<Meeting>>(async () =>
+        {
+            return await IncludeProperties(_dbContext.Meetings)
+                .Where(m => m.SecurityLevelId == securityLevelId)
+                .ToListAsync();
+        });
+    }
+
+    public async Task<ResultModel<IEnumerable<Meeting>>> GetByProjectIdAsync(Guid projectId)
+    {
+        return await ServiceHelper.TryAsync<IEnumerable<Meeting>>(async () =>
+        {
+            return await IncludeProperties(_dbContext.Meetings)
+                .Where(m => m.Event.ProjectId == projectId)
+                .ToListAsync();
+        });
+    }
+
+    public async Task<ResultModel<IEnumerable<Meeting>>> GetByRoomIdAsync(Guid roomId)
+    {
+        return await ServiceHelper.TryAsync<IEnumerable<Meeting>>(async () =>
+        {
+            return await IncludeProperties(_dbContext.Meetings)
+                .Where(m => m.MeetingRoomId == roomId)
+                .ToListAsync();
+        });
+    }
+
+    public async Task<ResultModel<IEnumerable<Meeting>>> GetByProgressStatusId(
+        Guid progressStatusId
+    )
+    {
+        return await ServiceHelper.TryAsync<IEnumerable<Meeting>>(async () =>
+        {
+            return await IncludeProperties(_dbContext.Meetings)
+                .Where(m => m.ProgressStatusId == progressStatusId)
+                .ToListAsync();
+        });
+    }
+
+    public async Task<ResultModel<IEnumerable<Meeting>>> GetByEventIdAsync(Guid eventId)
+    {
+        return await ServiceHelper.TryAsync<IEnumerable<Meeting>>(async () =>
+        {
+            return await IncludeProperties(_dbContext.Meetings)
+                .Where(m => m.EventId == eventId)
+                .ToListAsync();
+        });
+    }
+
+    public async Task<ResultModel<IEnumerable<Meeting>>> GetByDateAsync(DateTime date)
+    {
+        return await ServiceHelper.TryAsync<IEnumerable<Meeting>>(async () =>
+        {
+            return await IncludeProperties(_dbContext.Meetings)
+                .Where(m => m.StartDate <= date && m.EndDate >= date)
+                .ToListAsync();
         });
     }
 
