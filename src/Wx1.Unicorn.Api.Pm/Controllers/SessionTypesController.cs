@@ -24,12 +24,9 @@ namespace Wx1.Unicorn.Api.Pm.Controllers
         [HttpGet("{id:guid}/Sessions")]
         public async Task<IActionResult> GetSessionssWithType(Guid id)
         {
-            var typeResult = await _sessionService.Types.GetByIdAsync(id);
-            if (!typeResult.IsSuccess)
-                return typeResult.ToActionResult(this, null);
-            var sessionIds = typeResult.Data.Sessions?.Select(s => s.Id) ?? [];
-
-            var result = await _sessionService.GetByIdsAsync(sessionIds);
+            var result = await _sessionService.GetByTypeIdAsync(id);
+            if (!result.IsSuccess)
+                return result.ToActionResult(this, null);
             return result.ToActionResult(
                 this,
                 s => Ok(Mapper.Map<IEnumerable<Session>, IEnumerable<SessionDto>>(s))
