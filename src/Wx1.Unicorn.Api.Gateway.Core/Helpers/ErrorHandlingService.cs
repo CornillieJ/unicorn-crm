@@ -1,7 +1,7 @@
 ﻿using Wx1.Unicorn.Api.Gateway.Core.Exceptions;
 using Wx1.Unicorn.Api.Shared;
 using Wx1.Unicorn.Api.Shared.Services.Models.ResultModels;
-namespace Wx1.Unicorn.Api.Gateway.Core.Services.Api;
+namespace Wx1.Unicorn.Api.Gateway.Core.Helpers;
 
 public static class ErrorHandlingService
 {
