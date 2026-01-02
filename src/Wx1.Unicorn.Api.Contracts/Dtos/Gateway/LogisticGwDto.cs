@@ -14,7 +14,7 @@ public class LogisticGwDto : IDto
     public LocationGwDto EndLocationGw { get; set; }
     
     // CRM Ids
-    public Guid AttendeeId { get; set; }
+    public IEnumerable<Guid> AttendeeIds { get; set; }
     public Guid ServiceId { get; set; }
     
     // PM Ids

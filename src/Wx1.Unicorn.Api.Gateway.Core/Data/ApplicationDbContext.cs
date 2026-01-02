@@ -48,11 +48,6 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
             .WithMany(loc=>loc.LogisticsWithThisEndLocation)
             .HasForeignKey(l => l.EndLocationId)
             .OnDelete(DeleteBehavior.Restrict); // No deleting of Location if Logistics exist
-        modelBuilder.Entity<Logistic>()
-            .HasOne(l => l.MeetingAttendee)
-            .WithMany(ma=>ma.Logistics)
-            .HasForeignKey(l => l.MeetingAttendeeId)
-            .OnDelete(DeleteBehavior.SetNull);
         #endregion Logistic
 
         #region LogisticType
