@@ -9,23 +9,23 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Migrations
     public partial class Initial : Migration
     {
         private static readonly string[] columns = new[]
-                {
-                    "Id",
-                    "AccessFailedCount",
-                    "ConcurrencyStamp",
-                    "Email",
-                    "EmailConfirmed",
-                    "LockoutEnabled",
-                    "LockoutEnd",
-                    "NormalizedEmail",
-                    "NormalizedUserName",
-                    "PasswordHash",
-                    "PhoneNumber",
-                    "PhoneNumberConfirmed",
-                    "SecurityStamp",
-                    "TwoFactorEnabled",
-                    "UserName",
-                };
+        {
+            "Id",
+            "AccessFailedCount",
+            "ConcurrencyStamp",
+            "Email",
+            "EmailConfirmed",
+            "LockoutEnabled",
+            "LockoutEnd",
+            "NormalizedEmail",
+            "NormalizedUserName",
+            "PasswordHash",
+            "PhoneNumber",
+            "PhoneNumberConfirmed",
+            "SecurityStamp",
+            "TwoFactorEnabled",
+            "UserName",
+        };
 
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)

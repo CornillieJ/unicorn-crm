@@ -11,14 +11,14 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Migrations
     public partial class AddSeeding : Migration
     {
         private static readonly string[] columns = new[]
-                {
-                    "Id",
-                    "ClassificationId",
-                    "ClearanceId",
-                    "CreatedAt",
-                    "DeletedAt",
-                    "UpdatedAt",
-                };
+        {
+            "Id",
+            "ClassificationId",
+            "ClearanceId",
+            "CreatedAt",
+            "DeletedAt",
+            "UpdatedAt",
+        };
 
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -635,87 +635,94 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Migrations
 
         private static readonly string[] keyColumns = new[] { "AttendeesId", "LogisticsId" };
         private static readonly string[] columnsArray = new[]
-                {
-                    "Id",
-                    "CreatedAt",
-                    "DeletedAt",
-                    "MeetingId",
-                    "RelationId",
-                    "UpdatedAt",
-                };
+        {
+            "Id",
+            "CreatedAt",
+            "DeletedAt",
+            "MeetingId",
+            "RelationId",
+            "UpdatedAt",
+        };
         private static readonly string[] columnsArray0 = new[]
-                {
-                    "Id",
-                    "City",
-                    "CreatedAt",
-                    "DeletedAt",
-                    "Latitude",
-                    "Longitude",
-                    "MeetingIds",
-                    "Name",
-                    "Number",
-                    "PostalCode",
-                    "Street",
-                    "UpdatedAt",
-                };
+        {
+            "Id",
+            "City",
+            "CreatedAt",
+            "DeletedAt",
+            "Latitude",
+            "Longitude",
+            "MeetingIds",
+            "Name",
+            "Number",
+            "PostalCode",
+            "Street",
+            "UpdatedAt",
+        };
         private static readonly string[] columnsArray1 = new[]
-                {
-                    "Id",
-                    "CreatedAt",
-                    "DeletedAt",
-                    "Description",
-                    "Name",
-                    "UpdatedAt",
-                };
-        private static readonly string[] columnsArray2 = new[] { "Id", "CreatedAt", "DeletedAt", "Name", "UpdatedAt" };
+        {
+            "Id",
+            "CreatedAt",
+            "DeletedAt",
+            "Description",
+            "Name",
+            "UpdatedAt",
+        };
+        private static readonly string[] columnsArray2 = new[]
+        {
+            "Id",
+            "CreatedAt",
+            "DeletedAt",
+            "Name",
+            "UpdatedAt",
+        };
         private static readonly string[] columnsArray3 = new[]
-                {
-                    "Id",
-                    "CreatedAt",
-                    "DeletedAt",
-                    "MeetingId",
-                    "PersonId",
-                    "PositionId",
-                    "SeatNumber",
-                    "UpdatedAt",
-                };
+        {
+            "Id",
+            "CreatedAt",
+            "DeletedAt",
+            "MeetingId",
+            "PersonId",
+            "PositionId",
+            "SeatNumber",
+            "UpdatedAt",
+        };
         private static readonly string[] columnsArray4 = new[]
-                {
-                    "Id",
-                    "CreatedAt",
-                    "DeletedAt",
-                    "MeetingId",
-                    "OrganisationId",
-                    "UpdatedAt",
-                };
+        {
+            "Id",
+            "CreatedAt",
+            "DeletedAt",
+            "MeetingId",
+            "OrganisationId",
+            "UpdatedAt",
+        };
         private static readonly string[] columnsArray5 = new[]
-                {
-                    "Id",
-                    "CreatedAt",
-                    "DeletedAt",
-                    "PersonId",
-                    "ProjectId",
-                    "UpdatedAt",
-                };
+        {
+            "Id",
+            "CreatedAt",
+            "DeletedAt",
+            "PersonId",
+            "ProjectId",
+            "UpdatedAt",
+        };
         private static readonly string[] columnsArray6 = new[]
-                {
-                    "Id",
-                    "CreatedAt",
-                    "DeletedAt",
-                    "Description",
-                    "EndDate",
-                    "EndLocationId",
-                    "ExtraInfo",
-                    "LogisticSecurityLevelId",
-                    "Price",
-                    "ProgressStatusId",
-                    "SecurityLevelId",
-                    "ServiceId",
-                    "StartDate",
-                    "StartLocationId",
-                    "TypeId",
-                    "UpdatedAt",
-                };
+        {
+            "Id",
+            "CreatedAt",
+            "DeletedAt",
+            "Description",
+            "EndDate",
+            "EndLocationId",
+            "ExtraInfo",
+            "LogisticSecurityLevelId",
+            "Price",
+            "ProgressStatusId",
+            "SecurityLevelId",
+            "ServiceId",
+            "StartDate",
+            "StartLocationId",
+            "TypeId",
+            "UpdatedAt",
+        };
         private static readonly string[] columnsArray7 = new[] { "AttendeesId", "LogisticsId" };
         private static readonly string[] keyColumnsArray = new[] { "AttendeesId", "LogisticsId" };
         private static readonly string[] keyColumnsArray0 = new[] { "AttendeesId", "LogisticsId" };
