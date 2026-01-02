@@ -4,7 +4,8 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Entities;
 
 public class PersonProject : BaseEntity
 {
-    // Unshadowed Ids
+    // Crm Ids
     public Guid PersonId { get; set; }
+    // PM Ids
     public Guid ProjectId { get; set; }
 }
