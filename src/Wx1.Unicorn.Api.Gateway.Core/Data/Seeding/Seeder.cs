@@ -20,7 +20,8 @@ public static class Seeder
         IEnumerable<PersonProject> personProjects = GetPersonProjects();
         IEnumerable<ClassificationClearance> classificationClearances = GetClassificationClearances();
         IEnumerable<Encounter> encounters = GetEncounters();
-        IEnumerable<Logistic> logistics = GetLogistics(meetingAttendees);
+        IEnumerable<Logistic> logistics = GetLogistics();
+        IEnumerable<object> attendeeLogistics = GetAttendeeLogistics();
 
         #endregion Get data
 
@@ -37,6 +38,7 @@ public static class Seeder
         modelBuilder.Entity<ClassificationClearance>().HasData(classificationClearances);
         modelBuilder.Entity<Encounter>().HasData(encounters);
         modelBuilder.Entity<Logistic>().HasData(logistics);
+        modelBuilder.Entity(nameof(Logistic) + nameof(MeetingAttendee)).HasData(attendeeLogistics);
 
         #endregion hasData methods
     }
@@ -271,8 +273,8 @@ public static class Seeder
 
     private static IEnumerable<MeetingAttendee> GetMeetingAttendees()
     {
-        return new[]
-        {
+        return
+        [
             new MeetingAttendee
             {
                 Id = Guid.Parse("50505050-5050-5050-5050-505050505001"),
@@ -299,8 +301,8 @@ public static class Seeder
                 PositionId = Guid.Parse("88888888-8888-8888-8888-888888888003"), // CRM Position "Notulist"
                 PersonId = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc03"), // CRM Person "Arne"
                 CreatedAt = DateTime.UtcNow,
-            },
-        };
+            }
+        ];
     }
 
     private static IEnumerable<MeetingHost> GetMeetingHosts()
@@ -422,10 +424,8 @@ public static class Seeder
         };
     }
 
-    private static IEnumerable<Logistic> GetLogistics(IEnumerable<MeetingAttendee> meetingAttendees)
+    private static IEnumerable<Logistic> GetLogistics()
     {
-        var attendeeList = meetingAttendees.ToList();
-        
         return new[]
         {
             new Logistic
@@ -436,7 +436,6 @@ public static class Seeder
                 Price = 250.00m,
                 Description = "VIP transport met beveiliging",
                 ExtraInfo = "Vereist politie escorte en beveiligde voertuig. Contacteer 24u voor vertrek.",
-                Attendees = [attendeeList.First(a => a.Id == Guid.Parse("50505050-5050-5050-5050-505050505001"))],
                 TypeId = Guid.Parse("20202020-2020-2020-2020-202020202001"), // Transport
                 ServiceId = Guid.Parse("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaa003"), // CRM Service "Taxisverts"
                 SecurityLevelId = Guid.Parse("40404040-4040-4040-4040-404040404003"), // Politie escorte
@@ -453,7 +452,6 @@ public static class Seeder
                 Price = 1200.00m,
                 Description = "Executive suite met ontbijt en beveiliging",
                 ExtraInfo = "Speciale eenheden beveiliging 24/7. Suite op top verdiep met panoramisch uitzicht.",
-                Attendees =[attendeeList.First(a => a.Id == Guid.Parse("50505050-5050-5050-5050-505050505002"))],
                 TypeId = Guid.Parse("20202020-2020-2020-2020-202020202002"), // Accommodatie
                 ServiceId = Guid.Parse("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaa001"), // CRM Service "Radisson"
                 SecurityLevelId = Guid.Parse("40404040-4040-4040-4040-404040404005"), // Speciale eenheden
@@ -470,7 +468,6 @@ public static class Seeder
                 Price = 350.00m,
                 Description = "Lunch meeting voor 4 personen in exclusief restaurant",
                 ExtraInfo = "Menu al geselecteerd. Dieetwensen: 1 vegetarisch, 1 glutenvrij. Reservering onder naam 'Project Unicorn'.",
-                Attendees = [attendeeList.First(a => a.Id == Guid.Parse("50505050-5050-5050-5050-505050505003"))],
                 TypeId = Guid.Parse("20202020-2020-2020-2020-202020202003"), // Catering
                 ServiceId = Guid.Parse("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaa004"), // CRM Service "Boury"
                 SecurityLevelId = Guid.Parse("40404040-4040-4040-4040-404040404002"), // Basis beveiliging
@@ -487,7 +484,6 @@ public static class Seeder
                 Price = 180.00m,
                 Description = "Pickup van Brussels Airport met beveiligde transport",
                 ExtraInfo = "Vlucht BA847 om 14:30. Chauffeur wacht bij aankomsthal met naambord. Bagage limiet: 2 koffers per persoon.",
-                Attendees = [attendeeList.First(a => a.Id == Guid.Parse("50505050-5050-5050-5050-505050505001"))],
                 TypeId = Guid.Parse("20202020-2020-2020-2020-202020202001"), // Transport
                 ServiceId = Guid.Parse("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaa003"), // CRM Service "Taxisverts"
                 SecurityLevelId = Guid.Parse("40404040-4040-4040-4040-404040404003"), // Politie escorte
@@ -504,7 +500,6 @@ public static class Seeder
                 Price = 450.00m,
                 Description = "tour door Brussel met professionele gids",
                 ExtraInfo = "Gids spreekt Engels en Nederlands. Tour duurt 3 uur. Focus op historische centrum en EU instellingen.",
-                Attendees = [attendeeList.First(a => a.Id == Guid.Parse("50505050-5050-5050-5050-505050505002"))],
                 TypeId = Guid.Parse("20202020-2020-2020-2020-202020202004"), // Beveiliging
                 ServiceId = Guid.Parse("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaa002"), // CRM Service "Hotel Le Plaza Brussels"
                 SecurityLevelId = Guid.Parse("40404040-4040-4040-4040-404040404002"), // Basis beveiliging
@@ -521,7 +516,6 @@ public static class Seeder
                 Price = 85.00m,
                 Description = "Bezoek aan Atomium met skip-the-line tickets",
                 ExtraInfo = "Tickets reeds aangekocht. Ontmoetingspunt: ingang Atomium om 10:00. Duur bezoek: 2 uur.",
-                Attendees = [attendeeList.First(a => a.Id == Guid.Parse("50505050-5050-5050-5050-505050505003"))],
                 TypeId = Guid.Parse("20202020-2020-2020-2020-202020202003"), // Catering
                 ServiceId = Guid.Parse("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaa004"), // CRM Service "Boury"
                 SecurityLevelId = Guid.Parse("40404040-4040-4040-4040-404040404001"), // Geen beveiliging
@@ -530,6 +524,19 @@ public static class Seeder
                 ProgressStatusId = Guid.Parse("30303030-3030-3030-3030-303030303004"), // Klaar
                 CreatedAt = DateTime.UtcNow,
             },
+        };
+    }
+
+    private static IEnumerable<object> GetAttendeeLogistics()
+    {
+        return new[]
+        {
+            new { AttendeesId = Guid.Parse("50505050-5050-5050-5050-505050505001"), LogisticsId = Guid.Parse("14141414-1414-1414-1414-141414141401") },
+            new { AttendeesId = Guid.Parse("50505050-5050-5050-5050-505050505002"), LogisticsId = Guid.Parse("14141414-1414-1414-1414-141414141402") },
+            new { AttendeesId = Guid.Parse("50505050-5050-5050-5050-505050505003"), LogisticsId = Guid.Parse("14141414-1414-1414-1414-141414141403") },
+            new { AttendeesId = Guid.Parse("50505050-5050-5050-5050-505050505001"), LogisticsId = Guid.Parse("14141414-1414-1414-1414-141414141404") },
+            new { AttendeesId = Guid.Parse("50505050-5050-5050-5050-505050505002"), LogisticsId = Guid.Parse("14141414-1414-1414-1414-141414141405") },
+            new { AttendeesId = Guid.Parse("50505050-5050-5050-5050-505050505003"), LogisticsId = Guid.Parse("14141414-1414-1414-1414-141414141406") },
         };
     }
 }
