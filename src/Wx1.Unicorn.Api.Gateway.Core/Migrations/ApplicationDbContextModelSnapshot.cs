@@ -36,6 +36,38 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Migrations
                     b.HasIndex("LogisticsId");
 
                     b.ToTable("LogisticMeetingAttendee", "Gateway");
+
+                    b.HasData(
+                        new
+                        {
+                            AttendeesId = new Guid("50505050-5050-5050-5050-505050505001"),
+                            LogisticsId = new Guid("14141414-1414-1414-1414-141414141401")
+                        },
+                        new
+                        {
+                            AttendeesId = new Guid("50505050-5050-5050-5050-505050505002"),
+                            LogisticsId = new Guid("14141414-1414-1414-1414-141414141402")
+                        },
+                        new
+                        {
+                            AttendeesId = new Guid("50505050-5050-5050-5050-505050505003"),
+                            LogisticsId = new Guid("14141414-1414-1414-1414-141414141403")
+                        },
+                        new
+                        {
+                            AttendeesId = new Guid("50505050-5050-5050-5050-505050505001"),
+                            LogisticsId = new Guid("14141414-1414-1414-1414-141414141404")
+                        },
+                        new
+                        {
+                            AttendeesId = new Guid("50505050-5050-5050-5050-505050505002"),
+                            LogisticsId = new Guid("14141414-1414-1414-1414-141414141405")
+                        },
+                        new
+                        {
+                            AttendeesId = new Guid("50505050-5050-5050-5050-505050505003"),
+                            LogisticsId = new Guid("14141414-1414-1414-1414-141414141406")
+                        });
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>
@@ -246,7 +278,7 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Migrations
                             LockoutEnabled = false,
                             NormalizedEmail = "ADMIN@HOWEST.BE",
                             NormalizedUserName = "ADMIN",
-                            PasswordHash = "AQAAAAIAAYagAAAAEImlcEOsiu7MvCSBMIRD7DSsRNuRGggmKduk4JE4WmICTqV350bJxy2II+E3qp7vAg==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEJvXszCdmx9n/coQfrTWXDaegEEtvyeqGdZJNnKDoqvy0JEjZU5s+feKdEN8P1HKfg==",
                             PhoneNumberConfirmed = false,
                             SecurityStamp = "MQJ6FFIGKZG6HDXPLT2ZKZ7RY9AK1LMN",
                             TwoFactorEnabled = false,
@@ -278,6 +310,50 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("ClassificationClearances", "Gateway");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("91919191-9191-9191-9191-919191919101"),
+                            ClassificationId = new Guid("92929292-9292-9292-9292-929292929201"),
+                            ClearanceId = new Guid("33333333-3333-3333-3333-333333333001"),
+                            CreatedAt = new DateTime(2026, 1, 2, 17, 35, 50, 260, DateTimeKind.Utc).AddTicks(8445)
+                        },
+                        new
+                        {
+                            Id = new Guid("91919191-9191-9191-9191-919191919102"),
+                            ClassificationId = new Guid("92929292-9292-9292-9292-929292929202"),
+                            ClearanceId = new Guid("33333333-3333-3333-3333-333333333002"),
+                            CreatedAt = new DateTime(2026, 1, 2, 17, 35, 50, 260, DateTimeKind.Utc).AddTicks(8447)
+                        },
+                        new
+                        {
+                            Id = new Guid("91919191-9191-9191-9191-919191919103"),
+                            ClassificationId = new Guid("92929292-9292-9292-9292-929292929203"),
+                            ClearanceId = new Guid("33333333-3333-3333-3333-333333333003"),
+                            CreatedAt = new DateTime(2026, 1, 2, 17, 35, 50, 260, DateTimeKind.Utc).AddTicks(8449)
+                        },
+                        new
+                        {
+                            Id = new Guid("91919191-9191-9191-9191-919191919104"),
+                            ClassificationId = new Guid("92929292-9292-9292-9292-929292929204"),
+                            ClearanceId = new Guid("33333333-3333-3333-3333-333333333004"),
+                            CreatedAt = new DateTime(2026, 1, 2, 17, 35, 50, 260, DateTimeKind.Utc).AddTicks(8452)
+                        },
+                        new
+                        {
+                            Id = new Guid("91919191-9191-9191-9191-919191919105"),
+                            ClassificationId = new Guid("92929292-9292-9292-9292-929292929205"),
+                            ClearanceId = new Guid("33333333-3333-3333-3333-333333333005"),
+                            CreatedAt = new DateTime(2026, 1, 2, 17, 35, 50, 260, DateTimeKind.Utc).AddTicks(8454)
+                        },
+                        new
+                        {
+                            Id = new Guid("91919191-9191-9191-9191-919191919106"),
+                            ClassificationId = new Guid("92929292-9292-9292-9292-929292929206"),
+                            ClearanceId = new Guid("33333333-3333-3333-3333-333333333006"),
+                            CreatedAt = new DateTime(2026, 1, 2, 17, 35, 50, 260, DateTimeKind.Utc).AddTicks(8457)
+                        });
                 });
 
             modelBuilder.Entity("Wx1.Unicorn.Api.Gateway.Core.Entities.Encounter", b =>
@@ -304,6 +380,22 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Encounters", "Gateway");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("12121212-1212-1212-1212-121212121201"),
+                            CreatedAt = new DateTime(2026, 1, 2, 17, 35, 50, 260, DateTimeKind.Utc).AddTicks(8461),
+                            MeetingId = new Guid("60606060-6060-6060-6060-606060606001"),
+                            RelationId = new Guid("13131313-1313-1313-1313-131313131301")
+                        },
+                        new
+                        {
+                            Id = new Guid("12121212-1212-1212-1212-121212121202"),
+                            CreatedAt = new DateTime(2026, 1, 2, 17, 35, 50, 260, DateTimeKind.Utc).AddTicks(8463),
+                            MeetingId = new Guid("60606060-6060-6060-6060-606060606002"),
+                            RelationId = new Guid("13131313-1313-1313-1313-131313131302")
+                        });
                 });
 
             modelBuilder.Entity("Wx1.Unicorn.Api.Gateway.Core.Entities.Location", b =>
@@ -353,6 +445,73 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Locations", "Gateway");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("10101010-1010-1010-1010-101010101001"),
+                            City = "Brussels",
+                            CreatedAt = new DateTime(2026, 1, 2, 17, 35, 50, 260, DateTimeKind.Utc).AddTicks(8350),
+                            Latitude = 50.850299999999997,
+                            Longitude = 4.3517000000000001,
+                            MeetingIds = "[]",
+                            Name = "Radisson Collection Grand Place Brussels",
+                            Number = "47",
+                            PostalCode = "1000",
+                            Street = "Wolvengrracht"
+                        },
+                        new
+                        {
+                            Id = new Guid("10101010-1010-1010-1010-101010101002"),
+                            City = "Brussels",
+                            CreatedAt = new DateTime(2026, 1, 2, 17, 35, 50, 260, DateTimeKind.Utc).AddTicks(8360),
+                            Latitude = 50.850299999999997,
+                            Longitude = 4.3517000000000001,
+                            MeetingIds = "[]",
+                            Name = "Hotel Le Plaza Brussels",
+                            Number = "118",
+                            PostalCode = "1000",
+                            Street = "Adolphe Maxlaan"
+                        },
+                        new
+                        {
+                            Id = new Guid("10101010-1010-1010-1010-101010101003"),
+                            City = "Roeselare",
+                            CreatedAt = new DateTime(2026, 1, 2, 17, 35, 50, 260, DateTimeKind.Utc).AddTicks(8363),
+                            Latitude = 50.865499999999997,
+                            Longitude = 3.1305999999999998,
+                            MeetingIds = "[]",
+                            Name = "Boury Roeselare",
+                            Number = "300",
+                            PostalCode = "8800",
+                            Street = "Rumbeeksesteenweg"
+                        },
+                        new
+                        {
+                            Id = new Guid("10101010-1010-1010-1010-101010101004"),
+                            City = "Zaventem",
+                            CreatedAt = new DateTime(2026, 1, 2, 17, 35, 50, 260, DateTimeKind.Utc).AddTicks(8367),
+                            Latitude = 50.901400000000002,
+                            Longitude = 4.4843000000000002,
+                            MeetingIds = "[]",
+                            Name = "Brussels Airport",
+                            Number = "1",
+                            PostalCode = "1930",
+                            Street = "Avenue de l'Aéroport"
+                        },
+                        new
+                        {
+                            Id = new Guid("10101010-1010-1010-1010-101010101005"),
+                            City = "Brussels",
+                            CreatedAt = new DateTime(2026, 1, 2, 17, 35, 50, 260, DateTimeKind.Utc).AddTicks(8370),
+                            Latitude = 50.8949,
+                            Longitude = 4.3403999999999998,
+                            MeetingIds = "[]",
+                            Name = "Atomium",
+                            Number = "1",
+                            PostalCode = "1020",
+                            Street = "Atomiumplein"
+                        });
                 });
 
             modelBuilder.Entity("Wx1.Unicorn.Api.Gateway.Core.Entities.Logistic", b =>
@@ -366,6 +525,10 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Migrations
 
                     b.Property<DateTime?>("DeletedAt")
                         .HasColumnType("datetime2");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
 
                     b.Property<DateTime>("EndDate")
                         .HasColumnType("datetime2");
@@ -418,6 +581,104 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Migrations
                     b.HasIndex("TypeId");
 
                     b.ToTable("Logistics", "Gateway");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("14141414-1414-1414-1414-141414141401"),
+                            CreatedAt = new DateTime(2026, 1, 2, 17, 35, 50, 260, DateTimeKind.Utc).AddTicks(8532),
+                            Description = "VIP transport met beveiliging",
+                            EndDate = new DateTime(2026, 1, 4, 18, 35, 50, 260, DateTimeKind.Local).AddTicks(8524),
+                            EndLocationId = new Guid("10101010-1010-1010-1010-101010101003"),
+                            ExtraInfo = "Vereist politie escorte en beveiligde voertuig. Contacteer 24u voor vertrek.",
+                            Price = 250.00m,
+                            ProgressStatusId = new Guid("30303030-3030-3030-3030-303030303002"),
+                            SecurityLevelId = new Guid("40404040-4040-4040-4040-404040404003"),
+                            ServiceId = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaa003"),
+                            StartDate = new DateTime(2026, 1, 3, 18, 35, 50, 260, DateTimeKind.Local).AddTicks(8471),
+                            StartLocationId = new Guid("10101010-1010-1010-1010-101010101001"),
+                            TypeId = new Guid("20202020-2020-2020-2020-202020202001")
+                        },
+                        new
+                        {
+                            Id = new Guid("14141414-1414-1414-1414-141414141402"),
+                            CreatedAt = new DateTime(2026, 1, 2, 17, 35, 50, 260, DateTimeKind.Utc).AddTicks(8541),
+                            Description = "Executive suite met ontbijt en beveiliging",
+                            EndDate = new DateTime(2026, 1, 7, 18, 35, 50, 260, DateTimeKind.Local).AddTicks(8536),
+                            EndLocationId = new Guid("10101010-1010-1010-1010-101010101002"),
+                            ExtraInfo = "Speciale eenheden beveiliging 24/7. Suite op top verdiep met panoramisch uitzicht.",
+                            Price = 1200.00m,
+                            ProgressStatusId = new Guid("30303030-3030-3030-3030-303030303001"),
+                            SecurityLevelId = new Guid("40404040-4040-4040-4040-404040404005"),
+                            ServiceId = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaa001"),
+                            StartDate = new DateTime(2026, 1, 5, 18, 35, 50, 260, DateTimeKind.Local).AddTicks(8534),
+                            StartLocationId = new Guid("10101010-1010-1010-1010-101010101002"),
+                            TypeId = new Guid("20202020-2020-2020-2020-202020202002")
+                        },
+                        new
+                        {
+                            Id = new Guid("14141414-1414-1414-1414-141414141403"),
+                            CreatedAt = new DateTime(2026, 1, 2, 17, 35, 50, 260, DateTimeKind.Utc).AddTicks(8550),
+                            Description = "Lunch meeting voor 4 personen in exclusief restaurant",
+                            EndDate = new DateTime(2026, 1, 4, 18, 35, 50, 260, DateTimeKind.Local).AddTicks(8544),
+                            EndLocationId = new Guid("10101010-1010-1010-1010-101010101003"),
+                            ExtraInfo = "Menu al geselecteerd. Dieetwensen: 1 vegetarisch, 1 glutenvrij. Reservering onder naam 'Project Unicorn'.",
+                            Price = 350.00m,
+                            ProgressStatusId = new Guid("30303030-3030-3030-3030-303030303004"),
+                            SecurityLevelId = new Guid("40404040-4040-4040-4040-404040404002"),
+                            ServiceId = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaa004"),
+                            StartDate = new DateTime(2026, 1, 4, 18, 35, 50, 260, DateTimeKind.Local).AddTicks(8542),
+                            StartLocationId = new Guid("10101010-1010-1010-1010-101010101003"),
+                            TypeId = new Guid("20202020-2020-2020-2020-202020202003")
+                        },
+                        new
+                        {
+                            Id = new Guid("14141414-1414-1414-1414-141414141404"),
+                            CreatedAt = new DateTime(2026, 1, 2, 17, 35, 50, 260, DateTimeKind.Utc).AddTicks(8559),
+                            Description = "Pickup van Brussels Airport met beveiligde transport",
+                            EndDate = new DateTime(2026, 1, 6, 18, 35, 50, 260, DateTimeKind.Local).AddTicks(8553),
+                            EndLocationId = new Guid("10101010-1010-1010-1010-101010101001"),
+                            ExtraInfo = "Vlucht BA847 om 14:30. Chauffeur wacht bij aankomsthal met naambord. Bagage limiet: 2 koffers per persoon.",
+                            Price = 180.00m,
+                            ProgressStatusId = new Guid("30303030-3030-3030-3030-303030303002"),
+                            SecurityLevelId = new Guid("40404040-4040-4040-4040-404040404003"),
+                            ServiceId = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaa003"),
+                            StartDate = new DateTime(2026, 1, 6, 18, 35, 50, 260, DateTimeKind.Local).AddTicks(8551),
+                            StartLocationId = new Guid("10101010-1010-1010-1010-101010101004"),
+                            TypeId = new Guid("20202020-2020-2020-2020-202020202001")
+                        },
+                        new
+                        {
+                            Id = new Guid("14141414-1414-1414-1414-141414141405"),
+                            CreatedAt = new DateTime(2026, 1, 2, 17, 35, 50, 260, DateTimeKind.Utc).AddTicks(8568),
+                            Description = "tour door Brussel met professionele gids",
+                            EndDate = new DateTime(2026, 1, 7, 18, 35, 50, 260, DateTimeKind.Local).AddTicks(8562),
+                            EndLocationId = new Guid("10101010-1010-1010-1010-101010101001"),
+                            ExtraInfo = "Gids spreekt Engels en Nederlands. Tour duurt 3 uur. Focus op historische centrum en EU instellingen.",
+                            Price = 450.00m,
+                            ProgressStatusId = new Guid("30303030-3030-3030-3030-303030303004"),
+                            SecurityLevelId = new Guid("40404040-4040-4040-4040-404040404002"),
+                            ServiceId = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaa002"),
+                            StartDate = new DateTime(2026, 1, 7, 18, 35, 50, 260, DateTimeKind.Local).AddTicks(8560),
+                            StartLocationId = new Guid("10101010-1010-1010-1010-101010101001"),
+                            TypeId = new Guid("20202020-2020-2020-2020-202020202004")
+                        },
+                        new
+                        {
+                            Id = new Guid("14141414-1414-1414-1414-141414141406"),
+                            CreatedAt = new DateTime(2026, 1, 2, 17, 35, 50, 260, DateTimeKind.Utc).AddTicks(8720),
+                            Description = "Bezoek aan Atomium met skip-the-line tickets",
+                            EndDate = new DateTime(2026, 1, 8, 18, 35, 50, 260, DateTimeKind.Local).AddTicks(8715),
+                            EndLocationId = new Guid("10101010-1010-1010-1010-101010101005"),
+                            ExtraInfo = "Tickets reeds aangekocht. Ontmoetingspunt: ingang Atomium om 10:00. Duur bezoek: 2 uur.",
+                            Price = 85.00m,
+                            ProgressStatusId = new Guid("30303030-3030-3030-3030-303030303004"),
+                            SecurityLevelId = new Guid("40404040-4040-4040-4040-404040404001"),
+                            ServiceId = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaa004"),
+                            StartDate = new DateTime(2026, 1, 8, 18, 35, 50, 260, DateTimeKind.Local).AddTicks(8712),
+                            StartLocationId = new Guid("10101010-1010-1010-1010-101010101001"),
+                            TypeId = new Guid("20202020-2020-2020-2020-202020202003")
+                        });
                 });
 
             modelBuilder.Entity("Wx1.Unicorn.Api.Gateway.Core.Entities.LogisticProgressStatus", b =>
@@ -446,6 +707,57 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("LogisticsProgressStatuses", "Gateway");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("30303030-3030-3030-3030-303030303001"),
+                            CreatedAt = new DateTime(2026, 1, 2, 17, 35, 50, 260, DateTimeKind.Utc).AddTicks(8388),
+                            Description = "Logistiek moet nog gepland worden",
+                            Name = "Te plannen"
+                        },
+                        new
+                        {
+                            Id = new Guid("30303030-3030-3030-3030-303030303002"),
+                            CreatedAt = new DateTime(2026, 1, 2, 17, 35, 50, 260, DateTimeKind.Utc).AddTicks(8389),
+                            Description = "Logistiek is gepland",
+                            Name = "Gepland"
+                        },
+                        new
+                        {
+                            Id = new Guid("30303030-3030-3030-3030-303030303003"),
+                            CreatedAt = new DateTime(2026, 1, 2, 17, 35, 50, 260, DateTimeKind.Utc).AddTicks(8391),
+                            Description = "Logistiek wordt voorbereid",
+                            Name = "In voorbereiding"
+                        },
+                        new
+                        {
+                            Id = new Guid("30303030-3030-3030-3030-303030303004"),
+                            CreatedAt = new DateTime(2026, 1, 2, 17, 35, 50, 260, DateTimeKind.Utc).AddTicks(8392),
+                            Description = "Logistiek is klaar voor uitvoering",
+                            Name = "Klaar"
+                        },
+                        new
+                        {
+                            Id = new Guid("30303030-3030-3030-3030-303030303005"),
+                            CreatedAt = new DateTime(2026, 1, 2, 17, 35, 50, 260, DateTimeKind.Utc).AddTicks(8394),
+                            Description = "Logistiek is momenteel actief",
+                            Name = "Lopend"
+                        },
+                        new
+                        {
+                            Id = new Guid("30303030-3030-3030-3030-303030303006"),
+                            CreatedAt = new DateTime(2026, 1, 2, 17, 35, 50, 260, DateTimeKind.Utc).AddTicks(8396),
+                            Description = "Logistiek is afgerond",
+                            Name = "Voltooid"
+                        },
+                        new
+                        {
+                            Id = new Guid("30303030-3030-3030-3030-303030303007"),
+                            CreatedAt = new DateTime(2026, 1, 2, 17, 35, 50, 260, DateTimeKind.Utc).AddTicks(8397),
+                            Description = "Logistiek is geannuleerd",
+                            Name = "Geannuleerd"
+                        });
                 });
 
             modelBuilder.Entity("Wx1.Unicorn.Api.Gateway.Core.Entities.LogisticSecurityLevel", b =>
@@ -474,6 +786,50 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("LogisticSecurityLevels", "Gateway");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("40404040-4040-4040-4040-404040404001"),
+                            CreatedAt = new DateTime(2026, 1, 2, 17, 35, 50, 260, DateTimeKind.Utc).AddTicks(8401),
+                            Description = "Standaard logistiek zonder speciale beveiligingsmaatregelen",
+                            Name = "Geen beveiliging"
+                        },
+                        new
+                        {
+                            Id = new Guid("40404040-4040-4040-4040-404040404002"),
+                            CreatedAt = new DateTime(2026, 1, 2, 17, 35, 50, 260, DateTimeKind.Utc).AddTicks(8402),
+                            Description = "Algemene veiligheidscontroles en standaard protocollen",
+                            Name = "Basis beveiliging"
+                        },
+                        new
+                        {
+                            Id = new Guid("40404040-4040-4040-4040-404040404003"),
+                            CreatedAt = new DateTime(2026, 1, 2, 17, 35, 50, 260, DateTimeKind.Utc).AddTicks(8404),
+                            Description = "Politiebegeleiding tijdens transport",
+                            Name = "Politie escorte"
+                        },
+                        new
+                        {
+                            Id = new Guid("40404040-4040-4040-4040-404040404004"),
+                            CreatedAt = new DateTime(2026, 1, 2, 17, 35, 50, 260, DateTimeKind.Utc).AddTicks(8405),
+                            Description = "Militaire escort en beveiligingspersoneel",
+                            Name = "Militaire beveiliging"
+                        },
+                        new
+                        {
+                            Id = new Guid("40404040-4040-4040-4040-404040404005"),
+                            CreatedAt = new DateTime(2026, 1, 2, 17, 35, 50, 260, DateTimeKind.Utc).AddTicks(8407),
+                            Description = "Inzet van speciale beveiligingseenheden voor hoogrisico transport",
+                            Name = "Speciale eenheden"
+                        },
+                        new
+                        {
+                            Id = new Guid("40404040-4040-4040-4040-404040404006"),
+                            CreatedAt = new DateTime(2026, 1, 2, 17, 35, 50, 260, DateTimeKind.Utc).AddTicks(8408),
+                            Description = "Onopvallend transport met vermomde voertuigen en personeel",
+                            Name = "Covert transport"
+                        });
                 });
 
             modelBuilder.Entity("Wx1.Unicorn.Api.Gateway.Core.Entities.LogisticType", b =>
@@ -498,6 +854,32 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("LogisticTypes", "Gateway");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("20202020-2020-2020-2020-202020202001"),
+                            CreatedAt = new DateTime(2026, 1, 2, 17, 35, 50, 260, DateTimeKind.Utc).AddTicks(8375),
+                            Name = "Transport"
+                        },
+                        new
+                        {
+                            Id = new Guid("20202020-2020-2020-2020-202020202002"),
+                            CreatedAt = new DateTime(2026, 1, 2, 17, 35, 50, 260, DateTimeKind.Utc).AddTicks(8377),
+                            Name = "Accommodatie"
+                        },
+                        new
+                        {
+                            Id = new Guid("20202020-2020-2020-2020-202020202003"),
+                            CreatedAt = new DateTime(2026, 1, 2, 17, 35, 50, 260, DateTimeKind.Utc).AddTicks(8378),
+                            Name = "Catering"
+                        },
+                        new
+                        {
+                            Id = new Guid("20202020-2020-2020-2020-202020202004"),
+                            CreatedAt = new DateTime(2026, 1, 2, 17, 35, 50, 260, DateTimeKind.Utc).AddTicks(8380),
+                            Name = "Beveiliging"
+                        });
                 });
 
             modelBuilder.Entity("Wx1.Unicorn.Api.Gateway.Core.Entities.MeetingAttendee", b =>
@@ -530,6 +912,35 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("MeetingAttendees", "Gateway");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("50505050-5050-5050-5050-505050505001"),
+                            CreatedAt = new DateTime(2026, 1, 2, 17, 35, 50, 260, DateTimeKind.Utc).AddTicks(8417),
+                            MeetingId = new Guid("60606060-6060-6060-6060-606060606001"),
+                            PersonId = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc01"),
+                            PositionId = new Guid("88888888-8888-8888-8888-888888888001"),
+                            SeatNumber = 1
+                        },
+                        new
+                        {
+                            Id = new Guid("50505050-5050-5050-5050-505050505002"),
+                            CreatedAt = new DateTime(2026, 1, 2, 17, 35, 50, 260, DateTimeKind.Utc).AddTicks(8420),
+                            MeetingId = new Guid("60606060-6060-6060-6060-606060606001"),
+                            PersonId = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc02"),
+                            PositionId = new Guid("88888888-8888-8888-8888-888888888002"),
+                            SeatNumber = 2
+                        },
+                        new
+                        {
+                            Id = new Guid("50505050-5050-5050-5050-505050505003"),
+                            CreatedAt = new DateTime(2026, 1, 2, 17, 35, 50, 260, DateTimeKind.Utc).AddTicks(8423),
+                            MeetingId = new Guid("60606060-6060-6060-6060-606060606002"),
+                            PersonId = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc03"),
+                            PositionId = new Guid("88888888-8888-8888-8888-888888888003"),
+                            SeatNumber = 3
+                        });
                 });
 
             modelBuilder.Entity("Wx1.Unicorn.Api.Gateway.Core.Entities.MeetingHost", b =>
@@ -556,6 +967,22 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("MeetingHosts", "Gateway");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("70707070-7070-7070-7070-707070707001"),
+                            CreatedAt = new DateTime(2026, 1, 2, 17, 35, 50, 260, DateTimeKind.Utc).AddTicks(8428),
+                            MeetingId = new Guid("60606060-6060-6060-6060-606060606001"),
+                            OrganisationId = new Guid("99999999-9999-9999-9999-999999999001")
+                        },
+                        new
+                        {
+                            Id = new Guid("70707070-7070-7070-7070-707070707002"),
+                            CreatedAt = new DateTime(2026, 1, 2, 17, 35, 50, 260, DateTimeKind.Utc).AddTicks(8431),
+                            MeetingId = new Guid("60606060-6060-6060-6060-606060606002"),
+                            OrganisationId = new Guid("99999999-9999-9999-9999-999999999004")
+                        });
                 });
 
             modelBuilder.Entity("Wx1.Unicorn.Api.Gateway.Core.Entities.PersonProject", b =>
@@ -582,6 +1009,29 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("PersonProjects", "Gateway");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("80808080-8080-8080-8080-808080808001"),
+                            CreatedAt = new DateTime(2026, 1, 2, 17, 35, 50, 260, DateTimeKind.Utc).AddTicks(8435),
+                            PersonId = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc01"),
+                            ProjectId = new Guid("90909090-9090-9090-9090-909090909001")
+                        },
+                        new
+                        {
+                            Id = new Guid("80808080-8080-8080-8080-808080808002"),
+                            CreatedAt = new DateTime(2026, 1, 2, 17, 35, 50, 260, DateTimeKind.Utc).AddTicks(8437),
+                            PersonId = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc02"),
+                            ProjectId = new Guid("90909090-9090-9090-9090-909090909001")
+                        },
+                        new
+                        {
+                            Id = new Guid("80808080-8080-8080-8080-808080808003"),
+                            CreatedAt = new DateTime(2026, 1, 2, 17, 35, 50, 260, DateTimeKind.Utc).AddTicks(8440),
+                            PersonId = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc03"),
+                            ProjectId = new Guid("90909090-9090-9090-9090-909090909002")
+                        });
                 });
 
             modelBuilder.Entity("LogisticMeetingAttendee", b =>
