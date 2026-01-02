@@ -36,9 +36,19 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
         #endregion Location
 
         #region Logistic
-        modelBuilder.Entity<Logistic>().Property(l => l.ProgressStatus).HasMaxLength(50);
         modelBuilder.Entity<Logistic>().Property(l => l.ExtraInfo).HasMaxLength(1000);
         modelBuilder.Entity<Logistic>().Property(l => l.Price).HasPrecision(18, 2);
+        modelBuilder.Entity<Logistic>()
+            .HasOne(l => l.StartLocation)
+            .WithMany(loc=>loc.LogisticsWithThisStartLocation)
+            .HasForeignKey(l => l.StartLocationId)
+            .OnDelete(DeleteBehavior.Restrict); // No deleting of Location if Logistics exist
+        modelBuilder.Entity<Logistic>()
+            .HasOne(l => l.EndLocation)
+            .WithMany(loc=>loc.LogisticsWithThisEndLocation)
+            .HasForeignKey(l => l.EndLocationId)
+            .OnDelete(DeleteBehavior.Restrict); // No deleting of Location if Logistics exist
+ ;
         #endregion Logistic
 
         #region LogisticType
