@@ -37,6 +37,7 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
 
         #region Logistic
         modelBuilder.Entity<Logistic>().Property(l => l.ExtraInfo).HasMaxLength(1000);
+        modelBuilder.Entity<Logistic>().Property(l => l.Description).HasMaxLength(500);
         modelBuilder.Entity<Logistic>().Property(l => l.Price).HasPrecision(18, 2);
         modelBuilder.Entity<Logistic>()
             .HasOne(l => l.StartLocation)

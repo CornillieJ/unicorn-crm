@@ -7,6 +7,7 @@ public class Logistic : BaseEntity
     public DateTime StartDate { get; set; }
     public DateTime EndDate { get; set; }
     public decimal Price { get; set; }
+    public string Description { get; set; }
     public string ExtraInfo { get; set; }
 
     // Navigation props
