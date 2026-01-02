@@ -1,11 +1,11 @@
 ﻿using Wx1.Unicorn.Api.Gateway.Core.Exceptions;
 using Wx1.Unicorn.Api.Shared;
 using Wx1.Unicorn.Api.Shared.Services.Models.ResultModels;
+
 namespace Wx1.Unicorn.Api.Gateway.Core.Helpers;
 
 public static class ErrorHandlingService
 {
-
     public static async Task<ResultModel<T>> TryAsync<T>(Func<Task<T>> func)
     {
         try

@@ -1,5 +1,6 @@
 using System.Net.Http.Headers;
 using Wx1.Unicorn.Api.Gateway.Core.Services.Api.Interfaces;
+
 namespace Wx1.Unicorn.Api.Gateway.Core.Services.Api;
 
 public class TokenService : ITokenService
@@ -9,7 +10,9 @@ public class TokenService : ITokenService
     public void ApplyTokenToHttpClient(HttpClient httpClient)
     {
         if (!string.IsNullOrEmpty(Token))
-            httpClient.DefaultRequestHeaders.Authorization =
-                new AuthenticationHeaderValue("Bearer", Token);
+            httpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue(
+                "Bearer",
+                Token
+            );
     }
 }

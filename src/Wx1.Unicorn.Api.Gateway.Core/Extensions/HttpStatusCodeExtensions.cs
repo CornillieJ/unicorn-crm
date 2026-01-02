@@ -1,5 +1,6 @@
 ﻿using System.Net;
 using Wx1.Unicorn.Api.Shared;
+
 namespace Wx1.Unicorn.Api.Gateway.Core.Extensions;
 
 public static class HttpStatusCodeExtensions
@@ -23,7 +24,7 @@ public static class HttpStatusCodeExtensions
             HttpStatusCode.RequestTimeout => ErrorType.Internal,
             HttpStatusCode.InsufficientStorage => ErrorType.Internal,
             HttpStatusCode.LoopDetected => ErrorType.Internal,
-            _ => ErrorType.Unknown
+            _ => ErrorType.Unknown,
         };
     }
 }

@@ -6,6 +6,7 @@ public class ClassificationClearance : BaseEntity
 {
     // CRM Ids
     public Guid ClearanceId { get; set; }
+
     // PM Ids
     public Guid ClassificationId { get; set; }
 }

@@ -6,6 +6,7 @@ public class Encounter : BaseEntity
 {
     //CRM Ids
     public Guid RelationId { get; set; }
+
     //PM Ids
     public Guid MeetingId { get; set; }
 }

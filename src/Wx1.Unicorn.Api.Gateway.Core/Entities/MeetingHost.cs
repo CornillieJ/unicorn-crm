@@ -6,6 +6,7 @@ public class MeetingHost : BaseEntity
 {
     // Crm Ids
     public Guid OrganisationId { get; set; }
+
     // PM Ids
     public Guid MeetingId { get; set; }
 }

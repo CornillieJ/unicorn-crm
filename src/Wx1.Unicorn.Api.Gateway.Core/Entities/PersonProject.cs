@@ -6,6 +6,7 @@ public class PersonProject : BaseEntity
 {
     // Crm Ids
     public Guid PersonId { get; set; }
+
     // PM Ids
     public Guid ProjectId { get; set; }
 }

@@ -2,8 +2,9 @@
 
 public class ProjectOrganisations
 {
-   // CRM Ids
-   public Guid OrganisationId { get; set; }
-   // PM Ids
-   public Guid ProjectId { get; set; }
+    // CRM Ids
+    public Guid OrganisationId { get; set; }
+
+    // PM Ids
+    public Guid ProjectId { get; set; }
 }

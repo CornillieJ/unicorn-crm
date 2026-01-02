@@ -12,5 +12,5 @@ public enum ErrorType
     Unknown,
     Internal,
     BadRequest,
-    TooManyRequests
+    TooManyRequests,
 }
