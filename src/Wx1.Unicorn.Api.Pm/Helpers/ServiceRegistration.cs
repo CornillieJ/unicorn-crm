@@ -20,7 +20,7 @@ internal static class ServiceRegistration
         MappingConfig.RegisterMappings();
         // Register services
         services.AddScoped<IProjectsService, ProjectsService>();
-        services.AddScoped<IClassificationService, ClassificationService>();
+        services.AddScoped<IClassificationLevelsService, ClassificationLevelsService>();
         services.AddScoped<IDocumentsService, DocumentsService>();
         services.AddScoped<IEventsService, EventsService>();
         services.AddScoped<IDocumentTypesService, DocumentTypesService>();
