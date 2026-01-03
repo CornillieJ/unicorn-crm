@@ -149,7 +149,7 @@ namespace Wx1.Unicorn.Api.Gateway.Extensions
 
             return new ApplicationUserUpdateRequestModel
             {
-                Id = Guid.Parse(dto.Id),
+                Id = dto.Id,
                 Email = dto.Email,
                 UserName = dto.UserName,
             };
