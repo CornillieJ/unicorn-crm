@@ -20,19 +20,19 @@ internal static class ServiceRegistration
         MappingConfig.RegisterMappings();
         // Register services
         services.AddScoped<IProjectsService, ProjectsService>();
-        services.AddScoped<IClassificationService, ClassificationService>();
+        services.AddScoped<IClassificationLevelsService, ClassificationLevelsService>();
         services.AddScoped<IDocumentsService, DocumentsService>();
+        services.AddScoped<IEventsService, EventsService>();
         services.AddScoped<IDocumentTypesService, DocumentTypesService>();
-        services.AddScoped<IEventService, EventService>();
         services.AddScoped<IMeetingRoomService, MeetingRoomService>();
-        services.AddScoped<IMeetingTypeService, MeetingTypeService>();
+        services.AddScoped<IMeetingTypesService, MeetingTypesService>();
         services.AddScoped<IMeetingsService, MeetingsService>();
         services.AddScoped<IProgressStatusService, ProgressStatusService>();
         services.AddScoped<IProjectStatusesService, ProjectStatusesService>();
         services.AddScoped<IProjectTypesService, ProjectTypesService>();
         services.AddScoped<IRequestStatusService, RequestStatusService>();
-        services.AddScoped<ISecurityService, SecurityService>();
-        services.AddScoped<ISessionService, SessionService>();
+        services.AddScoped<ISecurityLevelsService, SecurityLevelsService>();
+        services.AddScoped<ISessionsService, SessionsService>();
         services.AddScoped<ISessionTypeService, SessionTypeService>();
         services.AddScoped<ITopicsService, TopicsService>();
         services.AddMapster();
