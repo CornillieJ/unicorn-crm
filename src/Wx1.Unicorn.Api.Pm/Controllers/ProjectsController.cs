@@ -100,7 +100,7 @@ namespace Wx1.Unicorn.Api.Pm.Controllers
                 ?? [];
             var meetingResult = await _meetingsService.GetByIdsAsync(meetingIds);
 
-            return result.ToActionResult(
+            return meetingResult.ToActionResult(
                 this,
                 m => Ok(Mapper.Map<IEnumerable<Meeting>, IEnumerable<MeetingDto>>(m))
             );
