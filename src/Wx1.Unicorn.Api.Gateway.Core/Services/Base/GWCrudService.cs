@@ -50,16 +50,15 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Services.Base
         {
             //Get item from the api
             var item = await _apiService.GetAsync<TDto>($"{BaseUrl}/{id}");
-
-            //NULL CHECKS?
+            if (item is null) return ResultModel<TDto>.Failure(ErrorType.NotFound, "Item not found");
 
             return ResultModel<TDto>.Success(item);
         }
 
-        public async Task<ResultModel<TDto>> UpdateAsync(TDto itemDto)
+        public async Task<ResultModel<TDto>> UpdateAsync(Guid id, TDto itemDto)
         {
             // Update item via api
-            var updatedItem = await _apiService.PutAsync<PersonDto>($"{BaseUrl}/{itemDto.Id}", itemDto);
+            var updatedItem = await _apiService.PutAsync<TDto>($"{BaseUrl}/{id}", itemDto);
             if (updatedItem is null) return ResultModel<TDto>.Failure(ErrorType.NotFound, "Item not found");
 
             return ResultModel<TDto>.Success(updatedItem);
