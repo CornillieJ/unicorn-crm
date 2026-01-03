@@ -1,4 +1,6 @@
 ﻿using Microsoft.AspNetCore.Authentication;
+using Wx1.Unicorn.Api.Gateway.Core.Services.Api;
+using Wx1.Unicorn.Api.Gateway.Core.Services.Api.Interfaces;
 
 namespace Wx1.Unicorn.Api.Gateway.Helpers;
 
@@ -14,5 +16,7 @@ internal static class ServiceRegistration
     {
         // Register services
         services.AddScoped<IAuthenticationService, AuthenticationService>();
+        services.AddScoped<IApiService, ApiService>();
+        services.AddScoped<ITokenService, TokenService>();
     }
 }
