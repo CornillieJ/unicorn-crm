@@ -1,19 +1,20 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Net;
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using System.Text;
 using System.Threading.Tasks;
 using Wx1.Unicorn.Api.Gateway.Core.Exceptions;
 using Wx1.Unicorn.Api.Gateway.Core.Extensions;
-using Wx1.Unicorn.Api.Gateway.Core.Interfaces;
+using Wx1.Unicorn.Api.Gateway.Core.Services.Api;
+using Wx1.Unicorn.Api.Gateway.Core.Services.Api.Interfaces;
+using Wx1.Unicorn.Api.Gateway.Core.Services.Interfaces;
 using Wx1.Unicorn.Api.Shared.Services.Models.ResultModels;
 
 namespace Wx1.Unicorn.Api.Gateway.Core.Services
 {
-    public class ApiService : IApiService
+    public class TopicsService : ITopicsService
     {
         protected readonly HttpClient HttpClient;
         private readonly ITokenService _tokenService;
@@ -27,79 +28,50 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Services
             );
         }
 
-        public ApiService(HttpClient httpClient, ITokenService tokenService)
+        public TopicsService(HttpClient httpClient, ITokenService tokenService)
         {
             HttpClient = httpClient;
             _tokenService = tokenService;
         }
-
-        public async Task<ResultModel<T>> GetAsync<T>(string url)
+        public async Task<ResultModel<T>> GetMeetingsWithinTopicAsync<T>(string url, object id)
         {
             return await ErrorHandlingService.TryAsync(async () =>
             {
                 _tokenService.ApplyTokenToHttpClient(HttpClient);
 
                 url = url.Trim('/');
-                var response = await HttpClient.GetAsync(url);
+                var response = await HttpClient.GetAsync($"{url}/{id}/Meetings");
                 if (!response.IsSuccessStatusCode)
                     await HandleErrorResponse(response);
                 return await response.Content.ReadFromJsonAsync<T>();
             });
         }
 
-        public async Task<ResultModel<T>> GetAsync<T>(string url, object id)
+        public async Task<ResultModel<T>> GetProjectsWithinTopicAsync<T>(string url, object id)
         {
             return await ErrorHandlingService.TryAsync(async () =>
             {
                 _tokenService.ApplyTokenToHttpClient(HttpClient);
 
                 url = url.Trim('/');
-                var response = await HttpClient.GetAsync($"{url}/{id}");
+                var response = await HttpClient.GetAsync($"{url}/{id}/Projects");
                 if (!response.IsSuccessStatusCode)
                     await HandleErrorResponse(response);
                 return await response.Content.ReadFromJsonAsync<T>();
             });
         }
 
-        public async Task<ResultModel<T>> PostAsync<T>(string url, object data)
+        public async Task<ResultModel<T>> GetSessionsWithinTopicAsync<T>(string url, object id)
         {
             return await ErrorHandlingService.TryAsync(async () =>
             {
                 _tokenService.ApplyTokenToHttpClient(HttpClient);
 
                 url = url.Trim('/');
-                var response = await HttpClient.PostAsJsonAsync(url, data);
+                var response = await HttpClient.GetAsync($"{url}/{id}/Sessions");
                 if (!response.IsSuccessStatusCode)
                     await HandleErrorResponse(response);
                 return await response.Content.ReadFromJsonAsync<T>();
-            });
-        }
-
-        public async Task<ResultModel<T>> PutAsync<T>(string url, object data)
-        {
-            return await ErrorHandlingService.TryAsync(async () =>
-            {
-                _tokenService.ApplyTokenToHttpClient(HttpClient);
-
-                url = url.Trim('/');
-                var response = await HttpClient.PutAsJsonAsync(url, data);
-                if (!response.IsSuccessStatusCode)
-                    await HandleErrorResponse(response);
-                return await response.Content.ReadFromJsonAsync<T>();
-            });
-        }
-
-        public async Task<ResultModel<bool>> DeleteAsync(string url, object id)
-        {
-            return await ErrorHandlingService.TryAsync(async () =>
-            {
-                _tokenService.ApplyTokenToHttpClient(HttpClient);
-
-                url = url.Trim('/');
-                var response = await HttpClient.DeleteAsync($"{url}/{id}");
-                if (!response.IsSuccessStatusCode)
-                    await HandleErrorResponse(response);
-                return true;
             });
         }
 
