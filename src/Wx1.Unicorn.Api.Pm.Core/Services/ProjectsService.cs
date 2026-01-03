@@ -181,6 +181,18 @@ namespace Wx1.Unicorn.Api.Pm.Core.Services
             });
         }
 
+        public async Task<ResultModel<IEnumerable<Project>>> GetByClassificationLevelIdAsync(
+            Guid classificationId
+        )
+        {
+            return await ServiceHelper.TryAsync<IEnumerable<Project>>(async () =>
+            {
+                return await _dbContext
+                    .Projects.Where(x => x.ClassificationLevelId == classificationId)
+                    .ToListAsync();
+            });
+        }
+
         private async Task<bool> DoesEntityAlreadyExist(ProjectCreateRequestModel requestModel)
         {
             string name = requestModel.Name?.Trim() ?? string.Empty;
