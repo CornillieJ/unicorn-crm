@@ -3,43 +3,38 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Wx1.Unicorn.Api.Gateway.Core.Exceptions;
+using Wx1.Unicorn.Api.Shared;
+using Wx1.Unicorn.Api.Shared.Services.Models.ResultModels;
 
 namespace Wx1.Unicorn.Api.Gateway.Core.Services
 {
     public class ErrorHandlingService
     {
-
-        public async Task<T?> TryExecuteAsync<T>(Func<Task<T?>> action)
+        public static async Task<ResultModel<T>> TryAsync<T>(Func<Task<T>> func)
         {
             try
             {
-                return await action();
+                var value = await func();
+                if (value == null)
+                    throw new KeyNotFoundException();
+                return ResultModel<T>.Success(value);
+            }
+            catch (KeyNotFoundException keyException)
+            {
+                if (string.IsNullOrWhiteSpace(keyException.Message))
+                    return ResultModel<T>.NotFound("No Result");
+
+                return ResultModel<T>.NotFound(keyException.Message);
+            }
+            catch (ApiException apiException)
+            {
+                return ResultModel<T>.Failure(apiException.ErrorType, apiException.Message);
             }
             catch (Exception ex)
             {
-                HandleException(ex);
-                return default;
+                return ResultModel<T>.Failure(ErrorType.Unknown, ex.Message);
             }
-        }
-
-        public async Task TryExecuteAsync(Func<Task> action)
-        {
-            try
-            {
-                await action();
-            }
-            catch (Exception ex)
-            {
-                HandleException(ex);
-            }
-        }
-
-        private void HandleException(Exception exception)
-        {
-            var errorMessage = exception.Message;
-            //TODO: Write custom logic to catch API errors, log them, show notifications, etc.
-            // This is different from my ServiceHelper since this is focused on API error handling
-            // The serviceHelper wraps the result in a ResultModel, this does not.
         }
     }
 }
