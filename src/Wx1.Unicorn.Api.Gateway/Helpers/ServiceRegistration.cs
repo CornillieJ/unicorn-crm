@@ -21,5 +21,6 @@ internal static class ServiceRegistration
         services.AddScoped<IApiService, ApiService>();
         services.AddScoped<ITokenService, TokenService>();
         services.AddScoped<ITopicsService, TopicsService>();
+        services.AddScoped<IPeopleDocumentTypesService, PeopleDocumentTypesService>();
     }
 }

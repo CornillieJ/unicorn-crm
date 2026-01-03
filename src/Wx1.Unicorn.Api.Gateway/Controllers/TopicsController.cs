@@ -9,31 +9,31 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers;
 
 public class TopicsController : PassThroughController<TopicDto>
 {
-    private readonly ITopicsService _topicsService;
+    private readonly ITopicsService _service;
     public TopicsController(IApiService apiService, ITopicsService topicsService)
         : base(apiService, "api/topics") 
     {
-        _topicsService = topicsService;
+        _service = topicsService;
     }
 
     //{id}/Meetings endpoint
     public async Task<IActionResult> GetAllMeetingsWithinTopic(Guid id)
     {
-        var result = await _topicsService.GetMeetingsWithinTopicAsync<IEnumerable<MeetingDto>>(EndpointUrl, id);
+        var result = await _service.GetMeetingsWithinTopicAsync<IEnumerable<MeetingDto>>(EndpointUrl, id);
         return result.ToActionResult(this, x => Ok(x));
     }
 
     //{id}/Projects endpoint
     public async Task<IActionResult> GetAllProjectsWithinTopic(Guid id)
     {
-        var result = await _topicsService.GetProjectsWithinTopicAsync<IEnumerable<ProjectDto>>(EndpointUrl, id);
+        var result = await _service.GetProjectsWithinTopicAsync<IEnumerable<ProjectDto>>(EndpointUrl, id);
         return result.ToActionResult(this, x => Ok(x));
     }
 
     //{id}/Sessions endpoint
     public async Task<IActionResult> GetAllSessionsWithinTopic(Guid id)
     {
-        var result = await _topicsService.GetSessionsWithinTopicAsync<IEnumerable<SessionDto>>(EndpointUrl, id);
+        var result = await _service.GetSessionsWithinTopicAsync<IEnumerable<SessionDto>>(EndpointUrl, id);
         return result.ToActionResult(this, x => Ok(x));
     }
 }
