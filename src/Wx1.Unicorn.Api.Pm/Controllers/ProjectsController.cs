@@ -10,14 +10,14 @@ namespace Wx1.Unicorn.Api.Pm.Controllers
 {
     public class ProjectsController : CrudController<Project, ProjectDto, IProjectsService>
     {
-        private readonly IEventService _eventService;
+        private readonly IEventsService _eventService;
         private readonly ITopicsService _topicsService;
         private readonly IDocumentsService _documentsService;
         private readonly IMeetingsService _meetingsService;
 
         public ProjectsController(
             IProjectsService service,
-            IEventService eventService,
+            IEventsService eventService,
             ITopicsService topicsService,
             IDocumentsService documentsService,
             IMeetingsService meetingsService,
@@ -100,7 +100,7 @@ namespace Wx1.Unicorn.Api.Pm.Controllers
                 ?? [];
             var meetingResult = await _meetingsService.GetByIdsAsync(meetingIds);
 
-            return meetingResult.ToActionResult(
+            return result.ToActionResult(
                 this,
                 m => Ok(Mapper.Map<IEnumerable<Meeting>, IEnumerable<MeetingDto>>(m))
             );

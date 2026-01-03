@@ -11,11 +11,11 @@ using Wx1.Unicorn.Api.Shared.Services.Models.ResultModels;
 
 namespace Wx1.Unicorn.Api.Pm.Core.Services;
 
-public class SessionService : BaseService<Session>, ISessionService
+public class SessionsService : BaseService<Session>, ISessionsService
 {
     private readonly ApplicationDbContext _dbContext;
 
-    public SessionService(ApplicationDbContext dbContext)
+    public SessionsService(ApplicationDbContext dbContext)
         : base(dbContext, dbContext.Sessions)
     {
         _dbContext = dbContext;

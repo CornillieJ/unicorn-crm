@@ -10,13 +10,13 @@ namespace Wx1.Unicorn.Api.Pm.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
-    public class SessionsController : CrudController<Session, SessionDto, ISessionService>
+    public class SessionsController : CrudController<Session, SessionDto, ISessionsService>
     {
         private readonly ITopicsService _topicsService;
         private readonly IMeetingsService _meetingsService;
 
         public SessionsController(
-            ISessionService service,
+            ISessionsService service,
             ITopicsService topicsService,
             IMeetingsService meetingsService,
             IMapper mapper
