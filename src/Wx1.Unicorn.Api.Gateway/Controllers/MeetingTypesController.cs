@@ -1,0 +1,26 @@
+﻿using Microsoft.AspNetCore.Mvc;
+using Wx1.Unicorn.Api.Contracts.Dtos.Pm;
+using Wx1.Unicorn.Api.Gateway.Controllers.Base;
+using Wx1.Unicorn.Api.Gateway.Core.Services.Api.Interfaces;
+using Wx1.Unicorn.Api.Gateway.Core.Services.Interfaces;
+using Wx1.Unicorn.Api.Shared.Extensions;
+
+namespace Wx1.Unicorn.Api.Gateway.Controllers
+{
+    public class MeetingTypesController : PassThroughController<MeetingTypeDto>
+    {
+        private readonly IMeetingTypesService _service;
+        public MeetingTypesController(IApiService apiService, IMeetingTypesService meetingtypesService)
+            : base(apiService, "api/historytypes")
+        {
+            _service = meetingtypesService;
+        }
+
+        //{id}/Histories endpoint
+        public async Task<IActionResult> GetAllMeetingsOfType(Guid id)
+        {
+            var result = await _service.GetMeetingsOfTypeAsync<IEnumerable<MeetingDto>>(EndpointUrl, id);
+            return result.ToActionResult(this, x => Ok(x));
+        }
+    }
+}

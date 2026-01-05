@@ -1,0 +1,26 @@
+﻿using Microsoft.AspNetCore.Mvc;
+using Wx1.Unicorn.Api.Contracts.Dtos.Crm;
+using Wx1.Unicorn.Api.Gateway.Controllers.Base;
+using Wx1.Unicorn.Api.Gateway.Core.Services.Api.Interfaces;
+using Wx1.Unicorn.Api.Gateway.Core.Services.Interfaces;
+using Wx1.Unicorn.Api.Shared.Extensions;
+
+namespace Wx1.Unicorn.Api.Gateway.Controllers
+{
+    public class PositionsController : PassThroughController<PositionDto>
+    {
+        private readonly IPositionsService _service;
+        public PositionsController(IApiService apiService, IPositionsService positionsService)
+            : base(apiService, "api/positions")
+        {
+            _service = positionsService;
+        }
+
+        //{id}/People endpoint
+        public async Task<IActionResult> GetAllPeopleWithPosition(Guid id)
+        {
+            var result = await _service.GetPeopleWithinPositionAsync<IEnumerable<PersonDto>>(EndpointUrl, id);
+            return result.ToActionResult(this, x => Ok(x));
+        }
+    }
+}
