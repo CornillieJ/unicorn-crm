@@ -7,19 +7,19 @@ using Wx1.Unicorn.Api.Shared.Extensions;
 
 namespace Wx1.Unicorn.Api.Gateway.Controllers
 {
-    public class PMDocumentsController : PassThroughController<DocumentDto>
+    public class PMDocumentTypesController : PassThroughController<DocumentTypeDto>
     {
         private readonly IPMDocumentTypesService _service;
-        public PMDocumentsController(IApiService apiService, IPMDocumentTypesService documenttypesService)
+        public PMDocumentTypesController(IApiService apiService, IPMDocumentTypesService documenttypesService)
             : base(apiService, "api/documenttypes")
         {
             _service = documenttypesService;
         }
 
-        //{id}/Histories endpoint
+        //{id}/Documents endpoint
         public async Task<IActionResult> GetAllDocumentsOfType(Guid id)
         {
-            var result = await _service.GetDocumentsOfTypeAsync<IEnumerable<MeetingDto>>(EndpointUrl, id);
+            var result = await _service.GetDocumentsOfTypeAsync<IEnumerable<DocumentDto>>(EndpointUrl, id);
             return result.ToActionResult(this, x => Ok(x));
         }
     }

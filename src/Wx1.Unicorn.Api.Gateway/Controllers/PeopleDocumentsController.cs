@@ -9,17 +9,38 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
 {
     public class PeopleDocumentsController : PassThroughController<DocumentDto>
     {
-        private readonly IPeopleDocumentTypesService _service;
-        public PeopleDocumentsController(IApiService apiService, IPeopleDocumentTypesService documentTypesService)
+        private readonly IPeopleDocumentsService _service;
+        public PeopleDocumentsController(IApiService apiService, IPeopleDocumentsService documentsService)
             : base(apiService, "api/documents")
         {
-            _service = documentTypesService;
+            _service = documentsService;
         }
 
-        //{id}/Documents endpoint
-        public async Task<IActionResult> GetAllDocumentsOfType(Guid id)
+        //{id}/download endpoint
+        public async Task<IActionResult> DownloadDocument(Guid id)
         {
-            var result = await _service.GetDocumentsOfTypeAsync<IEnumerable<DocumentDto>>(EndpointUrl, id);
+            var result = await _service.DownloadDocumentAsync<IEnumerable<DocumentDto>>(EndpointUrl, id);
+            return result.ToActionResult(this, x => Ok(x));
+        }
+
+        //by-types endpoint
+        public async Task<IActionResult> GetAllDocumentsOfTypes(IEnumerable<Guid> ids)
+        {
+            var result = await _service.GetDocumentsByTypesAsync<IEnumerable<DocumentDto>>(EndpointUrl, ids);
+            return result.ToActionResult(this, x => Ok(x));
+        }
+
+        //{id}/Person endpoint
+        public async Task<IActionResult> GetPersonRelatedToDocument(Guid id)
+        {
+            var result = await _service.GetPersonRelatedToDocumentAsync<IEnumerable<PersonDto>>(EndpointUrl, id);
+            return result.ToActionResult(this, x => Ok(x));
+        }
+
+        //{id}/Type endpoint
+        public async Task<IActionResult> GetTypeOfDocument(Guid id)
+        {
+            var result = await _service.GetTypeOfDocumentAsync<IEnumerable<DocumentTypeDto>>(EndpointUrl, id);
             return result.ToActionResult(this, x => Ok(x));
         }
     }
