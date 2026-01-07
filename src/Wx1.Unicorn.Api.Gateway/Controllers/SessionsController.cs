@@ -1,8 +1,8 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Wx1.Unicorn.Api.Contracts.Dtos.Pm;
 using Wx1.Unicorn.Api.Gateway.Controllers.Base;
-using Wx1.Unicorn.Api.Gateway.Core.Services;
 using Wx1.Unicorn.Api.Gateway.Core.Services.Api.Interfaces;
+using Wx1.Unicorn.Api.Gateway.Core.Services.Interfaces;
 using Wx1.Unicorn.Api.Shared.Extensions;
 
 namespace Wx1.Unicorn.Api.Gateway.Controllers

@@ -11,12 +11,12 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
     {
         private readonly IMeetingTypesService _service;
         public MeetingTypesController(IApiService apiService, IMeetingTypesService meetingtypesService)
-            : base(apiService, "api/historytypes")
+            : base(apiService, "api/meetingtypes")
         {
             _service = meetingtypesService;
         }
 
-        //{id}/Histories endpoint
+        //{id}/Meetings endpoint
         public async Task<IActionResult> GetAllMeetingsOfType(Guid id)
         {
             var result = await _service.GetMeetingsOfTypeAsync<IEnumerable<MeetingDto>>(EndpointUrl, id);

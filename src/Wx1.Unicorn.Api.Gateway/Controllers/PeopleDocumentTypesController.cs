@@ -11,7 +11,7 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
     {
         private readonly IPeopleDocumentTypesService _service;
         public PeopleDocumentTypesController(IApiService apiService, IPeopleDocumentTypesService documentTypesService)
-            : base(apiService, "api/documents")
+            : base(apiService, "api/documenttypes")
         {
             _service = documentTypesService;
         }

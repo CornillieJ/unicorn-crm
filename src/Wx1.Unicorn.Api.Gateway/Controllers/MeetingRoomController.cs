@@ -23,7 +23,7 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
             return result.ToActionResult(this, x => Ok(x));
         }
 
-        //{id}/Meeting/On-date/Date endpoint
+        //{id}/Meeting/On-date/{dateTime} endpoint
         public async Task<IActionResult> GetAllProjectsWithinTopic(Guid id, DateTime date)
         {
             var result = await _service.GetMeetingWithinMeetingRoomOnDateAsync<IEnumerable<MeetingDto>>(EndpointUrl, id, date);

@@ -8,6 +8,7 @@ using System.Threading.Tasks;
 using Wx1.Unicorn.Api.Gateway.Core.Exceptions;
 using Wx1.Unicorn.Api.Gateway.Core.Extensions;
 using Wx1.Unicorn.Api.Gateway.Core.Services.Api.Interfaces;
+using Wx1.Unicorn.Api.Gateway.Core.Services.Interfaces;
 using Wx1.Unicorn.Api.Shared.Services.Models.ResultModels;
 
 namespace Wx1.Unicorn.Api.Gateway.Core.Services
