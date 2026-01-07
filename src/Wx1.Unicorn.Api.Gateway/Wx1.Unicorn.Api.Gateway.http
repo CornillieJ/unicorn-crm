@@ -1,4 +1,5 @@
-@Wx1.Unicorn.Api.Gateway_HostAddress = http://localhost:5120
+@Wx1.Unicorn.Api.Gateway_HostAddress = http://localhost:7294 
+# 5120
 
 GET {{Wx1.Unicorn.Api.Gateway_HostAddress}}/weatherforecast/
 Accept: application/json
