@@ -40,6 +40,10 @@ public class DocumentsService : BaseService<Document>, IDocumentsService
 
         return await ServiceHelper.TryAsync<Document>(async () =>
         {
+            var documentType = await GetRelatedEntityByIdAsync(_dbContext.DocumentTypes, createRequestModel.TypeId) ?? throw new KeyNotFoundException("DocumentType not found");
+            var documentProjects = await GetRelatedEntityByIdsAsync(_dbContext.Projects, createRequestModel.ProjectIds) ?? [];
+            var documentmeetings = await GetRelatedEntityByIdsAsync(_dbContext.Meetings, createRequestModel.MeetingIds) ?? [];
+
             var document = new Document()
             {
                 Name = createRequestModel.Name?.Trim(),
@@ -48,11 +52,11 @@ public class DocumentsService : BaseService<Document>, IDocumentsService
                 Description = createRequestModel.Description?.Trim(),
                 CreatedAt = DateTime.UtcNow,
                 UpdatedAt = DateTime.UtcNow,
+                Type = documentType,
+                TypeId = documentType.Id,
+                Projects = documentProjects,
+                Meetings = documentmeetings,
             };
-
-            document.Type = await GetRelatedEntityByIdAsync(_dbContext.DocumentTypes, createRequestModel.TypeId) ?? throw new KeyNotFoundException("DocumentType not found"); ;
-            document.Projects = await GetRelatedEntityByIdsAsync(_dbContext.Projects, createRequestModel.ProjectIds) ?? [];
-            document.Meetings = await GetRelatedEntityByIdsAsync(_dbContext.Meetings, createRequestModel.MeetingIds) ?? [];
 
             var entry = await _dbContext.Documents.AddAsync(document);
             await _dbContext.SaveChangesAsync();
@@ -76,6 +80,10 @@ public class DocumentsService : BaseService<Document>, IDocumentsService
             if (document == null)
                 throw new KeyNotFoundException("Document not found");
 
+            var documentType = await GetRelatedEntityByIdAsync(_dbContext.DocumentTypes, updateRequestModel.TypeId) ?? throw new KeyNotFoundException("DocumentType not found");
+            var documentProjects = await GetRelatedEntityByIdsAsync(_dbContext.Projects, updateRequestModel.ProjectIds);
+            var documentmeetings = await GetRelatedEntityByIdsAsync(_dbContext.Meetings, updateRequestModel.MeetingIds);
+
             //only change metadata here, not the file itself, responsibility of fileService
             document.Name = updateRequestModel.Name?.Trim() ?? document.Name;
             document.DocumentUrl = updateRequestModel.DocumentUrl?.Trim() ?? document.DocumentUrl;
@@ -83,9 +91,10 @@ public class DocumentsService : BaseService<Document>, IDocumentsService
             document.Description = updateRequestModel.Description?.Trim() ?? document.Description;
             document.UpdatedAt = DateTime.UtcNow;
 
-            document.Type = await GetRelatedEntityByIdAsync(_dbContext.DocumentTypes, updateRequestModel.TypeId) ?? document.Type;
-            document.Projects = await GetRelatedEntityByIdsAsync(_dbContext.Projects, updateRequestModel.ProjectIds) ?? document.Projects;
-            document.Meetings = await GetRelatedEntityByIdsAsync(_dbContext.Meetings, updateRequestModel.MeetingIds) ?? document.Meetings;
+            document.Type = documentType ?? document.Type;
+            document.TypeId = documentType.Id;
+            document.Projects = documentProjects ?? document.Projects;
+            document.Meetings = documentmeetings ?? document.Meetings;
 
             _dbContext.Documents.Update(document);
             await _dbContext.SaveChangesAsync();

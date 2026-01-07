@@ -8,7 +8,7 @@ using Wx1.Unicorn.Api.Shared.Controllers.Base;
 using Wx1.Unicorn.Api.Shared.Extensions;
 using Wx1.Unicorn.Api.Shared.Services.Models.ResultModels;
 
-namespace Wx1.Unicorn.Api.Pm.Controllers.Base
+namespace Wx1.Unicorn.Api.Pm.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]

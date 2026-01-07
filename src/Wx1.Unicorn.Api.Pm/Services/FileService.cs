@@ -1,44 +1,40 @@
 ﻿using FileTypeChecker;
 using FileTypeChecker.Abstracts;
+using MapsterMapper;
+using Wx1.Unicorn.Api.Contracts.Dtos.Pm;
+using Wx1.Unicorn.Api.Pm.Core.Services.Models.RequestModels;
+using Wx1.Unicorn.Api.Pm.Extensions;
 using Wx1.Unicorn.Api.Pm.Services.Interfaces;
 using Wx1.Unicorn.Api.Shared;
-using Wx1.Unicorn.Api.Shared.Mappers.Interfaces;
 using Wx1.Unicorn.Api.Shared.Services.Models.ResultModels;
 
 namespace Wx1.Unicorn.Api.Pm.Services
 {
     public class FileService : IFileService
     {
-        private readonly IMapper<Document, DocumentDto> _mapper;
+        private readonly IMapper _mapper;
         private readonly IFileSystem _fileSystem;
-        private const string DocumentRoot = "wwwRoot/Documents";
+        private const string _documentRoot = "wwwRoot/Documents";
         private readonly string _documentDirectory;
 
         public FileService(IMapper mapper, IFileSystem fileSystem)
         {
             _mapper = mapper;
             _fileSystem = fileSystem;
-            _documentDirectory = Path.Combine(Directory.GetCurrentDirectory(), DocumentRoot);
+            _documentDirectory = Path.Combine(Directory.GetCurrentDirectory(), _documentRoot);
             if (!Directory.Exists(_documentDirectory))
                 Directory.CreateDirectory(_documentDirectory);
         }
 
         public bool IsExternalUrl(string path)
         {
-            return Uri.TryCreate(path, UriKind.Absolute, out var uri)
-                && (uri.Scheme == Uri.UriSchemeHttp || uri.Scheme == Uri.UriSchemeHttps);
+            return Uri.TryCreate(path, UriKind.Absolute, out var uri) && (uri.Scheme == Uri.UriSchemeHttp || uri.Scheme == Uri.UriSchemeHttps);
         }
 
-        public async Task<ResultModel<DocumentCreateRequestModel>> SaveFileAndGetRequestModelAsync(
-            DocumentDto documentDto,
-            Stream content
-        )
+        public async Task<ResultModel<DocumentCreateRequestModel>> SaveFileAndGetRequestModelAsync(DocumentDto documentDto, Stream content)
         {
             if (documentDto == null || content == null || content.Length == 0)
-                return ResultModel<DocumentCreateRequestModel>.Failure(
-                    ErrorType.Validation,
-                    "Document invalid"
-                );
+                return ResultModel<DocumentCreateRequestModel>.Failure(ErrorType.Validation, "Document invalid");
 
             try
             {
@@ -47,17 +43,14 @@ namespace Wx1.Unicorn.Api.Pm.Services
                     content.Position = 0;
 
                 if (!await FileTypeValidator.IsTypeRecognizableAsync(content))
-                    return ResultModel<DocumentCreateRequestModel>.Failure(
-                        ErrorType.Validation,
-                        "File type not recognized"
-                    );
+                    return ResultModel<DocumentCreateRequestModel>.Failure(ErrorType.Validation, "File type not recognized");
 
                 IFileType fileType = await FileTypeValidator.GetFileTypeAsync(content);
                 string extension = fileType.Extension;
 
                 // Create unique file name
                 string fileName = $"{Guid.NewGuid()}.{extension}";
-                string relativePath = Path.Combine(DocumentRoot, fileName);
+                string relativePath = Path.Combine(_documentRoot, fileName);
                 string fullPath = Path.Combine(_documentDirectory, fileName);
 
                 // Save file
@@ -66,8 +59,7 @@ namespace Wx1.Unicorn.Api.Pm.Services
                     await content.CopyToAsync(fileStream);
                 }
 
-                var requestModel =
-                    _mapper.ToCreateRequestModel(documentDto) as DocumentCreateRequestModel;
+                var requestModel = documentDto.ToCreateRequestModel() as DocumentCreateRequestModel;
                 requestModel!.DocumentUrl = relativePath;
                 requestModel.ContentType = fileType.MimeType;
 
@@ -75,10 +67,7 @@ namespace Wx1.Unicorn.Api.Pm.Services
             }
             catch (Exception ex)
             {
-                return ResultModel<DocumentCreateRequestModel>.Failure(
-                    ErrorType.Internal,
-                    "An error occurred while saving the file"
-                );
+                return ResultModel<DocumentCreateRequestModel>.Failure(ErrorType.Internal, "An error occurred while saving the file");
             }
         }
 
@@ -101,10 +90,7 @@ namespace Wx1.Unicorn.Api.Pm.Services
             }
             catch (Exception ex)
             {
-                return ResultModel<Stream>.Failure(
-                    ErrorType.Internal,
-                    "An error occurred while reading the file"
-                );
+                return ResultModel<Stream>.Failure(ErrorType.Internal, "An error occurred while reading the file");
             }
         }
 
@@ -121,10 +107,7 @@ namespace Wx1.Unicorn.Api.Pm.Services
             }
             catch (Exception ex)
             {
-                return ResultModel<bool>.Failure(
-                    ErrorType.Internal,
-                    "An error occurred while deleting the file"
-                );
+                return ResultModel<bool>.Failure(ErrorType.Internal, "An error occurred while deleting the file");
             }
         }
 
@@ -152,10 +135,7 @@ namespace Wx1.Unicorn.Api.Pm.Services
 
         private static string GetFullPath(string relativePath)
         {
-            return Path.Combine(
-                Directory.GetCurrentDirectory(),
-                relativePath?.TrimStart('/', '\\') ?? string.Empty
-            );
+            return Path.Combine(Directory.GetCurrentDirectory(), relativePath?.TrimStart('/', '\\') ?? string.Empty);
         }
     }
 }
