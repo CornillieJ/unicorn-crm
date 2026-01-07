@@ -101,4 +101,15 @@ public class DocumentsService : BaseService<Document>, IDocumentsService
             return document;
         });
     }
+
+    public async Task<ResultModel<IEnumerable<Document>>> GetByTypeIdsAsync(IEnumerable<Guid> typeIds)
+    {
+        var ids = typeIds as Guid[] ?? typeIds.ToArray();
+
+        if (ids.Length == 0)
+            return ResultModel<IEnumerable<Document>>.Failure(ErrorType.Validation, "Type IDs cannot be empty");
+
+        return await ServiceHelper.TryAsync<IEnumerable<Document>>(async () =>
+            await IncludeProperties(_dbContext.Documents.Where(d => ids.Contains(d.TypeId))).ToListAsync());
+    }
 }

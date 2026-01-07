@@ -1,9 +1,10 @@
 ﻿using MapsterMapper;
 using Microsoft.AspNetCore.Mvc;
-using Wx1.Unicorn.Api.Contracts.Dtos.Crm;
+using Wx1.Unicorn.Api.Contracts.Dtos.Pm;
 using Wx1.Unicorn.Api.Pm.Core.Entities;
 using Wx1.Unicorn.Api.Pm.Core.Services.Interfaces;
 using Wx1.Unicorn.Api.Pm.Extensions;
+using Wx1.Unicorn.Api.Pm.Services.Interfaces;
 using Wx1.Unicorn.Api.Shared.Controllers.Base;
 using Wx1.Unicorn.Api.Shared.Extensions;
 using Wx1.Unicorn.Api.Shared.Services.Models.ResultModels;
@@ -16,11 +17,17 @@ namespace Wx1.Unicorn.Api.Pm.Controllers
     {
         private readonly IDocumentsService _service;
         private readonly IMapper _mapper;
+        private readonly IFileService _fileService;
+        private readonly IMeetingsService _meetingsService;
+        private readonly IProjectsService _projectsService;
 
-        public DocumentsController(IDocumentsService service, IMapper mapper)
+        public DocumentsController(IDocumentsService service, IMapper mapper, IFileService fileService, IMeetingsService meetingsService, IProjectsService projectsService)
         {
             _service = service;
             _mapper = mapper;
+            _fileService = fileService;
+            _meetingsService = meetingsService;
+            _projectsService = projectsService;
         }
 
         #region Normal endpoints
@@ -97,20 +104,15 @@ namespace Wx1.Unicorn.Api.Pm.Controllers
         public async Task<IActionResult> UploadDocument([FromForm] DocumentUploadDto dto)
         {
             //Save file and get the data
-            var saveResult = await _fileService.SaveFileAndGetRequestModelAsync(
-                dto.DocumentDto,
-                dto.File.OpenReadStream()
-            );
+            var saveResult = await _fileService.SaveFileAndGetRequestModelAsync(dto.DocumentDto, dto.File.OpenReadStream());
             if (!saveResult.IsSuccess)
                 return saveResult.ToActionResult(this, _ => NoContent());
 
             //Save to db if file saved
             var dbResult = await _service.CreateNewAsync(saveResult.Data);
 
-            return dbResult.ToActionResult(
-                this,
-                created =>
-                    CreatedAtAction(nameof(GetById), new { id = created.Id }, _mapper.ToDto(created))
+            return dbResult.ToActionResult(this,
+                created => CreatedAtAction(nameof(GetById), new { id = created.Id }, _mapper.Map<Document, DocumentDto>(created))
             );
         }
         #endregion Endpoints with file management
@@ -120,29 +122,31 @@ namespace Wx1.Unicorn.Api.Pm.Controllers
         public async Task<IActionResult> GetDocumentByTypeIds([FromQuery] Guid[] typeIds)
         {
             var result = await _service.GetByTypeIdsAsync(typeIds);
-            return result.ToActionResult(this, p => Ok(p.Select(_mapper.ToDto)));
+            return result.ToActionResult(this, p => Ok(_mapper.Map<IEnumerable<Document>, IEnumerable<DocumentDto>>(p)));
         }
 
         [HttpGet("{id:guid}/person")]
-        public async Task<IActionResult> GetPersonByDocument(Guid id)
+        public async Task<IActionResult> GetMeetingByDocument(Guid id)
         {
             var documentResult = await _service.GetByIdAsync(id);
             if (!documentResult.IsSuccess)
                 return documentResult.ToActionResult(this, _ => NoContent());
 
-            var personResult = await _peopleService.GetByIdAsync(documentResult.Data.PersonId);
-            return personResult.ToActionResult(this, p => Ok(_personMapper.ToDto(p)));
+            var meetingIds = documentResult.Data.Meetings.Select(m => m.Id);
+            var meetingResult = await _meetingsService.GetByIdsAsync(meetingIds);
+            return meetingResult.ToActionResult(this, m => Ok(_mapper.Map<IEnumerable<Meeting>, IEnumerable<MeetingDto>>(m)));
         }
 
-        [HttpGet("{id:guid}/type")]
-        public async Task<IActionResult> GetDocumentType(Guid id)
+        [HttpGet("{id:guid}/person")]
+        public async Task<IActionResult> GetProjectByDocument(Guid id)
         {
             var documentResult = await _service.GetByIdAsync(id);
             if (!documentResult.IsSuccess)
                 return documentResult.ToActionResult(this, _ => NoContent());
 
-            var typeResult = await _service.Types.GetByIdAsync(documentResult.Data.TypeId);
-            return typeResult.ToActionResult(this, t => Ok(_documentTypeMapper.ToDto(t)));
+            var projectIds = documentResult.Data.Projects.Select(p => p.Id);
+            var ProjectResult = await _projectsService.GetByIdsAsync(projectIds);
+            return ProjectResult.ToActionResult(this, p => Ok(_mapper.Map<IEnumerable<Project>, IEnumerable<ProjectDto>>(p)));
         }
         #endregion Subendpoints
     }
