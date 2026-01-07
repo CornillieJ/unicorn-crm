@@ -40,9 +40,15 @@ public class DocumentsService : BaseService<Document>, IDocumentsService
 
         return await ServiceHelper.TryAsync<Document>(async () =>
         {
-            var documentType = await GetRelatedEntityByIdAsync(_dbContext.DocumentTypes, createRequestModel.TypeId) ?? throw new KeyNotFoundException("DocumentType not found");
-            var documentProjects = await GetRelatedEntityByIdsAsync(_dbContext.Projects, createRequestModel.ProjectIds) ?? [];
-            var documentmeetings = await GetRelatedEntityByIdsAsync(_dbContext.Meetings, createRequestModel.MeetingIds) ?? [];
+            var documentType =
+                await GetRelatedEntityByIdAsync(_dbContext.DocumentTypes, createRequestModel.TypeId)
+                ?? throw new KeyNotFoundException("DocumentType not found");
+            var documentProjects =
+                await GetRelatedEntityByIdsAsync(_dbContext.Projects, createRequestModel.ProjectIds)
+                ?? [];
+            var documentmeetings =
+                await GetRelatedEntityByIdsAsync(_dbContext.Meetings, createRequestModel.MeetingIds)
+                ?? [];
 
             var document = new Document()
             {
@@ -80,9 +86,17 @@ public class DocumentsService : BaseService<Document>, IDocumentsService
             if (document == null)
                 throw new KeyNotFoundException("Document not found");
 
-            var documentType = await GetRelatedEntityByIdAsync(_dbContext.DocumentTypes, updateRequestModel.TypeId) ?? throw new KeyNotFoundException("DocumentType not found");
-            var documentProjects = await GetRelatedEntityByIdsAsync(_dbContext.Projects, updateRequestModel.ProjectIds);
-            var documentmeetings = await GetRelatedEntityByIdsAsync(_dbContext.Meetings, updateRequestModel.MeetingIds);
+            var documentType =
+                await GetRelatedEntityByIdAsync(_dbContext.DocumentTypes, updateRequestModel.TypeId)
+                ?? throw new KeyNotFoundException("DocumentType not found");
+            var documentProjects = await GetRelatedEntityByIdsAsync(
+                _dbContext.Projects,
+                updateRequestModel.ProjectIds
+            );
+            var documentmeetings = await GetRelatedEntityByIdsAsync(
+                _dbContext.Meetings,
+                updateRequestModel.MeetingIds
+            );
 
             //only change metadata here, not the file itself, responsibility of fileService
             document.Name = updateRequestModel.Name?.Trim() ?? document.Name;
@@ -102,14 +116,21 @@ public class DocumentsService : BaseService<Document>, IDocumentsService
         });
     }
 
-    public async Task<ResultModel<IEnumerable<Document>>> GetByTypeIdsAsync(IEnumerable<Guid> typeIds)
+    public async Task<ResultModel<IEnumerable<Document>>> GetByTypeIdsAsync(
+        IEnumerable<Guid> typeIds
+    )
     {
         var ids = typeIds as Guid[] ?? typeIds.ToArray();
 
         if (ids.Length == 0)
-            return ResultModel<IEnumerable<Document>>.Failure(ErrorType.Validation, "Type IDs cannot be empty");
+            return ResultModel<IEnumerable<Document>>.Failure(
+                ErrorType.Validation,
+                "Type IDs cannot be empty"
+            );
 
         return await ServiceHelper.TryAsync<IEnumerable<Document>>(async () =>
-            await IncludeProperties(_dbContext.Documents.Where(d => ids.Contains(d.TypeId))).ToListAsync());
+            await IncludeProperties(_dbContext.Documents.Where(d => ids.Contains(d.TypeId)))
+                .ToListAsync()
+        );
     }
 }

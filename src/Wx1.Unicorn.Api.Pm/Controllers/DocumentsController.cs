@@ -21,7 +21,13 @@ namespace Wx1.Unicorn.Api.Pm.Controllers
         private readonly IMeetingsService _meetingsService;
         private readonly IProjectsService _projectsService;
 
-        public DocumentsController(IDocumentsService service, IMapper mapper, IFileService fileService, IMeetingsService meetingsService, IProjectsService projectsService)
+        public DocumentsController(
+            IDocumentsService service,
+            IMapper mapper,
+            IFileService fileService,
+            IMeetingsService meetingsService,
+            IProjectsService projectsService
+        )
         {
             _service = service;
             _mapper = mapper;
@@ -36,7 +42,10 @@ namespace Wx1.Unicorn.Api.Pm.Controllers
         public virtual async Task<IActionResult> GetAll()
         {
             var result = await _service.GetAllAsync();
-            return result.ToActionResult(this, d => Ok(_mapper.Map<IEnumerable<Document>, IEnumerable<DocumentDto>>(d)));
+            return result.ToActionResult(
+                this,
+                d => Ok(_mapper.Map<IEnumerable<Document>, IEnumerable<DocumentDto>>(d))
+            );
         }
 
         [HttpGet("{id:guid}")]
@@ -104,15 +113,24 @@ namespace Wx1.Unicorn.Api.Pm.Controllers
         public async Task<IActionResult> UploadDocument([FromForm] DocumentUploadDto dto)
         {
             //Save file and get the data
-            var saveResult = await _fileService.SaveFileAndGetRequestModelAsync(dto.DocumentDto, dto.File.OpenReadStream());
+            var saveResult = await _fileService.SaveFileAndGetRequestModelAsync(
+                dto.DocumentDto,
+                dto.File.OpenReadStream()
+            );
             if (!saveResult.IsSuccess)
                 return saveResult.ToActionResult(this, _ => NoContent());
 
             //Save to db if file saved
             var dbResult = await _service.CreateNewAsync(saveResult.Data);
 
-            return dbResult.ToActionResult(this,
-                created => CreatedAtAction(nameof(GetById), new { id = created.Id }, _mapper.Map<Document, DocumentDto>(created))
+            return dbResult.ToActionResult(
+                this,
+                created =>
+                    CreatedAtAction(
+                        nameof(GetById),
+                        new { id = created.Id },
+                        _mapper.Map<Document, DocumentDto>(created)
+                    )
             );
         }
         #endregion Endpoints with file management
@@ -122,7 +140,10 @@ namespace Wx1.Unicorn.Api.Pm.Controllers
         public async Task<IActionResult> GetDocumentByTypeIds([FromQuery] Guid[] typeIds)
         {
             var result = await _service.GetByTypeIdsAsync(typeIds);
-            return result.ToActionResult(this, p => Ok(_mapper.Map<IEnumerable<Document>, IEnumerable<DocumentDto>>(p)));
+            return result.ToActionResult(
+                this,
+                p => Ok(_mapper.Map<IEnumerable<Document>, IEnumerable<DocumentDto>>(p))
+            );
         }
 
         [HttpGet("{id:guid}/meetings")]
@@ -134,7 +155,10 @@ namespace Wx1.Unicorn.Api.Pm.Controllers
 
             var meetingIds = documentResult.Data.Meetings.Select(m => m.Id);
             var meetingResult = await _meetingsService.GetByIdsAsync(meetingIds);
-            return meetingResult.ToActionResult(this, m => Ok(_mapper.Map<IEnumerable<Meeting>, IEnumerable<MeetingDto>>(m)));
+            return meetingResult.ToActionResult(
+                this,
+                m => Ok(_mapper.Map<IEnumerable<Meeting>, IEnumerable<MeetingDto>>(m))
+            );
         }
 
         [HttpGet("{id:guid}/projects")]
@@ -146,7 +170,10 @@ namespace Wx1.Unicorn.Api.Pm.Controllers
 
             var projectIds = documentResult.Data.Projects.Select(p => p.Id);
             var ProjectResult = await _projectsService.GetByIdsAsync(projectIds);
-            return ProjectResult.ToActionResult(this, p => Ok(_mapper.Map<IEnumerable<Project>, IEnumerable<ProjectDto>>(p)));
+            return ProjectResult.ToActionResult(
+                this,
+                p => Ok(_mapper.Map<IEnumerable<Project>, IEnumerable<ProjectDto>>(p))
+            );
         }
         #endregion Subendpoints
     }

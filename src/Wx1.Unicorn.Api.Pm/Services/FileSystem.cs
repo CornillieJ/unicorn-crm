@@ -1,5 +1,4 @@
-﻿
-namespace Wx1.Unicorn.Api.Pm.Services.Interfaces;
+﻿namespace Wx1.Unicorn.Api.Pm.Services.Interfaces;
 
 public class FileSystem : IFileSystem
 {

@@ -28,13 +28,20 @@ namespace Wx1.Unicorn.Api.Pm.Services
 
         public bool IsExternalUrl(string path)
         {
-            return Uri.TryCreate(path, UriKind.Absolute, out var uri) && (uri.Scheme == Uri.UriSchemeHttp || uri.Scheme == Uri.UriSchemeHttps);
+            return Uri.TryCreate(path, UriKind.Absolute, out var uri)
+                && (uri.Scheme == Uri.UriSchemeHttp || uri.Scheme == Uri.UriSchemeHttps);
         }
 
-        public async Task<ResultModel<DocumentCreateRequestModel>> SaveFileAndGetRequestModelAsync(DocumentDto documentDto, Stream content)
+        public async Task<ResultModel<DocumentCreateRequestModel>> SaveFileAndGetRequestModelAsync(
+            DocumentDto documentDto,
+            Stream content
+        )
         {
             if (documentDto == null || content == null || content.Length == 0)
-                return ResultModel<DocumentCreateRequestModel>.Failure(ErrorType.Validation, "Document invalid");
+                return ResultModel<DocumentCreateRequestModel>.Failure(
+                    ErrorType.Validation,
+                    "Document invalid"
+                );
 
             try
             {
@@ -43,7 +50,10 @@ namespace Wx1.Unicorn.Api.Pm.Services
                     content.Position = 0;
 
                 if (!await FileTypeValidator.IsTypeRecognizableAsync(content))
-                    return ResultModel<DocumentCreateRequestModel>.Failure(ErrorType.Validation, "File type not recognized");
+                    return ResultModel<DocumentCreateRequestModel>.Failure(
+                        ErrorType.Validation,
+                        "File type not recognized"
+                    );
 
                 IFileType fileType = await FileTypeValidator.GetFileTypeAsync(content);
                 string extension = fileType.Extension;
@@ -67,7 +77,10 @@ namespace Wx1.Unicorn.Api.Pm.Services
             }
             catch (Exception ex)
             {
-                return ResultModel<DocumentCreateRequestModel>.Failure(ErrorType.Internal, "An error occurred while saving the file");
+                return ResultModel<DocumentCreateRequestModel>.Failure(
+                    ErrorType.Internal,
+                    "An error occurred while saving the file"
+                );
             }
         }
 
@@ -90,7 +103,10 @@ namespace Wx1.Unicorn.Api.Pm.Services
             }
             catch (Exception ex)
             {
-                return ResultModel<Stream>.Failure(ErrorType.Internal, "An error occurred while reading the file");
+                return ResultModel<Stream>.Failure(
+                    ErrorType.Internal,
+                    "An error occurred while reading the file"
+                );
             }
         }
 
@@ -107,7 +123,10 @@ namespace Wx1.Unicorn.Api.Pm.Services
             }
             catch (Exception ex)
             {
-                return ResultModel<bool>.Failure(ErrorType.Internal, "An error occurred while deleting the file");
+                return ResultModel<bool>.Failure(
+                    ErrorType.Internal,
+                    "An error occurred while deleting the file"
+                );
             }
         }
 
@@ -119,7 +138,10 @@ namespace Wx1.Unicorn.Api.Pm.Services
                 var response = await httpClient.GetAsync(url);
 
                 if (!response.IsSuccessStatusCode)
-                    return ResultModel<Stream>.Failure(ErrorType.NotFound, "Remote resource not found");
+                    return ResultModel<Stream>.Failure(
+                        ErrorType.NotFound,
+                        "Remote resource not found"
+                    );
 
                 var ms = new MemoryStream();
                 await (await response.Content.ReadAsStreamAsync()).CopyToAsync(ms);
@@ -129,13 +151,19 @@ namespace Wx1.Unicorn.Api.Pm.Services
             }
             catch
             {
-                return ResultModel<Stream>.Failure(ErrorType.Internal, "Could not fetch remote image");
+                return ResultModel<Stream>.Failure(
+                    ErrorType.Internal,
+                    "Could not fetch remote image"
+                );
             }
         }
 
         private static string GetFullPath(string relativePath)
         {
-            return Path.Combine(Directory.GetCurrentDirectory(), relativePath?.TrimStart('/', '\\') ?? string.Empty);
+            return Path.Combine(
+                Directory.GetCurrentDirectory(),
+                relativePath?.TrimStart('/', '\\') ?? string.Empty
+            );
         }
     }
 }
