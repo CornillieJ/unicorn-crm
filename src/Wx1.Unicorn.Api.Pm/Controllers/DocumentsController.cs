@@ -125,7 +125,7 @@ namespace Wx1.Unicorn.Api.Pm.Controllers
             return result.ToActionResult(this, p => Ok(_mapper.Map<IEnumerable<Document>, IEnumerable<DocumentDto>>(p)));
         }
 
-        [HttpGet("{id:guid}/person")]
+        [HttpGet("{id:guid}/meetings")]
         public async Task<IActionResult> GetMeetingByDocument(Guid id)
         {
             var documentResult = await _service.GetByIdAsync(id);
@@ -137,7 +137,7 @@ namespace Wx1.Unicorn.Api.Pm.Controllers
             return meetingResult.ToActionResult(this, m => Ok(_mapper.Map<IEnumerable<Meeting>, IEnumerable<MeetingDto>>(m)));
         }
 
-        [HttpGet("{id:guid}/person")]
+        [HttpGet("{id:guid}/projects")]
         public async Task<IActionResult> GetProjectByDocument(Guid id)
         {
             var documentResult = await _service.GetByIdAsync(id);
