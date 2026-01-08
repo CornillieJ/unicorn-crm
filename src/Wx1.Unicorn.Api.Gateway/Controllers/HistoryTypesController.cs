@@ -17,6 +17,7 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
         }
 
         //{id}/Histories endpoint
+        [HttpGet("{id:guid}/Histories")]
         public async Task<IActionResult> GetAllHistoriesOfType(Guid id)
         {
             var result = await _service.GetHistoriesOfTypeAsync<IEnumerable<HistoryDto>>(EndpointUrl, id);
