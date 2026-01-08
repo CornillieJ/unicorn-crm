@@ -13,13 +13,13 @@ namespace Wx1.Unicorn.Api.Pm.Core.Services
 {
     public class ProjectsService : BaseService<Project>, IProjectsService
     {
-        public IProjectStatusesService Statuses { get; }
+        public IProgressStatusesService Statuses { get; }
         public IProjectTypesService Types { get; }
         private readonly ApplicationDbContext _dbContext;
 
         public ProjectsService(
             ApplicationDbContext dbContext,
-            IProjectStatusesService statuses,
+            IProgressStatusesService statuses,
             IProjectTypesService types
         )
             : base(dbContext, dbContext.Projects)
@@ -33,7 +33,6 @@ namespace Wx1.Unicorn.Api.Pm.Core.Services
         {
             return dbSet
                 .Include(p => p.ProjectType)
-                .Include(p => p.ProjectStatus)
                 .Include(p => p.RequestStatus)
                 .Include(p => p.ProgressStatus)
                 .Include(p => p.ClassificationLevel)
@@ -60,10 +59,6 @@ namespace Wx1.Unicorn.Api.Pm.Core.Services
                 var projectType = await GetRelatedEntityByIdAsync(
                     _dbContext.ProjectTypes,
                     createRequestModel.ProjectTypeId
-                );
-                var projectStatus = await GetRelatedEntityByIdAsync(
-                    _dbContext.ProjectStatuses,
-                    createRequestModel.ProjectStatusId
                 );
                 var requestStatus = await GetRelatedEntityByIdAsync(
                     _dbContext.RequestStatuses,
@@ -98,7 +93,6 @@ namespace Wx1.Unicorn.Api.Pm.Core.Services
                     Description = createRequestModel.Description?.Trim(),
                     GeographicZone = createRequestModel.GeographicZone?.Trim(),
                     ProjectTypeId = projectType.Id,
-                    ProjectStatusId = projectStatus.Id,
                     RequestStatusId = requestStatus.Id,
                     ProgressStatusId = progressStatus.Id,
                     ClassificationLevelId = createRequestModel.ClassificationLevelId,
@@ -141,10 +135,6 @@ namespace Wx1.Unicorn.Api.Pm.Core.Services
                     _dbContext.ProjectTypes,
                     updateRequestModel.ProjectTypeId
                 );
-                var projectStatus = await GetRelatedEntityByIdAsync(
-                    _dbContext.ProjectStatuses,
-                    updateRequestModel.ProjectStatusId
-                );
                 var requestStatus = await GetRelatedEntityByIdAsync(
                     _dbContext.RequestStatuses,
                     updateRequestModel.RequestStatusId
@@ -176,7 +166,6 @@ namespace Wx1.Unicorn.Api.Pm.Core.Services
                 project.GeographicZone =
                     updateRequestModel.GeographicZone?.Trim() ?? project.GeographicZone;
                 project.ProjectTypeId = projectType.Id;
-                project.ProjectStatusId = projectStatus.Id;
                 project.RequestStatusId = requestStatus.Id;
                 project.ProgressStatusId = progressStatus.Id;
                 project.ClassificationLevelId = updateRequestModel.ClassificationLevelId;

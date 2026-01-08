@@ -6,25 +6,25 @@ using Wx1.Unicorn.Api.Pm.Core.Services.Models.RequestModels;
 
 namespace Wx1.Unicorn.Api.Pm.Tests.Services
 {
-    public class ProjectStatusesServiceTests
+    public class ProgressStatusesServiceTests
     {
         private readonly ApplicationDbContext _dbContext;
-        private readonly ProjectStatusesService _service;
-        private readonly List<ProjectStatus> _projectStatuses;
+        private readonly ProgressStatusesService _service;
+        private readonly List<ProgressStatus> _progressStatuses;
 
-        public ProjectStatusesServiceTests()
+        public ProgressStatusesServiceTests()
         {
             var options = new DbContextOptionsBuilder<ApplicationDbContext>()
                 .UseInMemoryDatabase(databaseName: Guid.NewGuid().ToString())
                 .Options;
 
             _dbContext = new ApplicationDbContext(options);
-            _service = new ProjectStatusesService(_dbContext);
+            _service = new ProgressStatusesService(_dbContext);
 
             // Setup test data
-            _projectStatuses = new List<ProjectStatus>
+            _progressStatuses = new List<ProgressStatus>
             {
-                new ProjectStatus
+                new ProgressStatus
                 {
                     Id = Guid.NewGuid(),
                     Name = "Draft",
@@ -32,7 +32,7 @@ namespace Wx1.Unicorn.Api.Pm.Tests.Services
                     CreatedAt = DateTime.UtcNow.AddDays(-30),
                     UpdatedAt = DateTime.UtcNow.AddDays(-30),
                 },
-                new ProjectStatus
+                new ProgressStatus
                 {
                     Id = Guid.NewGuid(),
                     Name = "In Progress",
@@ -40,7 +40,7 @@ namespace Wx1.Unicorn.Api.Pm.Tests.Services
                     CreatedAt = DateTime.UtcNow.AddDays(-30),
                     UpdatedAt = DateTime.UtcNow.AddDays(-30),
                 },
-                new ProjectStatus
+                new ProgressStatus
                 {
                     Id = Guid.NewGuid(),
                     Name = "Completed",
@@ -50,30 +50,30 @@ namespace Wx1.Unicorn.Api.Pm.Tests.Services
                 },
             };
 
-            _dbContext.ProjectStatuses.AddRange(_projectStatuses);
+            _dbContext.ProgressStatuses.AddRange(_progressStatuses);
             _dbContext.SaveChanges();
         }
 
         [Fact]
-        public async Task GetAllAsync_ReturnsAllProjectStatuses()
+        public async Task GetAllAsync_ReturnsAllProgressStatuses()
         {
             // Act
             var result = await _service.GetAllAsync();
 
             // Assert
             Assert.True(result.IsSuccess);
-            var projectStatuses = result.Data.ToList();
-            Assert.Equal(3, projectStatuses.Count);
-            Assert.Contains(projectStatuses, ps => ps.Name == "Draft");
-            Assert.Contains(projectStatuses, ps => ps.Name == "In Progress");
-            Assert.Contains(projectStatuses, ps => ps.Name == "Completed");
+            var progressStatuses = result.Data.ToList();
+            Assert.Equal(3, progressStatuses.Count);
+            Assert.Contains(progressStatuses, ps => ps.Name == "Draft");
+            Assert.Contains(progressStatuses, ps => ps.Name == "In Progress");
+            Assert.Contains(progressStatuses, ps => ps.Name == "Completed");
         }
 
         [Fact]
-        public async Task GetByIdAsync_ExistingId_ReturnsProjectStatus()
+        public async Task GetByIdAsync_ExistingId_ReturnsProgressStatus()
         {
             // Arrange
-            var expectedStatus = _projectStatuses[0];
+            var expectedStatus = _progressStatuses[0];
 
             // Act
             var result = await _service.GetByIdAsync(expectedStatus.Id);
@@ -97,10 +97,10 @@ namespace Wx1.Unicorn.Api.Pm.Tests.Services
         }
 
         [Fact]
-        public async Task CreateNewAsync_ValidData_CreatesProjectStatus()
+        public async Task CreateNewAsync_ValidData_CreatesProgressStatus()
         {
             // Arrange
-            var newStatus = new ProjectStatusCreateRequestModel
+            var newStatus = new ProgressStatusCreateRequestModel
             {
                 Name = "On Hold",
                 Description = "Project is currently on hold",
@@ -119,7 +119,7 @@ namespace Wx1.Unicorn.Api.Pm.Tests.Services
             Assert.True(result.Data.UpdatedAt > DateTime.UtcNow.AddMinutes(-1));
 
             // Verify in database
-            var inDb = await _dbContext.ProjectStatuses.FindAsync(result.Data.Id);
+            var inDb = await _dbContext.ProgressStatuses.FindAsync(result.Data.Id);
             Assert.NotNull(inDb);
             Assert.Equal(newStatus.Name, inDb.Name);
         }
@@ -128,7 +128,7 @@ namespace Wx1.Unicorn.Api.Pm.Tests.Services
         public async Task CreateNewAsync_DuplicateName_ReturnsFailure()
         {
             // Arrange
-            var duplicateStatus = new ProjectStatusCreateRequestModel
+            var duplicateStatus = new ProgressStatusCreateRequestModel
             {
                 Name = "Draft", // Already exists
                 Description = "Duplicate Draft Status",
@@ -143,11 +143,11 @@ namespace Wx1.Unicorn.Api.Pm.Tests.Services
         }
 
         [Fact]
-        public async Task UpdateAsync_ValidData_UpdatesProjectStatus()
+        public async Task UpdateAsync_ValidData_UpdatesProgressStatus()
         {
             // Arrange
-            var statusToUpdate = _projectStatuses[0];
-            var updateModel = new ProjectStatusUpdateRequestModel
+            var statusToUpdate = _progressStatuses[0];
+            var updateModel = new ProgressStatusUpdateRequestModel
             {
                 Id = statusToUpdate.Id,
                 Name = "Draft - Updated",
@@ -163,7 +163,7 @@ namespace Wx1.Unicorn.Api.Pm.Tests.Services
             Assert.Equal(updateModel.Description, result.Data.Description);
 
             // Verify in database
-            var inDb = await _dbContext.ProjectStatuses.FindAsync(statusToUpdate.Id);
+            var inDb = await _dbContext.ProgressStatuses.FindAsync(statusToUpdate.Id);
             Assert.NotNull(inDb);
             Assert.Equal(updateModel.Name, inDb.Name);
         }
@@ -172,8 +172,8 @@ namespace Wx1.Unicorn.Api.Pm.Tests.Services
         public async Task UpdateAsync_DuplicateName_ReturnsFailure()
         {
             // Arrange
-            var statusToUpdate = _projectStatuses[1];
-            var updateModel = new ProjectStatusUpdateRequestModel
+            var statusToUpdate = _progressStatuses[1];
+            var updateModel = new ProgressStatusUpdateRequestModel
             {
                 Id = statusToUpdate.Id,
                 Name = "Completed", // Already exists
@@ -189,10 +189,10 @@ namespace Wx1.Unicorn.Api.Pm.Tests.Services
         }
 
         [Fact]
-        public async Task DeleteAsync_ExistingId_DeletesProjectStatus()
+        public async Task DeleteAsync_ExistingId_DeletesProgressStatus()
         {
             // Arrange
-            var statusToDelete = _projectStatuses[0];
+            var statusToDelete = _progressStatuses[0];
 
             // Act
             var result = await _service.DeleteAsync(statusToDelete.Id);
@@ -202,7 +202,7 @@ namespace Wx1.Unicorn.Api.Pm.Tests.Services
             Assert.True(result.Data);
 
             // Verify deleted
-            var inDb = await _dbContext.ProjectStatuses.FindAsync(statusToDelete.Id);
+            var inDb = await _dbContext.ProgressStatuses.FindAsync(statusToDelete.Id);
             Assert.Null(inDb);
         }
 
