@@ -128,9 +128,11 @@ namespace Wx1.Unicorn.Api.Pm.Core.Services
 
             return await ServiceHelper.TryAsync<Project>(async () =>
             {
-                var project = await _dbContext.Projects.FirstOrDefaultAsync(x =>
-                    x.Id == updateRequestModel.Id
-                );
+                var project = await _dbContext
+                    .Projects.Include(project => project.Events)
+                    .Include(project => project.Topics)
+                    .Include(project => project.Documents)
+                    .FirstOrDefaultAsync(x => x.Id == updateRequestModel.Id);
                 if (project == null)
                     throw new KeyNotFoundException("Project not found");
 
@@ -169,22 +171,19 @@ namespace Wx1.Unicorn.Api.Pm.Core.Services
                     _ = await GetRelatedEntityByIdAsync(_dbContext.ClassificationLevels, id);
                 }
 
-                project.Name = updateRequestModel.Name?.Trim();
-                project.Description = updateRequestModel.Description?.Trim();
-                project.GeographicZone = updateRequestModel.GeographicZone?.Trim();
+                project.Name = updateRequestModel.Name?.Trim() ?? project.Name;
+                project.Description = updateRequestModel.Description?.Trim() ?? project.Description;
+                project.GeographicZone =
+                    updateRequestModel.GeographicZone?.Trim() ?? project.GeographicZone;
                 project.ProjectTypeId = projectType.Id;
                 project.ProjectStatusId = projectStatus.Id;
                 project.RequestStatusId = requestStatus.Id;
                 project.ProgressStatusId = progressStatus.Id;
                 project.ClassificationLevelId = updateRequestModel.ClassificationLevelId;
                 project.UpdatedAt = DateTime.UtcNow;
-
-                if (events is not null)
-                    project.Events = events;
-                if (topics is not null)
-                    project.Topics = topics;
-                if (documents is not null)
-                    project.Documents = documents;
+                project.Events = events ?? project.Events;
+                project.Topics = topics ?? project.Topics;
+                project.Documents = documents ?? project.Documents;
 
                 var entry = _dbContext.Projects.Update(project);
                 await _dbContext.SaveChangesAsync();
