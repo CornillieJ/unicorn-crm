@@ -22,13 +22,8 @@ public class MeetingRoomsController
     [HttpGet("{id:guid}/Meetings")]
     public async Task<IActionResult> GetMeetingsInRoom(Guid id)
     {
-        var roomResult = await Service.GetByIdAsync(id);
-        if (!roomResult.IsSuccess)
-            return roomResult.ToActionResult(this, null);
-
-        var roomIds = roomResult.Data.Meetings?.Select(m => m.Id) ?? [];
-        var meetingsResult = await _meetingsService.GetByIdsAsync(roomIds);
-        return meetingsResult.ToActionResult(
+        var result = await _meetingsService.GetByRoomIdAsync(id);
+        return result.ToActionResult(
             this,
             m => Ok(Mapper.Map<IEnumerable<Meeting>, IEnumerable<MeetingDto>>(m))
         );
@@ -41,10 +36,10 @@ public class MeetingRoomsController
         if (!roomResult.IsSuccess)
             return roomResult.ToActionResult(this, null);
 
-        var date = dateTime.Date;
         var meetingIds =
-            roomResult.Data.Meetings?.Where(m => m.StartDate.Date.Equals(date)).Select(m => m.Id)
-            ?? [];
+            roomResult
+                .Data.Meetings?.Where(m => m.StartDate <= dateTime && m.EndDate > dateTime)
+                .Select(m => m.Id) ?? [];
 
         var meetingsResult = await _meetingsService.GetByIdsAsync(meetingIds);
         return meetingsResult.ToActionResult(

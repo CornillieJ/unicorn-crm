@@ -31,23 +31,8 @@ public class FileServiceTests : IDisposable
         Directory.CreateDirectory(documentsDir);
 
         // Setup mocks and dependencies
-        var mockMapper = new Mock<IMapper<Document, DocumentDto>>();
         IFileSystem fileSystem = new FileSystem();
-        _fileService = new FileService(mockMapper.Object, fileSystem);
-
-        // Setup mock mapper to return a DocumentCreateRequestModel
-        mockMapper
-            .Setup(m => m.ToCreateRequestModel(It.IsAny<DocumentDto>()))
-            .Returns(
-                (DocumentDto dto) =>
-                    new DocumentCreateRequestModel
-                    {
-                        Name = dto.Name,
-                        Description = dto.Description,
-                        PersonId = dto.PersonId,
-                        TypeId = dto.TypeId,
-                    }
-            );
+        _fileService = new FileService(fileSystem);
     }
 
     public void Dispose()

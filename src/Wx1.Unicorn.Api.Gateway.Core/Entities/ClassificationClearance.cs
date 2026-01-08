@@ -4,7 +4,9 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Entities;
 
 public class ClassificationClearance : BaseEntity
 {
-    // Unshadowed Ids
-    public Guid ClassificationId { get; set; }
+    // CRM Ids
     public Guid ClearanceId { get; set; }
+
+    // PM Ids
+    public Guid ClassificationId { get; set; }
 }
