@@ -22,7 +22,7 @@ namespace Wx1.Unicorn.Api.Crm.Controllers
         {
             var insightTypeResult = await Service.GetByIdAsync(id);
             if (!insightTypeResult.IsSuccess)
-                return insightTypeResult.ToActionResult(this, Ok);
+                return insightTypeResult.ToActionResult(this, null);
 
             var insightIds =
                 insightTypeResult.Data.Insights?.Select(i => i.Id) ?? Enumerable.Empty<Guid>();
