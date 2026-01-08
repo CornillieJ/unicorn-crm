@@ -10,7 +10,6 @@ public class Project : BaseEntity
 
     // Navigation props
     public ProjectType ProjectType { get; set; }
-    public ProjectStatus ProjectStatus { get; set; }
     public RequestStatus RequestStatus { get; set; }
     public ProgressStatus ProgressStatus { get; set; }
     public ClassificationLevel? ClassificationLevel { get; set; }

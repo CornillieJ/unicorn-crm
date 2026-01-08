@@ -36,7 +36,7 @@ namespace Wx1.Unicorn.Api.Pm.Controllers
         {
             var projectResult = await Service.GetByIdAsync(id);
             if (!projectResult.IsSuccess)
-                return projectResult.ToActionResult(this, Ok);
+                return projectResult.ToActionResult(this, null);
 
             var eventIds = projectResult.Data.Events?.Select(e => e.Id).ToList() ?? [];
             var eventResult = await _eventService.GetByIdsAsync(eventIds);
@@ -52,7 +52,7 @@ namespace Wx1.Unicorn.Api.Pm.Controllers
         {
             var projectResult = await Service.GetByIdAsync(id);
             if (!projectResult.IsSuccess)
-                return projectResult.ToActionResult(this, Ok);
+                return projectResult.ToActionResult(this, null);
 
             var topicIds = projectResult.Data.Topics?.Select(t => t.Id).ToList() ?? [];
             var topicResult = await _topicsService.GetByIdsAsync(topicIds);
@@ -68,7 +68,7 @@ namespace Wx1.Unicorn.Api.Pm.Controllers
         {
             var projectResult = await Service.GetByIdAsync(id);
             if (!projectResult.IsSuccess)
-                return projectResult.ToActionResult(this, Ok);
+                return projectResult.ToActionResult(this, null);
 
             var documentIds = projectResult.Data.Documents?.Select(d => d.Id).ToList() ?? [];
             var documentResult = await _documentsService.GetByIdsAsync(documentIds);
@@ -82,9 +82,25 @@ namespace Wx1.Unicorn.Api.Pm.Controllers
         [HttpGet("{id:guid}/Meetings")]
         public async Task<IActionResult> GetMeetingsWithProjectId(Guid id)
         {
-            var result = await _meetingsService.GetByProjectIdAsync(id);
+            var projectResult = await Service.GetByIdAsync(id);
+            if (!projectResult.IsSuccess)
+                return projectResult.ToActionResult(this, null);
 
-            return result.ToActionResult(
+            var eventIds = projectResult.Data.Events?.Select(e => e.Id).ToList() ?? [];
+            var eventResult = await _eventService.GetByIdsAsync(eventIds);
+            if (!eventResult.IsSuccess)
+                return eventResult.ToActionResult(this, null);
+
+            var meetingIds =
+                eventResult
+                    .Data.SelectMany(e => e.Meetings ?? Enumerable.Empty<Meeting>())
+                    .Select(m => m.Id)
+                    .Distinct()
+                    .ToList()
+                ?? [];
+            var meetingResult = await _meetingsService.GetByIdsAsync(meetingIds);
+
+            return meetingResult.ToActionResult(
                 this,
                 m => Ok(Mapper.Map<IEnumerable<Meeting>, IEnumerable<MeetingDto>>(m))
             );

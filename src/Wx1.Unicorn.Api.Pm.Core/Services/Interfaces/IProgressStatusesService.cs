@@ -3,5 +3,5 @@ using Wx1.Unicorn.Api.Shared.Services.Interfaces;
 
 namespace Wx1.Unicorn.Api.Pm.Core.Services.Interfaces
 {
-    public interface IProjectStatusesService : IHasCrud<ProjectStatus> { }
+    public interface IProgressStatusesService : IHasCrud<ProgressStatus> { }
 }

@@ -24,7 +24,7 @@ public class PositionsController : CrudController<Position, PositionDto, IPositi
     {
         var positionResult = await Service.GetByIdAsync(id);
         if (!positionResult.IsSuccess)
-            return positionResult.ToActionResult(this, Ok);
+            return positionResult.ToActionResult(this, null);
 
         var peopleIds = positionResult.Data.People?.Select(p => p.Id).ToList() ?? [];
 
