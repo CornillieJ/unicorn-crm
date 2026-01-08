@@ -28,7 +28,7 @@ public class LicensePlatesController
     {
         var licensePlateResult = await Service.GetByIdAsync(id);
         if (!licensePlateResult.IsSuccess)
-            return licensePlateResult.ToActionResult(this, Ok);
+            return licensePlateResult.ToActionResult(this, null);
 
         var peopleIds = licensePlateResult.Data.People?.Select(p => p.Id) ?? [];
         var peopleResult = await _peopleService.GetByIdsAsync(peopleIds);
@@ -43,7 +43,7 @@ public class LicensePlatesController
     {
         var licensePlateResult = await Service.GetByIdAsync(id);
         if (!licensePlateResult.IsSuccess)
-            return licensePlateResult.ToActionResult(this, Ok);
+            return licensePlateResult.ToActionResult(this, null);
 
         var departmentIds = licensePlateResult.Data.Departments.Select(d => d.Id);
         var departmentResult = await _departmentsService.GetByIdsAsync(departmentIds);
