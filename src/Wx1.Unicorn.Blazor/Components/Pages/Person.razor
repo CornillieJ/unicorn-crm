@@ -1,0 +1,241 @@
+@page "/Person/{personId}"
+@using Wx1.Unicorn.Api.Contracts.Dtos.Crm
+@using Wx1.Unicorn.Api.Shared
+@using Wx1.Unicorn.Api.Shared.Services.Models.ResultModels
+@using Wx1.Unicorn.Blazor.Services.Api.Interfaces
+@inject ICrmApiService CrmApiService
+
+<PageTitle>Persoon Details</PageTitle>
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h3>Persoonsgegevens</h3>
+    <div class="btn-group" role="group">
+        <a class="btn btn-outline-primary" href="/countries">Landen</a>
+        <a class="btn btn-outline-success" href="/Organisations">Organisaties</a>
+        <a class="btn btn-outline-info" href="/Departments">Departementen</a>
+        <a class="btn btn-outline-warning" href="/People">Personen</a>
+        <a class="btn btn-outline-secondary" href="/">Home</a>
+    </div>
+</div>
+
+@if (loading)
+{
+    <div class="text-center py-5">
+        <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Persoonsgegevens laden...</span>
+        </div>
+        <p class="mt-2"><em>Persoonsgegevens laden...</em></p>
+    </div>
+}
+else if (personResult?.IsSuccess == true)
+{
+    var person = personResult.Data;
+    
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-primary text-white">
+            <h3 class="mb-0"><i class="bi bi-person-circle"></i> @person.FirstName @person.LastName</h3>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="border-end pe-4">
+                        <h5 class="text-primary mb-3"><i class="bi bi-person"></i> Persoonlijke Gegevens</h5>
+                        <div class="table-responsive">
+                            <table class="table table-borderless table-sm">
+                                <tr>
+                                    <td class="w-25"><strong>Voornaam:</strong></td>
+                                    <td>@person.FirstName</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Achternaam:</strong></td>
+                                    <td>@person.LastName</td>
+                                </tr>
+                                @if (!string.IsNullOrEmpty(person.Email))
+                                {
+                                    <tr>
+                                        <td><strong>Email:</strong></td>
+                                        <td><a href="mailto:@person.Email" class="text-primary">@person.Email</a></td>
+                                    </tr>
+                                }
+                                @if (!string.IsNullOrEmpty(person.Phone))
+                                {
+                                    <tr>
+                                        <td><strong>Telefoon:</strong></td>
+                                        <td><i class="bi bi-telephone"></i> @person.Phone</td>
+                                    </tr>
+                                }
+                                @if (!string.IsNullOrEmpty(person.Mobile))
+                                {
+                                    <tr>
+                                        <td><strong>Mobiel:</strong></td>
+                                        <td><i class="bi bi-phone"></i> @person.Mobile</td>
+                                    </tr>
+                                }
+                                @if (!string.IsNullOrEmpty(person.Website))
+                                {
+                                    <tr>
+                                        <td><strong>Website:</strong></td>
+                                        <td><a href="@person.Website" target="_blank" class="text-primary">@person.Website</a></td>
+                                    </tr>
+                                }
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <h5 class="text-primary mb-3"><i class="bi bi-geo-alt"></i> Adresgegevens</h5>
+                    @if (!string.IsNullOrEmpty(person.Street) || !string.IsNullOrEmpty(person.Number) || 
+                        !string.IsNullOrEmpty(person.PostalCode) || !string.IsNullOrEmpty(person.City))
+                    {
+                        <div class="bg-light p-3 rounded">
+                            <address class="mb-0">
+                                @if (!string.IsNullOrEmpty(person.Street) || !string.IsNullOrEmpty(person.Number))
+                                {
+                                    <div><i class="bi bi-house"></i> @person.Street @person.Number</div>
+                                }
+                                @if (!string.IsNullOrEmpty(person.PostalCode) || !string.IsNullOrEmpty(person.City))
+                                {
+                                    <div><i class="bi bi-geo"></i> @person.PostalCode @person.City</div>
+                                }
+                            </address>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="text-center py-4">
+                            <i class="bi bi-house-slash display-4 text-muted"></i>
+                            <p class="text-muted mt-2">Geen adresgegevens beschikbaar</p>
+                        </div>
+                    }
+                </div>
+            </div>
+            
+            <div class="row mt-4 pt-4 border-top">
+                <div class="col-md-6">
+                    <h5 class="text-primary mb-3"><i class="bi bi-building"></i> Organisatie Informatie</h5>
+                    <div class="bg-light p-3 rounded">
+                        <table class="table table-borderless table-sm">
+                            @if (person.Department != null)
+                            {
+                                <tr>
+                                    <td><strong>Departement:</strong></td>
+                                    <td>@person.Department.Name</td>
+                                </tr>
+                                @if (person.Department.Organisation != null)
+                                {
+                                    <tr>
+                                        <td><strong>Organisatie:</strong></td>
+                                        <td>@person.Department.Organisation.Name</td>
+                                    </tr>
+                                }
+                            }
+                            @if (person.Country != null)
+                            {
+                                <tr>
+                                    <td><strong>Land:</strong></td>
+                                    <td>@person.Country.Name (@person.Country.Abbreviation)</td>
+                                </tr>
+                            }
+                            @if (person.ClearanceLevel != null)
+                            {
+                                <tr>
+                                    <td><strong>Clearance Level:</strong></td>
+                                    <td><span class="badge bg-warning text-dark">@person.ClearanceLevel.Name</span></td>
+                                </tr>
+                            }
+                        </table>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <h5 class="text-primary mb-3"><i class="bi bi-info-circle"></i> Extra Informatie</h5>
+                    <div class="bg-light p-3 rounded">
+                        @if (person.Positions?.Any() == true)
+                        {
+                            <div class="mb-3">
+                                <strong><i class="bi bi-briefcase"></i> Posities:</strong>
+                                <div class="mt-1">
+                                    @foreach (var position in person.Positions)
+                                    {
+                                        <span class="badge bg-secondary me-1">@position.Title</span>
+                                    }
+                                </div>
+                            </div>
+                        }
+                        
+                        @if (person.LicensePlates?.Any() == true)
+                        {
+                            <div class="mb-3">
+                                <strong><i class="bi bi-car-front"></i> Kentekens:</strong>
+                                <div class="mt-1">
+                                    @foreach (var licensePlate in person.LicensePlates)
+                                    {
+                                        <span class="badge bg-info me-1">@licensePlate.Plate</span>
+                                    }
+                                </div>
+                            </div>
+                        }
+                        
+                        @if (person.PointsOfContact?.Any() == true)
+                        {
+                            <div>
+                                <strong><i class="bi bi-person-lines-fill"></i> Contactrollen:</strong>
+                                <div class="mt-1">
+                                    @foreach (var poc in person.PointsOfContact)
+                                    {
+                                        <span class="badge bg-success me-1">@poc.Name</span>
+                                    }
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+else if (personResult?.IsSuccess == false)
+{
+    <div class="alert alert-danger">
+        <strong><i class="bi bi-exclamation-circle"></i> Fout:</strong>
+        @foreach (string error in personResult.Errors)
+        {
+            <p class="mb-0">@error</p>
+        }
+    </div>
+}
+
+@code {
+    [Parameter] public string personId { get; set; }
+    
+    private bool loading = true;
+    private ResultModel<PersonDto>? personResult;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        if (Guid.TryParse(personId, out var guid))
+        {
+            await LoadPerson(guid);
+        }
+        else
+        {
+            // Handle invalid GUID
+            personResult = ResultModel<PersonDto>.Failure(ErrorType.BadRequest, "Ongeldig persoon ID");
+            loading = false;
+        }
+    }
+
+    private async Task LoadPerson(Guid id)
+    {
+        loading = true;
+        try
+        {
+            personResult = await CrmApiService.GetPersonAsync(id);
+        }
+        finally
+        {
+            loading = false;
+        }
+    }
+}

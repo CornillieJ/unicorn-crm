@@ -1,0 +1,120 @@
+@page "/Organisations"
+@page "/Organisations/{organisationId}"
+@using Wx1.Unicorn.Api.Contracts.Dtos.Crm
+@using Wx1.Unicorn.Api.Shared.Services.Models.ResultModels
+@using Wx1.Unicorn.Blazor.Services.Api.Interfaces
+@inject ICrmApiService CrmApiService
+@inject NavigationManager NavigationManager
+
+<PageTitle>Organisaties</PageTitle>
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h3>Organisaties</h3>
+    <div class="btn-group" role="group">
+        <a class="btn btn-outline-primary" href="/countries">Landen</a>
+        <a class="btn btn-outline-info" href="/Departments">Departementen</a>
+        <a class="btn btn-outline-warning" href="/People">Personen</a>
+        <a class="btn btn-outline-secondary" href="/">Home</a>
+    </div>
+</div>
+
+@if (loading)
+{
+    <div class="text-center py-5">
+        <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Organisaties laden...</span>
+        </div>
+        <p class="mt-2"><em>Organisaties laden...</em></p>
+    </div>
+}
+else if (organisationsResult?.IsSuccess == true)
+{
+    <div class="row g-4">
+        @foreach (var organisation in organisationsResult.Data)
+        {
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 shadow-sm border-0 @(selectedOrganisationId == organisation.Id ? "border-primary border-2" : "")">
+                    <div class="card-header bg-primary text-white">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <h5 class="card-title mb-0">@organisation.Name</h5>
+                            <span class="badge bg-light text-primary">
+                                <i class="bi bi-flag"></i> @organisation.Country?.Abbreviation
+                            </span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        @if (!string.IsNullOrEmpty(organisation.Description))
+                        {
+                            <p class="card-text text-muted">@organisation.Description</p>
+                        }
+                        
+                        <div class="mt-3">
+                            <div class="small text-muted mb-2">
+                                <i class="bi bi-tag"></i> <strong>Type:</strong> @organisation.Type?.Name
+                            </div>
+                            <div class="small text-muted mb-2">
+                                <i class="bi bi-globe"></i> <strong>Land:</strong> @organisation.Country?.Name
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer bg-transparent border-top-0">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <button class="btn btn-primary btn-sm" @onclick="() => NavigateToDepartments(organisation.Id)">
+                                <i class="bi bi-building"></i> Bekijk departementen
+                            </button>
+                            <span class="badge bg-secondary text-white">
+                                <i class="bi bi-building"></i> @(organisation.Departments?.Count ?? 0)
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+else if (organisationsResult?.IsSuccess == false)
+{
+    <div class="alert alert-danger">
+        <strong><i class="bi bi-exclamation-circle"></i> Fout:</strong>
+        @foreach (string error in organisationsResult.Errors)
+        {
+            <p class="mb-0">@error</p>
+        }
+    </div>
+}
+
+@code {
+    [Parameter] public string? organisationId { get; set; }
+    
+    private bool loading = true;
+    private ResultModel<List<OrganisationDto>>? organisationsResult;
+    private Guid? selectedOrganisationId;
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (!string.IsNullOrEmpty(organisationId) && Guid.TryParse(organisationId, out var id))
+        {
+            selectedOrganisationId = id;
+        }
+        
+        await LoadOrganisations();
+    }
+
+    private async Task LoadOrganisations()
+    {
+        loading = true;
+        try
+        {
+            organisationsResult = await CrmApiService.GetAllOrganisationsAsync();
+        }
+        finally
+        {
+            loading = false;
+        }
+    }
+
+    private void NavigateToDepartments(Guid organisationId)
+    {
+        NavigationManager.NavigateTo($"/Departments?organisationId={organisationId}");
+    }
+}

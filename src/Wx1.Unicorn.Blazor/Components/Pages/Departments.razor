@@ -1,0 +1,258 @@
+@page "/Departments"
+@using Wx1.Unicorn.Api.Contracts.Dtos.Crm
+@using Wx1.Unicorn.Api.Shared.Services.Models.ResultModels
+@using Wx1.Unicorn.Blazor.Services.Api.Interfaces
+@inject ICrmApiService CrmApiService
+@inject NavigationManager NavigationManager
+
+<PageTitle>Departementen</PageTitle>
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h3>Departementen</h3>
+    <div class="btn-group" role="group">
+        <a class="btn btn-outline-primary" href="/countries">Landen</a>
+        <a class="btn btn-outline-success" href="/Organisations">Organisaties</a>
+        <a class="btn btn-outline-warning" href="/People">Personen</a>
+        <a class="btn btn-outline-secondary" href="/">Home</a>
+    </div>
+</div>
+
+@if (loadingDepartments)
+{
+    <p><em>Departementen laden...</em></p>
+}
+else if (departmentsResult?.IsSuccess == true)
+{
+    @foreach (var department in departmentsResult.Data)
+    {
+        <div class="card mb-5 shadow-sm border-0 @(DepartmentId == department.Id ? "border-primary border-3" : "")">
+            <div class="card-header bg-primary text-white">
+                <div class="d-flex justify-content-between align-items-center">
+                    <h4 class="mb-0">@department.Name</h4>
+                    <span class="badge bg-light text-primary">
+                        <i class="bi bi-building"></i> @department.Organisation?.Name
+                    </span>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="border-end pe-4">
+                            <h5 class="text-primary"><i class="bi bi-geo-alt"></i> Adresgegevens</h5>
+                            @if (!string.IsNullOrEmpty(department.Street) || !string.IsNullOrEmpty(department.Number))
+                            {
+                                <p class="mb-2"><strong>Straat:</strong> @department.Street @department.Number</p>
+                            }
+                            @if (!string.IsNullOrEmpty(department.PostalCode) || !string.IsNullOrEmpty(department.City))
+                            {
+                                <p class="mb-2"><strong>Postcode/Stad:</strong> @department.PostalCode @department.City</p>
+                            }
+                            
+                            @if (!string.IsNullOrEmpty(department.Description))
+                            {
+                                <div class="mt-3">
+                                    <h5 class="text-primary"><i class="bi bi-info-circle"></i> Beschrijving</h5>
+                                    <p class="text-muted">@department.Description</p>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6">
+                        <h5 class="text-primary"><i class="bi bi-person-lines-fill"></i> Contactpersonen</h5>
+                        @if (department.PointsOfContact?.Any() == true)
+                        {
+                            <div class="space-y-2">
+                                @foreach (var poc in department.PointsOfContact)
+                                {
+                                    <div class="border rounded p-3 mb-2 bg-light">
+                                        <strong class="text-primary">@poc.Name</strong>
+                                        <div class="small text-muted mt-1">
+                                            @if (!string.IsNullOrEmpty(poc.EmailAddress))
+                                            {
+                                                <div><i class="bi bi-envelope"></i> @poc.EmailAddress</div>
+                                            }
+                                            @if (!string.IsNullOrEmpty(poc.Phone))
+                                            {
+                                                <div><i class="bi bi-telephone"></i> @poc.Phone</div>
+                                            }
+                                            @if (!string.IsNullOrEmpty(poc.Mobile))
+                                            {
+                                                <div><i class="bi bi-phone"></i> @poc.Mobile</div>
+                                            }
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        }
+                        else
+                        {
+                            <p class="text-muted"><i class="bi bi-x-circle"></i> Geen contactpersonen gevonden</p>
+                        }
+                    </div>
+                </div>
+                
+                <div class="mt-4 pt-4 border-top">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <button class="btn btn-outline-primary btn-sm" @onclick="() => TogglePeople(department.Id)">
+                            @if (DepartmentsWithHiddenPeople.Contains(department.Id))
+                            {
+                                <i class="bi bi-eye"></i><span>Toon personen (@(department.People?.Count() ?? 0))</span>
+                            }
+                            else
+                            {
+                                <i class="bi bi-eye-slash"></i><span>Verberg personen</span>
+                            }
+                        </button>
+                        <h5 class="text-primary mb-0"><i class="bi bi-people"></i> Personen in dit departement (@(department.People?.Count() ?? 0))</h5>
+                    </div>
+                    
+                    @if (!DepartmentsWithHiddenPeople.Contains(department.Id))
+                    {
+                        @if (department.People?.Any() == true)
+                        {
+                            <div class="row g-3">
+                                @foreach (var person in department.People)
+                                {
+                                    <div class="col-md-6 col-lg-4">
+                                        <div class="card h-100 border-0 shadow-sm">
+                                            <div class="card-body">
+                                                <h6 class="card-title text-primary">
+                                                    <i class="bi bi-person-circle"></i> @person.FirstName @person.LastName
+                                                </h6>
+                                                <div class="small text-muted">
+                                                    @if (!string.IsNullOrEmpty(person.Email))
+                                                    {
+                                                        <div class="mb-1"><i class="bi bi-envelope"></i> @person.Email</div>
+                                                    }
+                                                    @if (!string.IsNullOrEmpty(person.Phone))
+                                                    {
+                                                        <div class="mb-1"><i class="bi bi-telephone"></i> @person.Phone</div>
+                                                    }
+                                                    @if (!string.IsNullOrEmpty(person.Mobile))
+                                                    {
+                                                        <div class="mb-1"><i class="bi bi-phone"></i> @person.Mobile</div>
+                                                    }
+                                                </div>
+                                            </div>
+                                            <div class="card-footer bg-transparent border-top-0">
+                                                <button class="btn btn-outline-primary btn-sm w-100" @onclick="() => NavigateToPerson(person.Id)">
+                                                    <i class="bi bi-eye"></i> Bekijk details
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="text-center py-4">
+                                <i class="bi bi-people display-4 text-muted"></i>
+                                <p class="text-muted mt-2">Geen personen gevonden in dit departement</p>
+                            </div>
+                        }
+                    }
+                </div>
+            </div>
+        </div>
+    }
+}
+else if (departmentsResult?.IsSuccess == false)
+{
+    <div class="alert alert-danger">
+        <strong>Fout:</strong>
+        @foreach (string error in departmentsResult.Errors)
+        {
+            <p>@error</p>
+        }
+    </div>
+}
+
+@code {
+    [SupplyParameterFromQuery]
+    private Guid? OrganisationId { get; set; }
+    
+    [SupplyParameterFromQuery]
+    private Guid? DepartmentId { get; set; }
+
+    private bool loadingDepartments = true;
+    private ResultModel<List<DepartmentDto>>? departmentsResult;
+    private List<Guid> DepartmentsWithHiddenPeople = new();
+
+    protected override async Task OnParametersSetAsync()
+    {
+        if (OrganisationId.HasValue && OrganisationId != Guid.Empty)
+        {
+            await LoadDepartmentsByOrganisation();
+        }
+    }
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (!OrganisationId.HasValue)
+        {
+            loadingDepartments = true; 
+            try
+            {
+                departmentsResult = await CrmApiService.GetAllDepartmentsAsync();
+                
+                // Hide all departments by default
+                if (departmentsResult.IsSuccess)
+                {
+                    DepartmentsWithHiddenPeople.Clear();
+                    foreach (var dept in departmentsResult.Data)
+                    {
+                        DepartmentsWithHiddenPeople.Add(dept.Id);
+                    }
+                }
+            }
+            finally
+            {
+               loadingDepartments = false; 
+            }
+        }
+    }
+
+    private async Task LoadDepartmentsByOrganisation()
+    {
+        if (!OrganisationId.HasValue) return;
+
+        loadingDepartments = true;
+        try
+        {
+            departmentsResult = await CrmApiService.GetDepartmentsByOrganisationAsync(OrganisationId.Value);
+            
+            // Hide all departments by default
+            if (departmentsResult.IsSuccess)
+            {
+                DepartmentsWithHiddenPeople.Clear();
+                foreach (var dept in departmentsResult.Data)
+                {
+                    DepartmentsWithHiddenPeople.Add(dept.Id);
+                }
+            }
+        }
+        finally
+        {
+            loadingDepartments = false;
+        }
+    }
+
+    private void NavigateToPerson(Guid personId)
+    {
+        NavigationManager.NavigateTo($"/Person/{personId}");
+    }
+
+    private void TogglePeople(Guid departmentId)
+    {
+        if (DepartmentsWithHiddenPeople.Contains(departmentId))
+        {
+            DepartmentsWithHiddenPeople.Remove(departmentId);
+        }
+        else
+        {
+            DepartmentsWithHiddenPeople.Add(departmentId);
+        }
+    }
+}

@@ -1,0 +1,49 @@
+﻿@page "/"
+@using Microsoft.AspNetCore.Components.Routing
+
+<PageTitle>Unicorn CRM Demo</PageTitle>
+
+<div class="text-center">
+    <h1 class="display-4">Unicorn Demo</h1>
+    <p class="lead">Welkom bij de demonstratie van het CRM en PM project van team Unicorn</p>
+    <div class="text-center">
+    <h1 class="mb-4">CRM Unicorn Dashboard</h1>
+    <p class="lead mb-4">Kies een optie om te beginnen:</p>
+    
+    <div class="row g-3 justify-content-center">
+        <div class="col-md-6 col-lg-3">
+            <a href="/countries" class="btn btn-primary btn-lg w-100">
+                <i class="bi bi-globe"></i><br>
+                Landen
+            </a>
+        </div>
+        <div class="col-md-6 col-lg-3">
+            <a href="/Organisations" class="btn btn-success btn-lg w-100">
+                <i class="bi bi-building"></i><br>
+                Organisaties
+            </a>
+        </div>
+        <div class="col-md-6 col-lg-3">
+            <a href="/Departments" class="btn btn-info btn-lg w-100">
+                <i class="bi bi-diagram-3"></i><br>
+                Departementen
+            </a>
+        </div>
+        <div class="col-md-6 col-lg-3">
+            <a href="/People" class="btn btn-warning btn-lg w-100">
+                <i class="bi bi-people"></i><br>
+                Personen
+            </a>
+        </div>
+    </div>
+</div>
+    
+    <div class="mt-5">
+        <h4>Navigatie</h4>
+        <p class="text-muted">
+            <strong>Landen Hiërarchie:</strong> Bekijk landen → organisaties → departementen<br>
+            <strong>Alle Organisaties:</strong> Lijst van alle organisaties met landinformatie<br>
+            <strong>Departementen:</strong> Gedetailleerde departementinformatie met personeel
+        </p>
+    </div>
+</div>

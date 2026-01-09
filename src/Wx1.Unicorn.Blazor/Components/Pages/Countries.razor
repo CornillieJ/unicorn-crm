@@ -1,0 +1,285 @@
+@page "/countries"
+@using Wx1.Unicorn.Api.Contracts.Dtos.Crm
+@using Wx1.Unicorn.Api.Shared.Services.Models.ResultModels
+@using Wx1.Unicorn.Blazor.Services.Api.Interfaces
+@inject ICrmApiService CrmApiService
+@inject NavigationManager NavigationManager
+
+<PageTitle>Landen</PageTitle>
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h3>Samenwerkende landen</h3>
+    <div class="btn-group" role="group">
+        <a class="btn btn-outline-success" href="/Organisations">Alle Organisaties</a>
+        <a class="btn btn-outline-info" href="/Departments">Departementen</a>
+        <a class="btn btn-outline-warning" href="/People">Personen</a>
+        <a class="btn btn-outline-secondary" href="/">Home</a>
+    </div>
+</div>
+
+@if (loading)
+{
+    <p><em>Landen zijn aan het laden...</em></p>
+}
+else if (countriesResult?.IsSuccess == true)
+{
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0"><i class="bi bi-globe"></i> Landen</h4>
+                </div>
+                <div class="card-body p-2">
+                    <div class="list-group list-group-flush">
+                        @foreach (var country in countriesResult.Data)
+                        {
+                            <button class="list-group-item list-group-item-action @(selectedCountry?.Id == country.Id ? "active" : "")"
+                                    @onclick="() => SelectCountry(country)">
+                                <div class="d-flex w-100 justify-content-between align-items-center">
+                                    <div>
+                                        <h6 class="mb-1">@country.Name</h6>
+                                        <small class="text-muted">@country.Abbreviation</small>
+                                    </div>
+                                    <i class="bi bi-chevron-right text-muted"></i>
+                                </div>
+                            </button>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            @if (selectedCountry != null)
+            {
+                <div class="card shadow-sm border-0">
+                    <div class="card-header bg-success text-white">
+                        <h4 class="mb-0"><i class="bi bi-building"></i> Organisaties in @selectedCountry.Name</h4>
+                    </div>
+                    <div class="card-body p-2">
+                        @if (loadingOrganisations)
+                        {
+                            <div class="text-center py-4">
+                                <div class="spinner-border text-success" role="status">
+                                    <span class="visually-hidden">Organisaties laden...</span>
+                                </div>
+                                <p class="mt-2"><em>Organisaties zijn aan het laden...</em></p>
+                            </div>
+                        }
+                        else if (organisationsResult?.IsSuccess == true)
+                        {
+                            <div class="list-group list-group-flush">
+                                @foreach (var organisation in organisationsResult.Data)
+                                {
+                                    <button class="list-group-item list-group-item-action @(selectedOrganisation?.Id == organisation.Id ? "active" : "")"
+                                            @onclick="() => SelectOrganisation(organisation)">
+                                        <div class="d-flex w-100 justify-content-between align-items-center">
+                                            <div class="flex-grow-1">
+                                                <h6 class="mb-1">@organisation.Name</h6>
+                                                @if (!string.IsNullOrEmpty(organisation.Description))
+                                                {
+                                                    <small class="text-muted">@organisation.Description</small>
+                                                }
+                                                <div class="mt-1">
+                                                    <span class="badge bg-light text-success">
+                                                        <i class="bi bi-tag"></i> @organisation.Type?.Name
+                                                    </span>
+                                                </div>
+                                            </div>
+                                            <div class="d-flex align-items-center">
+                                                <button class="btn btn-outline-primary btn-sm me-2" @onclick="() => NavigateToOrganisation(organisation.Id)" title="Bekijk organisatie details">
+                                                    <i class="bi bi-eye"></i>
+                                                </button>
+                                                <i class="bi bi-chevron-right text-muted"></i>
+                                            </div>
+                                        </div>
+                                    </button>
+                                }
+                            </div>
+                        }
+                        else if (organisationsResult?.IsSuccess == false)
+                        {
+                            <div class="alert alert-warning">
+                                <strong><i class="bi bi-exclamation-triangle"></i> Waarschuwing:</strong>
+                                @foreach (string error in organisationsResult.Errors)
+                                {
+                                    <p class="mb-0">@error</p>
+                                }
+                            </div>
+                        }
+                    </div>
+                </div>
+            }
+            else
+            {
+                <div class="card shadow-sm border-0">
+                    <div class="card-body text-center py-5">
+                        <i class="bi bi-globe-americas display-4 text-muted"></i>
+                        <p class="text-muted mt-3">Selecteer een land om organisaties te bekijken</p>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <div class="col-md-4">
+            @if (selectedOrganisation != null)
+            {
+                <div class="card shadow-sm border-0">
+                    <div class="card-header bg-info text-white">
+                        <h4 class="mb-0"><i class="bi bi-building"></i> Departementen in @selectedOrganisation.Name</h4>
+                    </div>
+                    <div class="card-body p-2">
+                        @if (loadingDepartments)
+                        {
+                            <div class="text-center py-4">
+                                <div class="spinner-border text-info" role="status">
+                                    <span class="visually-hidden">Departementen laden...</span>
+                                </div>
+                                <p class="mt-2"><em>Departementen zijn aan het laden...</em></p>
+                            </div>
+                        }
+                        else if (departmentsResult?.IsSuccess == true)
+                        {
+                            <div class="list-group list-group-flush">
+                                @foreach (var department in departmentsResult.Data)
+                                {
+                                    <div class="list-group-item">
+                                        <div class="d-flex w-100 justify-content-between align-items-start">
+                                            <div class="flex-grow-1">
+                                                <h6 class="mb-1">@department.Name</h6>
+                                                @if (!string.IsNullOrEmpty(department.Description))
+                                                {
+                                                    <small class="text-muted d-block mb-2">@department.Description</small>
+                                                }
+                                                <div class="small text-muted">
+                                                    @if (!string.IsNullOrEmpty(department.Street))
+                                                    {
+                                                        <div><i class="bi bi-geo-alt"></i> @department.Street @department.Number</div>
+                                                    }
+                                                    @if (!string.IsNullOrEmpty(department.PostalCode) || !string.IsNullOrEmpty(department.City))
+                                                    {
+                                                        <div><i class="bi bi-geo"></i> @department.PostalCode @department.City</div>
+                                                    }
+                                                </div>
+                                            </div>
+                                            <div class="d-flex align-items-center">
+                                                <button class="btn btn-outline-info btn-sm me-2" @onclick="() => NavigateToDepartment(department.Id)" title="Bekijk departement details">
+                                                    <i class="bi bi-eye"></i>
+                                                </button>
+                                                <i class="bi bi-chevron-right text-muted"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        }
+                        else if (departmentsResult?.IsSuccess == false)
+                        {
+                            <div class="alert alert-warning">
+                                <strong><i class="bi bi-exclamation-triangle"></i> Waarschuwing:</strong>
+                                @foreach (string error in departmentsResult.Errors)
+                                {
+                                    <p class="mb-0">@error</p>
+                                }
+                            </div>
+                        }
+                    </div>
+                </div>
+            }
+            else
+            {
+                <div class="card shadow-sm border-0">
+                    <div class="card-body text-center py-5">
+                        <i class="bi bi-building display-4 text-muted"></i>
+                        <p class="text-muted mt-3">Selecteer een organisatie om departementen te bekijken</p>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+}
+else if (countriesResult?.IsSuccess == false)
+{
+    <div class="alert alert-danger">
+        <strong>Fout:</strong>
+        @foreach (string error in countriesResult.Errors)
+        {
+            <p>@error</p>
+        }
+    </div>
+}
+
+@code {
+    private bool loading = true;
+    private bool loadingOrganisations = false;
+    private bool loadingDepartments = false;
+    
+    private ResultModel<List<CountryDto>>? countriesResult;
+    private ResultModel<List<OrganisationDto>>? organisationsResult;
+    private ResultModel<List<DepartmentDto>>? departmentsResult;
+    
+    private CountryDto? selectedCountry;
+    private OrganisationDto? selectedOrganisation;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadCountries();
+    }
+
+    private async Task LoadCountries()
+    {
+        loading = true;
+        try
+        {
+            countriesResult = await CrmApiService.GetCountriesAsync();
+        }
+        finally
+        {
+            loading = false;
+        }
+    }
+
+    private async Task SelectCountry(CountryDto country)
+    {
+        selectedCountry = country;
+        selectedOrganisation = null;
+        organisationsResult = null;
+        departmentsResult = null;
+
+        loadingOrganisations = true;
+        try
+        {
+            organisationsResult = await CrmApiService.GetOrganisationsByCountryAsync(country.Id);
+        }
+        finally
+        {
+            loadingOrganisations = false;
+        }
+    }
+
+    private async Task SelectOrganisation(OrganisationDto organisation)
+    {
+        selectedOrganisation = organisation;
+        departmentsResult = null;
+
+        loadingDepartments = true;
+        try
+        {
+            departmentsResult = await CrmApiService.GetDepartmentsByOrganisationAsync(organisation.Id);
+        }
+        finally
+        {
+            loadingDepartments = false;
+        }
+    }
+
+    private void NavigateToOrganisation(Guid organisationId)
+    {
+        NavigationManager.NavigateTo($"/Organisations#{organisationId}");
+    }
+
+    private void NavigateToDepartment(Guid departmentId)
+    {
+        NavigationManager.NavigateTo($"/Departments?organisationId={selectedOrganisation?.Id}&departmentId={departmentId}");
+    }
+}
