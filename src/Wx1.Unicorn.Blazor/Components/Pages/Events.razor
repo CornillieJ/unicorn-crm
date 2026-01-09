@@ -1,0 +1,105 @@
+@page "/Events"
+@using Wx1.Unicorn.Api.Contracts.Dtos.Pm
+@using Wx1.Unicorn.Api.Shared.Services.Models.ResultModels
+@using Wx1.Unicorn.Blazor.Services.Api.Interfaces
+@inject IPMApiService PMApiService
+@inject NavigationManager NavigationManager
+
+<PageTitle>Evenementen</PageTitle>
+
+<div class="intelligence-header d-flex justify-content-between align-items-center">
+    <h3 class="glow-text mb-0"><i class="bi bi-calendar-event"></i> EVENEMENTEN</h3>
+    <div class="btn-group" role="group">
+        <a class="btn btn-outline-primary" href="/AllProjects">
+            <i class="bi bi-kanban"></i> Projecten
+        </a>
+        <a class="btn btn-outline-success" href="/Events">
+            <i class="bi bi-calendar-event"></i> Evenementen
+        </a>
+        <a class="btn btn-outline-info" href="/Meetings">
+            <i class="bi bi-people"></i> Vergaderingen
+        </a>
+        <a class="btn btn-outline-secondary" href="/">
+            <i class="bi bi-house"></i> Home
+        </a>
+    </div>
+</div>
+
+@if (loading)
+{
+    <div class="text-center py-5">
+        <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Evenementen laden...</span>
+        </div>
+        <p class="mt-2"><em>Evenementen laden...</em></p>
+    </div>
+}
+else if (eventsResult?.IsSuccess == true)
+{
+    <div class="row">
+        @foreach (var eventItem in eventsResult.Data)
+        {
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="data-panel h-100">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <h5 class="glow-text mb-0">@eventItem.Name</h5>
+                    </div>
+                    
+                    <p class="text-muted mb-2">@eventItem.Description</p>
+                    
+                    <div class="row text-muted small">
+                        <div class="col-12">
+                            <i class="bi bi-calendar"></i> @eventItem.StartDate.ToString("dd-MM-yyyy") - @eventItem.EndDate.ToString("dd-MM-yyyy")
+                        </div>
+                    </div>
+                    
+                    <div class="mt-3">
+                        <button class="btn btn-primary btn-sm" @onclick="() => SelectEvent(eventItem)">
+                            <i class="bi bi-arrow-right"></i> Bekijk Details
+                        </button>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+else if (eventsResult?.IsSuccess == false)
+{
+    <div class="alert alert-danger">
+        <strong><i class="bi bi-exclamation-circle"></i> Fout:</strong>
+        @foreach (string error in eventsResult.Errors)
+        {
+            <p class="mb-0">@error</p>
+        }
+    </div>
+}
+
+@code {
+    private bool loading = true;
+    private ResultModel<List<EventDto>>? eventsResult;
+    private EventDto? selectedEvent;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadEvents();
+    }
+
+    private async Task LoadEvents()
+    {
+        loading = true;
+        try
+        {
+            eventsResult = await PMApiService.GetAllEventsAsync();
+        }
+        finally
+        {
+            loading = false;
+        }
+    }
+
+    private void SelectEvent(EventDto eventItem)
+    {
+        selectedEvent = eventItem;
+        NavigationManager.NavigateTo($"/Event/{eventItem.Id}");
+    }
+}

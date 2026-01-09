@@ -1,0 +1,115 @@
+@page "/Event/{eventId}"
+@using Wx1.Unicorn.Api.Contracts.Dtos.Pm
+@using Wx1.Unicorn.Api.Shared
+@using Wx1.Unicorn.Api.Shared.Services.Models.ResultModels
+@using Wx1.Unicorn.Blazor.Services.Api.Interfaces
+@inject IPMApiService PMApiService
+@inject NavigationManager NavigationManager
+
+<PageTitle>Evenement Details</PageTitle>
+
+<div class="intelligence-header d-flex justify-content-between align-items-center">
+    <h3 class="glow-text mb-0"><i class="bi bi-calendar-event"></i> EVENEMENT DETAILS</h3>
+    <div class="btn-group" role="group">
+        <a class="btn btn-outline-primary" href="/AllProjects">
+            <i class="bi bi-kanban"></i> Projecten
+        </a>
+        <a class="btn btn-outline-success" href="/Events">
+            <i class="bi bi-calendar-event"></i> Evenementen
+        </a>
+        <a class="btn btn-outline-info" href="/Meetings">
+            <i class="bi bi-people"></i> Vergaderingen
+        </a>
+        <a class="btn btn-outline-secondary" href="/">
+            <i class="bi bi-house"></i> Home
+        </a>
+    </div>
+</div>
+
+@if (loading)
+{
+    <div class="text-center py-5">
+        <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Evenement laden...</span>
+        </div>
+        <p class="mt-2"><em>Evenement laden...</em></p>
+    </div>
+}
+else if (eventResult?.IsSuccess == true)
+{
+    var eventItem = eventResult.Data;
+    
+    <div class="row">
+        <div class="col-md-8">
+            <div class="intelligence-header">
+                <h5 class="glow-text"><i class="bi bi-info-circle"></i> EVENEMENT INFO</h5>
+            </div>
+            <div class="data-panel">
+                <div class="mb-3">
+                    <h4 class="glow-text">@eventItem.Name</h4>
+                </div>
+                
+                <p class="text-muted mb-3">@eventItem.Description</p>
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        <h6 class="glow-text"><i class="bi bi-calendar"></i> TIJDSCHEMA</h6>
+                        <div class="mt-2">
+                            <div><strong>Start:</strong> @eventItem.StartDate.ToString("dd-MM-yyyy HH:mm")</div>
+                            <div><strong>Eind:</strong> @eventItem.EndDate.ToString("dd-MM-yyyy HH:mm")</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="intelligence-header">
+                <h5 class="glow-text"><i class="bi bi-gear"></i> EVENEMENT INSTELLINGEN</h5>
+            </div>
+        </div>
+    </div>
+}
+else if (eventResult?.IsSuccess == false)
+{
+    <div class="alert alert-danger">
+        <strong><i class="bi bi-exclamation-circle"></i> Fout:</strong>
+        @foreach (string error in eventResult.Errors)
+        {
+            <p class="mb-0">@error</p>
+        }
+    </div>
+}
+
+@code {
+    [Parameter] public string eventId { get; set; }
+
+    private bool loading = true;
+    private ResultModel<EventDto>? eventResult;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        if (Guid.TryParse(eventId, out var guid))
+        {
+            await LoadEvent(guid);
+        }
+        else
+        {
+            eventResult = ResultModel<EventDto>.Failure(ErrorType.BadRequest, "Ongeldig evenement ID");
+            loading = false;
+        }
+    }
+
+    private async Task LoadEvent(Guid id)
+    {
+        loading = true;
+        try
+        {
+            eventResult = await PMApiService.GetEventAsync(id);
+        }
+        finally
+        {
+            loading = false;
+        }
+    }
+}

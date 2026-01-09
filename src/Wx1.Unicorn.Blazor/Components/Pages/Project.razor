@@ -1,0 +1,154 @@
+@page "/Project/{projectId}"
+@using Wx1.Unicorn.Api.Contracts.Dtos.Pm
+@using Wx1.Unicorn.Api.Shared
+@using Wx1.Unicorn.Api.Shared.Services.Models.ResultModels
+@using Wx1.Unicorn.Blazor.Services.Api.Interfaces
+@inject IPMApiService PMApiService
+@inject NavigationManager NavigationManager
+
+<PageTitle>Project Details</PageTitle>
+
+<div class="intelligence-header d-flex justify-content-between align-items-center">
+    <h3 class="glow-text mb-0"><i class="bi bi-kanban"></i> PROJECT DETAILS</h3>
+    <div class="btn-group" role="group">
+        <a class="btn btn-outline-primary" href="/AllProjects">
+            <i class="bi bi-kanban"></i> Projecten
+        </a>
+        <a class="btn btn-outline-success" href="/Events">
+            <i class="bi bi-calendar-event"></i> Evenementen
+        </a>
+        <a class="btn btn-outline-info" href="/Meetings">
+            <i class="bi bi-people"></i> Vergaderingen
+        </a>
+        <a class="btn btn-outline-secondary" href="/">
+            <i class="bi bi-house"></i> Home
+        </a>
+    </div>
+</div>
+
+@if (loading)
+{
+    <div class="text-center py-5">
+        <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Project laden...</span>
+        </div>
+        <p class="mt-2"><em>Project laden...</em></p>
+    </div>
+}
+else if (projectResult?.IsSuccess == true)
+{
+    var project = projectResult.Data;
+    
+    <div class="row">
+        <div class="col-md-8">
+            <div class="intelligence-header">
+                <h5 class="glow-text"><i class="bi bi-info-circle"></i> PROJECT INFO</h5>
+            </div>
+            <div class="data-panel">
+                <div class="mb-3">
+                    <h4 class="glow-text">@project.Name</h4>
+                    @if (!string.IsNullOrEmpty(project.ProgressStatus?.Name))
+                    {
+                        <span class="badge bg-primary">@project.ProgressStatus.Name</span>
+                    }
+                    @if (!string.IsNullOrEmpty(project.RequestStatus?.Name))
+                    {
+                        <span class="badge bg-primary">@project.RequestStatus.Name</span>
+                    }
+                </div>
+                
+                <p class="text-muted mb-3">@project.Description</p>
+                
+                @if (project.ProjectType != null)
+                {
+                    <div class="mt-3">
+                        <h6 class="glow-text"><i class="bi bi-tag"></i> PROJECT TYPE</h6>
+                        <span class="badge bg-info">@project.ProjectType.Name</span>
+                    </div>
+                }
+                
+                @if (project.ClassificationLevel != null)
+                {
+                    <div class="mt-3">
+                        <h6 class="glow-text"><i class="bi bi-shield-check"></i> CLASSIFICATIENIVEAU</h6>
+                        <span class="badge bg-warning">@project.ClassificationLevel.Name</span>
+                    </div>
+                }
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="intelligence-header">
+                <h5 class="glow-text"><i class="bi bi-gear"></i> PROJECT INSTELLINGEN</h5>
+            </div>
+            <div class="data-panel">
+                @if (project.ProgressStatus != null)
+                {
+                    <div class="mt-3">
+                        <h6 class="glow-text"><i class="bi bi-speedometer2"></i> VOORTGANG</h6>
+                        <span class="badge bg-success">@project.ProgressStatus.Name</span>
+                    </div>
+                }
+                
+                @if (project.RequestStatus != null)
+                {
+                    <div class="mt-3">
+                        <h6 class="glow-text"><i class="bi bi-clock-history"></i> REQUEST STATUS</h6>
+                        <span class="badge bg-info">@project.RequestStatus.Name</span>
+                    </div>
+                }
+                
+                <div class="mt-4">
+                    <h6 class="glow-text"><i class="bi bi-calendar3"></i> DATUM</h6>
+                    <div class="text-muted small">
+                        <div><strong>Gemaakt:</strong> @project.CreatedAt.ToString("dd-MM-yyyy HH:mm")</div>
+                        <div><strong>Geüpdatet:</strong> @project.UpdatedAt.ToString("dd-MM-yyyy HH:mm")</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+else if (projectResult?.IsSuccess == false)
+{
+    <div class="alert alert-danger">
+        <strong><i class="bi bi-exclamation-circle"></i> Fout:</strong>
+        @foreach (string error in projectResult.Errors)
+        {
+            <p class="mb-0">@error</p>
+        }
+    </div>
+}
+
+@code {
+    [Parameter] public string projectId { get; set; }
+
+    private bool loading = true;
+    private ResultModel<ProjectDto>? projectResult;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        if (Guid.TryParse(projectId, out var guid))
+        {
+            await LoadProject(guid);
+        }
+        else
+        {
+            projectResult = ResultModel<ProjectDto>.Failure(ErrorType.BadRequest, "Ongeldig project ID");
+            loading = false;
+        }
+    }
+
+    private async Task LoadProject(Guid id)
+    {
+        loading = true;
+        try
+        {
+            projectResult = await PMApiService.GetProjectAsync(id);
+        }
+        finally
+        {
+            loading = false;
+        }
+    }
+}

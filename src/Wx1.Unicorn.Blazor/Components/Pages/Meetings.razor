@@ -1,0 +1,141 @@
+@page "/Meetings"
+@using Wx1.Unicorn.Api.Contracts.Dtos.Pm
+@using Wx1.Unicorn.Api.Shared.Services.Models.ResultModels
+@using Wx1.Unicorn.Blazor.Services.Api.Interfaces
+@inject IPMApiService PMApiService
+@inject NavigationManager NavigationManager
+
+<PageTitle>Vergaderingen</PageTitle>
+
+<div class="intelligence-header d-flex justify-content-between align-items-center">
+    <h3 class="glow-text mb-0"><i class="bi bi-people"></i> VERGADERINGEN</h3>
+    <div class="btn-group" role="group">
+        <a class="btn btn-outline-primary" href="/AllProjects">
+            <i class="bi bi-kanban"></i> Projecten
+        </a>
+        <a class="btn btn-outline-success" href="/Events">
+            <i class="bi bi-calendar-event"></i> Evenementen
+        </a>
+        <a class="btn btn-outline-info" href="/Meetings">
+            <i class="bi bi-people"></i> Vergaderingen
+        </a>
+        <a class="btn btn-outline-secondary" href="/">
+            <i class="bi bi-house"></i> Home
+        </a>
+    </div>
+</div>
+
+@if (loading)
+{
+    <div class="text-center py-5">
+        <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Vergaderingen laden...</span>
+        </div>
+        <p class="mt-2"><em>Vergaderingen laden...</em></p>
+    </div>
+}
+else if (meetingsResult?.IsSuccess == true)
+{
+    <div class="row">
+        @foreach (var meeting in meetingsResult.Data)
+        {
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="data-panel h-100">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <h5 class="glow-text mb-0">@meeting.Name</h5>
+                        @if (!string.IsNullOrEmpty(meeting.ProgressStatus?.Name))
+                        {
+                            <span class="badge bg-primary">@meeting.ProgressStatus.Name</span>
+                        }
+                        @if (!string.IsNullOrEmpty(meeting.RequestStatus?.Name))
+                        {
+                            <span class="badge bg-primary">@meeting.RequestStatus.Name</span>
+                        }
+                    </div>
+                    
+                    <p class="text-muted mb-2">@meeting.Description</p>
+                    
+                    <div class="row text-muted small">
+                        <div class="col-12">
+                            <i class="bi bi-calendar"></i> @meeting.StartDate.ToString("dd-MM-yyyy HH:mm")
+                        </div>
+                    </div>
+                    
+                    @if (meeting.MeetingType != null)
+                    {
+                        <div class="mt-2">
+                            <span class="badge bg-info">
+                                <i class="bi bi-tag"></i> @meeting.MeetingType.Name
+                            </span>
+                        </div>
+                    }
+                    
+                    <div class="mt-3">
+                        <button class="btn btn-primary btn-sm" @onclick="() => SelectMeeting(meeting)">
+                            <i class="bi bi-arrow-right"></i> Bekijk Details
+                        </button>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+else if (meetingsResult?.IsSuccess == false)
+{
+    <div class="alert alert-danger">
+        <strong><i class="bi bi-exclamation-circle"></i> Fout:</strong>
+        @foreach (string error in meetingsResult.Errors)
+        {
+            <p class="mb-0">@error</p>
+        }
+    </div>
+}
+
+@code {
+    private bool loading = true;
+    private ResultModel<List<MeetingDto>>? meetingsResult;
+    private MeetingDto? selectedMeeting;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadMeetings();
+    }
+
+    private async Task LoadMeetings()
+    {
+        loading = true;
+        try
+        {
+            // For demo purposes, we'll get all meetings from all events
+            // In a real app, you might have a direct meetings endpoint
+            var eventsResult = await PMApiService.GetAllEventsAsync();
+            if (eventsResult.IsSuccess)
+            {
+                var allMeetings = new List<MeetingDto>();
+                foreach (var eventItem in eventsResult.Data)
+                {
+                    var meetingsResult = await PMApiService.GetMeetingsByEventAsync(eventItem.Id);
+                    if (meetingsResult.IsSuccess)
+                    {
+                        allMeetings.AddRange(meetingsResult.Data);
+                    }
+                }
+                meetingsResult = ResultModel<List<MeetingDto>>.Success(allMeetings);
+            }
+            else
+            {
+                meetingsResult = ResultModel<List<MeetingDto>>.Failure(eventsResult.ErrorType, eventsResult.Errors);
+            }
+        }
+        finally
+        {
+            loading = false;
+        }
+    }
+
+    private void SelectMeeting(MeetingDto meeting)
+    {
+        selectedMeeting = meeting;
+        NavigationManager.NavigateTo($"/Meeting/{meeting.Id}");
+    }
+}

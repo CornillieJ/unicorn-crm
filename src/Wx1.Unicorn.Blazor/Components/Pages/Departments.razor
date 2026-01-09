@@ -108,11 +108,11 @@ else if (departmentsResult?.IsSuccess == true)
                         <button class="btn btn-outline-primary btn-sm" @onclick="() => TogglePeople(department.Id)">
                             @if (DepartmentsWithHiddenPeople.Contains(department.Id))
                             {
-                                <i class="bi bi-eye"></i><span>Toon personen (@(department.People?.Count() ?? 0))</span>
+                                <i class="bi bi-eye"></i><span> Toon personen (@(department.People?.Count() ?? 0))</span>
                             }
                             else
                             {
-                                <i class="bi bi-eye-slash"></i><span>Verberg personen</span>
+                                <i class="bi bi-eye-slash"></i><span> Verberg personen</span>
                             }
                         </button>
                         <h5 class="text-primary mb-0"><i class="bi bi-people"></i> Personen in dit departement (@(department.People?.Count() ?? 0))</h5>

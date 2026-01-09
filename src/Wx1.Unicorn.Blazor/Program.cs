@@ -10,12 +10,17 @@ builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
 
 // Register API services
-builder.Services.AddHttpClient<IApiService, ApiService>(client =>
+builder.Services.AddHttpClient<ICrmApiService, CrmApiService>(client =>
 {
-    client.BaseAddress = new Uri(builder.Configuration["ApiSettings:BaseUrl"] ?? "https://localhost:7001/");
+    client.BaseAddress = new Uri(builder.Configuration["CRMApiSettings:BaseUrl"] ?? "https://localhost:7001/");
 });
+
+builder.Services.AddHttpClient<IPMApiService, PMApiService>(client =>
+{
+    client.BaseAddress = new Uri(builder.Configuration["PMApiSettings:BaseUrl"] ?? "https://localhost:7259");
+});
+
 builder.Services.AddSingleton<ITokenService, TokenService>();
-builder.Services.AddScoped<ICrmApiService, CrmApiService>();
 
 var app = builder.Build();
 
