@@ -237,10 +237,19 @@ else if (personResult?.IsSuccess == true)
                                                 {
                                                     <p class="mb-0 text-muted small">@document.Description</p>
                                                 }
+                                                @if (!string.IsNullOrEmpty(document.Type?.Name))
+                                                {
+                                                    <p class="mb-0 text-muted small">Type: @document.Type.Name</p>
+                                                }
                                             </div>
-                                            <button class="btn btn-primary btn-sm" @onclick="() => DownloadDocument(document.Id)">
-                                                <i class="bi bi-download"></i> Download
-                                            </button>
+                                            <div class="btn-group" role="group">
+                                                <button class="btn btn-primary btn-sm" @onclick="() => DownloadDocument(document.Id)">
+                                                    <i class="bi bi-download"></i> Download
+                                                </button>
+                                                <button class="btn btn-danger btn-sm" @onclick="() => DeleteDocument(document.Id)">
+                                                    <i class="bi bi-trash"></i> Verwijder
+                                                </button>
+                                            </div>
                                         </div>
                                     </div>
                                 }
@@ -317,6 +326,28 @@ else if (personResult?.IsSuccess == false)
         catch (Exception ex)
         {
             Console.WriteLine($"Download error: {ex.Message}");
+        }
+    }
+
+    private async Task DeleteDocument(Guid documentId)
+    {
+        try
+        {
+            var result = await CrmApiService.DeleteDocumentAsync(documentId);
+            
+            if (result.IsSuccess)
+            {
+                // Reload person data to refresh documents list
+                await LoadPerson(personResult.Data.Id);
+            }
+            else
+            {
+                Console.WriteLine($"Delete failed: {string.Join(", ", result.Errors)}");
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Delete error: {ex.Message}");
         }
     }
 }

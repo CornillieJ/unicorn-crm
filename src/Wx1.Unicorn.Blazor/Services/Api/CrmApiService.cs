@@ -55,4 +55,9 @@ public class CrmApiService : ICrmApiService
     {
         return await _apiService.GetAsync<PersonDto>("api/people", personId);
     }
+    
+    public async Task<ResultModel<bool>> DeleteDocumentAsync(Guid documentId)
+    {
+        return await _apiService.DeleteAsync("api/documents", documentId);
+    }
 }

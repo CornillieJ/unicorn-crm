@@ -51,7 +51,7 @@
                                 @onclick='() => SetFilter("email")'>
                             Email
                         </button>
-                        <button class="btn @(activeFilter == "email" ? "btn-primary" : "btn-outline-primary")" 
+                        <button class="btn @(activeFilter == "phone" ? "btn-primary" : "btn-outline-primary")" 
                                 @onclick='() => SetFilter("phone")'>
                             Telefoon
                         </button>
@@ -256,7 +256,8 @@ else if (peopleResult?.IsSuccess == false)
                 "name" => !string.IsNullOrEmpty(person.FirstName) && person.FirstName.ToLowerInvariant().Contains(searchLower) ||
                          !string.IsNullOrEmpty(person.LastName) && person.LastName.ToLowerInvariant().Contains(searchLower),
                 "email" => !string.IsNullOrEmpty(person.Email) && person.Email.ToLowerInvariant().Contains(searchLower),
-                "phone" => !string.IsNullOrEmpty(person.Phone) && person.Phone.ToLowerInvariant().Contains(searchLower),
+                "phone" => !string.IsNullOrEmpty(person.Phone) && person.Phone.ToLowerInvariant().Contains(searchLower) ||
+                            !string.IsNullOrEmpty(person.Mobile) && person.Mobile.ToLowerInvariant().Contains(searchLower),
                 "all" => (!string.IsNullOrEmpty(person.FirstName) && person.FirstName.ToLowerInvariant().Contains(searchLower)) ||
                          (!string.IsNullOrEmpty(person.LastName) && person.LastName.ToLowerInvariant().Contains(searchLower)) ||
                          (!string.IsNullOrEmpty(person.Email) && person.Email.ToLowerInvariant().Contains(searchLower)) ||

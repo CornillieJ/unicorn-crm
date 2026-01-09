@@ -44,6 +44,7 @@ public class PeopleService : BaseService<Person>, IPeopleService
             .Include(p => p.RelationsAsPerson2)
             .Include(p => p.Insights)
             .Include(p => p.Documents)
+            .ThenInclude(d=>d.Type)
             .Include(p => p.Histories)
             .Include(p => p.ClearanceLevel)
             .Include(p => p.LicensePlates)

@@ -14,4 +14,5 @@ public interface ICrmApiService
     Task<ResultModel<List<PersonDto>>> GetPeopleByDepartmentAsync(Guid departmentId);
     Task<ResultModel<List<PersonDto>>> GetAllPeopleAsync();
     Task<ResultModel<PersonDto>> GetPersonAsync(Guid personId);
+    Task<ResultModel<bool>> DeleteDocumentAsync(Guid documentId);
 }
