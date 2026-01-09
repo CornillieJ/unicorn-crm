@@ -1,0 +1,378 @@
+/* Military Intelligence - Futuristic Dark Theme */
+:root {
+    --mi-primary: #00ff41;
+    --mi-secondary: #00d4ff;
+    --mi-accent: #ff0080;
+    --mi-warning: #ffaa00;
+    --mi-danger: #ff3366;
+    --mi-dark: #0a0a0f;
+    --mi-darker: #050508;
+    --mi-light: #1a1a2e;
+    --mi-lighter: #16213e;
+    --mi-text: #e0e0e0;
+    --mi-text-dim: #a0a0a0;
+    --mi-border: #2a2a3e;
+    --mi-glow: 0 0 10px rgba(0, 255, 65, 0.5);
+    --mi-glow-blue: 0 0 10px rgba(0, 212, 255, 0.5);
+    --mi-glow-red: 0 0 10px rgba(255, 51, 102, 0.5);
+}
+
+body {
+    background: linear-gradient(135deg, var(--mi-darker) 0%, var(--mi-dark) 100%);
+    color: var(--mi-text);
+    font-family: 'Courier New', monospace;
+    min-height: 100vh;
+}
+
+/* Main container styling */
+.container, .container-fluid {
+    background: rgba(26, 26, 46, 0.8);
+    border: 1px solid var(--mi-border);
+    border-radius: 8px;
+    box-shadow: var(--mi-glow);
+    backdrop-filter: blur(10px);
+    margin-top: 20px;
+    padding: 20px;
+}
+
+/* Headers */
+h1, h2, h3, h4, h5, h6 {
+    color: var(--mi-primary);
+    text-shadow: var(--mi-glow);
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Navigation */
+.navbar {
+    background: linear-gradient(90deg, var(--mi-darker) 0%, var(--mi-light) 100%);
+    border-bottom: 2px solid var(--mi-primary);
+    box-shadow: var(--mi-glow);
+}
+
+.navbar-brand {
+    color: var(--mi-primary) !important;
+    text-shadow: var(--mi-glow);
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.nav-link {
+    color: var(--mi-text) !important;
+    border: 1px solid transparent;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    margin: 0 5px;
+}
+
+.nav-link:hover {
+    color: var(--mi-primary) !important;
+    border: 1px solid var(--mi-primary);
+    box-shadow: var(--mi-glow);
+    background: rgba(0, 255, 65, 0.1);
+}
+
+/* Buttons */
+.btn {
+    border-radius: 4px;
+    text-transform: uppercase;
+    font-weight: bold;
+    letter-spacing: 1px;
+    border: 1px solid;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn:before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+}
+
+.btn:hover:before {
+    left: 100%;
+}
+
+.btn-primary {
+    background: linear-gradient(45deg, var(--mi-primary), var(--mi-secondary));
+    border-color: var(--mi-primary);
+    color: var(--mi-dark);
+    box-shadow: var(--mi-glow);
+}
+
+.btn-primary:hover {
+    background: linear-gradient(45deg, var(--mi-secondary), var(--mi-primary));
+    box-shadow: var(--mi-glow-blue);
+    transform: translateY(-2px);
+}
+
+.btn-outline-primary {
+    background: transparent;
+    border-color: var(--mi-primary);
+    color: var(--mi-primary);
+    box-shadow: inset 0 0 5px rgba(0, 255, 65, 0.3);
+}
+
+.btn-outline-primary:hover {
+    background: var(--mi-primary);
+    color: var(--mi-dark);
+    box-shadow: var(--mi-glow);
+}
+
+.btn-danger {
+    background: linear-gradient(45deg, var(--mi-danger), var(--mi-accent));
+    border-color: var(--mi-danger);
+    color: white;
+    box-shadow: var(--mi-glow-red);
+}
+
+.btn-danger:hover {
+    background: linear-gradient(45deg, var(--mi-accent), var(--mi-danger));
+    box-shadow: 0 0 15px rgba(255, 51, 102, 0.7);
+    transform: translateY(-2px);
+}
+
+.btn-success {
+    background: linear-gradient(45deg, #00ff41, #00cc33);
+    border-color: var(--mi-primary);
+    color: var(--mi-dark);
+    box-shadow: var(--mi-glow);
+}
+
+.btn-info {
+    background: linear-gradient(45deg, var(--mi-secondary), #0099cc);
+    border-color: var(--mi-secondary);
+    color: var(--mi-dark);
+    box-shadow: var(--mi-glow-blue);
+}
+
+.btn-warning {
+    background: linear-gradient(45deg, var(--mi-warning), #ff8800);
+    border-color: var(--mi-warning);
+    color: var(--mi-dark);
+    box-shadow: 0 0 10px rgba(255, 170, 0, 0.5);
+}
+
+.btn-secondary {
+    background: linear-gradient(45deg, var(--mi-light), var(--mi-lighter));
+    border-color: var(--mi-border);
+    color: var(--mi-text);
+    box-shadow: 0 0 5px rgba(255, 255, 255, 0.1);
+}
+
+/* Cards and panels */
+.card, .bg-light, .bg-white {
+    background: linear-gradient(135deg, var(--mi-light) 0%, var(--mi-lighter) 100%) !important;
+    border: 1px solid var(--mi-border) !important;
+    box-shadow: 0 0 10px rgba(0, 255, 65, 0.2);
+    color: var(--mi-text);
+}
+
+.card-header, .bg-light p {
+    background: var(--mi-darker) !important;
+    border-bottom: 1px solid var(--mi-primary) !important;
+    color: var(--mi-primary) !important;
+    text-shadow: var(--mi-glow);
+}
+
+/* Form controls */
+.form-control {
+    background: var(--mi-darker);
+    border: 1px solid var(--mi-border);
+    color: var(--mi-text);
+    border-radius: 4px;
+}
+
+.form-control:focus {
+    background: var(--mi-darker);
+    border-color: var(--mi-primary);
+    color: var(--mi-text);
+    box-shadow: 0 0 10px rgba(0, 255, 65, 0.3);
+    outline: none;
+}
+
+.form-control::placeholder {
+    color: var(--mi-text-dim);
+}
+
+/* Tables */
+.table {
+    background: var(--mi-light);
+    color: var(--mi-text);
+    border: 1px solid var(--mi-border);
+}
+
+.table th {
+    background: var(--mi-darker);
+    color: var(--mi-primary);
+    border-color: var(--mi-border);
+    text-shadow: var(--mi-glow);
+    text-transform: uppercase;
+    font-size: 0.9rem;
+}
+
+.table td {
+    border-color: var(--mi-border);
+    vertical-align: middle;
+}
+
+.table-hover tbody tr:hover {
+    background: rgba(0, 255, 65, 0.1);
+    box-shadow: inset 0 0 5px rgba(0, 255, 65, 0.2);
+}
+
+/* List groups */
+.list-group-item {
+    background: var(--mi-light);
+    border: 1px solid var(--mi-border);
+    color: var(--mi-text);
+    transition: all 0.3s ease;
+}
+
+.list-group-item:hover {
+    background: rgba(0, 255, 65, 0.1);
+    border-color: var(--mi-primary);
+    box-shadow: 0 0 5px rgba(0, 255, 65, 0.3);
+}
+
+.list-group-item-action {
+    cursor: pointer;
+}
+
+.list-group-item-action:hover {
+    background: rgba(0, 255, 65, 0.15);
+}
+
+/* Badges */
+.badge {
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    border-radius: 3px;
+}
+
+.badge.bg-secondary {
+    background: var(--mi-primary) !important;
+    color: var(--mi-dark) !important;
+}
+
+.badge.bg-info {
+    background: var(--mi-secondary) !important;
+    color: var(--mi-dark) !important;
+}
+
+.badge.bg-success {
+    background: var(--mi-primary) !important;
+    color: var(--mi-dark) !important;
+}
+
+/* Alerts */
+.alert {
+    border: none;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+.alert-danger {
+    background: linear-gradient(45deg, rgba(255, 51, 102, 0.2), rgba(255, 0, 128, 0.2));
+    color: var(--mi-danger);
+    border: 1px solid var(--mi-danger);
+    box-shadow: var(--mi-glow-red);
+}
+
+/* Loading spinner */
+.spinner-border {
+    border-color: var(--mi-primary);
+    border-right-color: transparent;
+    box-shadow: var(--mi-glow);
+}
+
+/* Icons */
+.bi {
+    color: var(--mi-primary);
+}
+
+/* Special effects */
+.glow-text {
+    text-shadow: var(--mi-glow);
+}
+
+.glow-border {
+    border: 1px solid var(--mi-primary);
+    box-shadow: var(--mi-glow);
+}
+
+/* Page title */
+.page-title {
+    background: linear-gradient(90deg, var(--mi-darker) 0%, var(--mi-light) 100%);
+    border-bottom: 2px solid var(--mi-primary);
+    padding: 20px;
+    margin-bottom: 30px;
+    text-align: center;
+    box-shadow: var(--mi-glow);
+}
+
+.page-title h1 {
+    margin: 0;
+    font-size: 2.5rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+}
+
+/* Military intelligence specific elements */
+.intelligence-header {
+    background: linear-gradient(45deg, var(--mi-darker), var(--mi-light));
+    border: 2px solid var(--mi-primary);
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 20px;
+    box-shadow: var(--mi-glow);
+}
+
+.intelligence-header h3 {
+    margin: 0;
+    color: var(--mi-primary);
+    text-shadow: var(--mi-glow);
+}
+
+.data-panel {
+    background: rgba(22, 33, 62, 0.8);
+    border: 1px solid var(--mi-border);
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 0 10px rgba(0, 212, 255, 0.2);
+}
+
+.data-panel h5 {
+    color: var(--mi-secondary);
+    text-shadow: var(--mi-glow-blue);
+    margin-bottom: 15px;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--mi-darker);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--mi-primary);
+    border-radius: 4px;
+    box-shadow: var(--mi-glow);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--mi-secondary);
+}

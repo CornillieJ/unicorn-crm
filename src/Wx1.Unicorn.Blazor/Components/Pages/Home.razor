@@ -1,49 +1,81 @@
 ﻿@page "/"
 @using Microsoft.AspNetCore.Components.Routing
 
-<PageTitle>Unicorn CRM Demo</PageTitle>
+<PageTitle>UNICORN CRM INTELLIGENCE SYSTEEM</PageTitle>
 
-<div class="text-center">
-    <h1 class="display-4">Unicorn Demo</h1>
-    <p class="lead">Welkom bij de demonstratie van het CRM en PM project van team Unicorn</p>
-    <div class="text-center">
-    <h1 class="mb-4">CRM Unicorn Dashboard</h1>
-    <p class="lead mb-4">Kies een optie om te beginnen:</p>
-    
-    <div class="row g-3 justify-content-center">
-        <div class="col-md-6 col-lg-3">
-            <a href="/countries" class="btn btn-primary btn-lg w-100">
-                <i class="bi bi-globe"></i><br>
+<div class="page-title">
+    <h1><i class="bi bi-shield-exclamation"></i> UNICORN CRM INTELLIGENCE</h1>
+    <p class="lead mb-0">GECLASSIFICEERD - MILITAIR INTELLIGENTIE SYSTEEM</p>
+</div>
+
+<div class="intelligence-header text-center">
+    <h2 class="glow-text">MISSIE DASHBOARD</h2>
+    <p class="lead">KIES OPERATIE</p>
+</div>
+
+<div class="row g-4 justify-content-center">
+    <div class="col-md-6 col-lg-3">
+        <div class="data-panel text-center">
+            <a href="/countries" class="btn btn-primary btn-lg w-100 glow-border">
+                <i class="bi bi-globe2 display-4 d-block mb-2"></i>
                 Landen
             </a>
         </div>
-        <div class="col-md-6 col-lg-3">
-            <a href="/Organisations" class="btn btn-success btn-lg w-100">
-                <i class="bi bi-building"></i><br>
+    </div>
+    <div class="col-md-6 col-lg-3">
+        <div class="data-panel text-center">
+            <a href="/Organisations" class="btn btn-success btn-lg w-100 glow-border">
+                <i class="bi bi-building display-4 d-block mb-2"></i>
                 Organisaties
             </a>
         </div>
-        <div class="col-md-6 col-lg-3">
-            <a href="/Departments" class="btn btn-info btn-lg w-100">
-                <i class="bi bi-diagram-3"></i><br>
+    </div>
+    <div class="col-md-6 col-lg-3">
+        <div class="data-panel text-center">
+            <a href="/Departments" class="btn btn-info btn-lg w-100 glow-border">
+                <i class="bi bi-diagram-3 display-4 d-block mb-2"></i>
                 Departementen
             </a>
         </div>
-        <div class="col-md-6 col-lg-3">
-            <a href="/People" class="btn btn-warning btn-lg w-100">
-                <i class="bi bi-people"></i><br>
+    </div>
+    <div class="col-md-6 col-lg-3">
+        <div class="data-panel text-center">
+            <a href="/People" class="btn btn-warning btn-lg w-100 glow-border">
+                <i class="bi bi-people display-4 d-block mb-2"></i>
                 Personen
             </a>
         </div>
     </div>
 </div>
-    
-    <div class="mt-5">
-        <h4>Navigatie</h4>
-        <p class="text-muted">
-            <strong>Landen Hiërarchie:</strong> Bekijk landen → organisaties → departementen<br>
-            <strong>Alle Organisaties:</strong> Lijst van alle organisaties met landinformatie<br>
-            <strong>Departementen:</strong> Gedetailleerde departementinformatie met personeel
-        </p>
+
+<div class="intelligence-header mt-5">
+    <h4><i class="bi bi-info-circle"></i> SYSTEEM NAVIGATIE</h4>
+    <div class="row mt-3">
+        <div class="col-md-12">
+            <div class="data-panel">
+                <div class="btn-group d-flex justify-content-center flex-wrap" role="group">
+                    <a class="btn btn-outline-primary m-1" href="/countries">
+                        <i class="bi bi-globe2"></i> Landen
+                    </a>
+                    <a class="btn btn-outline-success m-1" href="/Organisations">
+                        <i class="bi bi-building"></i> Organisaties
+                    </a>
+                    <a class="btn btn-outline-info m-1" href="/Departments">
+                        <i class="bi bi-diagram-3"></i> Departementen
+                    </a>
+                    <a class="btn btn-outline-warning m-1" href="/People">
+                        <i class="bi bi-people"></i> Personen
+                    </a>
+                    <a class="btn btn-outline-secondary m-1" href="/">
+                        <i class="bi bi-house"></i> Home
+                    </a>
+                </div>
+            </div>
+        </div>
     </div>
+</div>
+<div class="text-center mt-4">
+    <p class="text-muted">
+        <small><i class="bi bi-shield-check"></i> UNICORN INTEL</small>
+    </p>
 </div>

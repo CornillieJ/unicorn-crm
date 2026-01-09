@@ -9,14 +9,24 @@
 
 <PageTitle>Persoon Details</PageTitle>
 
-<div class="d-flex justify-content-between align-items-center mb-4">
-    <h3>Persoonsgegevens</h3>
+<div class="intelligence-header d-flex justify-content-between align-items-center">
+    <h3 class="glow-text mb-0"><i class="bi bi-person-badge"></i> PERSOONLIJKE INFO</h3>
     <div class="btn-group" role="group">
-        <a class="btn btn-outline-primary" href="/countries">Landen</a>
-        <a class="btn btn-outline-success" href="/Organisations">Organisaties</a>
-        <a class="btn btn-outline-info" href="/Departments">Departementen</a>
-        <a class="btn btn-outline-warning" href="/People">Personen</a>
-        <a class="btn btn-outline-secondary" href="/">Home</a>
+        <a class="btn btn-outline-primary" href="/countries">
+            <i class="bi bi-globe2"></i> Landen
+        </a>
+        <a class="btn btn-outline-success" href="/Organisations">
+            <i class="bi bi-building"></i> Organisaties
+        </a>
+        <a class="btn btn-outline-info" href="/Departments">
+            <i class="bi bi-diagram-3"></i> Departementen
+        </a>
+        <a class="btn btn-outline-warning" href="/People">
+            <i class="bi bi-people"></i> Personen
+        </a>
+        <a class="btn btn-outline-secondary" href="/">
+            <i class="bi bi-house"></i> Home
+        </a>
     </div>
 </div>
 
@@ -33,98 +43,70 @@ else if (personResult?.IsSuccess == true)
 {
     var person = personResult.Data;
     
-    <div class="card shadow-sm border-0">
-        <div class="card-header bg-primary text-white">
-            <h3 class="mb-0"><i class="bi bi-person-circle"></i> @person.FirstName @person.LastName</h3>
-        </div>
-        <div class="card-body">
-            <div class="row">
-                <div class="col-md-6">
-                    <div class="border-end pe-4">
-                        <h5 class="text-primary mb-3"><i class="bi bi-person"></i> Persoonlijke Gegevens</h5>
-                        <div class="table-responsive">
-                            <table class="table table-borderless table-sm">
-                                <tr>
-                                    <td class="w-25"><strong>Voornaam:</strong></td>
-                                    <td>@person.FirstName</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>Achternaam:</strong></td>
-                                    <td>@person.LastName</td>
-                                </tr>
-                                @if (!string.IsNullOrEmpty(person.Email))
-                                {
-                                    <tr>
-                                        <td><strong>Email:</strong></td>
-                                        <td><a href="mailto:@person.Email" class="text-primary">@person.Email</a></td>
-                                    </tr>
-                                }
-                                @if (!string.IsNullOrEmpty(person.Phone))
-                                {
-                                    <tr>
-                                        <td><strong>Telefoon:</strong></td>
-                                        <td><i class="bi bi-telephone"></i> @person.Phone</td>
-                                    </tr>
-                                }
-                                @if (!string.IsNullOrEmpty(person.Mobile))
-                                {
-                                    <tr>
-                                        <td><strong>Mobiel:</strong></td>
-                                        <td><i class="bi bi-phone"></i> @person.Mobile</td>
-                                    </tr>
-                                }
-                                @if (!string.IsNullOrEmpty(person.Website))
-                                {
-                                    <tr>
-                                        <td><strong>Website:</strong></td>
-                                        <td><a href="@person.Website" target="_blank" class="text-primary">@person.Website</a></td>
-                                    </tr>
-                                }
-                            </table>
-                        </div>
+    <div class="row">
+        <div class="col-md-4">
+            <div class="intelligence-header">
+                <h5 class="glow-text"><i class="bi bi-person-circle"></i> PROFIEL</h5>
+            </div>
+            <div class="data-panel">
+                <div class="text-center mb-3">
+                    <div class="bg-dark rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 120px; height: 120px; border: 2px solid var(--mi-primary); box-shadow: var(--mi-glow);">
+                        <i class="bi bi-person-fill display-1 text-primary"></i>
                     </div>
+                    <h4 class="mt-3 glow-text">@person.FirstName @person.LastName</h4>
+                    <p class="text-muted">ID: @person.Id.ToString().Substring(0, 8).ToUpper()</p>
                 </div>
                 
-                <div class="col-md-6">
-                    <h5 class="text-primary mb-3"><i class="bi bi-geo-alt"></i> Adresgegevens</h5>
-                    @if (!string.IsNullOrEmpty(person.Street) || !string.IsNullOrEmpty(person.Number) || 
-                        !string.IsNullOrEmpty(person.PostalCode) || !string.IsNullOrEmpty(person.City))
+                <div class="mb-3">
+                    <h6 class="glow-text"><i class="bi bi-envelope"></i> COMMUNICATIE</h6>
+                    @if (!string.IsNullOrEmpty(person.Email))
                     {
-                        <div class="bg-light p-3 rounded">
-                            <address class="mb-0">
-                                @if (!string.IsNullOrEmpty(person.Street) || !string.IsNullOrEmpty(person.Number))
-                                {
-                                    <div><i class="bi bi-house"></i> @person.Street @person.Number</div>
-                                }
-                                @if (!string.IsNullOrEmpty(person.PostalCode) || !string.IsNullOrEmpty(person.City))
-                                {
-                                    <div><i class="bi bi-geo"></i> @person.PostalCode @person.City</div>
-                                }
-                            </address>
-                        </div>
+                        <div><i class="bi bi-envelope-fill"></i> @person.Email</div>
                     }
-                    else
+                    @if (!string.IsNullOrEmpty(person.Phone))
                     {
-                        <div class="text-center py-4">
-                            <i class="bi bi-house-slash display-4 text-muted"></i>
-                            <p class="text-muted mt-2">Geen adresgegevens beschikbaar</p>
-                        </div>
+                        <div><i class="bi bi-telephone-fill"></i> @person.Phone</div>
+                    }
+                    @if (!string.IsNullOrEmpty(person.Mobile))
+                    {
+                        <div><i class="bi bi-phone-fill"></i> @person.Mobile</div>
                     }
                 </div>
+                
+                @if (!string.IsNullOrEmpty(person.Street) || !string.IsNullOrEmpty(person.City))
+                {
+                    <div class="mb-3">
+                        <h6 class="glow-text"><i class="bi bi-geo-alt-fill"></i> LOCATIE DATA</h6>
+                        <address class="mb-0">
+                            @if (!string.IsNullOrEmpty(person.Street))
+                            {
+                                <div>@person.Street @person.Number</div>
+                            }
+                            @if (!string.IsNullOrEmpty(person.PostalCode) || !string.IsNullOrEmpty(person.City))
+                            {
+                                <div>@person.PostalCode @person.City</div>
+                            }
+                        </address>
+                    </div>
+                }
             </div>
-            
-            <div class="row mt-4 pt-4 border-top">
+        </div>
+        
+        <div class="col-md-8">
+            <div class="row">
                 <div class="col-md-6">
-                    <h5 class="text-primary mb-3"><i class="bi bi-info-circle"></i> Extra Informatie</h5>
-                    <div class="bg-light p-3 rounded">
+                    <div class="intelligence-header">
+                        <h5 class="glow-text"><i class="bi bi-info-circle-fill"></i> INFO</h5>
+                    </div>
+                    <div class="data-panel">
                         @if (person.Positions?.Any() == true)
                         {
                             <div class="mb-3">
-                                <strong><i class="bi bi-briefcase"></i> Posities:</strong>
+                                <h6 class="glow-text"><i class="bi bi-briefcase-fill"></i> POSITIES:</h6>
                                 <div class="mt-1">
                                     @foreach (var position in person.Positions)
                                     {
-                                        <span class="badge bg-secondary me-1">@position.Title</span>
+                                        <span class="badge bg-primary me-1">@position.Title</span>
                                     }
                                 </div>
                             </div>
@@ -133,7 +115,7 @@ else if (personResult?.IsSuccess == true)
                         @if (person.LicensePlates?.Any() == true)
                         {
                             <div class="mb-3">
-                                <strong><i class="bi bi-car-front"></i> Kentekens:</strong>
+                                <h6 class="glow-text"><i class="bi bi-car-front-fill"></i> KENTEKENS:</h6>
                                 <div class="mt-1">
                                     @foreach (var licensePlate in person.LicensePlates)
                                     {
@@ -146,7 +128,7 @@ else if (personResult?.IsSuccess == true)
                         @if (person.PointsOfContact?.Any() == true)
                         {
                             <div>
-                                <strong><i class="bi bi-person-lines-fill"></i> Contactrollen:</strong>
+                                <h6 class="glow-text"><i class="bi bi-person-lines-fill"></i> CONTACTROLLEN:</h6>
                                 <div class="mt-1">
                                     @foreach (var poc in person.PointsOfContact)
                                     {
@@ -159,14 +141,16 @@ else if (personResult?.IsSuccess == true)
                 </div>
                 
                 <div class="col-md-6">
-                    <h5 class="text-primary mb-3"><i class="bi bi-lightbulb"></i> Inzichten</h5>
-                    <div class="bg-light p-3 rounded">
+                    <div class="intelligence-header">
+                        <h5 class="glow-text"><i class="bi bi-lightbulb-fill"></i> INZICHTEN</h5>
+                    </div>
+                    <div class="data-panel">
                         @if (person.Insights?.Any() == true)
                         {
                             <div class="space-y-2">
                                 @foreach (var insight in person.Insights)
                                 {
-                                    <div class="border rounded p-2 mb-2">
+                                    <div class="border rounded p-2 mb-2" style="border-color: var(--mi-primary) !important;">
                                         <div class="d-flex justify-content-between align-items-start">
                                             <strong class="text-primary">@insight.Content</strong>
                                         </div>
@@ -174,7 +158,7 @@ else if (personResult?.IsSuccess == true)
                                         @if (insight.Type != null)
                                         {
                                             <small class="text-muted">
-                                                <i class="bi bi-tag"></i> Type: @insight.Type.Name
+                                                <i class="bi bi-tag-fill"></i> Type: @insight.Type.Name
                                             </small>
                                         }
                                     </div>
@@ -185,24 +169,26 @@ else if (personResult?.IsSuccess == true)
                         {
                             <div class="text-center py-4">
                                 <i class="bi bi-lightbulb display-4 text-muted"></i>
-                                <p class="text-muted mt-2">Geen inzichten beschikbaar</p>
+                                <p class="text-muted mt-2">GEEN INZICHTEN BESCHIKBAAR</p>
                             </div>
                         }
                     </div>
                 </div>
             </div>
             
-            <div class="row mt-4 pt-4 border-top">
+            <div class="row mt-4">
                 <div class="col-md-6">
-                    <h5 class="text-primary mb-3"><i class="bi bi-clock-history"></i> Geschiedenis</h5>
-                    <div class="bg-light p-3 rounded">
+                    <div class="intelligence-header">
+                        <h5 class="glow-text"><i class="bi bi-clock-history"></i> GESCHIEDENIS</h5>
+                    </div>
+                    <div class="data-panel">
                         @if (person.Histories?.Any() == true)
                         {
                             <div class="timeline">
                                 @foreach (var history in person.Histories.OrderByDescending(h => h.StartDate))
                                 {
-                                    <div class="border-start border-primary ps-3 pb-2">
-                                        <div class="border rounded p-2 mb-2">
+                                    <div class="border-start border-primary ps-3 pb-2" style="border-color: var(--mi-primary) !important;">
+                                        <div class="border rounded p-2 mb-2" style="border-color: var(--mi-primary) !important;">
                                             <h6 class="text-primary mb-2">@history.HistoryType</h6>
                                             <p class="mb-0">@history.Description</p>
                                         </div>
@@ -214,15 +200,17 @@ else if (personResult?.IsSuccess == true)
                         {
                             <div class="text-center py-4">
                                 <i class="bi bi-clock-history display-4 text-muted"></i>
-                                <p class="text-muted mt-2">Geen geschiedenis beschikbaar</p>
+                                <p class="text-muted mt-2">GEEN GESCHIEDENIS BESCHIKBAAR</p>
                             </div>
                         }
                     </div>
                 </div>
                 
                 <div class="col-md-6">
-                    <h5 class="text-primary mb-3"><i class="bi bi-file-earmark"></i> Documenten</h5>
-                    <div class="bg-light p-3 rounded">
+                    <div class="intelligence-header">
+                        <h5 class="glow-text"><i class="bi bi-file-earmark-lock"></i> DOCUMENTEN</h5>
+                    </div>
+                    <div class="data-panel">
                         @if (person.Documents?.Any() == true)
                         {
                             <div class="list-group list-group-flush">
@@ -259,7 +247,7 @@ else if (personResult?.IsSuccess == true)
                         {
                             <div class="text-center py-4">
                                 <i class="bi bi-file-earmark display-4 text-muted"></i>
-                                <p class="text-muted mt-2">Geen documenten beschikbaar</p>
+                                <p class="text-muted mt-2">GEEN DOCUMENTEN BESCHIKBAAR</p>
                             </div>
                         }
                     </div>
@@ -325,7 +313,7 @@ else if (personResult?.IsSuccess == false)
         }
         catch (Exception ex)
         {
-            Console.WriteLine($"Download error: {ex.Message}");
+            Console.WriteLine($"Download fout: {ex.Message}");
         }
     }
 
@@ -342,12 +330,12 @@ else if (personResult?.IsSuccess == false)
             }
             else
             {
-                Console.WriteLine($"Delete failed: {string.Join(", ", result.Errors)}");
+                Console.WriteLine($"Verwijderen mislukt: {string.Join(", ", result.Errors)}");
             }
         }
         catch (Exception ex)
         {
-            Console.WriteLine($"Delete error: {ex.Message}");
+            Console.WriteLine($"Verwijderen fout: {ex.Message}");
         }
     }
 }
