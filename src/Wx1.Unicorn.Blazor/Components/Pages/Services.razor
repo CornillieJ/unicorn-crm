@@ -125,20 +125,23 @@ else if (servicesResult?.IsSuccess == true)
                         @foreach (var service in filteredServices)
                         {
                             <div class="col-md-6 mb-3">
-                                <div class="card" style="background: var(--mi-light); border: 1px solid var(--mi-primary);">
+                                <div class="card"
+                                     style="background: var(--mi-light); border: 1px solid var(--mi-primary);">
                                     <div class="card-body">
                                         <div class="d-flex justify-content-between align-items-start mb-2">
                                             <h6 class="card-title text-primary mb-0">@service.Name</h6>
                                             <div class="btn-group btn-group-sm" role="group">
-                                                <button class="btn btn-outline-primary" @onclick="() => ShowEditServiceModal(service)">
+                                                <button class="btn btn-outline-primary"
+                                                        @onclick="() => ShowEditServiceModal(service)">
                                                     <i class="bi bi-pencil"></i>
                                                 </button>
-                                                <button class="btn btn-outline-danger" @onclick="() => DeleteService(service.Id)">
+                                                <button class="btn btn-outline-danger"
+                                                        @onclick="() => DeleteService(service.Id)">
                                                     <i class="bi bi-trash"></i>
                                                 </button>
                                             </div>
                                         </div>
-                                        
+
                                         <!-- Address Information -->
                                         @if (!string.IsNullOrEmpty(service.Street) || !string.IsNullOrEmpty(service.City))
                                         {
@@ -159,7 +162,8 @@ else if (servicesResult?.IsSuccess == true)
                                         @if (service.Amenities?.Any() == true)
                                         {
                                             <div class="mt-2">
-                                                <h6 class="text-primary small mb-2"><i class="bi bi-check2-square"></i> Amenities:</h6>
+                                                <h6 class="text-primary small mb-2"><i class="bi bi-check2-square"></i>
+                                                    Amenities:</h6>
                                                 <div class="d-flex flex-wrap gap-1">
                                                     @foreach (var amenity in service.Amenities)
                                                     {
@@ -309,10 +313,12 @@ else if (servicesResult?.IsSuccess == false)
                                         @foreach (var amenity in amenities.OrderBy(a => a.Name))
                                         {
                                             <div class="form-check">
-                                                <input class="form-check-input" type="checkbox" id="service-amenity-@amenity.Id"
+                                                <input class="form-check-input" type="checkbox"
+                                                       id="service-amenity-@amenity.Id"
                                                        @bind="selectedServiceAmenities[amenity.Id]"
                                                        style="background: var(--mi-darker); border-color: var(--mi-primary);"/>
-                                                <label class="form-check-label text-primary" for="service-amenity-@amenity.Id">
+                                                <label class="form-check-label text-primary"
+                                                       for="service-amenity-@amenity.Id">
                                                     @amenity.Name
                                                 </label>
                                             </div>
@@ -325,21 +331,24 @@ else if (servicesResult?.IsSuccess == false)
                                         <i class="bi bi-exclamation-triangle"></i> Geen amenities beschikbaar
                                     </div>
                                 }
+
+                                <!-- Add New Amenity -->
+                                <div class="space-y-2" style="max-height: 200px; overflow-y: auto;">
+                                    <div class="mb-3">
+                                        <label class="form-label text-primary">Nieuwe Amenity</label>
+                                        <div class="input-group">
+                                            <input type="text" class="form-control" @bind="newAmenityText"
+                                                   placeholder="Nieuwe amenity naam"
+                                                   style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+                                            <button class="btn btn-primary" @onclick="CreateNewAmenity">
+                                                <i class="bi bi-plus"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
-                        
-                        <!-- Add New Amenity -->
-                        <div class="mb-3">
-                            <label class="form-label text-primary">Nieuwe Amenity</label>
-                            <div class="input-group">
-                                <input type="text" class="form-control" @bind="newAmenityText"
-                                       placeholder="Nieuwe amenity naam"
-                                       style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
-                                <button class="btn btn-primary" @onclick="CreateNewAmenity">
-                                    <i class="bi bi-plus"></i>
-                                </button>
-                            </div>
-                        </div>
+
                     </div>
                 </div>
                 <div class="modal-footer">
@@ -461,10 +470,9 @@ else if (servicesResult?.IsSuccess == false)
         }
         else
         {
-            filteredServices = allServices.Where(service =>
-            {
+            filteredServices = allServices.Where(service => {
                 if (!service.Amenities?.Any() == true) return false;
-                
+
                 return activeAmenityFilters.All(filter =>
                     service.Amenities.Any(a => a.Id == filter.Id));
             });
@@ -511,7 +519,7 @@ else if (servicesResult?.IsSuccess == false)
             AmenityIds = service.Amenities?.Select(a => a.Id).ToList() ?? new List<Guid>()
         };
 
-        selectedServiceAmenities = amenities.ToDictionary(a => a.Id, a => 
+        selectedServiceAmenities = amenities.ToDictionary(a => a.Id, a =>
             editService.AmenityIds.Contains(a.Id));
 
         showServiceModal = true;
@@ -529,7 +537,7 @@ else if (servicesResult?.IsSuccess == false)
             if (result.IsSuccess)
             {
                 amenities.Add(result.Data);
-                selectedServiceAmenities[result.Data.Id] = true; // Auto-select the newly created amenity
+                selectedServiceAmenities[result.Data.Id] = true;// Auto-select the newly created amenity
                 newAmenityText = "";
             }
             else
@@ -567,7 +575,7 @@ else if (servicesResult?.IsSuccess == false)
             if (result.IsSuccess)
             {
                 showServiceModal = false;
-                await LoadData(); // Reload all data
+                await LoadData();// Reload all data
             }
             else
             {
@@ -587,7 +595,7 @@ else if (servicesResult?.IsSuccess == false)
             var result = await CrmApiService.DeleteServiceAsync(serviceId);
             if (result.IsSuccess)
             {
-                await LoadData(); // Reload all data
+                await LoadData();// Reload all data
             }
             else
             {
