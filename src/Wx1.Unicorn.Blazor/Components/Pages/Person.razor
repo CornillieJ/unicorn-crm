@@ -12,19 +12,19 @@
 <div class="intelligence-header d-flex justify-content-between align-items-center">
     <h3 class="glow-text mb-0"><i class="bi bi-person-badge"></i> PERSOONLIJKE INFO</h3>
     <div class="btn-group" role="group">
-        <a class="btn btn-outline-primary" href="/countries">
+        <a class="btn btn-outline-success" href="/countries">
             <i class="bi bi-globe2"></i> Landen
         </a>
-        <a class="btn btn-outline-success" href="/Organisations">
+        <a class="btn btn-outline-info" href="/Organisations">
             <i class="bi bi-building"></i> Organisaties
         </a>
-        <a class="btn btn-outline-info" href="/Departments">
+        <a class="btn btn-outline-warning" href="/Departments">
             <i class="bi bi-diagram-3"></i> Departementen
         </a>
-        <a class="btn btn-outline-warning" href="/People">
+        <a class="btn btn-outline-secondary" href="/People">
             <i class="bi bi-people"></i> Personen
         </a>
-        <a class="btn btn-outline-secondary" href="/">
+        <a class="btn btn-outline-dark" href="/">
             <i class="bi bi-house"></i> Home
         </a>
     </div>
@@ -42,21 +42,25 @@
 else if (personResult?.IsSuccess == true)
 {
     var person = personResult.Data;
-    
+
     <div class="row">
         <div class="col-md-4">
             <div class="intelligence-header">
                 <h5 class="glow-text"><i class="bi bi-person-circle"></i> PROFIEL</h5>
+                <button class="btn btn-outline-primary btn-sm" @onclick="ShowEditPersonModal">
+                    <i class="bi bi-pencil"></i> Bewerken
+                </button>
             </div>
             <div class="data-panel">
                 <div class="text-center mb-3">
-                    <div class="bg-dark rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 120px; height: 120px; border: 2px solid var(--mi-primary); box-shadow: var(--mi-glow);">
+                    <div class="bg-dark rounded-circle d-inline-flex align-items-center justify-content-center"
+                         style="width: 120px; height: 120px; border: 2px solid var(--mi-primary); box-shadow: var(--mi-glow);">
                         <i class="bi bi-person-fill display-1 text-primary"></i>
                     </div>
                     <h4 class="mt-3 glow-text">@person.FirstName @person.LastName</h4>
                     <p class="text-muted">ID: @person.Id.ToString().Substring(0, 8).ToUpper()</p>
                 </div>
-                
+
                 <div class="mb-3">
                     <h6 class="glow-text"><i class="bi bi-envelope"></i> COMMUNICATIE</h6>
                     @if (!string.IsNullOrEmpty(person.Email))
@@ -72,7 +76,7 @@ else if (personResult?.IsSuccess == true)
                         <div><i class="bi bi-phone-fill"></i> @person.Mobile</div>
                     }
                 </div>
-                
+
                 @if (!string.IsNullOrEmpty(person.Street) || !string.IsNullOrEmpty(person.City))
                 {
                     <div class="mb-3">
@@ -89,14 +93,29 @@ else if (personResult?.IsSuccess == true)
                         </address>
                     </div>
                 }
+                @if (!string.IsNullOrEmpty(person.Website))
+                {
+                    <div><i class="bi bi-mail"></i> <a href="@person.Website">@person.Website</a></div>
+                }
+                @if (person.Country != null)
+                {
+                    <div><i class="bi bi-globe"></i> @person.Country.Name</div>
+                }
+                @if (person.Department != null)
+                {
+                    <div><i class="bi bi-diagram-3"></i> @person.Department.Name</div>
+                }
             </div>
         </div>
-        
+
         <div class="col-md-8">
             <div class="row">
                 <div class="col-md-6">
                     <div class="intelligence-header">
                         <h5 class="glow-text"><i class="bi bi-info-circle-fill"></i> INFO</h5>
+                        <button class="btn btn-outline-primary btn-sm" @onclick="ShowEditInfoModal">
+                            <i class="bi bi-pencil"></i> Bewerken
+                        </button>
                     </div>
                     <div class="data-panel">
                         @if (person.Positions?.Any() == true)
@@ -111,7 +130,7 @@ else if (personResult?.IsSuccess == true)
                                 </div>
                             </div>
                         }
-                        
+
                         @if (person.LicensePlates?.Any() == true)
                         {
                             <div class="mb-3">
@@ -124,25 +143,15 @@ else if (personResult?.IsSuccess == true)
                                 </div>
                             </div>
                         }
-                        
-                        @if (person.PointsOfContact?.Any() == true)
-                        {
-                            <div>
-                                <h6 class="glow-text"><i class="bi bi-person-lines-fill"></i> CONTACTROLLEN:</h6>
-                                <div class="mt-1">
-                                    @foreach (var poc in person.PointsOfContact)
-                                    {
-                                        <span class="badge bg-success me-1">@poc.Name</span>
-                                    }
-                                </div>
-                            </div>
-                        }
                     </div>
                 </div>
-                
+
                 <div class="col-md-6">
-                    <div class="intelligence-header">
-                        <h5 class="glow-text"><i class="bi bi-lightbulb-fill"></i> INZICHTEN</h5>
+                    <div class="intelligence-header d-flex justify-content-between align-items-center">
+                        <h5 class="glow-text mb-0"><i class="bi bi-lightbulb-fill"></i> INZICHTEN</h5>
+                        <button class="btn btn-outline-primary btn-sm" @onclick="() => ShowAddInsightModal()">
+                            <i class="bi bi-plus-circle"></i> Inzicht Toevoegen
+                        </button>
                     </div>
                     <div class="data-panel">
                         @if (person.Insights?.Any() == true)
@@ -150,17 +159,15 @@ else if (personResult?.IsSuccess == true)
                             <div class="space-y-2">
                                 @foreach (var insight in person.Insights)
                                 {
-                                    <div class="border rounded p-2 mb-2" style="border-color: var(--mi-primary) !important;">
-                                        <div class="d-flex justify-content-between align-items-start">
-                                            <strong class="text-primary">@insight.Content</strong>
-                                        </div>
-                                        <p class="mb-0 mt-2">@insight.Content</p>
+                                    <div class="border rounded p-2 mb-2"
+                                         style="border-color: var(--mi-primary) !important;">
                                         @if (insight.Type != null)
                                         {
-                                            <small class="text-muted">
-                                                <i class="bi bi-tag-fill"></i> Type: @insight.Type.Name
-                                            </small>
+                                            <div class="d-flex justify-content-between align-items-start">
+                                                <strong class="text-primary">@insight.Type?.Name</strong>
+                                            </div>
                                         }
+                                        <p class="mb-0 mt-2">@insight.Content</p>
                                     </div>
                                 }
                             </div>
@@ -175,11 +182,14 @@ else if (personResult?.IsSuccess == true)
                     </div>
                 </div>
             </div>
-            
+
             <div class="row mt-4">
                 <div class="col-md-6">
-                    <div class="intelligence-header">
-                        <h5 class="glow-text"><i class="bi bi-clock-history"></i> GESCHIEDENIS</h5>
+                    <div class="intelligence-header d-flex justify-content-between align-items-center">
+                        <h5 class="glow-text mb-0"><i class="bi bi-clock-history"></i> GESCHIEDENIS</h5>
+                        <button class="btn btn-outline-primary btn-sm" @onclick="() => ShowAddHistoryModal()">
+                            <i class="bi bi-plus-circle"></i> Geschiedenis Toevoegen
+                        </button>
                     </div>
                     <div class="data-panel">
                         @if (person.Histories?.Any() == true)
@@ -187,8 +197,10 @@ else if (personResult?.IsSuccess == true)
                             <div class="timeline">
                                 @foreach (var history in person.Histories.OrderByDescending(h => h.StartDate))
                                 {
-                                    <div class="border-start border-primary ps-3 pb-2" style="border-color: var(--mi-primary) !important;">
-                                        <div class="border rounded p-2 mb-2" style="border-color: var(--mi-primary) !important;">
+                                    <div class="border-start border-primary ps-3 pb-2"
+                                         style="border-color: var(--mi-primary) !important;">
+                                        <div class="border rounded p-2 mb-2"
+                                             style="border-color: var(--mi-primary) !important;">
                                             <h6 class="text-primary mb-2">@history.HistoryType</h6>
                                             <p class="mb-0">@history.Description</p>
                                         </div>
@@ -205,10 +217,13 @@ else if (personResult?.IsSuccess == true)
                         }
                     </div>
                 </div>
-                
+
                 <div class="col-md-6">
-                    <div class="intelligence-header">
-                        <h5 class="glow-text"><i class="bi bi-file-earmark-lock"></i> DOCUMENTEN</h5>
+                    <div class="intelligence-header d-flex justify-content-between align-items-center">
+                        <h5 class="glow-text mb-0"><i class="bi bi-file-earmark-lock"></i> DOCUMENTEN</h5>
+                        <button class="btn btn-outline-primary btn-sm" @onclick="ShowUploadDocumentModal">
+                            <i class="bi bi-upload"></i> Upload
+                        </button>
                     </div>
                     <div class="data-panel">
                         @if (person.Documents?.Any() == true)
@@ -220,7 +235,8 @@ else if (personResult?.IsSuccess == true)
                                         <div class="d-flex justify-content-between align-items-center">
                                             <div>
                                                 <h6 class="mb-1">@document.Name</h6>
-                                                <small class="text-muted">@document.CreatedAt.ToString("dd-MM-yyyy")</small>
+                                                <small
+                                                    class="text-muted">@document.CreatedAt.ToString("dd-MM-yyyy")</small>
                                                 @if (!string.IsNullOrEmpty(document.Description))
                                                 {
                                                     <p class="mb-0 text-muted small">@document.Description</p>
@@ -231,10 +247,12 @@ else if (personResult?.IsSuccess == true)
                                                 }
                                             </div>
                                             <div class="btn-group" role="group">
-                                                <button class="btn btn-primary btn-sm" @onclick="() => DownloadDocument(document.Id)">
+                                                <button class="btn btn-primary btn-sm"
+                                                        @onclick="() => DownloadDocument(document.Id)">
                                                     <i class="bi bi-download"></i> Download
                                                 </button>
-                                                <button class="btn btn-danger btn-sm" @onclick="() => DeleteDocument(document.Id)">
+                                                <button class="btn btn-danger btn-sm"
+                                                        @onclick="() => DeleteDocument(document.Id)">
                                                     <i class="bi bi-trash"></i> Verwijder
                                                 </button>
                                             </div>
@@ -267,23 +285,550 @@ else if (personResult?.IsSuccess == false)
     </div>
 }
 
+<!-- Edit Person Modal -->
+@if (showEditPersonModal)
+{
+    <div class="modal fade show d-block" tabindex="-1" style="background-color: rgba(0,0,0,0.5);">
+        <div class="modal-dialog">
+            <div class="modal-content" style="background: var(--mi-light); border: 1px solid var(--mi-primary);">
+                <div class="modal-header">
+                    <h5 class="modal-title glow-text"><i class="bi bi-pencil"></i> Persoon Bewerken</h5>
+                    <button type="button" class="btn-close btn-close-white"
+                            @onclick="() => showEditPersonModal = false"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label text-primary">Voornaam</label>
+                        <input type="text" class="form-control" @bind="editPerson.FirstName"
+                               style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label text-primary">Achternaam</label>
+                        <input type="text" class="form-control" @bind="editPerson.LastName"
+                               style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label text-primary">Email</label>
+                        <input type="email" class="form-control" @bind="editPerson.Email"
+                               style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label text-primary">Website</label>
+                        <input type="url" class="form-control" @bind="editPerson.Website"
+                               style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label text-primary">Telefoon</label>
+                        <input type="tel" class="form-control" @bind="editPerson.Phone"
+                               style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label text-primary">Mobiel</label>
+                        <input type="tel" class="form-control" @bind="editPerson.Mobile"
+                               style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label text-primary">Straat</label>
+                        <input type="text" class="form-control" @bind="editPerson.Street"
+                               style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label text-primary">Nummer</label>
+                            <input type="text" class="form-control" @bind="editPerson.Number"
+                                   style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label text-primary">Postcode</label>
+                            <input type="text" class="form-control" @bind="editPerson.PostalCode"
+                                   style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label text-primary">Stad</label>
+                        <input type="text" class="form-control" @bind="editPerson.City"
+                               style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" @onclick="() => showEditPersonModal = false">
+                        Annuleren
+                    </button>
+                    <button type="button" class="btn btn-primary" @onclick="() => UpdatePerson()">
+                        <i class="bi bi-check-circle"></i> Opslaan
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+<!-- Add Insight Modal -->
+@if (showAddInsightModal)
+{
+    <div class="modal fade show d-block" tabindex="-1" style="background-color: rgba(0,0,0,0.5);">
+        <div class="modal-dialog">
+            <div class="modal-content" style="background: var(--mi-light); border: 1px solid var(--mi-primary);">
+                <div class="modal-header">
+                    <h5 class="modal-title glow-text"><i class="bi bi-lightbulb"></i> Inzicht Toevoegen</h5>
+                    <button type="button" class="btn-close btn-close-white"
+                            @onclick="() => showAddInsightModal = false"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label text-primary">Type</label>
+                        @if (loadingLookupData)
+                        {
+                            <div class="text-center">
+                                <div class="spinner-border spinner-border-sm text-primary" role="status">
+                                    <span class="visually-hidden">Types laden...</span>
+                                </div>
+                                <p class="text-muted mt-2">Types laden...</p>
+                            </div>
+                        }
+                        else if (insightTypes?.Any() == true)
+                        {
+                            <div class="d-flex flex-wrap gap-2">
+                                @foreach (var insightType in insightTypes)
+                                {
+                                    <button
+                                        class="btn @(selectedInsightType?.Id == insightType.Id ? "btn-primary" : "btn-outline-primary")"
+                                        @onclick="() => selectedInsightType = insightType"
+                                        style="@(selectedInsightType?.Id == insightType.Id ? "border: 2px solid var(--mi-primary) !important;" : "")">
+                                        <i class="bi bi-tag"></i> @insightType.Name
+                                    </button>
+                                }
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="alert alert-warning">
+                                <i class="bi bi-exclamation-triangle"></i> Geen inzicht types beschikbaar
+                            </div>
+                        }
+                        <div class="d-flex flex-wrap gap-2 mt-3">
+                            <div class="mb-3">
+                                <div class="input-group">
+                                    <input type="text" class="form-control" @bind="newInsightTypeText"
+                                           placeholder="Nieuw inzicht type"
+                                           style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+                                    <button class="btn btn-primary" @onclick="CreateNewInsightType">
+                                        <i class="bi bi-plus-circle"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Add New Insight Type -->
+                    <div class="mb-3">
+                        <label class="form-label text-primary">Inzicht</label>
+                        <textarea class="form-control" @bind="newInsight.Content" rows="3"
+                                  style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" @onclick="() => showAddInsightModal = false">
+                        Annuleren
+                    </button>
+                    <button type="button" class="btn btn-primary" @onclick="AddInsight">
+                        <i class="bi bi-plus-circle"></i> Toevoegen
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+<!-- Add History Modal -->
+@if (showAddHistoryModal)
+{
+    <div class="modal fade show d-block" tabindex="-1" style="background-color: rgba(0,0,0,0.5);">
+        <div class="modal-dialog">
+            <div class="modal-content" style="background: var(--mi-light); border: 1px solid var(--mi-primary);">
+                <div class="modal-header">
+                    <h5 class="modal-title glow-text"><i class="bi bi-clock-history"></i> Geschiedenis Toevoegen</h5>
+                    <button type="button" class="btn-close btn-close-white"
+                            @onclick="() => showAddHistoryModal = false"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label text-primary">Geschiedenis Type</label>
+                        @if (loadingLookupData)
+                        {
+                            <div class="text-center">
+                                <div class="spinner-border spinner-border-sm text-primary" role="status">
+                                    <span class="visually-hidden">Types laden...</span>
+                                </div>
+                                <p class="text-muted mt-2">Types laden...</p>
+                            </div>
+                        }
+                        else if (historyTypes?.Any() == true)
+                        {
+                            <div class="d-flex flex-wrap gap-2">
+                                @foreach (var historyType in historyTypes)
+                                {
+                                    <button
+                                        class="btn @(selectedHistoryType?.Id == historyType.Id ? "btn-primary" : "btn-outline-primary")"
+                                        @onclick="() => selectedHistoryType = historyType"
+                                        style="@(selectedHistoryType?.Id == historyType.Id ? "border: 2px solid var(--mi-primary) !important;" : "")">
+                                        <i class="bi bi-tag"></i> @historyType.Name
+                                    </button>
+                                }
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="alert alert-warning">
+                                <i class="bi bi-exclamation-triangle"></i> Geen geschiedenis types beschikbaar
+                            </div>
+                        }
+                        <div class="d-flex flex-wrap gap-2 mt-3">
+                            <div class="mb-3">
+                                <div class="input-group">
+                                    <input type="text" class="form-control w-50" @bind="newHistoryTypeText"
+                                           placeholder="Nieuw geschiedenis type"
+                                           style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+                                    <button class="btn btn-primary" @onclick="CreateNewHistoryType">
+                                        <i class="bi bi-plus-circle"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Add New History Type -->
+                    <div class="mb-3">
+                        <label class="form-label text-primary">Titel</label>
+                        <textarea class="form-control" @bind="newHistory.Title" rows="1"
+                                  style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label text-primary">Beschrijving</label>
+                        <textarea class="form-control" @bind="newHistory.Description" rows="3"
+                                  style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"></textarea>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label text-primary">Start Datum</label>
+                            <input type="date" class="form-control" @bind="newHistory.StartDate"
+                                   style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label text-primary">Eind Datum</label>
+                            <input type="date" class="form-control" @bind="newHistory.EndDate"
+                                   style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" @onclick="() => showAddHistoryModal = false">
+                        Annuleren
+                    </button>
+                    <button type="button" class="btn btn-primary" @onclick="AddHistory">
+                        <i class="bi bi-plus-circle"></i> Toevoegen
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+<!-- Edit Info Modal -->
+@if (showEditInfoModal)
+{
+    <div class="modal fade show d-block" tabindex="-1" style="background-color: rgba(0,0,0,0.5);">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content" style="background: var(--mi-light); border: 1px solid var(--mi-primary);">
+                <div class="modal-header">
+                    <h5 class="modal-title glow-text"><i class="bi bi-info-circle-fill"></i> Info Bewerken</h5>
+                    <button type="button" class="btn-close btn-close-white"
+                            @onclick="() => showEditInfoModal = false"></button>
+                </div>
+                <div class="modal-body">
+                    <!-- Positions Section -->
+                    <div class="mb-4">
+                        <h6 class="glow-text mb-3"><i class="bi bi-briefcase"></i> POSITIES</h6>
+                        @if (loadingLookupData)
+                        {
+                            <div class="text-center">
+                                <div class="spinner-border spinner-border-sm text-primary" role="status">
+                                    <span class="visually-hidden">Posities laden...</span>
+                                </div>
+                                <p class="text-muted mt-2">Posities laden...</p>
+                            </div>
+                        }
+                        else if (allPositions?.Any() == true)
+                        {
+                            <div class="row">
+                                @foreach (var position in allPositions)
+                                {
+                                    <div class="col-md-6 mb-2">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="position-@position.Id"
+                                                   @bind="selectedPositions[position.Id]"
+                                                   style="background: var(--mi-darker); border-color: var(--mi-primary);"/>
+                                            <label class="form-check-label text-primary" for="position-@position.Id">
+                                                <i class="bi bi-briefcase"></i> @position.Title
+                                            </label>
+                                        </div>
+                                    </div>
+                                }
+                                <!-- Add New Position -->
+                                <div class="col-md-12 mb-3">
+                                    <div class="input-group">
+                                        <input type="text" class="form-control w-50" @bind="newPositionText"
+                                               placeholder="Nieuwe positie"
+                                               style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+                                        <button class="btn btn-primary" @onclick="CreateNewPosition">
+                                            <i class="bi bi-plus-circle"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="alert alert-warning">
+                                <i class="bi bi-exclamation-triangle"></i> Geen posities beschikbaar
+                            </div>
+                        }
+                    </div>
+
+                    <!-- License Plates Section -->
+                    <div class="mb-4">
+                        <h6 class="glow-text mb-3"><i class="bi bi-car-front"></i> NUMMERPLATEN</h6>
+                        <div class="mb-3">
+                            <div class="input-group">
+                                <input type="text" class="form-control" @bind="newLicensePlateText"
+                                       placeholder="Nieuwe nummerplaat"
+                                       style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+                                <button class="btn btn-primary" @onclick="AddLicensePlate">
+                                    <i class="bi bi-plus-circle"></i> Toevoegen
+                                </button>
+                            </div>
+                        </div>
+                        @if (licensePlates?.Any() == true)
+                        {
+                            <div class="d-flex flex-wrap gap-2">
+                                @foreach (var plate in licensePlates)
+                                {
+                                    <div class="badge bg-primary d-flex align-items-center">
+                                        <span>@plate.Plate</span>
+                                        <button class="btn btn-sm btn-outline-light ms-2 p-0"
+                                                @onclick="() => RemoveLicensePlate(plate)" style="line-height: 1;">
+                                            <i class="bi bi-x"></i>
+                                        </button>
+                                    </div>
+                                }
+                            </div>
+                        }
+                        else
+                        {
+                            <p class="text-muted">Geen nummerplaten toegevoegd</p>
+                        }
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" @onclick="() => showEditInfoModal = false">
+                        Annuleren
+                    </button>
+                    <button type="button" class="btn btn-primary" @onclick="SaveEditInfo">
+                        <i class="bi bi-save"></i> Opslaan
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+<!-- Upload Document Modal -->
+@if (showUploadDocumentModal)
+{
+    <div class="modal fade show d-block" tabindex="-1" style="background-color: rgba(0,0,0,0.5);">
+        <div class="modal-dialog">
+            <div class="modal-content" style="background: var(--mi-light); border: 1px solid var(--mi-primary);">
+                <div class="modal-header">
+                    <h5 class="modal-title glow-text"><i class="bi bi-upload"></i> Document Uploaden</h5>
+                    <button type="button" class="btn-close btn-close-white"
+                            @onclick="() => showUploadDocumentModal = false"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label text-primary">Document Type</label>
+                        @if (loadingLookupData)
+                        {
+                            <div class="text-center">
+                                <div class="spinner-border spinner-border-sm text-primary" role="status">
+                                    <span class="visually-hidden">Types laden...</span>
+                                </div>
+                                <p class="text-muted mt-2">Document types laden...</p>
+                            </div>
+                        }
+                        else if (documentTypes?.Any() == true)
+                        {
+                            <div class="d-flex flex-wrap gap-2">
+                                @foreach (var documentType in documentTypes)
+                                {
+                                    <button
+                                        class="btn @(selectedDocumentType?.Id == documentType.Id ? "btn-primary" : "btn-outline-primary")"
+                                        @onclick="() => selectedDocumentType = documentType"
+                                        style="@(selectedDocumentType?.Id == documentType.Id ? "border: 2px solid var(--mi-primary) !important;" : "")">
+                                        <i class="bi bi-file-earmark"></i> @documentType.Name
+                                    </button>
+                                }
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="alert alert-warning">
+                                <i class="bi bi-exclamation-triangle"></i> Geen document types beschikbaar
+                            </div>
+                        }
+                        <div class="d-flex flex-wrap gap-2 mt-3">
+                            <div class="mb-3">
+                                <div class="input-group">
+                                    <input type="text" class="form-control" @bind="newDocumentTypeText"
+                                           placeholder="Nieuw document type"
+                                           style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+                                    <button class="btn btn-primary" @onclick="CreateNewDocumentType">
+                                        <i class="bi bi-plus-circle"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label text-primary">Document</label>
+                        <InputFile class="form-control" OnChange="HandleFileSelected" 
+                                  style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);" />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label text-primary">Document Naam</label>
+                        <input type="text" class="form-control" @bind="documentName"
+                               placeholder="Document naam"
+                               style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label text-primary">Beschrijving</label>
+                        <textarea class="form-control" @bind="documentDescription" rows="3"
+                                  placeholder="Document beschrijving"
+                                  style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"></textarea>
+                    </div>
+                    @if (selectedFile != null)
+                    {
+                        <div class="alert alert-info">
+                            <i class="bi bi-info-circle"></i> Geselecteerd bestand: @selectedFile.Name (@selectedFile.Size bytes)
+                        </div>
+                    }
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" @onclick="() => showUploadDocumentModal = false">
+                        Annuleren
+                    </button>
+                    <button type="button" class="btn btn-primary" @onclick="UploadDocument" disabled="@(selectedFile == null)">
+                        <i class="bi bi-upload"></i> Uploaden
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
 @code {
     [Parameter] public string personId { get; set; }
 
     private bool loading = true;
     private ResultModel<PersonDto>? personResult;
 
+    // Modal state
+    private bool showEditPersonModal = false;
+    private bool showAddInsightModal = false;
+    private bool showAddHistoryModal = false;
+    private bool showEditInfoModal = false;
+    private bool showUploadDocumentModal = false;
+
+    // Edit person
+    private PersonDto editPerson = new PersonDto();
+
+    // New insight
+    private InsightDto newInsight = new InsightDto();
+    private string newInsightTypeName = "";
+    private InsightTypeDto selectedInsightType = null;
+
+    // New history
+    private HistoryDto newHistory = new HistoryDto();
+    private string newHistoryTypeName = "";
+    private HistoryTypeDto selectedHistoryType = null;
+
+    // Upload document
+    private IBrowserFile? selectedFile;
+    private string documentDescription = "";
+    private string documentName = "";
+
+    // Lookup data
+    private List<HistoryTypeDto> historyTypes = new List<HistoryTypeDto>();
+    private List<InsightTypeDto> insightTypes = new List<InsightTypeDto>();
+    private List<PositionDto> allPositions = new List<PositionDto>();
+    private List<DocumentTypeDto> documentTypes = new List<DocumentTypeDto>();
+    private bool loadingLookupData = false;
+
+    // Edit Info properties
+    private PersonDto editInfoPerson = new PersonDto();
+    private Dictionary<Guid, bool> selectedPositions = new Dictionary<Guid, bool>();
+    private List<LicensePlateDto> licensePlates = new List<LicensePlateDto>();
+    private string newLicensePlateText = "";
+    private string newPositionText = "";
+    private string newInsightTypeText = "";
+    private string newHistoryTypeText = "";
+    private string newDocumentTypeText = "";
+    private DocumentTypeDto selectedDocumentType = null;
+
     protected override async Task OnParametersSetAsync()
     {
         if (Guid.TryParse(personId, out var guid))
         {
             await LoadPerson(guid);
+            await LoadLookupData();
         }
         else
         {
             // Handle invalid GUID
             personResult = ResultModel<PersonDto>.Failure(ErrorType.BadRequest, "Ongeldig persoon ID");
             loading = false;
+        }
+    }
+
+    private async Task LoadLookupData()
+    {
+        loadingLookupData = true;
+        try
+        {
+            var historyTypesResult = await CrmApiService.GetAllHistoryTypesAsync();
+            if (historyTypesResult.IsSuccess)
+            {
+                historyTypes = historyTypesResult.Data ?? new List<HistoryTypeDto>();
+            }
+
+            var insightTypesResult = await CrmApiService.GetAllInsightTypesAsync();
+            if (insightTypesResult.IsSuccess)
+            {
+                insightTypes = insightTypesResult.Data ?? new List<InsightTypeDto>();
+            }
+
+            var positionsResult = await CrmApiService.GetAllPositionsAsync();
+            if (positionsResult.IsSuccess)
+            {
+                allPositions = positionsResult.Data ?? new List<PositionDto>();
+            }
+
+            var documentTypesResult = await CrmApiService.GetAllDocumentTypesAsync();
+            if (documentTypesResult.IsSuccess)
+            {
+                documentTypes = documentTypesResult.Data ?? new List<DocumentTypeDto>();
+            }
+        }
+        finally
+        {
+            loadingLookupData = false;
         }
     }
 
@@ -300,14 +845,357 @@ else if (personResult?.IsSuccess == false)
         }
     }
 
+    // Modal methods
+    private void ShowEditPersonModal()
+    {
+        if (personResult?.Data != null)
+        {
+            editPerson = new PersonDto
+            {
+                Id = personResult.Data.Id,
+                FirstName = personResult.Data.FirstName,
+                LastName = personResult.Data.LastName,
+                Email = personResult.Data.Email,
+                Phone = personResult.Data.Phone,
+                Mobile = personResult.Data.Mobile,
+                Street = personResult.Data.Street,
+                Number = personResult.Data.Number,
+                PostalCode = personResult.Data.PostalCode,
+                City = personResult.Data.City,
+                CountryId = personResult.Data.CountryId,
+                DepartmentId = personResult.Data.DepartmentId,
+                ClearanceLevelId = personResult.Data.ClearanceLevelId,
+                LicensePlates = personResult.Data.LicensePlates,
+                Positions = personResult.Data.Positions,
+                Country = personResult.Data.Country,
+                Department = personResult.Data.Department,
+                LicensePlateIds = personResult.Data.LicensePlateIds,
+                PositionIds = personResult.Data.Positions.Select(p => p.Id).ToList(),
+                ClearanceLevel = personResult.Data.ClearanceLevel,
+                Documents = personResult.Data.Documents,
+                Histories = personResult.Data.Histories,
+                Insights = personResult.Data.Insights,
+                Relations = personResult.Data.Relations,
+                PointsOfContact = personResult.Data.PointsOfContact,
+                Website = personResult.Data.Website
+            };
+            showEditPersonModal = true;
+        }
+    }
+
+    private void ShowEditInfoModal()
+    {
+        if (personResult?.Data == null) return;
+
+        // Copy current person data for editing
+        editInfoPerson = new PersonDto
+        {
+            Id = personResult.Data.Id,
+            FirstName = personResult.Data.FirstName,
+            LastName = personResult.Data.LastName,
+            Email = personResult.Data.Email,
+            Phone = personResult.Data.Phone,
+            Mobile = personResult.Data.Mobile,
+            Street = personResult.Data.Street,
+            Number = personResult.Data.Number,
+            PostalCode = personResult.Data.PostalCode,
+            City = personResult.Data.City,
+            CountryId = personResult.Data.CountryId,
+            DepartmentId = personResult.Data.DepartmentId,
+            ClearanceLevelId = personResult.Data.ClearanceLevelId,
+            LicensePlates = personResult.Data.LicensePlates,
+            Positions = personResult.Data.Positions,
+            Country = personResult.Data.Country,
+            Department = personResult.Data.Department,
+            LicensePlateIds = personResult.Data.LicensePlateIds,
+            PositionIds = personResult.Data.Positions.Select(p => p.Id).ToList(),
+            ClearanceLevel = personResult.Data.ClearanceLevel,
+            Documents = personResult.Data.Documents,
+            Histories = personResult.Data.Histories,
+            Insights = personResult.Data.Insights,
+            Relations = personResult.Data.Relations,
+            PointsOfContact = personResult.Data.PointsOfContact,
+            Website = personResult.Data.Website
+        };
+
+        // Set selected positions
+        selectedPositions = allPositions.ToDictionary(p => p.Id, p => personResult.Data.Positions?.Any(pos => pos.Id == p.Id) == true);
+
+        // Set license plates
+        licensePlates = personResult.Data.LicensePlates?.ToList() ?? [];
+
+        showEditInfoModal = true;
+    }
+
+    private void AddLicensePlate()
+    {
+        if (string.IsNullOrWhiteSpace(newLicensePlateText)) return;
+        string plate = newLicensePlateText.Replace(" ", "").ToUpper();
+
+        if (licensePlates.Any(p => p.Plate.ToUpper() == plate))
+            return;
+
+        licensePlates.Add(new LicensePlateDto { Plate = plate });
+        newLicensePlateText = "";
+    }
+
+    private void RemoveLicensePlate(LicensePlateDto plate)
+    {
+        licensePlates.Remove(plate);
+    }
+
+    private async Task CreateNewPosition()
+    {
+        if (string.IsNullOrWhiteSpace(newPositionText)) return;
+
+        try
+        {
+            var newPosition = new PositionDto { Title = newPositionText.Trim() };
+            var result = await CrmApiService.CreatePositionAsync(newPosition);
+
+            if (result.IsSuccess)
+            {
+                // Add to the list of available positions
+                allPositions.Add(result.Data);
+
+                // Auto-select the newly created position
+                selectedPositions[result.Data.Id] = true;
+
+                // Clear the input
+                newPositionText = "";
+            }
+            else
+            {
+                Console.WriteLine($"Positie aanmaken mislukt: {string.Join(", ", result.Errors)}");
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Positie aanmaken fout: {ex.Message}");
+        }
+    }
+
+    private async Task SaveEditInfo()
+    {
+        if (personResult?.Data == null) return;
+
+        try
+        {
+            // Update positions
+            editInfoPerson.Positions = allPositions.Where(p => selectedPositions.ContainsKey(p.Id) && selectedPositions[p.Id]).ToList();
+            editInfoPerson.PositionIds = editInfoPerson.Positions.Select(p => p.Id).ToList();
+
+            // Update license plates
+            var licensePlateResult = await CrmApiService.CreateNewLicensePlates(editInfoPerson.Id, licensePlates);
+            if (licensePlateResult.IsSuccess)
+            {
+                editInfoPerson.LicensePlates = licensePlateResult.Data;
+                editInfoPerson.LicensePlateIds = editInfoPerson.LicensePlates.Select(p => p.Id).ToList();
+            }
+            else
+                Console.WriteLine($"nummerplaat bijwerken mislukt: {string.Join(", ", licensePlateResult.Errors)}");
+
+
+            var result = await CrmApiService.UpdatePersonAsync(personResult.Data.Id, editInfoPerson);
+
+            if (result.IsSuccess)
+            {
+                showEditInfoModal = false;
+                await LoadPerson(personResult.Data.Id);
+            }
+            else
+            {
+                Console.WriteLine($"Info bijwerken mislukt: {string.Join(", ", result.Errors)}");
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Info bijwerken fout: {ex.Message}");
+        }
+    }
+    private void ShowAddInsightModal()
+    {
+        newInsight = new InsightDto();
+        newInsightTypeName = "";
+        showAddInsightModal = true;
+    }
+
+    private void ShowAddHistoryModal()
+    {
+        newHistory = new HistoryDto()
+        {
+            StartDate = DateTime.Now,
+            EndDate = DateTime.Now
+        };
+        showAddHistoryModal = true;
+    }
+
+    private void ShowUploadDocumentModal()
+    {
+        selectedFile = null;
+        documentDescription = "";
+        documentName = "";
+        selectedDocumentType = null;
+        newDocumentTypeText = "";
+        showUploadDocumentModal = true;
+    }
+
+    private void HandleFileSelected(InputFileChangeEventArgs e)
+    {
+        selectedFile = e.File;
+        if (string.IsNullOrEmpty(documentName))
+        {
+            documentName = Path.GetFileNameWithoutExtension(e.File.Name);
+        }
+    }
+
+    private async Task UploadDocument()
+    {
+        if (personResult?.Data == null || selectedFile == null) return;
+
+        try
+        {
+            using var content = new MultipartFormDataContent();
+            
+            // Add file content
+            using var fileStream = selectedFile.OpenReadStream(maxAllowedSize: 10 * 1024 * 1024); // 10MB limit
+            using var fileContent = new StreamContent(fileStream);
+            fileContent.Headers.ContentType = new System.Net.Http.Headers.MediaTypeHeaderValue(selectedFile.ContentType);
+            content.Add(fileContent, "File", selectedFile.Name);
+            
+            // Create SimpleDocumentDto
+            var fileName = string.IsNullOrEmpty(documentName) ? selectedFile.Name : documentName;
+            var documentDto = new SimpleDocumentDto
+            {
+                Name = fileName,
+                Description = documentDescription,
+                PersonId = personResult.Data.Id,
+                TypeId = selectedDocumentType?.Id ?? Guid.Empty
+            };
+            
+            // Add document DTO as form data (not JSON)
+            content.Add(new StringContent(documentDto.Name), "DocumentDto.Name");
+            content.Add(new StringContent(documentDto.Description ?? ""), "DocumentDto.Description");
+            content.Add(new StringContent(documentDto.PersonId.ToString()), "DocumentDto.PersonId");
+            content.Add(new StringContent(documentDto.TypeId.ToString()), "DocumentDto.TypeId");
+
+            var result = await CrmApiService.UploadDocumentAsync(content);
+            
+            if (result.IsSuccess)
+            {
+                showUploadDocumentModal = false;
+                await LoadPerson(personResult.Data.Id);
+            }
+            else
+            {
+                Console.WriteLine($"Document upload mislukt: {string.Join(", ", result.Errors)}");
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Document upload fout: {ex.Message}");
+        }
+    }
+
+    private async Task UpdatePerson()
+    {
+        if (personResult?.Data == null) return;
+
+        try
+        {
+            var result = await CrmApiService.UpdatePersonAsync(personResult.Data.Id, editPerson);
+
+            if (result.IsSuccess)
+            {
+                showEditPersonModal = false;
+                await LoadPerson(personResult.Data.Id);
+            }
+            else
+            {
+                Console.WriteLine($"Update mislukt: {string.Join(", ", result.Errors)}");
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Update fout: {ex.Message}");
+        }
+    }
+
+    private async Task AddInsight()
+    {
+        if (personResult?.Data == null || selectedInsightType == null) return;
+
+        try
+        {
+            var insight = new InsightDto
+            {
+                Content = newInsight.Content,
+                Type = selectedInsightType,
+                PersonId = personResult.Data.Id,
+                TypeId = selectedInsightType.Id
+            };
+
+            var result = await CrmApiService.AddInsightAsync(personResult.Data.Id, insight);
+
+            if (result.IsSuccess)
+            {
+                showAddInsightModal = false;
+                await LoadPerson(personResult.Data.Id);
+            }
+            else
+            {
+                Console.WriteLine($"Inzicht toevoegen mislukt: {string.Join(", ", result.Errors)}");
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Inzicht toevoegen fout: {ex.Message}");
+        }
+    }
+
+    private async Task AddHistory()
+    {
+        if (personResult?.Data == null || selectedHistoryType == null) return;
+
+        try
+        {
+            var history = new HistoryDto
+            {
+                Title = newHistory.Title,
+                Description = newHistory.Description,
+                HistoryType = selectedHistoryType,
+                PersonId = personResult.Data.Id,
+                StartDate = newHistory.StartDate,
+                EndDate = newHistory.EndDate,
+                HistoryTypeId = selectedHistoryType.Id
+            };
+
+            var result = await CrmApiService.AddHistoryAsync(personResult.Data.Id, history);
+
+            if (result.IsSuccess)
+            {
+                showAddHistoryModal = false;
+                await LoadPerson(personResult.Data.Id);
+            }
+            else
+            {
+                Console.WriteLine($"Geschiedenis toevoegen mislukt: {string.Join(", ", result.Errors)}");
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Geschiedenis toevoegen fout: {ex.Message}");
+        }
+    }
+
     private async Task DownloadDocument(Guid documentId)
     {
         try
         {
             // Get API base URL from configuration
-            var apiBaseUrl = Configuration["ApiSettings:BaseUrl"] ?? "https://localhost:44340";
+            var apiBaseUrl = Configuration["CRMApiSettings:BaseUrl"] ?? "https://localhost:44340";
             var downloadUrl = $"{apiBaseUrl}/api/documents/{documentId}/download";
-            
+
             // Navigate to full API URL like Swagger does
             NavigationManager.NavigateTo(downloadUrl, forceLoad: true);
         }
@@ -322,7 +1210,7 @@ else if (personResult?.IsSuccess == false)
         try
         {
             var result = await CrmApiService.DeleteDocumentAsync(documentId);
-            
+
             if (result.IsSuccess)
             {
                 // Reload person data to refresh documents list
@@ -336,6 +1224,80 @@ else if (personResult?.IsSuccess == false)
         catch (Exception ex)
         {
             Console.WriteLine($"Verwijderen fout: {ex.Message}");
+        }
+    }
+    private async Task CreateNewInsightType()
+    {
+        if (string.IsNullOrWhiteSpace(newInsightTypeText)) return;
+
+        try
+        {
+            var newInsightType = new InsightTypeDto { Name = newInsightTypeText.Trim() };
+            var result = await CrmApiService.CreateInsightTypeAsync(newInsightType);
+
+            if (result.IsSuccess)
+            {
+                insightTypes.Add(result.Data);
+                newInsightTypeText = "";
+            }
+            else
+            {
+                Console.WriteLine($"Inzicht type aanmaken mislukt: {string.Join(", ", result.Errors)}");
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Inzicht type aanmaken fout: {ex.Message}");
+        }
+    }
+    private async Task CreateNewHistoryType()
+    {
+        if (string.IsNullOrWhiteSpace(newHistoryTypeText)) return;
+
+        try
+        {
+            var newHistoryType = new HistoryTypeDto { Name = newHistoryTypeText.Trim() };
+            var result = await CrmApiService.CreateHistoryTypeAsync(newHistoryType);
+
+            if (result.IsSuccess)
+            {
+                historyTypes.Add(result.Data);
+                newHistoryTypeText = "";
+            }
+            else
+            {
+                Console.WriteLine($"Geschiedenis type aanmaken mislukt: {string.Join(", ", result.Errors)}");
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Geschiedenis type aanmaken fout: {ex.Message}");
+        }
+    }
+
+    private async Task CreateNewDocumentType()
+    {
+        if (string.IsNullOrWhiteSpace(newDocumentTypeText)) return;
+
+        try
+        {
+            var newDocumentType = new DocumentTypeDto { Name = newDocumentTypeText.Trim() };
+            var result = await CrmApiService.CreateDocumentTypeAsync(newDocumentType);
+
+            if (result.IsSuccess)
+            {
+                documentTypes.Add(result.Data);
+                selectedDocumentType = result.Data;
+                newDocumentTypeText = "";
+            }
+            else
+            {
+                Console.WriteLine($"Document type aanmaken mislukt: {string.Join(", ", result.Errors)}");
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Document type aanmaken fout: {ex.Message}");
         }
     }
 }

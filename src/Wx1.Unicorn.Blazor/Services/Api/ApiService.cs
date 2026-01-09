@@ -10,11 +10,11 @@ namespace Wx1.Unicorn.Blazor.Services.Api;
 public class ApiService : IApiService
 {
     public HttpClient HttpClient { get; }
-    private readonly ITokenService _tokenService;
+    protected readonly ITokenService TokenService;
 
     public void SetToken(string token)
     {
-        _tokenService.Token = token;
+        TokenService.Token = token;
         HttpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue(
             "Bearer",
             token ?? string.Empty
@@ -24,14 +24,14 @@ public class ApiService : IApiService
     public ApiService(HttpClient httpClient, ITokenService tokenService)
     {
         HttpClient = httpClient;
-        _tokenService = tokenService;
+        TokenService = tokenService;
     }
 
     public async Task<ResultModel<T>> GetAsync<T>(string url)
     {
         return await ErrorHandlingService.TryAsync(async () =>
         {
-            _tokenService.ApplyTokenToHttpClient(HttpClient);
+            TokenService.ApplyTokenToHttpClient(HttpClient);
 
             url = url.Trim('/');
             var response = await HttpClient.GetAsync(url);
@@ -45,7 +45,7 @@ public class ApiService : IApiService
     {
         return await ErrorHandlingService.TryAsync(async () =>
         {
-            _tokenService.ApplyTokenToHttpClient(HttpClient);
+            TokenService.ApplyTokenToHttpClient(HttpClient);
 
             url = url.Trim('/');
             var response = await HttpClient.GetAsync($"{url}/{id}");
@@ -59,7 +59,7 @@ public class ApiService : IApiService
     {
         return await ErrorHandlingService.TryAsync(async () =>
         {
-            _tokenService.ApplyTokenToHttpClient(HttpClient);
+            TokenService.ApplyTokenToHttpClient(HttpClient);
 
             url = url.Trim('/');
             var response = await HttpClient.PostAsJsonAsync(url, data);
@@ -73,7 +73,7 @@ public class ApiService : IApiService
     {
         return await ErrorHandlingService.TryAsync(async () =>
         {
-            _tokenService.ApplyTokenToHttpClient(HttpClient);
+            TokenService.ApplyTokenToHttpClient(HttpClient);
 
             url = url.Trim('/');
             var response = await HttpClient.PutAsJsonAsync(url, data);
@@ -87,7 +87,7 @@ public class ApiService : IApiService
     {
         return await ErrorHandlingService.TryAsync(async () =>
         {
-            _tokenService.ApplyTokenToHttpClient(HttpClient);
+            TokenService.ApplyTokenToHttpClient(HttpClient);
 
             url = url.Trim('/');
             var response = await HttpClient.DeleteAsync($"{url}/{id}");
@@ -97,7 +97,7 @@ public class ApiService : IApiService
         });
     }
 
-    private static async Task HandleErrorResponse(HttpResponseMessage response)
+    protected static async Task HandleErrorResponse(HttpResponseMessage response)
     {
         var content = await response.Content?.ReadAsStringAsync();
         throw new ApiException(

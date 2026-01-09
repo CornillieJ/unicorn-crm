@@ -1,15 +1,18 @@
+using System.Net.Http;
 using Wx1.Unicorn.Api.Contracts.Dtos.Crm;
 using Wx1.Unicorn.Api.Gateway.Core.Services.Api.Interfaces;
+using Wx1.Unicorn.Api.Shared;
 using Wx1.Unicorn.Api.Shared.Services.Models.ResultModels;
 using Wx1.Unicorn.Blazor.Services.Api.Interfaces;
+using Wx1.Unicorn.Blazor.Exceptions;
+using Wx1.Unicorn.Blazor.Extensions;
+using Wx1.Unicorn.Blazor.Helpers;
 
 namespace Wx1.Unicorn.Blazor.Services.Api;
 
 public class CrmApiService : ApiService, ICrmApiService
 {
-    public CrmApiService(HttpClient httpClient, ITokenService tokenService) : base(httpClient, tokenService)
-    {
-    }
+    public CrmApiService(HttpClient httpClient, ITokenService tokenService) : base(httpClient, tokenService) {}
 
     public async Task<ResultModel<List<CountryDto>>> GetCountriesAsync()
     {
@@ -53,9 +56,112 @@ public class CrmApiService : ApiService, ICrmApiService
     {
         return await GetAsync<PersonDto>("api/people", personId);
     }
-    
+
     public async Task<ResultModel<bool>> DeleteDocumentAsync(Guid documentId)
     {
         return await DeleteAsync("api/documents", documentId);
+    }
+
+    public async Task<ResultModel<InsightDto>> AddInsightAsync(Guid personId, InsightDto insight)
+    {
+        insight.PersonId = personId;
+        return await PostAsync<InsightDto>("api/insights", insight);
+    }
+
+    public async Task<ResultModel<HistoryDto>> AddHistoryAsync(Guid personId, HistoryDto history)
+    {
+        history.PersonId = personId;
+        return await PostAsync<HistoryDto>("api/histories", history);
+    }
+
+    public async Task<ResultModel<PersonDto>> UpdatePersonAsync(Guid personId, PersonDto person)
+    {
+        person.Id = personId;
+        return await PutAsync<PersonDto>("api/people", person);
+    }
+
+    // Methods to get lookup data
+    public async Task<ResultModel<List<HistoryTypeDto>>> GetAllHistoryTypesAsync()
+    {
+        return await GetAsync<List<HistoryTypeDto>>("api/historytypes");
+    }
+
+    public async Task<ResultModel<List<InsightTypeDto>>> GetAllInsightTypesAsync()
+    {
+        return await GetAsync<List<InsightTypeDto>>("api/insighttypes");
+    }
+
+    public async Task<ResultModel<List<PositionDto>>> GetAllPositionsAsync()
+    {
+        return await GetAsync<List<PositionDto>>("api/positions");
+    }
+
+    public async Task<ResultModel<List<DocumentTypeDto>>> GetAllDocumentTypesAsync()
+    {
+        return await GetAsync<List<DocumentTypeDto>>("api/documenttypes");
+    }
+
+    public async Task<ResultModel<PositionDto>> CreatePositionAsync(PositionDto position)
+    {
+        return await PostAsync<PositionDto>("api/positions", position);
+    }
+
+    public async Task<ResultModel<HistoryTypeDto>> CreateHistoryTypeAsync(HistoryTypeDto historyType)
+    {
+        return await PostAsync<HistoryTypeDto>("api/historytypes", historyType);
+    }
+
+    public async Task<ResultModel<InsightTypeDto>> CreateInsightTypeAsync(InsightTypeDto insightType)
+    {
+        return await PostAsync<InsightTypeDto>("api/insighttypes", insightType);
+    }
+
+    public async Task<ResultModel<DocumentTypeDto>> CreateDocumentTypeAsync(DocumentTypeDto documentType)
+    {
+        return await PostAsync<DocumentTypeDto>("api/documenttypes", documentType);
+    }
+
+    public async Task<ResultModel<List<LicensePlateDto>>> CreateNewLicensePlates(Guid personId, List<LicensePlateDto> plates)
+    {
+        var allPlatesResult = await GetAsync<List<LicensePlateDto>>("api/licenseplates");
+        if (!allPlatesResult.IsSuccess) return ResultModel<List<LicensePlateDto>>.Failure(allPlatesResult.ErrorType, allPlatesResult.Errors);
+        var personResult = await GetAsync<PersonDto>("api/people", personId);
+        if (!personResult.IsSuccess) return ResultModel<List<LicensePlateDto>>.Failure(personResult.ErrorType, personResult.Errors);
+        
+        var newPlates = plates.Where(p => allPlatesResult.Data.All(lp => lp.Plate != p.Plate));
+        var existingPlates = plates.Where(p => allPlatesResult.Data.Any(lp => lp.Plate == p.Plate));
+        
+        var output = new List<LicensePlateDto>();
+
+        foreach (var plate in newPlates)
+        {
+            var result = await PostAsync<LicensePlateDto>("api/licenseplates", plate);
+            if (result.IsSuccess)
+                output.Add(result.Data);
+        }
+        foreach (var plate in existingPlates)
+        {
+            var plateToUpdate = allPlatesResult.Data.FirstOrDefault(p => p.Plate == plate.Plate);
+            if (plateToUpdate is null) continue;
+            
+            plateToUpdate.People.ToList().Add(personResult.Data);
+            
+            var putResult = await PutAsync<LicensePlateDto>("api/licenseplates", plateToUpdate);
+            if (putResult.IsSuccess) 
+                output.Add(putResult.Data);
+        }
+        return new ResultModel<List<LicensePlateDto>>(output);
+    }
+    public async Task<ResultModel<DocumentDto>> UploadDocumentAsync(MultipartFormDataContent content)
+    {
+        return await ErrorHandlingService.TryAsync(async () =>
+        {
+            TokenService.ApplyTokenToHttpClient(HttpClient);
+            
+            var response = await HttpClient.PostAsync("api/documents/upload", content);
+            if (!response.IsSuccessStatusCode)
+                await HandleErrorResponse(response);
+            return await response.Content.ReadFromJsonAsync<DocumentDto>();
+        });
     }
 }

@@ -1,3 +1,5 @@
+using System.ComponentModel;
+using System.Net.Http;
 using Wx1.Unicorn.Api.Contracts.Dtos.Crm;
 using Wx1.Unicorn.Api.Shared.Services.Models.ResultModels;
 
@@ -15,4 +17,21 @@ public interface ICrmApiService
     Task<ResultModel<List<PersonDto>>> GetAllPeopleAsync();
     Task<ResultModel<PersonDto>> GetPersonAsync(Guid personId);
     Task<ResultModel<bool>> DeleteDocumentAsync(Guid documentId);
+    
+    // Methods to add data
+    Task<ResultModel<InsightDto>> AddInsightAsync(Guid personId, InsightDto insight);
+    Task<ResultModel<HistoryDto>> AddHistoryAsync(Guid personId, HistoryDto history);
+    Task<ResultModel<PersonDto>> UpdatePersonAsync(Guid personId, PersonDto person);
+    
+    // Methods to get lookup data
+    Task<ResultModel<List<HistoryTypeDto>>> GetAllHistoryTypesAsync();
+    Task<ResultModel<List<InsightTypeDto>>> GetAllInsightTypesAsync();
+    Task<ResultModel<List<PositionDto>>> GetAllPositionsAsync();
+    Task<ResultModel<List<DocumentTypeDto>>> GetAllDocumentTypesAsync();
+    Task<ResultModel<PositionDto>> CreatePositionAsync(PositionDto position);
+    Task<ResultModel<HistoryTypeDto>> CreateHistoryTypeAsync(HistoryTypeDto historyType);
+    Task<ResultModel<InsightTypeDto>> CreateInsightTypeAsync(InsightTypeDto insightType);
+    Task<ResultModel<DocumentTypeDto>> CreateDocumentTypeAsync(DocumentTypeDto documentType);
+    Task<ResultModel<List<LicensePlateDto>>> CreateNewLicensePlates(Guid personId, List<LicensePlateDto> plates);
+    Task<ResultModel<DocumentDto>> UploadDocumentAsync(MultipartFormDataContent content);
 }

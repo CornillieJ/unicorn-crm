@@ -106,6 +106,7 @@ public class DocumentsController : BaseController
     [HttpPost("Upload")]
     public async Task<IActionResult> UploadDocument([FromForm] DocumentUploadDto dto)
     {
+        if (dto.File == null) return BadRequest("No file uploaded");
         //Save file and get the data
         var saveResult = await _fileService.SaveFileAndGetRequestModelAsync(
             dto.DocumentDto,
