@@ -37,6 +37,7 @@ public interface ICrmApiService
     Task<ResultModel<ServiceDto>> CreateServiceAsync(ServiceDto service);
     Task<ResultModel<ServiceDto>> UpdateServiceAsync(Guid serviceId, ServiceDto service);
     Task<ResultModel<bool>> DeleteServiceAsync(Guid serviceId);
+    Task<ResultModel<AmenityDto>> CreateAmenityAsync(AmenityDto amenity);
     Task<ResultModel<List<LicensePlateDto>>> CreateNewLicensePlates(Guid personId, List<LicensePlateDto> plates);
     Task<ResultModel<DocumentDto>> UploadDocumentAsync(MultipartFormDataContent content);
 }

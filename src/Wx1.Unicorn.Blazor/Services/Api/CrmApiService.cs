@@ -147,6 +147,11 @@ public class CrmApiService : ApiService, ICrmApiService
         return await DeleteAsync("api/services", serviceId);
     }
 
+    public async Task<ResultModel<AmenityDto>> CreateAmenityAsync(AmenityDto amenity)
+    {
+        return await PostAsync<AmenityDto>("api/amenities", amenity);
+    }
+
     public async Task<ResultModel<List<LicensePlateDto>>> CreateNewLicensePlates(Guid personId, List<LicensePlateDto> plates)
     {
         var allPlatesResult = await GetAsync<List<LicensePlateDto>>("api/licenseplates");

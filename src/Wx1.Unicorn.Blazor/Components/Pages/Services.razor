@@ -313,7 +313,7 @@ else if (servicesResult?.IsSuccess == false)
                                                        @bind="selectedServiceAmenities[amenity.Id]"
                                                        style="background: var(--mi-darker); border-color: var(--mi-primary);"/>
                                                 <label class="form-check-label text-primary" for="service-amenity-@amenity.Id">
-                                                    <i class="bi bi-check2"></i> @amenity.Name
+                                                    @amenity.Name
                                                 </label>
                                             </div>
                                         }
@@ -325,6 +325,19 @@ else if (servicesResult?.IsSuccess == false)
                                         <i class="bi bi-exclamation-triangle"></i> Geen amenities beschikbaar
                                     </div>
                                 }
+                            </div>
+                        </div>
+                        
+                        <!-- Add New Amenity -->
+                        <div class="mb-3">
+                            <label class="form-label text-primary">Nieuwe Amenity</label>
+                            <div class="input-group">
+                                <input type="text" class="form-control" @bind="newAmenityText"
+                                       placeholder="Nieuwe amenity naam"
+                                       style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+                                <button class="btn btn-primary" @onclick="CreateNewAmenity">
+                                    <i class="bi bi-plus"></i>
+                                </button>
                             </div>
                         </div>
                     </div>
@@ -361,6 +374,7 @@ else if (servicesResult?.IsSuccess == false)
     private bool isEditMode = false;
     private ServiceDto editService = new ServiceDto();
     private Dictionary<Guid, bool> selectedServiceAmenities = new Dictionary<Guid, bool>();
+    private string newAmenityText = "";
 
     protected override async Task OnInitializedAsync()
     {
@@ -478,6 +492,7 @@ else if (servicesResult?.IsSuccess == false)
         isEditMode = false;
         editService = new ServiceDto();
         selectedServiceAmenities = amenities.ToDictionary(a => a.Id, a => false);
+        newAmenityText = "";
         showServiceModal = true;
     }
 
@@ -500,6 +515,32 @@ else if (servicesResult?.IsSuccess == false)
             editService.AmenityIds.Contains(a.Id));
 
         showServiceModal = true;
+    }
+
+    private async Task CreateNewAmenity()
+    {
+        if (string.IsNullOrWhiteSpace(newAmenityText)) return;
+
+        try
+        {
+            var newAmenity = new AmenityDto { Name = newAmenityText.Trim() };
+            var result = await CrmApiService.CreateAmenityAsync(newAmenity);
+
+            if (result.IsSuccess)
+            {
+                amenities.Add(result.Data);
+                selectedServiceAmenities[result.Data.Id] = true; // Auto-select the newly created amenity
+                newAmenityText = "";
+            }
+            else
+            {
+                Console.WriteLine($"Amenity aanmaken mislukt: {string.Join(", ", result.Errors)}");
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Amenity aanmaken fout: {ex.Message}");
+        }
     }
 
     private async Task SaveService()

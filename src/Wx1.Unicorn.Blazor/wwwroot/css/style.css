@@ -216,7 +216,12 @@ h1, h2, h3, h4, h5, h6 {
     color: var(--mi-dark);
     box-shadow: 0 0 10px rgba(255, 170, 0, 0.5);
 }
-
+.btn-accent {
+    background: linear-gradient(45deg, var(--mi-accent), #ff8800);
+    border-color: var(--mi-accent);
+    color: var(--mi-dark);
+    box-shadow: 0 0 10px rgba(255, 170, 0, 0.5);
+}
 .btn-secondary {
     background: linear-gradient(45deg, var(--mi-light), var(--mi-lighter));
     border-color: var(--mi-border);
