@@ -101,6 +101,16 @@ public class CrmApiService : ApiService, ICrmApiService
         return await GetAsync<List<DocumentTypeDto>>("api/documenttypes");
     }
 
+    public async Task<ResultModel<List<ServiceDto>>> GetAllServicesAsync()
+    {
+        return await GetAsync<List<ServiceDto>>("api/services");
+    }
+
+    public async Task<ResultModel<List<AmenityDto>>> GetAllAmenitiesAsync()
+    {
+        return await GetAsync<List<AmenityDto>>("api/amenities");
+    }
+
     public async Task<ResultModel<PositionDto>> CreatePositionAsync(PositionDto position)
     {
         return await PostAsync<PositionDto>("api/positions", position);
@@ -119,6 +129,22 @@ public class CrmApiService : ApiService, ICrmApiService
     public async Task<ResultModel<DocumentTypeDto>> CreateDocumentTypeAsync(DocumentTypeDto documentType)
     {
         return await PostAsync<DocumentTypeDto>("api/documenttypes", documentType);
+    }
+
+    public async Task<ResultModel<ServiceDto>> CreateServiceAsync(ServiceDto service)
+    {
+        return await PostAsync<ServiceDto>("api/services", service);
+    }
+
+    public async Task<ResultModel<ServiceDto>> UpdateServiceAsync(Guid serviceId, ServiceDto service)
+    {
+        service.Id = serviceId;
+        return await PutAsync<ServiceDto>("api/services", service);
+    }
+
+    public async Task<ResultModel<bool>> DeleteServiceAsync(Guid serviceId)
+    {
+        return await DeleteAsync("api/services", serviceId);
     }
 
     public async Task<ResultModel<List<LicensePlateDto>>> CreateNewLicensePlates(Guid personId, List<LicensePlateDto> plates)

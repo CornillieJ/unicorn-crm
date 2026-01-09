@@ -28,10 +28,15 @@ public interface ICrmApiService
     Task<ResultModel<List<InsightTypeDto>>> GetAllInsightTypesAsync();
     Task<ResultModel<List<PositionDto>>> GetAllPositionsAsync();
     Task<ResultModel<List<DocumentTypeDto>>> GetAllDocumentTypesAsync();
+    Task<ResultModel<List<ServiceDto>>> GetAllServicesAsync();
+    Task<ResultModel<List<AmenityDto>>> GetAllAmenitiesAsync();
     Task<ResultModel<PositionDto>> CreatePositionAsync(PositionDto position);
     Task<ResultModel<HistoryTypeDto>> CreateHistoryTypeAsync(HistoryTypeDto historyType);
     Task<ResultModel<InsightTypeDto>> CreateInsightTypeAsync(InsightTypeDto insightType);
     Task<ResultModel<DocumentTypeDto>> CreateDocumentTypeAsync(DocumentTypeDto documentType);
+    Task<ResultModel<ServiceDto>> CreateServiceAsync(ServiceDto service);
+    Task<ResultModel<ServiceDto>> UpdateServiceAsync(Guid serviceId, ServiceDto service);
+    Task<ResultModel<bool>> DeleteServiceAsync(Guid serviceId);
     Task<ResultModel<List<LicensePlateDto>>> CreateNewLicensePlates(Guid personId, List<LicensePlateDto> plates);
     Task<ResultModel<DocumentDto>> UploadDocumentAsync(MultipartFormDataContent content);
 }
