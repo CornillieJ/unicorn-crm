@@ -51,6 +51,10 @@
                                 @onclick='() => SetFilter("email")'>
                             Email
                         </button>
+                        <button class="btn @(activeFilter == "email" ? "btn-primary" : "btn-outline-primary")" 
+                                @onclick='() => SetFilter("phone")'>
+                            Telefoon
+                        </button>
                     </div>
                 </div>
             </div>
@@ -121,7 +125,12 @@ else if (peopleResult?.IsSuccess == true)
                                         <i class="bi bi-phone"></i> @person.Mobile
                                     </div>
                                 }
-                                
+                                @if (person.Country != null)
+                                {
+                                    <div class="mb-2">
+                                        <i class="bi bi-geo-alt"></i> @person.Country.Name (@person.Country.Abbreviation)
+                                    </div>
+                                }
                                 @if (person.Department != null)
                                 {
                                     <div class="mt-3 pt-3 border-top">
@@ -247,6 +256,7 @@ else if (peopleResult?.IsSuccess == false)
                 "name" => !string.IsNullOrEmpty(person.FirstName) && person.FirstName.ToLowerInvariant().Contains(searchLower) ||
                          !string.IsNullOrEmpty(person.LastName) && person.LastName.ToLowerInvariant().Contains(searchLower),
                 "email" => !string.IsNullOrEmpty(person.Email) && person.Email.ToLowerInvariant().Contains(searchLower),
+                "phone" => !string.IsNullOrEmpty(person.Phone) && person.Phone.ToLowerInvariant().Contains(searchLower),
                 "all" => (!string.IsNullOrEmpty(person.FirstName) && person.FirstName.ToLowerInvariant().Contains(searchLower)) ||
                          (!string.IsNullOrEmpty(person.LastName) && person.LastName.ToLowerInvariant().Contains(searchLower)) ||
                          (!string.IsNullOrEmpty(person.Email) && person.Email.ToLowerInvariant().Contains(searchLower)) ||

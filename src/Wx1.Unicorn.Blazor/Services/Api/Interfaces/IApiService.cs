@@ -3,6 +3,7 @@ namespace Wx1.Unicorn.Blazor.Services.Api.Interfaces;
 
 public interface IApiService
 {
+    HttpClient HttpClient { get; }
     Task<ResultModel<T>> GetAsync<T>(string url);
     Task<ResultModel<T?>> GetAsync<T>(string url, object id);
     Task<ResultModel<T>> PostAsync<T>(string url, object data);

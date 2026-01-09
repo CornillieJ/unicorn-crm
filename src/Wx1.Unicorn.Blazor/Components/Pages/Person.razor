@@ -4,6 +4,8 @@
 @using Wx1.Unicorn.Api.Shared.Services.Models.ResultModels
 @using Wx1.Unicorn.Blazor.Services.Api.Interfaces
 @inject ICrmApiService CrmApiService
+@inject NavigationManager NavigationManager
+@inject IConfiguration Configuration
 
 <PageTitle>Persoon Details</PageTitle>
 
@@ -113,42 +115,6 @@ else if (personResult?.IsSuccess == true)
             
             <div class="row mt-4 pt-4 border-top">
                 <div class="col-md-6">
-                    <h5 class="text-primary mb-3"><i class="bi bi-building"></i> Organisatie Informatie</h5>
-                    <div class="bg-light p-3 rounded">
-                        <table class="table table-borderless table-sm">
-                            @if (person.Department != null)
-                            {
-                                <tr>
-                                    <td><strong>Departement:</strong></td>
-                                    <td>@person.Department.Name</td>
-                                </tr>
-                                @if (person.Department.Organisation != null)
-                                {
-                                    <tr>
-                                        <td><strong>Organisatie:</strong></td>
-                                        <td>@person.Department.Organisation.Name</td>
-                                    </tr>
-                                }
-                            }
-                            @if (person.Country != null)
-                            {
-                                <tr>
-                                    <td><strong>Land:</strong></td>
-                                    <td>@person.Country.Name (@person.Country.Abbreviation)</td>
-                                </tr>
-                            }
-                            @if (person.ClearanceLevel != null)
-                            {
-                                <tr>
-                                    <td><strong>Clearance Level:</strong></td>
-                                    <td><span class="badge bg-warning text-dark">@person.ClearanceLevel.Name</span></td>
-                                </tr>
-                            }
-                        </table>
-                    </div>
-                </div>
-                
-                <div class="col-md-6">
                     <h5 class="text-primary mb-3"><i class="bi bi-info-circle"></i> Extra Informatie</h5>
                     <div class="bg-light p-3 rounded">
                         @if (person.Positions?.Any() == true)
@@ -191,6 +157,104 @@ else if (personResult?.IsSuccess == true)
                         }
                     </div>
                 </div>
+                
+                <div class="col-md-6">
+                    <h5 class="text-primary mb-3"><i class="bi bi-lightbulb"></i> Inzichten</h5>
+                    <div class="bg-light p-3 rounded">
+                        @if (person.Insights?.Any() == true)
+                        {
+                            <div class="space-y-2">
+                                @foreach (var insight in person.Insights)
+                                {
+                                    <div class="border rounded p-2 mb-2">
+                                        <div class="d-flex justify-content-between align-items-start">
+                                            <strong class="text-primary">@insight.Content</strong>
+                                        </div>
+                                        <p class="mb-0 mt-2">@insight.Content</p>
+                                        @if (insight.Type != null)
+                                        {
+                                            <small class="text-muted">
+                                                <i class="bi bi-tag"></i> Type: @insight.Type.Name
+                                            </small>
+                                        }
+                                    </div>
+                                }
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="text-center py-4">
+                                <i class="bi bi-lightbulb display-4 text-muted"></i>
+                                <p class="text-muted mt-2">Geen inzichten beschikbaar</p>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mt-4 pt-4 border-top">
+                <div class="col-md-6">
+                    <h5 class="text-primary mb-3"><i class="bi bi-clock-history"></i> Geschiedenis</h5>
+                    <div class="bg-light p-3 rounded">
+                        @if (person.Histories?.Any() == true)
+                        {
+                            <div class="timeline">
+                                @foreach (var history in person.Histories.OrderByDescending(h => h.StartDate))
+                                {
+                                    <div class="border-start border-primary ps-3 pb-2">
+                                        <div class="border rounded p-2 mb-2">
+                                            <h6 class="text-primary mb-2">@history.HistoryType</h6>
+                                            <p class="mb-0">@history.Description</p>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="text-center py-4">
+                                <i class="bi bi-clock-history display-4 text-muted"></i>
+                                <p class="text-muted mt-2">Geen geschiedenis beschikbaar</p>
+                            </div>
+                        }
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <h5 class="text-primary mb-3"><i class="bi bi-file-earmark"></i> Documenten</h5>
+                    <div class="bg-light p-3 rounded">
+                        @if (person.Documents?.Any() == true)
+                        {
+                            <div class="list-group list-group-flush">
+                                @foreach (var document in person.Documents)
+                                {
+                                    <div class="list-group-item list-group-item-action">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <div>
+                                                <h6 class="mb-1">@document.Name</h6>
+                                                <small class="text-muted">@document.CreatedAt.ToString("dd-MM-yyyy")</small>
+                                                @if (!string.IsNullOrEmpty(document.Description))
+                                                {
+                                                    <p class="mb-0 text-muted small">@document.Description</p>
+                                                }
+                                            </div>
+                                            <button class="btn btn-primary btn-sm" @onclick="() => DownloadDocument(document.Id)">
+                                                <i class="bi bi-download"></i> Download
+                                            </button>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="text-center py-4">
+                                <i class="bi bi-file-earmark display-4 text-muted"></i>
+                                <p class="text-muted mt-2">Geen documenten beschikbaar</p>
+                            </div>
+                        }
+                    </div>
+                </div>
             </div>
         </div>
     </div>
@@ -208,7 +272,7 @@ else if (personResult?.IsSuccess == false)
 
 @code {
     [Parameter] public string personId { get; set; }
-    
+
     private bool loading = true;
     private ResultModel<PersonDto>? personResult;
 
@@ -236,6 +300,23 @@ else if (personResult?.IsSuccess == false)
         finally
         {
             loading = false;
+        }
+    }
+
+    private async Task DownloadDocument(Guid documentId)
+    {
+        try
+        {
+            // Get API base URL from configuration
+            var apiBaseUrl = Configuration["ApiSettings:BaseUrl"] ?? "https://localhost:44340";
+            var downloadUrl = $"{apiBaseUrl}/api/documents/{documentId}/download";
+            
+            // Navigate to full API URL like Swagger does
+            NavigationManager.NavigateTo(downloadUrl, forceLoad: true);
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Download error: {ex.Message}");
         }
     }
 }

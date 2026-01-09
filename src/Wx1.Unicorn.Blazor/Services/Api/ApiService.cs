@@ -9,7 +9,7 @@ namespace Wx1.Unicorn.Blazor.Services.Api;
 
 public class ApiService : IApiService
 {
-    protected readonly HttpClient HttpClient;
+    public HttpClient HttpClient { get; }
     private readonly ITokenService _tokenService;
 
     public void SetToken(string token)
