@@ -50,7 +50,11 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers.Base
             return result.ToActionResult(
                 this,
                 created =>
-                    CreatedAtAction(nameof(GetById), new { id = created.Id }, Mapper.Map<TDto>(created))
+                    CreatedAtAction(
+                        nameof(GetById),
+                        new { id = created.Id },
+                        Mapper.Map<TDto>(created)
+                    )
             );
         }
 
