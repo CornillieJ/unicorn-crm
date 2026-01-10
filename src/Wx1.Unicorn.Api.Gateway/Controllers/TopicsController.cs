@@ -7,5 +7,5 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers;
 public class TopicsController : PassThroughController<TopicDto>
 {
     public TopicsController(IApiService apiService)
-        : base(apiService, "api/topics") { }
+        : base(apiService, "api/topics", "http://localhost:5085/") { }
 }

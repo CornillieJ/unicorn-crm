@@ -10,4 +10,5 @@ public interface IApiService
     Task<ResultModel<T?>> PutAsync<T>(string url, object data);
     Task<ResultModel<bool>> DeleteAsync(string url, object id);
     void SetToken(string token);
+    void SetUri(string uri);
 }

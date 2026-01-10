@@ -5,30 +5,39 @@ using Wx1.Unicorn.Api.Shared.Extensions;
 
 namespace Wx1.Unicorn.Api.Gateway.Controllers.Base;
 
+[ApiController]
+[Route("api/[controller]")]
 public class PassThroughController<T> : Controller
     where T : IDto
 {
     protected IApiService ApiService { get; }
     protected string EndpointUrl { get; }
 
-    public PassThroughController(IApiService apiService, string endpointUrl)
+    public PassThroughController(IApiService apiService, string endpointUrl, string baseUri)
     {
         ApiService = apiService;
+        ApiService.SetUri(baseUri);
         EndpointUrl = endpointUrl;
     }
 
+    [HttpGet]
+    [ProducesResponseType(StatusCodes.Status200OK)]
     public async Task<IActionResult> GetAllAsync()
     {
         var result = await ApiService.GetAsync<IEnumerable<T>>(EndpointUrl);
         return result.ToActionResult(this, x => Ok(x));
     }
 
+    [HttpGet("{id:guid}")]
+    [ProducesResponseType(StatusCodes.Status200OK)]
     public async Task<IActionResult> GetByIdAsync(Guid id)
     {
         var result = await ApiService.GetAsync<T>(EndpointUrl, id);
         return result.ToActionResult(this, x => Ok(x));
     }
 
+    [HttpPost]
+    [ProducesResponseType(StatusCodes.Status201Created)]
     public async Task<IActionResult> PostAsync(T dto)
     {
         var result = await ApiService.PostAsync<T>(EndpointUrl, dto);
@@ -38,12 +47,16 @@ public class PassThroughController<T> : Controller
         );
     }
 
+    [HttpPut]
+    [ProducesResponseType(StatusCodes.Status200OK)]
     public async Task<IActionResult> PutAsync(T dto)
     {
         var result = await ApiService.PutAsync<T>(EndpointUrl, dto);
         return result.ToActionResult(this, x => Ok(x));
     }
 
+    [HttpDelete("{id:guid}")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
     public async Task<IActionResult> DeleteAsync(Guid id)
     {
         var result = await ApiService.DeleteAsync(EndpointUrl, id.ToString());

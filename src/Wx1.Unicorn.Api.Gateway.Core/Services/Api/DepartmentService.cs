@@ -1,51 +1,71 @@
-﻿using Wx1.Unicorn.Api.Crm.Core.Entities;
+﻿using System.Net.Http.Json;
+using Wx1.Unicorn.Api.Contracts.Dtos.Crm;
+using Wx1.Unicorn.Api.Gateway.Core.Exceptions;
+using Wx1.Unicorn.Api.Gateway.Core.Extensions;
+using Wx1.Unicorn.Api.Gateway.Core.Helpers;
 using Wx1.Unicorn.Api.Gateway.Core.Services.Api.Interfaces;
-using Wx1.Unicorn.Api.Shared.Helpers;
-using Wx1.Unicorn.Api.Shared.Services.Models.Interfaces;
 using Wx1.Unicorn.Api.Shared.Services.Models.ResultModels;
 
 namespace Wx1.Unicorn.Api.Gateway.Core.Services.Api
 {
     public class DepartmentService : IDepartmentService
     {
-        const string BaseUrl = "api/crm/people";
-        const string MeetingUrl = "api/pm/people";
-        private readonly IApiService _apiService;
+        private readonly HttpClient _httpClient;
+        private readonly ITokenService _tokenService;
 
-        public DepartmentService()
+        public DepartmentService(HttpClient httpClient, ITokenService tokenService)
         {
-            _apiService = new ApiService(new HttpClient(), new TokenService());
+            _httpClient = httpClient;
+            _httpClient.BaseAddress = new Uri("http://localhost:5043/");
+            _tokenService = tokenService;
         }
 
-        public async Task<ResultModel<IEnumerable<Department>>> GetAllAsync()
+        public async Task<ResultModel<IEnumerable<PersonDto>>> GetPeopleWithDepartment(Guid id)
         {
-            return await _apiService.GetAsync<IEnumerable<Department>>(BaseUrl + "/departments");
+            return await ErrorHandlingService.TryAsync(async () =>
+            {
+                _tokenService.ApplyTokenToHttpClient(_httpClient);
+
+                var response = await _httpClient.GetAsync($"api/departments/{id}/People");
+                if (!response.IsSuccessStatusCode)
+                    await HandleErrorResponse(response);
+                return await response.Content.ReadFromJsonAsync<IEnumerable<PersonDto>>();
+            });
         }
 
-        public async Task<ResultModel<Department>> GetByIdAsync(Guid id)
+        public async Task<ResultModel<IEnumerable<PointOfContactDto>>> GetPointsOfContactWithDepartment(Guid id)
         {
-            return await _apiService.GetAsync<Department>(BaseUrl + "/departments", id);
+            return await ErrorHandlingService.TryAsync(async () =>
+            {
+                _tokenService.ApplyTokenToHttpClient(_httpClient);
+
+                var response = await _httpClient.GetAsync($"api/departments/{id}/People");
+                if (!response.IsSuccessStatusCode)
+                    await HandleErrorResponse(response);
+                return await response.Content.ReadFromJsonAsync<IEnumerable<PointOfContactDto>>();
+            });
         }
 
-        public async Task<ResultModel<IEnumerable<Department>>> GetByIdsAsync(IEnumerable<Guid> ids)
+        public async Task<ResultModel<IEnumerable<LicensePlateDto>>> GetLicensePlatesWithDepartment(Guid id)
         {
-            var apiResult = await _apiService.GetAsync<IEnumerable<Department>>(BaseUrl + "/departments/batch");
-            return await ServiceHelper.TryAsync<IEnumerable<Department>>(async () => apiResult.Data.Where(d => ids.Contains(d.Id)));
+            return await ErrorHandlingService.TryAsync(async () =>
+            {
+                _tokenService.ApplyTokenToHttpClient(_httpClient);
+
+                var response = await _httpClient.GetAsync($"api/departments/{id}/People");
+                if (!response.IsSuccessStatusCode)
+                    await HandleErrorResponse(response);
+                return await response.Content.ReadFromJsonAsync<IEnumerable<LicensePlateDto>>();
+            });
         }
 
-        public async Task<ResultModel<Department>> CreateNewAsync(ICreateRequestModel requestModel)
+        private static async Task HandleErrorResponse(HttpResponseMessage response)
         {
-            return await _apiService.PostAsync<Department>(BaseUrl + "/departments", requestModel);
-        }
-
-        public async Task<ResultModel<Department>> UpdateAsync(IUpdateRequestModel requestModel)
-        {
-            return await _apiService.PutAsync<Department>(BaseUrl + "/departments", requestModel);
-        }
-
-        public async Task<ResultModel<bool>> DeleteAsync(Guid id)
-        {
-            return await _apiService.DeleteAsync(BaseUrl + "/departments", id);
+            var content = await response.Content?.ReadAsStringAsync();
+            throw new ApiException(
+                content ?? "Unknown error occurred",
+                response.StatusCode.ToErrorType()
+            );
         }
     }
 }
