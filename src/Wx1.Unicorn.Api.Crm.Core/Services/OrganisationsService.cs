@@ -48,6 +48,19 @@ public class OrganisationsService : BaseService<Organisation>, IOrganisationsSer
                 "An organisation with this name already exists"
             );
 
+        // Validate string properties
+        if (createRequestModel.Name?.IsShorterThan(3) ?? true)
+            return ResultModel<Organisation>.Failure(
+                ErrorType.Validation,
+                "Name must be at least 3 characters long"
+            );
+
+        if (createRequestModel.Description?.IsShorterThan(3) ?? false)
+            return ResultModel<Organisation>.Failure(
+                ErrorType.Validation,
+                "Description must be at least 3 characters long or null"
+            );
+
         return await ServiceHelper.TryAsync<Organisation>(async () =>
         {
             // Check related entities
@@ -99,6 +112,19 @@ public class OrganisationsService : BaseService<Organisation>, IOrganisationsSer
                 "An organisation with this name already exists"
             );
 
+        // Validate string properties
+        if (updateRequestModel.Name?.IsShorterThan(3) ?? true)
+            return ResultModel<Organisation>.Failure(
+                ErrorType.Validation,
+                "Name must be at least 3 characters long"
+            );
+
+        if (updateRequestModel.Description?.IsShorterThan(3) ?? false)
+            return ResultModel<Organisation>.Failure(
+                ErrorType.Validation,
+                "Description must be at least 3 characters long or null"
+            );
+
         return await ServiceHelper.TryAsync<Organisation>(async () =>
         {
             var organisation = await _dbContext.Organisations.FirstOrDefaultAsync(x =>
@@ -125,8 +151,9 @@ public class OrganisationsService : BaseService<Organisation>, IOrganisationsSer
                     updateRequestModel.CountryId ?? Guid.Empty
                 );
 
-            organisation.Name = updateRequestModel.Name?.Trim();
-            organisation.Description = updateRequestModel.Description?.Trim();
+            organisation.Name = updateRequestModel.Name?.Trim() ?? organisation.Name;
+            organisation.Description =
+                updateRequestModel.Description?.Trim() ?? organisation.Description;
             organisation.TypeId = type.Id;
             organisation.UpdatedAt = DateTime.UtcNow;
             organisation.CountryId = updateRequestModel.CountryId; //overwrite countryId even if it is null (remove country association)

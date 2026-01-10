@@ -23,7 +23,6 @@ public static class ToRequestModelExtensions
             MeetingTypeDto m => m.ToCreateRequestModel(),
             ProgressStatusDto p => p.ToCreateRequestModel(),
             ProjectDto p => p.ToCreateRequestModel(),
-            ProjectStatusDto p => p.ToCreateRequestModel(),
             ProjectTypeDto p => p.ToCreateRequestModel(),
             RequestStatusDto r => r.ToCreateRequestModel(),
             SecurityLevelDto s => s.ToCreateRequestModel(),
@@ -52,7 +51,6 @@ public static class ToRequestModelExtensions
             MeetingTypeDto m => m.ToUpdateRequestModel(),
             ProgressStatusDto p => p.ToUpdateRequestModel(),
             ProjectDto p => p.ToUpdateRequestModel(),
-            ProjectStatusDto p => p.ToUpdateRequestModel(),
             ProjectTypeDto p => p.ToUpdateRequestModel(),
             RequestStatusDto r => r.ToUpdateRequestModel(),
             SecurityLevelDto s => s.ToUpdateRequestModel(),
@@ -266,7 +264,6 @@ public static class ToRequestModelExtensions
             Description = dto.Description,
             GeographicZone = dto.GeographicZone,
             ProjectTypeId = dto.ProjectType?.Id ?? Guid.Empty,
-            ProjectStatusId = dto.ProjectStatus?.Id ?? Guid.Empty,
             ProgressStatusId = dto.ProgressStatus?.Id ?? Guid.Empty,
             RequestStatusId = dto.RequestStatus?.Id ?? Guid.Empty,
             EventIds = dto.Events?.Select(e => e.Id) ?? [],
@@ -287,38 +284,11 @@ public static class ToRequestModelExtensions
             Description = dto.Description,
             GeographicZone = dto.GeographicZone,
             ProjectTypeId = dto.ProjectType?.Id ?? Guid.Empty,
-            ProjectStatusId = dto.ProjectStatus?.Id ?? Guid.Empty,
             ProgressStatusId = dto.ProgressStatus?.Id ?? Guid.Empty,
             RequestStatusId = dto.RequestStatus?.Id ?? Guid.Empty,
             EventIds = dto.Events?.Select(e => e.Id) ?? [],
             TopicIds = dto.Topics?.Select(t => t.Id) ?? [],
             DocumentIds = dto.Documents?.Select(d => d.Id) ?? [],
-        };
-    }
-
-    // ProjectStatusDto
-    public static ICreateRequestModel ToCreateRequestModel(this ProjectStatusDto dto)
-    {
-        if (dto == null)
-            return null;
-
-        return new ProjectStatusCreateRequestModel
-        {
-            Name = dto.Name,
-            Description = dto.Description,
-        };
-    }
-
-    public static IUpdateRequestModel ToUpdateRequestModel(this ProjectStatusDto dto)
-    {
-        if (dto == null)
-            return null;
-
-        return new ProjectStatusUpdateRequestModel
-        {
-            Id = dto.Id,
-            Name = dto.Name,
-            Description = dto.Description,
         };
     }
 

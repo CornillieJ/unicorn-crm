@@ -4,7 +4,9 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Entities;
 
 public class MeetingHost : BaseEntity
 {
-    // Unshadowed Ids
-    public Guid MeetingId { get; set; }
+    // Crm Ids
     public Guid OrganisationId { get; set; }
+
+    // PM Ids
+    public Guid MeetingId { get; set; }
 }
