@@ -13,9 +13,9 @@ namespace Wx1.Unicorn.Api.Pm.Controllers
     public class SessionTypesController
         : CrudController<SessionType, SessionTypeDto, ISessionTypeService>
     {
-        private readonly ISessionService _sessionService;
+        private readonly ISessionsService _sessionService;
 
-        public SessionTypesController(ISessionService sessionService, IMapper mapper)
+        public SessionTypesController(ISessionsService sessionService, IMapper mapper)
             : base(sessionService.Types, mapper)
         {
             _sessionService = sessionService;

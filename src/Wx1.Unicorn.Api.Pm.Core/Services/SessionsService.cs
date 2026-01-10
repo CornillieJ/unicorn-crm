@@ -16,7 +16,7 @@ public class SessionsService : BaseService<Session>, ISessionsService
     private readonly ApplicationDbContext _dbContext;
     public ISessionTypeService Types { get; set; }
 
-    public SessionService(ApplicationDbContext dbContext, ISessionTypeService sessionTypes)
+    public SessionsService(ApplicationDbContext dbContext, ISessionTypeService sessionTypes)
         : base(dbContext, dbContext.Sessions)
     {
         _dbContext = dbContext;
