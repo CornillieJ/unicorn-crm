@@ -10,12 +10,21 @@ public interface ICrmApiService
     Task<ResultModel<List<CountryDto>>> GetCountriesAsync();
     Task<ResultModel<List<OrganisationDto>>> GetOrganisationsByCountryAsync(Guid countryId);
     Task<ResultModel<List<OrganisationDto>>> GetAllOrganisationsAsync();
+    Task<ResultModel<List<OrganisationTypeDto>>> GetAllOrganisationTypesAsync();
+    Task<ResultModel<OrganisationDto>> CreateOrganisationAsync(OrganisationDto organisation);
+    Task<ResultModel<OrganisationDto>> UpdateOrganisationAsync(Guid organisationId, OrganisationDto organisation);
+    Task<ResultModel<bool>> DeleteOrganisationAsync(Guid organisationId);
     Task<ResultModel<List<DepartmentDto>>> GetAllDepartmentsAsync();
     Task<ResultModel<DepartmentDto>> GetDepartmentAsync(Guid departmentId);
     Task<ResultModel<List<DepartmentDto>>> GetDepartmentsByOrganisationAsync(Guid organisationId);
+    Task<ResultModel<DepartmentDto>> CreateDepartmentAsync(DepartmentDto department);
+    Task<ResultModel<DepartmentDto>> UpdateDepartmentAsync(Guid departmentId, DepartmentDto department);
+    Task<ResultModel<bool>> DeleteDepartmentAsync(Guid departmentId);
     Task<ResultModel<List<PersonDto>>> GetPeopleByDepartmentAsync(Guid departmentId);
     Task<ResultModel<List<PersonDto>>> GetAllPeopleAsync();
     Task<ResultModel<PersonDto>> GetPersonAsync(Guid personId);
+    Task<ResultModel<PersonDto>> CreatePersonAsync(PersonDto person);
+    Task<ResultModel<bool>> DeletePersonAsync(Guid personId);
     Task<ResultModel<bool>> DeleteDocumentAsync(Guid documentId);
     
     // Methods to add data

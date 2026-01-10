@@ -10,6 +10,7 @@
 <div class="intelligence-header d-flex justify-content-between align-items-center">
     <h3 class="glow-text mb-0"><i class="bi bi-diagram-3"></i> DEPARTEMENTEN</h3>
     <div class="btn-group" role="group">
+
         <a class="btn btn-outline-primary" href="/countries">
             <i class="bi bi-globe2"></i> Landen
         </a>
@@ -20,7 +21,7 @@
             <i class="bi bi-diagram-3"></i> Departementen
         </a>
         <a class="btn btn-outline-primary" href="/Services">
-            <i class="bi bi-building"></i> Services
+            <i class="bi bi-boxes"></i> Services
         </a>
         <a class="btn btn-outline-warning" href="/People">
             <i class="bi bi-people"></i> Personen
@@ -30,7 +31,11 @@
         </a>
     </div>
 </div>
-
+<div class="w-25">
+    <button class="btn btn-primary btn-sm" @onclick="ShowAddDepartmentModal">
+        <i class="bi bi-plus-circle"></i> Departement Toevoegen
+    </button>
+</div>
 @if (loadingDepartments)
 {
     <p><em>Departementen laden...</em></p>
@@ -42,10 +47,20 @@ else if (departmentsResult?.IsSuccess == true)
         <div class="card mb-5 shadow-sm border-0 @(DepartmentId == department.Id ? "border-primary border-3" : "")">
             <div class="card-header bg-primary text-white">
                 <div class="d-flex justify-content-between align-items-center">
-                    <h4 class="mb-0">@department.Name</h4>
-                    <span class="badge bg-light text-primary">
-                        <i class="bi bi-building"></i> @department.Organisation?.Name
-                    </span>
+                    <h4 class="card-title mb-0">@department.Name</h4>
+                    <div class="d-flex align-items-center">
+                        <div class="btn-group btn-group-sm me-2" role="group">
+                            <button class="btn btn-outline-light" @onclick="() => ShowEditDepartmentModal(department)">
+                                <i class="bi bi-pencil"></i>
+                            </button>
+                            <button class="btn btn-outline-danger" @onclick="() => DeleteDepartment(department.Id)">
+                                <i class="bi bi-trash"></i>
+                            </button>
+                        </div>
+                        <span class="badge bg-light text-primary">
+                            <i class="bi bi-building"></i> @department.Organisation?.Name
+                        </span>
+                    </div>
                 </div>
             </div>
             <div class="card-body">
@@ -183,6 +198,104 @@ else if (departmentsResult?.IsSuccess == false)
     </div>
 }
 
+<!-- Add/Edit Department Modal -->
+@if (showDepartmentModal)
+{
+    <div class="modal fade show d-block" tabindex="-1" style="background-color: rgba(0,0,0,0.5);">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content" style="background: var(--mi-light); border: 1px solid var(--mi-primary);">
+                <div class="modal-header">
+                    <h5 class="modal-title glow-text">
+                        <i class="bi bi-diagram-3"></i> @(isEditMode ? "Departement Bewerken" : "Departement Toevoegen")
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white"
+                            @onclick="() => showDepartmentModal = false"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label text-primary">Departement Naam</label>
+                                <input type="text" class="form-control" @bind="editDepartment.Name"
+                                       style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label text-primary">Beschrijving</label>
+                                <textarea class="form-control" @bind="editDepartment.Description" rows="3"
+                                          style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"></textarea>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label text-primary">Organisatie</label>
+                                @if (loadingOrganisations)
+                                {
+                                    <div class="text-center">
+                                        <div class="spinner-border spinner-border-sm text-primary" role="status">
+                                            <span class="visually-hidden">Organisaties laden...</span>
+                                        </div>
+                                    </div>
+                                }
+                                else if (organisations?.Any() == true)
+                                {
+                                    <select class="form-control" @bind="editDepartment.OrganisationId"
+                                            style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);">
+                                        <option value="">Selecteer organisatie</option>
+                                        @foreach (var org in organisations.OrderBy(o => o.Name))
+                                        {
+                                            <option value="@org.Id">@org.Name</option>
+                                        }
+                                    </select>
+                                }
+                                else
+                                {
+                                    <div class="alert alert-warning">
+                                        <i class="bi bi-exclamation-triangle"></i> Geen organisaties beschikbaar
+                                    </div>
+                                }
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label text-primary">Straat</label>
+                                <input type="text" class="form-control" @bind="editDepartment.Street"
+                                       style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label text-primary">Nummer</label>
+                                <input type="text" class="form-control" @bind="editDepartment.Number"
+                                       style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label class="form-label text-primary">Postcode</label>
+                                        <input type="text" class="form-control" @bind="editDepartment.PostalCode"
+                                               style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label class="form-label text-primary">Stad</label>
+                                        <input type="text" class="form-control" @bind="editDepartment.City"
+                                               style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" @onclick="() => showDepartmentModal = false">
+                        Annuleren
+                    </button>
+                    <button type="button" class="btn btn-primary" @onclick="SaveDepartment">
+                        <i class="bi bi-check-circle"></i> Opslaan
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
 @code {
     [SupplyParameterFromQuery]
     private Guid? OrganisationId { get; set; }
@@ -191,8 +304,15 @@ else if (departmentsResult?.IsSuccess == false)
     private Guid? DepartmentId { get; set; }
 
     private bool loadingDepartments = true;
+    private bool loadingOrganisations = false;
     private ResultModel<List<DepartmentDto>>? departmentsResult;
+    private List<OrganisationDto> organisations = new List<OrganisationDto>();
     private List<Guid> DepartmentsWithHiddenPeople = new();
+
+    // Modal state
+    private bool showDepartmentModal = false;
+    private bool isEditMode = false;
+    private DepartmentDto editDepartment = new DepartmentDto();
 
     protected override async Task OnParametersSetAsync()
     {
@@ -211,6 +331,9 @@ else if (departmentsResult?.IsSuccess == false)
             {
                 departmentsResult = await CrmApiService.GetAllDepartmentsAsync();
                 
+                // Load organisations for dropdown
+                await LoadOrganisations();
+                
                 // Hide all departments by default
                 if (departmentsResult.IsSuccess)
                 {
@@ -225,6 +348,23 @@ else if (departmentsResult?.IsSuccess == false)
             {
                loadingDepartments = false; 
             }
+        }
+    }
+
+    private async Task LoadOrganisations()
+    {
+        loadingOrganisations = true;
+        try
+        {
+            var orgsResult = await CrmApiService.GetAllOrganisationsAsync();
+            if (orgsResult.IsSuccess)
+            {
+                organisations = orgsResult.Data ?? new List<OrganisationDto>();
+            }
+        }
+        finally
+        {
+            loadingOrganisations = false;
         }
     }
 
@@ -267,6 +407,111 @@ else if (departmentsResult?.IsSuccess == false)
         else
         {
             DepartmentsWithHiddenPeople.Add(departmentId);
+        }
+    }
+
+    private void ShowAddDepartmentModal()
+    {
+        isEditMode = false;
+        editDepartment = new DepartmentDto();
+        showDepartmentModal = true;
+    }
+
+    private void ShowEditDepartmentModal(DepartmentDto department)
+    {
+        isEditMode = true;
+        editDepartment = new DepartmentDto
+        {
+            Id = department.Id,
+            Name = department.Name,
+            Description = department.Description,
+            OrganisationId = department.OrganisationId,
+            Street = department.Street,
+            Number = department.Number,
+            PostalCode = department.PostalCode,
+            City = department.City
+        };
+        showDepartmentModal = true;
+    }
+
+    private async Task SaveDepartment()
+    {
+        try
+        {
+            ResultModel<DepartmentDto> result;
+
+            if (isEditMode)
+            {
+                result = await CrmApiService.UpdateDepartmentAsync(editDepartment.Id, editDepartment);
+            }
+            else
+            {
+                result = await CrmApiService.CreateDepartmentAsync(editDepartment);
+            }
+
+            if (result.IsSuccess)
+            {
+                showDepartmentModal = false;
+                await LoadDepartments(); // Reload all data
+            }
+            else
+            {
+                Console.WriteLine($"Departement opslaan mislukt: {string.Join(", ", result.Errors)}");
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Departement opslaan fout: {ex.Message}");
+        }
+    }
+
+    private async Task DeleteDepartment(Guid departmentId)
+    {
+        try
+        {
+            var result = await CrmApiService.DeleteDepartmentAsync(departmentId);
+            if (result.IsSuccess)
+            {
+                await LoadDepartments(); // Reload all data
+            }
+            else
+            {
+                Console.WriteLine($"Departement verwijderen mislukt: {string.Join(", ", result.Errors)}");
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Departement verwijderen fout: {ex.Message}");
+        }
+    }
+
+    private async Task LoadDepartments()
+    {
+        loadingDepartments = true;
+        try
+        {
+            if (OrganisationId.HasValue)
+            {
+                departmentsResult = await CrmApiService.GetDepartmentsByOrganisationAsync(OrganisationId.Value);
+            }
+            else
+            {
+                departmentsResult = await CrmApiService.GetAllDepartmentsAsync();
+            }
+            
+            // Hide all departments by default
+            if (departmentsResult.IsSuccess)
+            {
+                DepartmentsWithHiddenPeople.Clear();
+                foreach (var dept in departmentsResult.Data)
+                {
+                    DepartmentsWithHiddenPeople.Add(dept.Id);
+                }
+            }
+        }
+        finally
+        {
+            loadingDepartments = false;
         }
     }
 }

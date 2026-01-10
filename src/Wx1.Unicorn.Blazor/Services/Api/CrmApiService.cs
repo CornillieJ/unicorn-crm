@@ -28,6 +28,28 @@ public class CrmApiService : ApiService, ICrmApiService
     {
         return await GetAsync<List<OrganisationDto>>("api/organisations?includeDepartments=true");
     }
+
+    public async Task<ResultModel<List<OrganisationTypeDto>>> GetAllOrganisationTypesAsync()
+    {
+        return await GetAsync<List<OrganisationTypeDto>>("api/organisationtypes");
+    }
+
+    public async Task<ResultModel<OrganisationDto>> CreateOrganisationAsync(OrganisationDto organisation)
+    {
+        return await PostAsync<OrganisationDto>("api/organisations", organisation);
+    }
+
+    public async Task<ResultModel<OrganisationDto>> UpdateOrganisationAsync(Guid organisationId, OrganisationDto organisation)
+    {
+        organisation.Id = organisationId;
+        return await PutAsync<OrganisationDto>("api/organisations", organisation);
+    }
+
+    public async Task<ResultModel<bool>> DeleteOrganisationAsync(Guid organisationId)
+    {
+        return await DeleteAsync("api/organisations", organisationId);
+    }
+
     public async Task<ResultModel<List<DepartmentDto>>> GetAllDepartmentsAsync()
     {
         return await GetAsync<List<DepartmentDto>>("api/departments");
@@ -43,6 +65,22 @@ public class CrmApiService : ApiService, ICrmApiService
         return await GetAsync<DepartmentDto>("api/departments", departmentId);
     }
 
+    public async Task<ResultModel<DepartmentDto>> CreateDepartmentAsync(DepartmentDto department)
+    {
+        return await PostAsync<DepartmentDto>("api/departments", department);
+    }
+
+    public async Task<ResultModel<DepartmentDto>> UpdateDepartmentAsync(Guid departmentId, DepartmentDto department)
+    {
+        department.Id = departmentId;
+        return await PutAsync<DepartmentDto>("api/departments", department);
+    }
+
+    public async Task<ResultModel<bool>> DeleteDepartmentAsync(Guid departmentId)
+    {
+        return await DeleteAsync("api/departments", departmentId);
+    }
+
     public async Task<ResultModel<List<PersonDto>>> GetPeopleByDepartmentAsync(Guid departmentId)
     {
         return await GetAsync<List<PersonDto>>($"api/departments/{departmentId}/people");
@@ -56,7 +94,14 @@ public class CrmApiService : ApiService, ICrmApiService
     {
         return await GetAsync<PersonDto>("api/people", personId);
     }
-
+    public Task<ResultModel<PersonDto>> CreatePersonAsync(PersonDto person)
+    {
+        return PostAsync<PersonDto>("api/people", person);
+    }
+    public Task<ResultModel<bool>> DeletePersonAsync(Guid personId)
+    {
+        return DeleteAsync("api/people", personId);
+    }
     public async Task<ResultModel<bool>> DeleteDocumentAsync(Guid documentId)
     {
         return await DeleteAsync("api/documents", documentId);
