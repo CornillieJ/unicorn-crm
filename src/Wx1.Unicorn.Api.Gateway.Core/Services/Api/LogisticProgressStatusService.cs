@@ -1,6 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Wx1.Unicorn.Api.Gateway.Core.Data;
 using Wx1.Unicorn.Api.Gateway.Core.Entities;
+using Wx1.Unicorn.Api.Gateway.Core.Services.Api.Base;
 using Wx1.Unicorn.Api.Gateway.Core.Services.Api.Interfaces;
 using Wx1.Unicorn.Api.Gateway.Core.Services.Api.Models.RequestModels;
 using Wx1.Unicorn.Api.Shared;
@@ -10,11 +11,11 @@ using Wx1.Unicorn.Api.Shared.Services.Models.ResultModels;
 
 namespace Wx1.Unicorn.Api.Gateway.Core.Services.Api
 {
-    public class LogisticProgressStatusService : ILogisticProgressStatusService
+    public class LogisticProgressStatusService : BaseService<LogisticProgressStatus>, ILogisticProgressStatusService
     {
         private readonly ApplicationDbContext _dbContext;
 
-        public LogisticProgressStatusService(ApplicationDbContext dbContext)
+        public LogisticProgressStatusService(ApplicationDbContext dbContext) : base(dbContext, dbContext.LogisticsProgressStatuses)
         {
             _dbContext = dbContext;
         }
@@ -24,34 +25,6 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Services.Api
             return dbSet.Include(lps => lps.Logistics);
         }
 
-        public async Task<ResultModel<IEnumerable<LogisticProgressStatus>>> GetAllAsync()
-        {
-            return await ServiceHelper.TryAsync<IEnumerable<LogisticProgressStatus>>(async () =>
-            {
-                return await IncludeProperties(_dbContext.LogisticsProgressStatuses).ToListAsync();
-            });
-        }
-
-        public async Task<ResultModel<LogisticProgressStatus>> GetByIdAsync(Guid id)
-        {
-            return await ServiceHelper.TryAsync<LogisticProgressStatus>(async () =>
-            {
-                return await IncludeProperties(_dbContext.LogisticsProgressStatuses).FirstOrDefaultAsync(x => x.Id == id);
-            });
-        }
-
-        public async Task<ResultModel<IEnumerable<LogisticProgressStatus>>> GetByIdsAsync(IEnumerable<Guid> ids)
-        {
-            if (ids is null)
-                return ResultModel<IEnumerable<LogisticProgressStatus>>.Failure(ErrorType.Validation, "Invalid ids");
-
-            return await ServiceHelper.TryAsync<IEnumerable<LogisticProgressStatus>>(async () =>
-            {
-                return await IncludeProperties(_dbContext.LogisticsProgressStatuses)
-                    .Where(x => ids.Contains(x.Id))
-                    .ToListAsync();
-            });
-        }
         public async Task<ResultModel<LogisticProgressStatus>> CreateNewAsync(ICreateRequestModel requestModel)
         {
             if (requestModel is not LogisticProgressStatusCreateRequestModel createRequestModel)
@@ -101,26 +74,6 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Services.Api
                 await _dbContext.SaveChangesAsync();
                 return entry.Entity;
             });
-        }
-
-        public async Task<ResultModel<bool>> DeleteAsync(Guid id)
-        {
-            return await ServiceHelper.TryAsync<bool>(async () =>
-            {
-                var result = await _dbContext.LogisticsProgressStatuses.FirstOrDefaultAsync(x => x.Id == id);
-                if (result is null)
-                    throw new KeyNotFoundException("Invalid Id");
-
-                _dbContext.LogisticsProgressStatuses.Remove(result);
-                await _dbContext.SaveChangesAsync();
-                return true;
-            });
-        }
-
-        public async Task<ResultModel<bool>> DoesEntityExistAsync(Guid? id)
-        {
-            return await ServiceHelper.TryAsync(async () =>
-                await _dbContext.LogisticsProgressStatuses.AnyAsync(e => e.Id == id));
         }
 
         private async Task<bool> DoesEntityAlreadyExist(LogisticProgressStatusCreateRequestModel requestModel)

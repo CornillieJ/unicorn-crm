@@ -18,5 +18,6 @@ internal static class ServiceRegistration
         services.AddScoped<IAuthenticationService, AuthenticationService>();
         services.AddScoped<IApiService, ApiService>();
         services.AddScoped<ITokenService, TokenService>();
+        services.AddScoped<ILogisticProgressStatusService, LogisticProgressStatusService>();
     }
 }
