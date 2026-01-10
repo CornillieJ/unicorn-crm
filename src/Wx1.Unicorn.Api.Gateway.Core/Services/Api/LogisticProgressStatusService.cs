@@ -20,7 +20,7 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Services.Api
             _dbContext = dbContext;
         }
 
-        protected IQueryable<LogisticProgressStatus> IncludeProperties(IQueryable<LogisticProgressStatus> dbSet)
+        protected override IQueryable<LogisticProgressStatus> IncludeProperties(IQueryable<LogisticProgressStatus> dbSet)
         {
             return dbSet.Include(lps => lps.Logistics);
         }
