@@ -115,7 +115,7 @@ public static class ToRequestModelExtensions
 
         return new ApplicationUserUpdateRequestModel
         {
-            Id = Guid.Parse(dto.Id),
+            Id = dto.Id,
             Email = dto.Email,
             UserName = dto.UserName,
         };

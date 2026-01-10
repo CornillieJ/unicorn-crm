@@ -34,7 +34,7 @@ public class DepartmentsController : CrudController<Department, DepartmentDto, I
     {
         var departmentResult = await Service.GetByIdAsync(id);
         if (!departmentResult.IsSuccess)
-            return departmentResult.ToActionResult(this, Ok);
+            return departmentResult.ToActionResult(this, null);
 
         var peopleIds = departmentResult.Data.People?.Select(p => p.Id).ToList() ?? [];
 
@@ -51,7 +51,7 @@ public class DepartmentsController : CrudController<Department, DepartmentDto, I
     {
         var departmentResult = await Service.GetByIdAsync(id);
         if (!departmentResult.IsSuccess)
-            return departmentResult.ToActionResult(this, Ok);
+            return departmentResult.ToActionResult(this, null);
 
         var pointsOfContactIds =
             departmentResult.Data.PointsOfContact?.Select(poc => poc.Id).ToList() ?? [];
@@ -69,7 +69,7 @@ public class DepartmentsController : CrudController<Department, DepartmentDto, I
     {
         var departmentResult = await Service.GetByIdAsync(id);
         if (!departmentResult.IsSuccess)
-            return departmentResult.ToActionResult(this, Ok);
+            return departmentResult.ToActionResult(this, null);
 
         var licensePlateIds =
             departmentResult.Data.LicensePlates?.Select(lp => lp.Id).ToList() ?? [];

@@ -13,13 +13,13 @@ namespace Wx1.Unicorn.Api.Pm.Core.Services
 {
     public class ProjectsService : BaseService<Project>, IProjectsService
     {
-        public IProjectStatusesService Statuses { get; }
+        public IProgressStatusesService Statuses { get; }
         public IProjectTypesService Types { get; }
         private readonly ApplicationDbContext _dbContext;
 
         public ProjectsService(
             ApplicationDbContext dbContext,
-            IProjectStatusesService statuses,
+            IProgressStatusesService statuses,
             IProjectTypesService types
         )
             : base(dbContext, dbContext.Projects)
@@ -33,7 +33,6 @@ namespace Wx1.Unicorn.Api.Pm.Core.Services
         {
             return dbSet
                 .Include(p => p.ProjectType)
-                .Include(p => p.ProjectStatus)
                 .Include(p => p.RequestStatus)
                 .Include(p => p.ProgressStatus)
                 .Include(p => p.ClassificationLevel)
@@ -60,10 +59,6 @@ namespace Wx1.Unicorn.Api.Pm.Core.Services
                 var projectType = await GetRelatedEntityByIdAsync(
                     _dbContext.ProjectTypes,
                     createRequestModel.ProjectTypeId
-                );
-                var projectStatus = await GetRelatedEntityByIdAsync(
-                    _dbContext.ProjectStatuses,
-                    createRequestModel.ProjectStatusId
                 );
                 var requestStatus = await GetRelatedEntityByIdAsync(
                     _dbContext.RequestStatuses,
@@ -98,7 +93,6 @@ namespace Wx1.Unicorn.Api.Pm.Core.Services
                     Description = createRequestModel.Description?.Trim(),
                     GeographicZone = createRequestModel.GeographicZone?.Trim(),
                     ProjectTypeId = projectType.Id,
-                    ProjectStatusId = projectStatus.Id,
                     RequestStatusId = requestStatus.Id,
                     ProgressStatusId = progressStatus.Id,
                     ClassificationLevelId = createRequestModel.ClassificationLevelId,
@@ -128,9 +122,11 @@ namespace Wx1.Unicorn.Api.Pm.Core.Services
 
             return await ServiceHelper.TryAsync<Project>(async () =>
             {
-                var project = await _dbContext.Projects.FirstOrDefaultAsync(x =>
-                    x.Id == updateRequestModel.Id
-                );
+                var project = await _dbContext
+                    .Projects.Include(project => project.Events)
+                    .Include(project => project.Topics)
+                    .Include(project => project.Documents)
+                    .FirstOrDefaultAsync(x => x.Id == updateRequestModel.Id);
                 if (project == null)
                     throw new KeyNotFoundException("Project not found");
 
@@ -138,10 +134,6 @@ namespace Wx1.Unicorn.Api.Pm.Core.Services
                 var projectType = await GetRelatedEntityByIdAsync(
                     _dbContext.ProjectTypes,
                     updateRequestModel.ProjectTypeId
-                );
-                var projectStatus = await GetRelatedEntityByIdAsync(
-                    _dbContext.ProjectStatuses,
-                    updateRequestModel.ProjectStatusId
                 );
                 var requestStatus = await GetRelatedEntityByIdAsync(
                     _dbContext.RequestStatuses,
@@ -169,26 +161,34 @@ namespace Wx1.Unicorn.Api.Pm.Core.Services
                     _ = await GetRelatedEntityByIdAsync(_dbContext.ClassificationLevels, id);
                 }
 
-                project.Name = updateRequestModel.Name?.Trim();
-                project.Description = updateRequestModel.Description?.Trim();
-                project.GeographicZone = updateRequestModel.GeographicZone?.Trim();
+                project.Name = updateRequestModel.Name?.Trim() ?? project.Name;
+                project.Description = updateRequestModel.Description?.Trim() ?? project.Description;
+                project.GeographicZone =
+                    updateRequestModel.GeographicZone?.Trim() ?? project.GeographicZone;
                 project.ProjectTypeId = projectType.Id;
-                project.ProjectStatusId = projectStatus.Id;
                 project.RequestStatusId = requestStatus.Id;
                 project.ProgressStatusId = progressStatus.Id;
                 project.ClassificationLevelId = updateRequestModel.ClassificationLevelId;
                 project.UpdatedAt = DateTime.UtcNow;
-
-                if (events is not null)
-                    project.Events = events;
-                if (topics is not null)
-                    project.Topics = topics;
-                if (documents is not null)
-                    project.Documents = documents;
+                project.Events = events ?? project.Events;
+                project.Topics = topics ?? project.Topics;
+                project.Documents = documents ?? project.Documents;
 
                 var entry = _dbContext.Projects.Update(project);
                 await _dbContext.SaveChangesAsync();
                 return entry.Entity;
+            });
+        }
+
+        public async Task<ResultModel<IEnumerable<Project>>> GetByClassificationLevelIdAsync(
+            Guid classificationId
+        )
+        {
+            return await ServiceHelper.TryAsync<IEnumerable<Project>>(async () =>
+            {
+                return await _dbContext
+                    .Projects.Where(x => x.ClassificationLevelId == classificationId)
+                    .ToListAsync();
             });
         }
 
