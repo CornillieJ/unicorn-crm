@@ -40,7 +40,7 @@ public class SessionsService : BaseService<Session>, ISessionsService
         {
             var typeResult = await Types.GetByIdAsync(typeId);
             if (!typeResult.IsSuccess)
-                throw new KeyNotFoundException("Sessiontype not found");
+                throw new KeyNotFoundException("Session type not found");
 
             var sessions = await IncludeProperties(_dbContext.Sessions)
                 .Where(s => s.SessionTypeId == typeId)

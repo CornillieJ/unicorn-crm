@@ -22,7 +22,7 @@ namespace Wx1.Unicorn.Api.Pm.Controllers
         }
 
         [HttpGet("{id:guid}/Sessions")]
-        public async Task<IActionResult> GetSessionssWithType(Guid id)
+        public async Task<IActionResult> GetSessionsWithType(Guid id)
         {
             var result = await _sessionService.GetByTypeIdAsync(id);
             if (!result.IsSuccess)
