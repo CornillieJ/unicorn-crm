@@ -9,16 +9,15 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
 {
     [ApiController]
     [Route("api/licenseplates")]
-    public class LicensePlatesController : PassThroughController<LicensePlateDto>
+    public class LicensePlatesController : CrmPassThroughController<LicensePlateDto>
     {
         private readonly ILicensePlatesService _service;
-        public LicensePlatesController(IApiService apiService, ILicensePlatesService licensePlatesService)
+        public LicensePlatesController(ICrmApiService apiService, ILicensePlatesService licensePlatesService)
             : base(apiService, "api/licenseplates")
         {
             _service = licensePlatesService;
         }
 
-        //{id}/People endpoint
         [HttpGet("{id:guid}/People")]
         public async Task<IActionResult> GetAllPeopleWithLicensePlate(Guid id)
         {
@@ -26,7 +25,6 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
             return result.ToActionResult(this, x => Ok(x));
         }
 
-        //{id}/Departments endpoint
         [HttpGet("{id:guid}/Departments")]
         public async Task<IActionResult> GetAllDepartmentsWithLicensePlate(Guid id)
         {

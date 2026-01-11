@@ -9,16 +9,15 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
 {
     [ApiController]
     [Route("api/insighttypes")]
-    public class InsightTypesController : PassThroughController<InsightTypeDto>
+    public class InsightTypesController : CrmPassThroughController<InsightTypeDto>
     {
         private readonly IInsightTypesService _service;
-        public InsightTypesController(IApiService apiService, IInsightTypesService insighttypesService)
+        public InsightTypesController(ICrmApiService apiService, IInsightTypesService insighttypesService)
             : base(apiService, "api/insighttypes")
         {
             _service = insighttypesService;
         }
 
-        //{id}/Insights endpoint
         [HttpGet("{id:guid}/Insights")]
         public async Task<IActionResult> GetAllInsightsOfType(Guid id)
         {

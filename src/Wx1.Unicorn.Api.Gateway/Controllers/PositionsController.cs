@@ -9,16 +9,15 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
 {
     [ApiController]
     [Route("api/positions")]
-    public class PositionsController : PassThroughController<PositionDto>
+    public class PositionsController : CrmPassThroughController<PositionDto>
     {
         private readonly IPositionsService _service;
-        public PositionsController(IApiService apiService, IPositionsService positionsService)
+        public PositionsController(ICrmApiService apiService, IPositionsService positionsService)
             : base(apiService, "api/positions")
         {
             _service = positionsService;
         }
 
-        //{id}/People endpoint
         [HttpGet("{id:guid}/People")]
         public async Task<IActionResult> GetAllPeopleWithPosition(Guid id)
         {

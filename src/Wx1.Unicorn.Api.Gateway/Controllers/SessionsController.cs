@@ -9,16 +9,15 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
 {
     [ApiController]
     [Route("api/sessions")]
-    public class SessionsController : PassThroughController<SessionDto>
+    public class SessionsController : PmPassThroughController<SessionDto>
     {
         private readonly ISessionsService _service;
-        public SessionsController(IApiService apiService, ISessionsService sessionsService)
+        public SessionsController(IPmApiService apiService, ISessionsService sessionsService)
             : base(apiService, "api/sessions")
         {
             _service = sessionsService;
         }
 
-        //{id}/Topics endpoint
         [HttpGet("{id:guid}/Topics")]
         public async Task<IActionResult> GetAllTopicsWithinSession(Guid id)
         {
@@ -26,7 +25,6 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
             return result.ToActionResult(this, x => Ok(x));
         }
 
-        //{id}/Meetings endpoint
         [HttpGet("{id:guid}/Meetings")]
         public async Task<IActionResult> GetAllMeetingsWithinSession(Guid id)
         {

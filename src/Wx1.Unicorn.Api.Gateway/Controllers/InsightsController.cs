@@ -9,9 +9,9 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
 {
     [ApiController]
     [Route("api/insights")]
-    public class InsightsController : PassThroughController<InsightDto>
+    public class InsightsController : CrmPassThroughController<InsightDto>
     {
-        public InsightsController(IApiService apiService)
+        public InsightsController(ICrmApiService apiService)
         : base(apiService, "api/insights") { }
     }
 }

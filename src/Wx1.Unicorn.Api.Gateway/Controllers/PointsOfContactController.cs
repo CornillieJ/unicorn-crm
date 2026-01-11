@@ -10,16 +10,15 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
 {
     [ApiController]
     [Route("api/pointsofcontact")]
-    public class PointsOfContactController : PassThroughController<PointOfContactDto>
+    public class PointsOfContactController : CrmPassThroughController<PointOfContactDto>
     {
         private readonly IPointsOfContactService _service;
-        public PointsOfContactController(IApiService apiService, IPointsOfContactService pocService)
+        public PointsOfContactController(ICrmApiService apiService, IPointsOfContactService pocService)
             : base(apiService, "api/pointsofcontact")
         {
             _service = pocService;
         }
 
-        //by-department/{departmentId} endpoint
         [HttpGet("by-department/{departmentId:guid}")]
         public async Task<IActionResult> GetAllPOCByDepartment(Guid id)
         {
@@ -27,7 +26,6 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
             return result.ToActionResult(this, x => Ok(x));
         }
 
-        //{id}/Projects endpoint
         [HttpGet("{id:guid}/Projects")]
         public async Task<IActionResult> GetAllPOCByDepartmentIds(IEnumerable<Guid> ids)
         {

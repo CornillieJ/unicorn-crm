@@ -9,16 +9,15 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
 {
     [ApiController]
     [Route("api/securitylevels")]
-    public class SecurityLevelsController : PassThroughController<SecurityLevelDto>
+    public class SecurityLevelsController : PmPassThroughController<SecurityLevelDto>
     {
         private readonly ISecurityLevelsService _service;
-        public SecurityLevelsController(IApiService apiService, ISecurityLevelsService securityLevelService)
+        public SecurityLevelsController(IPmApiService apiService, ISecurityLevelsService securityLevelService)
             : base(apiService, "api/securitylevels")
         {
             _service = securityLevelService;
         }
 
-        //{id}/Meetings endpoint
         [HttpGet("{id:guid}/Meetings")]
         public async Task<IActionResult> GetAllMeetingsOfSecurityLevel(Guid id)
         {

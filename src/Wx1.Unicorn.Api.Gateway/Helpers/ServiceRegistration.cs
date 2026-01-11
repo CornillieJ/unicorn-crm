@@ -19,6 +19,8 @@ internal static class ServiceRegistration
         // Register services
         services.AddScoped<IAuthenticationService, AuthenticationService>();
         services.AddScoped<IApiService, ApiService>();
+        services.AddScoped<ICrmApiService, CrmApiService>();
+        services.AddScoped<IPmApiService, PmApiService>();
         services.AddScoped<ITokenService, TokenService>();
         services.AddScoped<ITopicsService, TopicsService>();
         services.AddScoped<IPeopleDocumentTypesService, PeopleDocumentTypesService>();

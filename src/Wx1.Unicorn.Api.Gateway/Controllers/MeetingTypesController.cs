@@ -9,16 +9,15 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
 {
     [ApiController]
     [Route("api/meetingtypes")]
-    public class MeetingTypesController : PassThroughController<MeetingTypeDto>
+    public class MeetingTypesController : PmPassThroughController<MeetingTypeDto>
     {
         private readonly IMeetingTypesService _service;
-        public MeetingTypesController(IApiService apiService, IMeetingTypesService meetingtypesService)
+        public MeetingTypesController(IPmApiService apiService, IMeetingTypesService meetingtypesService)
             : base(apiService, "api/meetingtypes")
         {
             _service = meetingtypesService;
         }
 
-        //{id}/Meetings endpoint
         [HttpGet("{id:guid}/Meetings")]
         public async Task<IActionResult> GetAllMeetingsOfType(Guid id)
         {

@@ -1,4 +1,6 @@
 ﻿using Wx1.Unicorn.Api.Gateway.Core.Services;
+using Wx1.Unicorn.Api.Gateway.Core.Services.Api;
+using Wx1.Unicorn.Api.Gateway.Core.Services.Api.Interfaces;
 using Wx1.Unicorn.Api.Gateway.Core.Services.Interfaces;
 using Wx1.Unicorn.Api.Gateway.Extensions;
 

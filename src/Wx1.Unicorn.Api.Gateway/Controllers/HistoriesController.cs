@@ -9,9 +9,9 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
 {
     [ApiController]
     [Route("api/histories")]
-    public class HistoriesController : PassThroughController<HistoryDto>
+    public class HistoriesController : CrmPassThroughController<HistoryDto>
     {
-        public HistoriesController(IApiService apiService)
+        public HistoriesController(ICrmApiService apiService)
         : base(apiService, "api/histories") { }
     }
 }

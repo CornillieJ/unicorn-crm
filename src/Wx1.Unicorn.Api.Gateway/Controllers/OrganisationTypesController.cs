@@ -9,16 +9,15 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
 {
     [ApiController]
     [Route("api/organisationtypes")]
-    public class OrganisationTypesController : PassThroughController<OrganisationTypeDto>
+    public class OrganisationTypesController : CrmPassThroughController<OrganisationTypeDto>
     {
         private readonly IOrganisationTypesService _service;
-        public OrganisationTypesController(IApiService apiService, IOrganisationTypesService organisationtypesService)
+        public OrganisationTypesController(ICrmApiService apiService, IOrganisationTypesService organisationtypesService)
             : base(apiService, "api/organisationtypes")
         {
             _service = organisationtypesService;
         }
 
-        //{id}/Organisations endpoint
         [HttpGet("{id:guid}/Organisations")]
         public async Task<IActionResult> GetAllOrganisationsOfType(Guid id)
         {

@@ -7,6 +7,7 @@ using System.Text;
 using System.Threading.Tasks;
 using Wx1.Unicorn.Api.Gateway.Core.Exceptions;
 using Wx1.Unicorn.Api.Gateway.Core.Extensions;
+using Wx1.Unicorn.Api.Gateway.Core.Services.Api;
 using Wx1.Unicorn.Api.Gateway.Core.Services.Api.Interfaces;
 using Wx1.Unicorn.Api.Gateway.Core.Services.Interfaces;
 using Wx1.Unicorn.Api.Shared.Services.Models.ResultModels;
@@ -29,7 +30,7 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Services
 
         public HistoryTypesService(HttpClient httpClient, ITokenService tokenService)
         {
-            httpClient.BaseAddress = new Uri("https://localhost:7127/swagger/index.html");
+            httpClient.BaseAddress = new Uri("https://localhost:7127");
             HttpClient = httpClient;
             _tokenService = tokenService;
         }
@@ -41,7 +42,7 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Services
                 _tokenService.ApplyTokenToHttpClient(HttpClient);
 
                 url = url.Trim('/');
-                var response = await HttpClient.GetAsync($"{url}/{id}/Histories");
+                var response = await HttpClient.GetAsync($"/{url}/{id}/Histories");
                 if (!response.IsSuccessStatusCode)
                     await HandleErrorResponse(response);
                 return await response.Content.ReadFromJsonAsync<T>();

@@ -10,16 +10,15 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
 {
     [ApiController]
     [Route("api/projecttypes")]
-    public class ProjectTypesController : PassThroughController<ProjectTypeDto>
+    public class ProjectTypesController : PmPassThroughController<ProjectTypeDto>
     {
         private readonly IProjectTypesService _service;
-        public ProjectTypesController(IApiService apiService, IProjectTypesService projecttypesService)
+        public ProjectTypesController(IPmApiService apiService, IProjectTypesService projecttypesService)
             : base(apiService, "api/projecttypes")
         {
             _service = projecttypesService;
         }
 
-        //{id}/Projects endpoint
         [HttpGet("{id:guid}/Projects")]
         public async Task<IActionResult> GetAllProjectsOfType(Guid id)
         {

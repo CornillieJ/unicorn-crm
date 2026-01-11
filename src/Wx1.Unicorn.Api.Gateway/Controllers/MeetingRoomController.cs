@@ -9,16 +9,15 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
 {
     [ApiController]
     [Route("api/meetingrooms")]
-    public class MeetingRoomController : PassThroughController<MeetingRoomDto>
+    public class MeetingRoomController : PmPassThroughController<MeetingRoomDto>
     {
         private readonly IMeetingRoomsService _service;
-        public MeetingRoomController(IApiService apiService, IMeetingRoomsService meetingRoomsService)
+        public MeetingRoomController(IPmApiService apiService, IMeetingRoomsService meetingRoomsService)
             : base(apiService, "api/meetingrooms")
         {
             _service = meetingRoomsService;
         }
 
-        //{id}/Meetings endpoint
         [HttpGet("{id:guid}/Meetings")]
         public async Task<IActionResult> GetAllMeetingsWithinMeetingRoom(Guid id)
         {
@@ -26,7 +25,6 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
             return result.ToActionResult(this, x => Ok(x));
         }
 
-        //{id}/Meeting/On-date/{dateTime} endpoint
         [HttpGet("{id:guid}/Meeting/On-date/{date:datetime}")]
         public async Task<IActionResult> GetAllProjectsWithinTopic(Guid id, DateTime date)
         {
