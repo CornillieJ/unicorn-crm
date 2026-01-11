@@ -10,7 +10,8 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
     {
         private readonly IEventService _eventService;
 
-        public EventsController(IApiService apiService, IEventService eventService) : base(apiService, "api/events")
+        public EventsController(IApiService apiService, IEventService eventService)
+            : base(apiService, "api/events")
         {
             _eventService = eventService;
         }
