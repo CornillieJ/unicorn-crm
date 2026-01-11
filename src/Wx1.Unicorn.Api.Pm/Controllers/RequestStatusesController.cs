@@ -8,7 +8,8 @@ using Wx1.Unicorn.Api.Shared.Extensions;
 
 namespace Wx1.Unicorn.Api.Pm.Controllers
 {
-    public class RequestStatusesController : CrudController<RequestStatus, RequestStatusDto, IRequestStatusService>
+    public class RequestStatusesController
+        : CrudController<RequestStatus, RequestStatusDto, IRequestStatusService>
     {
         private readonly IEventsService _eventsService;
         private readonly IProjectsService _projectsService;
@@ -16,7 +17,15 @@ namespace Wx1.Unicorn.Api.Pm.Controllers
         private readonly IMeetingsService _meetingsService;
         private readonly ISessionsService _sessionsService;
 
-        public RequestStatusesController(IRequestStatusService requestStatusService, IEventsService eventsService, IProjectsService projectsService, IDocumentsService documentsService, IMeetingsService meetingsService, ISessionsService sessionsService, IMapper mapper)
+        public RequestStatusesController(
+            IRequestStatusService requestStatusService,
+            IEventsService eventsService,
+            IProjectsService projectsService,
+            IDocumentsService documentsService,
+            IMeetingsService meetingsService,
+            ISessionsService sessionsService,
+            IMapper mapper
+        )
             : base(requestStatusService, mapper)
         {
             _eventsService = eventsService;
