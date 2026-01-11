@@ -30,7 +30,7 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Services
 
         public TopicsService(HttpClient httpClient, ITokenService tokenService)
         {
-            httpClient.BaseAddress = new Uri("https://localhost:7259/swagger/index.html");
+            httpClient.BaseAddress = new Uri("https://localhost:7259");
             HttpClient = httpClient;
             _tokenService = tokenService;
         }

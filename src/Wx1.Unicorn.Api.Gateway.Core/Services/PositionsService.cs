@@ -29,7 +29,7 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Services
 
         public PositionsService(HttpClient httpClient, ITokenService tokenService)
         {
-            httpClient.BaseAddress = new Uri("https://localhost:7127/swagger/index.html");
+            httpClient.BaseAddress = new Uri("https://localhost:7127");
             HttpClient = httpClient;
             _tokenService = tokenService;
         }
