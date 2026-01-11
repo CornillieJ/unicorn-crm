@@ -40,5 +40,6 @@ internal static class ServiceRegistration
         services.AddScoped<ISecurityLevelsService, SecurityLevelsService>();
         services.AddScoped<ISessionsService, SessionsService>();
         services.AddScoped<IPositionsService, PositionsService>();
+        services.AddScoped<IRequestStatusesService, RequestStatusesService>();
     }
 }
