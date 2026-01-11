@@ -35,16 +35,16 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
         }
 
         [HttpGet("{id:guid}/Meeting")]
-        public async Task<IActionResult> GetPersonRelatedToDocument(Guid id)
+        public async Task<IActionResult> GetMeetingRelatedToDocument(Guid id)
         {
             var result = await _service.GetMeetingRelatedToDocumentAsync<IEnumerable<MeetingDto>>(EndpointUrl, id);
             return result.ToActionResult(this, x => Ok(x));
         }
 
         [HttpGet("{id:guid}/Type")]
-        public async Task<IActionResult> GetTypeOfDocument(Guid id)
+        public async Task<IActionResult> GetProjectRelatedToDocument(Guid id)
         {
-            var result = await _service.GetTypeOfDocumentAsync<IEnumerable<PMDocumentTypeDto>>(EndpointUrl, id);
+            var result = await _service.GetProjectRelatedToDocumentAsync<IEnumerable<ProjectDto>>(EndpointUrl, id);
             return result.ToActionResult(this, x => Ok(x));
         }
     }

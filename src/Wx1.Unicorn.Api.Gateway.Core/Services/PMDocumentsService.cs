@@ -69,21 +69,21 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Services
                 _tokenService.ApplyTokenToHttpClient(HttpClient);
 
                 url = url.Trim('/');
-                var response = await HttpClient.GetAsync($"{url}/{id}/Meeting");
+                var response = await HttpClient.GetAsync($"{url}/{id}/Meetings");
                 if (!response.IsSuccessStatusCode)
                     await HandleErrorResponse(response);
                 return await response.Content.ReadFromJsonAsync<T>();
             });
         }
 
-        public async Task<ResultModel<T>> GetTypeOfDocumentAsync<T>(string url, object id)
+        public async Task<ResultModel<T>> GetProjectRelatedToDocumentAsync<T>(string url, object id)
         {
             return await ErrorHandlingService.TryAsync(async () =>
             {
                 _tokenService.ApplyTokenToHttpClient(HttpClient);
 
                 url = url.Trim('/');
-                var response = await HttpClient.GetAsync($"{url}/{id}/Type");
+                var response = await HttpClient.GetAsync($"{url}/{id}/Projects");
                 if (!response.IsSuccessStatusCode)
                     await HandleErrorResponse(response);
                 return await response.Content.ReadFromJsonAsync<T>();

@@ -12,6 +12,6 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Services.Interfaces
         public Task<ResultModel<T>> DownloadDocumentAsync<T>(string url, object id);
         public Task<ResultModel<T>> GetDocumentsByTypesAsync<T>(string url, object ids);
         public Task<ResultModel<T>> GetMeetingRelatedToDocumentAsync<T>(string url, object id);
-        public Task<ResultModel<T>> GetTypeOfDocumentAsync<T>(string url, object id);
+        public Task<ResultModel<T>> GetProjectRelatedToDocumentAsync<T>(string url, object id);
     }
 }
