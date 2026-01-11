@@ -37,6 +37,13 @@ public class InsightsService : BaseService<Insight>, IInsightsService
                 "An insight with this content already exists for this person"
             );
 
+        // Validate string properties
+        if (createRequestModel.Content?.IsShorterThan(5) ?? true)
+            return ResultModel<Insight>.Failure(
+                ErrorType.Validation,
+                "Content must be at least 5 characters long"
+            );
+
         return await ServiceHelper.TryAsync<Insight>(async () =>
         {
             // Check related entities
@@ -76,6 +83,13 @@ public class InsightsService : BaseService<Insight>, IInsightsService
                 "An insight with this content already exists for this person"
             );
 
+        // Validate string properties
+        if (updateRequestModel.Content?.IsShorterThan(5) ?? true)
+            return ResultModel<Insight>.Failure(
+                ErrorType.Validation,
+                "Content must be at least 5 characters long"
+            );
+
         return await ServiceHelper.TryAsync<Insight>(async () =>
         {
             var insight = await DbContext.Insights.FirstOrDefaultAsync(x =>
@@ -95,7 +109,7 @@ public class InsightsService : BaseService<Insight>, IInsightsService
                 updateRequestModel.PersonId
             );
 
-            insight.Content = updateRequestModel.Content?.Trim();
+            insight.Content = updateRequestModel.Content?.Trim() ?? insight.Content;
             insight.TypeId = updateRequestModel.TypeId;
             insight.PersonId = updateRequestModel.PersonId;
             insight.UpdatedAt = DateTime.UtcNow;

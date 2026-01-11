@@ -39,6 +39,13 @@ namespace Wx1.Unicorn.Api.Crm.Core.Services
             if (DoesEntityAlreadyExist(createRequestModel))
                 return ResultModel<Amenity>.Failure(ErrorType.Conflict, "Amenity already exists");
 
+            // Validate string properties
+            if (createRequestModel.Name?.IsShorterThan(3) ?? true)
+                return ResultModel<Amenity>.Failure(
+                    ErrorType.Validation,
+                    "Name must be at least 3 characters long"
+                );
+
             return await ServiceHelper.TryAsync<Amenity>(async () =>
             {
                 List<Service> services = new List<Service>();
@@ -80,6 +87,13 @@ namespace Wx1.Unicorn.Api.Crm.Core.Services
             if (DoesEntityAlreadyExist(updateRequestModel))
                 return ResultModel<Amenity>.Failure(ErrorType.Conflict, "Amenity already exists");
 
+            // Validate string properties
+            if (updateRequestModel.Name?.IsShorterThan(3) ?? true)
+                return ResultModel<Amenity>.Failure(
+                    ErrorType.Validation,
+                    "Name must be at least 3 characters long"
+                );
+
             return await ServiceHelper.TryAsync<Amenity>(async () =>
             {
                 List<Service> services = new List<Service>();
@@ -108,7 +122,7 @@ namespace Wx1.Unicorn.Api.Crm.Core.Services
                     throw new KeyNotFoundException();
 
                 //overwrite properties
-                amenity.Name = updateRequestModel.Name?.Trim();
+                amenity.Name = updateRequestModel.Name?.Trim() ?? amenity.Name;
                 amenity.UpdatedAt = DateTime.UtcNow;
                 if (services is not null)
                 {
@@ -129,7 +143,7 @@ namespace Wx1.Unicorn.Api.Crm.Core.Services
 
             if (requestModel is AmenityUpdateRequestModel updateRequestModel)
                 return _dbContext.Amenities.Any(x =>
-                    x.Name == updateRequestModel.Name.Trim() && x.Id != updateRequestModel.Id
+                    x.Name == name && x.Id != updateRequestModel.Id
                 );
 
             return _dbContext.Amenities.Any(x => x.Name == name);

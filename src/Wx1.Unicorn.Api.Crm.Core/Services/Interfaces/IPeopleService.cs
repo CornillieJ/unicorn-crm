@@ -1,5 +1,6 @@
 ﻿using Wx1.Unicorn.Api.Crm.Core.Entities;
 using Wx1.Unicorn.Api.Shared.Services.Interfaces;
+using Wx1.Unicorn.Api.Shared.Services.Models.ResultModels;
 
 namespace Wx1.Unicorn.Api.Crm.Core.Services.Interfaces
 {
@@ -11,5 +12,6 @@ namespace Wx1.Unicorn.Api.Crm.Core.Services.Interfaces
         public IDocumentsService Documents { get; set; }
         public IHistoriesService Histories { get; set; }
         public IClearanceLevelService ClearanceLevels { get; set; }
+        Task<ResultModel<IEnumerable<Person>>> GetByOrganisationId(Guid id);
     }
 }

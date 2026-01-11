@@ -8,12 +8,12 @@ using Wx1.Unicorn.Api.Shared.Extensions;
 
 namespace Wx1.Unicorn.Api.Pm.Controllers;
 
-public class ProjectStatusesController
-    : CrudController<ProjectStatus, ProjectStatusDto, IProjectStatusesService>
+public class ProgressStatusesController
+    : CrudController<ProgressStatus, ProgressStatusDto, IProgressStatusesService>
 {
     private readonly IProjectsService _projectsService;
 
-    public ProjectStatusesController(IProjectsService projectsService, IMapper mapper)
+    public ProgressStatusesController(IProjectsService projectsService, IMapper mapper)
         : base(projectsService.Statuses, mapper)
     {
         _projectsService = projectsService;

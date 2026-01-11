@@ -15,9 +15,6 @@ public class ProjectGwDto : IDto
     public ProjectTypeDto ProjectType { get; set; }
 
     [SwaggerIgnore]
-    public ProjectStatusDto ProjectStatus { get; set; }
-
-    [SwaggerIgnore]
     public RequestStatusDto RequestStatus { get; set; }
 
     [SwaggerIgnore]
@@ -41,7 +38,6 @@ public class ProjectGwDto : IDto
 
     // Ids
     public Guid ProjectTypeId { get; set; }
-    public Guid ProjectStatusId { get; set; }
     public Guid RequestStatusId { get; set; }
     public Guid ProgressStatusId { get; set; }
     public Guid SecurityLevelId { get; set; }
