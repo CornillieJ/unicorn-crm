@@ -34,7 +34,10 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
         }
 
         [HttpGet("{id:guid}/Projects")]
-        public async Task<IActionResult> GetAllPOCByDepartmentIds(System.Guid id, IEnumerable<Guid> ids)
+        public async Task<IActionResult> GetAllPOCByDepartmentIds(
+            System.Guid id,
+            IEnumerable<Guid> ids
+        )
         {
             var result = await _service.GetPOCByDepartmentsAsync<IEnumerable<PointOfContactDto>>(
                 EndpointUrl,
