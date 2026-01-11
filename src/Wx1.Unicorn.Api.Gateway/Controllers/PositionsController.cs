@@ -12,6 +12,7 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
     public class PositionsController : CrmPassThroughController<PositionDto>
     {
         private readonly IPositionsService _service;
+
         public PositionsController(ICrmApiService apiService, IPositionsService positionsService)
             : base(apiService, "api/positions")
         {
@@ -21,7 +22,10 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
         [HttpGet("{id:guid}/People")]
         public async Task<IActionResult> GetAllPeopleWithPosition(Guid id)
         {
-            var result = await _service.GetPeopleWithinPositionAsync<IEnumerable<PersonDto>>(EndpointUrl, id);
+            var result = await _service.GetPeopleWithinPositionAsync<IEnumerable<PersonDto>>(
+                EndpointUrl,
+                id
+            );
             return result.ToActionResult(this, x => Ok(x));
         }
     }

@@ -12,6 +12,7 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
     public class SessionsController : PmPassThroughController<SessionDto>
     {
         private readonly ISessionsService _service;
+
         public SessionsController(IPmApiService apiService, ISessionsService sessionsService)
             : base(apiService, "api/sessions")
         {
@@ -21,14 +22,20 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
         [HttpGet("{id:guid}/Topics")]
         public async Task<IActionResult> GetAllTopicsWithinSession(Guid id)
         {
-            var result = await _service.GetTopicsWithinSessionAsync<IEnumerable<TopicDto>>(EndpointUrl, id);
+            var result = await _service.GetTopicsWithinSessionAsync<IEnumerable<TopicDto>>(
+                EndpointUrl,
+                id
+            );
             return result.ToActionResult(this, x => Ok(x));
         }
 
         [HttpGet("{id:guid}/Meetings")]
         public async Task<IActionResult> GetAllMeetingsWithinSession(Guid id)
         {
-            var result = await _service.GetMeetingsWithinSessionAsync<IEnumerable<MeetingDto>>(EndpointUrl, id);
+            var result = await _service.GetMeetingsWithinSessionAsync<IEnumerable<MeetingDto>>(
+                EndpointUrl,
+                id
+            );
             return result.ToActionResult(this, x => Ok(x));
         }
     }

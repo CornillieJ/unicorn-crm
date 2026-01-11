@@ -12,7 +12,11 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
     public class SessionTypesController : PmPassThroughController<SessionTypeDto>
     {
         private readonly ISessionTypesService _service;
-        public SessionTypesController(IPmApiService apiService, ISessionTypesService sessiontypesService)
+
+        public SessionTypesController(
+            IPmApiService apiService,
+            ISessionTypesService sessiontypesService
+        )
             : base(apiService, "api/sessiontypes")
         {
             _service = sessiontypesService;

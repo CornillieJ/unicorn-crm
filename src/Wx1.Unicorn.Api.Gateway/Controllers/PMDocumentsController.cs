@@ -14,6 +14,7 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
     public class PMDocumentsController : PmPassThroughController<PMDocumentDto>
     {
         private readonly IPMDocumentsService _service;
+
         public PMDocumentsController(IPmApiService apiService, IPMDocumentsService documentsService)
             : base(apiService, "api/documents")
         {
@@ -23,28 +24,40 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
         [HttpGet("{id:guid}/Download")]
         public async Task<IActionResult> DownloadDocument(Guid id)
         {
-            var result = await _service.DownloadDocumentAsync<IEnumerable<PMDocumentDto>>(EndpointUrl, id);
+            var result = await _service.DownloadDocumentAsync<IEnumerable<PMDocumentDto>>(
+                EndpointUrl,
+                id
+            );
             return result.ToActionResult(this, x => Ok(x));
         }
 
         [HttpGet("by-types")]
         public async Task<IActionResult> GetAllDocumentsOfTypes(IEnumerable<Guid> ids)
         {
-            var result = await _service.GetDocumentsByTypesAsync<IEnumerable<PMDocumentDto>>(EndpointUrl, ids);
+            var result = await _service.GetDocumentsByTypesAsync<IEnumerable<PMDocumentDto>>(
+                EndpointUrl,
+                ids
+            );
             return result.ToActionResult(this, x => Ok(x));
         }
 
         [HttpGet("{id:guid}/Meeting")]
         public async Task<IActionResult> GetMeetingRelatedToDocument(Guid id)
         {
-            var result = await _service.GetMeetingRelatedToDocumentAsync<IEnumerable<MeetingDto>>(EndpointUrl, id);
+            var result = await _service.GetMeetingRelatedToDocumentAsync<IEnumerable<MeetingDto>>(
+                EndpointUrl,
+                id
+            );
             return result.ToActionResult(this, x => Ok(x));
         }
 
         [HttpGet("{id:guid}/Type")]
         public async Task<IActionResult> GetProjectRelatedToDocument(Guid id)
         {
-            var result = await _service.GetProjectRelatedToDocumentAsync<IEnumerable<ProjectDto>>(EndpointUrl, id);
+            var result = await _service.GetProjectRelatedToDocumentAsync<IEnumerable<ProjectDto>>(
+                EndpointUrl,
+                id
+            );
             return result.ToActionResult(this, x => Ok(x));
         }
     }

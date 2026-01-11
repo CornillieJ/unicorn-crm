@@ -13,7 +13,11 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
     public class ProjectTypesController : PmPassThroughController<ProjectTypeDto>
     {
         private readonly IProjectTypesService _service;
-        public ProjectTypesController(IPmApiService apiService, IProjectTypesService projecttypesService)
+
+        public ProjectTypesController(
+            IPmApiService apiService,
+            IProjectTypesService projecttypesService
+        )
             : base(apiService, "api/projecttypes")
         {
             _service = projecttypesService;
@@ -22,7 +26,10 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
         [HttpGet("{id:guid}/Projects")]
         public async Task<IActionResult> GetAllProjectsOfType(Guid id)
         {
-            var result = await _service.GetProjectsOfTypeAsync<IEnumerable<ProjectDto>>(EndpointUrl, id);
+            var result = await _service.GetProjectsOfTypeAsync<IEnumerable<ProjectDto>>(
+                EndpointUrl,
+                id
+            );
             return result.ToActionResult(this, x => Ok(x));
         }
     }

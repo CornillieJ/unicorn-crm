@@ -12,6 +12,6 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
     public class AmenitiesController : CrmPassThroughController<AmenityDto>
     {
         public AmenitiesController(ICrmApiService apiService)
-        : base(apiService, "api/amenities") { }
+            : base(apiService, "api/amenities") { }
     }
 }

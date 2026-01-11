@@ -33,7 +33,11 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Services
             HttpClient = httpClient;
             _tokenService = tokenService;
         }
-        public async Task<ResultModel<T>> GetPOCByDepartmentAsync<T>(string url, object departmentId)
+
+        public async Task<ResultModel<T>> GetPOCByDepartmentAsync<T>(
+            string url,
+            object departmentId
+        )
         {
             return await ErrorHandlingService.TryAsync(async () =>
             {

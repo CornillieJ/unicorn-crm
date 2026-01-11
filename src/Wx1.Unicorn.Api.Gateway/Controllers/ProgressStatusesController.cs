@@ -12,7 +12,11 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
     public class ProgressStatusesController : PmPassThroughController<ProgressStatusDto>
     {
         private readonly IProgressStatusesService _service;
-        public ProgressStatusesController(IPmApiService apiService, IProgressStatusesService progressStatusService)
+
+        public ProgressStatusesController(
+            IPmApiService apiService,
+            IProgressStatusesService progressStatusService
+        )
             : base(apiService, "api/progressstatuses")
         {
             _service = progressStatusService;
@@ -21,7 +25,10 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
         [HttpGet("{id:guid}/Projects")]
         public async Task<IActionResult> GetAllProjectsByProgressStatus(Guid id)
         {
-            var result = await _service.GetProjectsByProgressStatusAsync<IEnumerable<ProjectDto>>(EndpointUrl, id);
+            var result = await _service.GetProjectsByProgressStatusAsync<IEnumerable<ProjectDto>>(
+                EndpointUrl,
+                id
+            );
             return result.ToActionResult(this, x => Ok(x));
         }
     }

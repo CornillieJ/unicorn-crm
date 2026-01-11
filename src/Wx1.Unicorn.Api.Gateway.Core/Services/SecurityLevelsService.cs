@@ -34,7 +34,10 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Services
             _tokenService = tokenService;
         }
 
-        public async Task<ResultModel<T>> GetMeetingsWithSecurityLevelAsync<T>(string url, object id)
+        public async Task<ResultModel<T>> GetMeetingsWithSecurityLevelAsync<T>(
+            string url,
+            object id
+        )
         {
             return await ErrorHandlingService.TryAsync(async () =>
             {

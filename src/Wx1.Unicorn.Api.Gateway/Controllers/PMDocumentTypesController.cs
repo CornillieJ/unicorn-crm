@@ -12,7 +12,11 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
     public class PMDocumentTypesController : PmPassThroughController<PMDocumentTypeDto>
     {
         private readonly IPMDocumentTypesService _service;
-        public PMDocumentTypesController(IPmApiService apiService, IPMDocumentTypesService documenttypesService)
+
+        public PMDocumentTypesController(
+            IPmApiService apiService,
+            IPMDocumentTypesService documenttypesService
+        )
             : base(apiService, "api/documenttypes")
         {
             _service = documenttypesService;
@@ -21,7 +25,10 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
         [HttpGet("{id:guid}/Documents")]
         public async Task<IActionResult> GetAllDocumentsOfType(Guid id)
         {
-            var result = await _service.GetDocumentsOfTypeAsync<IEnumerable<PMDocumentDto>>(EndpointUrl, id);
+            var result = await _service.GetDocumentsOfTypeAsync<IEnumerable<PMDocumentDto>>(
+                EndpointUrl,
+                id
+            );
             return result.ToActionResult(this, x => Ok(x));
         }
     }

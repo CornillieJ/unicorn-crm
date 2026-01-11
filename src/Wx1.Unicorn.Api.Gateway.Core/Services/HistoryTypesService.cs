@@ -34,7 +34,7 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Services
             HttpClient = httpClient;
             _tokenService = tokenService;
         }
-        
+
         public async Task<ResultModel<T>> GetHistoriesOfTypeAsync<T>(string url, object id)
         {
             return await ErrorHandlingService.TryAsync(async () =>

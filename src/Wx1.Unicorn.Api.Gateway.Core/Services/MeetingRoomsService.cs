@@ -33,7 +33,11 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Services
             HttpClient = httpClient;
             _tokenService = tokenService;
         }
-        public async Task<ResultModel<T>> GetMeetingsWithinMeetingRoomAsync<T>(string url, object id)
+
+        public async Task<ResultModel<T>> GetMeetingsWithinMeetingRoomAsync<T>(
+            string url,
+            object id
+        )
         {
             return await ErrorHandlingService.TryAsync(async () =>
             {
@@ -47,7 +51,11 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Services
             });
         }
 
-        public async Task<ResultModel<T>> GetMeetingWithinMeetingRoomOnDateAsync<T>(string url, object id, object date)
+        public async Task<ResultModel<T>> GetMeetingWithinMeetingRoomOnDateAsync<T>(
+            string url,
+            object id,
+            object date
+        )
         {
             return await ErrorHandlingService.TryAsync(async () =>
             {

@@ -12,7 +12,11 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
     public class HistoryTypesController : CrmPassThroughController<HistoryTypeDto>
     {
         private readonly IHistoryTypesService _service;
-        public HistoryTypesController(ICrmApiService apiService, IHistoryTypesService historytypesService)
+
+        public HistoryTypesController(
+            ICrmApiService apiService,
+            IHistoryTypesService historytypesService
+        )
             : base(apiService, "api/historytypes")
         {
             _service = historytypesService;
@@ -21,7 +25,10 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
         [HttpGet("{id:guid}/Histories")]
         public async Task<IActionResult> GetAllHistoriesOfType(Guid id)
         {
-            var result = await _service.GetHistoriesOfTypeAsync<IEnumerable<HistoryDto>>(EndpointUrl, id);
+            var result = await _service.GetHistoriesOfTypeAsync<IEnumerable<HistoryDto>>(
+                EndpointUrl,
+                id
+            );
             return result.ToActionResult(this, x => Ok(x));
         }
     }

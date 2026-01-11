@@ -33,6 +33,7 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Services
             HttpClient = httpClient;
             _tokenService = tokenService;
         }
+
         public async Task<ResultModel<T>> GetPeopleWithLicensePlateAsync<T>(string url, object id)
         {
             return await ErrorHandlingService.TryAsync(async () =>
@@ -47,7 +48,10 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Services
             });
         }
 
-        public async Task<ResultModel<T>> GetDepartmentsWithLicensePlateAsync<T>(string url, object id)
+        public async Task<ResultModel<T>> GetDepartmentsWithLicensePlateAsync<T>(
+            string url,
+            object id
+        )
         {
             return await ErrorHandlingService.TryAsync(async () =>
             {

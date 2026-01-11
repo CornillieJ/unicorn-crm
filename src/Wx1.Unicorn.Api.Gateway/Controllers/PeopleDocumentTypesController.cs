@@ -12,7 +12,11 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
     public class PeopleDocumentTypesController : CrmPassThroughController<PeopleDocumentTypeDto>
     {
         private readonly IPeopleDocumentTypesService _service;
-        public PeopleDocumentTypesController(ICrmApiService apiService, IPeopleDocumentTypesService documentTypesService)
+
+        public PeopleDocumentTypesController(
+            ICrmApiService apiService,
+            IPeopleDocumentTypesService documentTypesService
+        )
             : base(apiService, "api/documenttypes")
         {
             _service = documentTypesService;
@@ -21,7 +25,10 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
         [HttpGet("{id:guid}/Documents")]
         public async Task<IActionResult> GetAllDocumentsOfType(Guid id)
         {
-            var result = await _service.GetDocumentsOfTypeAsync<IEnumerable<PeopleDocumentDto>>(EndpointUrl, id);
+            var result = await _service.GetDocumentsOfTypeAsync<IEnumerable<PeopleDocumentDto>>(
+                EndpointUrl,
+                id
+            );
             return result.ToActionResult(this, x => Ok(x));
         }
     }

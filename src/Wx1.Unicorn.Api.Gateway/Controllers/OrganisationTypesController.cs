@@ -12,7 +12,11 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
     public class OrganisationTypesController : CrmPassThroughController<OrganisationTypeDto>
     {
         private readonly IOrganisationTypesService _service;
-        public OrganisationTypesController(ICrmApiService apiService, IOrganisationTypesService organisationtypesService)
+
+        public OrganisationTypesController(
+            ICrmApiService apiService,
+            IOrganisationTypesService organisationtypesService
+        )
             : base(apiService, "api/organisationtypes")
         {
             _service = organisationtypesService;
@@ -21,7 +25,10 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
         [HttpGet("{id:guid}/Organisations")]
         public async Task<IActionResult> GetAllOrganisationsOfType(Guid id)
         {
-            var result = await _service.GetOrganisationsOfTypeAsync<IEnumerable<OrganisationDto>>(EndpointUrl, id);
+            var result = await _service.GetOrganisationsOfTypeAsync<IEnumerable<OrganisationDto>>(
+                EndpointUrl,
+                id
+            );
             return result.ToActionResult(this, x => Ok(x));
         }
     }

@@ -12,7 +12,11 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
     public class SecurityLevelsController : PmPassThroughController<SecurityLevelDto>
     {
         private readonly ISecurityLevelsService _service;
-        public SecurityLevelsController(IPmApiService apiService, ISecurityLevelsService securityLevelService)
+
+        public SecurityLevelsController(
+            IPmApiService apiService,
+            ISecurityLevelsService securityLevelService
+        )
             : base(apiService, "api/securitylevels")
         {
             _service = securityLevelService;
@@ -21,7 +25,10 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
         [HttpGet("{id:guid}/Meetings")]
         public async Task<IActionResult> GetAllMeetingsOfSecurityLevel(Guid id)
         {
-            var result = await _service.GetMeetingsWithSecurityLevelAsync<IEnumerable<MeetingDto>>(EndpointUrl, id);
+            var result = await _service.GetMeetingsWithSecurityLevelAsync<IEnumerable<MeetingDto>>(
+                EndpointUrl,
+                id
+            );
             return result.ToActionResult(this, x => Ok(x));
         }
     }

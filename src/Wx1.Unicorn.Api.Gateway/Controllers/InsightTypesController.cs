@@ -12,7 +12,11 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
     public class InsightTypesController : CrmPassThroughController<InsightTypeDto>
     {
         private readonly IInsightTypesService _service;
-        public InsightTypesController(ICrmApiService apiService, IInsightTypesService insighttypesService)
+
+        public InsightTypesController(
+            ICrmApiService apiService,
+            IInsightTypesService insighttypesService
+        )
             : base(apiService, "api/insighttypes")
         {
             _service = insighttypesService;
@@ -21,7 +25,10 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
         [HttpGet("{id:guid}/Insights")]
         public async Task<IActionResult> GetAllInsightsOfType(Guid id)
         {
-            var result = await _service.GetInsightsOfTypeAsync<IEnumerable<InsightDto>>(EndpointUrl, id);
+            var result = await _service.GetInsightsOfTypeAsync<IEnumerable<InsightDto>>(
+                EndpointUrl,
+                id
+            );
             return result.ToActionResult(this, x => Ok(x));
         }
     }
