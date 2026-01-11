@@ -10,7 +10,8 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
     {
         private readonly IServiceService _serviceService;
 
-        public ServiceController(IApiService apiService, IServiceService serviceService) : base(apiService, "api/services")
+        public ServiceController(IApiService apiService, IServiceService serviceService)
+            : base(apiService, "api/services")
         {
             _serviceService = serviceService;
         }

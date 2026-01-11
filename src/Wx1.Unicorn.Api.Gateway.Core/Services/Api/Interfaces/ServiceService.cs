@@ -1,5 +1,5 @@
-﻿using Microsoft.AspNetCore.WebUtilities;
-using System.Net.Http.Json;
+﻿using System.Net.Http.Json;
+using Microsoft.AspNetCore.WebUtilities;
 using Wx1.Unicorn.Api.Contracts.Dtos.Crm;
 using Wx1.Unicorn.Api.Gateway.Core.Exceptions;
 using Wx1.Unicorn.Api.Gateway.Core.Extensions;
@@ -34,13 +34,18 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Services.Api.Interfaces
             });
         }
 
-        public async Task<ResultModel<IEnumerable<ServiceDto>>> GetByAmenityIds(IEnumerable<Guid> amenityIds)
+        public async Task<ResultModel<IEnumerable<ServiceDto>>> GetByAmenityIds(
+            IEnumerable<Guid> amenityIds
+        )
         {
             return await ErrorHandlingService.TryAsync(async () =>
             {
                 _tokenService.ApplyTokenToHttpClient(_httpClient);
 
-                var queryString = amenityIds.Select(id => new KeyValuePair<string, string?>("amenityIds", id.ToString()));
+                var queryString = amenityIds.Select(id => new KeyValuePair<string, string?>(
+                    "amenityIds",
+                    id.ToString()
+                ));
                 var url = QueryHelpers.AddQueryString("api/services/by-amenities", queryString);
 
                 var response = await _httpClient.GetAsync(url);
