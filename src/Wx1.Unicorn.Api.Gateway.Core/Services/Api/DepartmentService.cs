@@ -33,7 +33,9 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Services.Api
             });
         }
 
-        public async Task<ResultModel<IEnumerable<PointOfContactDto>>> GetPointsOfContactWithDepartment(Guid id)
+        public async Task<
+            ResultModel<IEnumerable<PointOfContactDto>>
+        > GetPointsOfContactWithDepartment(Guid id)
         {
             return await ErrorHandlingService.TryAsync(async () =>
             {
@@ -46,7 +48,9 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Services.Api
             });
         }
 
-        public async Task<ResultModel<IEnumerable<LicensePlateDto>>> GetLicensePlatesWithDepartment(Guid id)
+        public async Task<ResultModel<IEnumerable<LicensePlateDto>>> GetLicensePlatesWithDepartment(
+            Guid id
+        )
         {
             return await ErrorHandlingService.TryAsync(async () =>
             {

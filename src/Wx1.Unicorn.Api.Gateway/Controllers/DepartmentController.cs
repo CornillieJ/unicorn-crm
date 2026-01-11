@@ -10,7 +10,8 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
     {
         private readonly IDepartmentService _departmentService;
 
-        public DepartmentController(IApiService apiService, IDepartmentService departmentService) : base(apiService, "api/departments", "http://localhost:5043/")
+        public DepartmentController(IApiService apiService, IDepartmentService departmentService)
+            : base(apiService, "api/departments", "http://localhost:5043/")
         {
             _departmentService = departmentService;
         }
@@ -19,30 +20,21 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
         public async Task<IActionResult> GetPeopleWithDepartment(Guid id)
         {
             var result = await _departmentService.GetPeopleWithDepartment(id);
-            return result.ToActionResult(
-                this,
-                people => Ok(people)
-            );
+            return result.ToActionResult(this, people => Ok(people));
         }
 
         [HttpGet("{id:guid}/PointsOfContact")]
         public async Task<IActionResult> GetPointsOfContactWithDepartment(Guid id)
         {
             var result = await _departmentService.GetPointsOfContactWithDepartment(id);
-            return result.ToActionResult(
-                this,
-                pointsOfContact => Ok(pointsOfContact)
-            );
+            return result.ToActionResult(this, pointsOfContact => Ok(pointsOfContact));
         }
 
         [HttpGet("{id:guid}/LicensePlates")]
         public async Task<IActionResult> GetLicensePlatesWithDepartment(Guid id)
         {
             var result = await _departmentService.GetLicensePlatesWithDepartment(id);
-            return result.ToActionResult(
-                this,
-                licensePlates => Ok(licensePlates)
-            );
+            return result.ToActionResult(this, licensePlates => Ok(licensePlates));
         }
     }
 }
