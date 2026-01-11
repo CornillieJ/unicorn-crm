@@ -7,6 +7,8 @@ using Wx1.Unicorn.Api.Shared.Extensions;
 
 namespace Wx1.Unicorn.Api.Gateway.Controllers
 {
+    [ApiController]
+    [Route("api/sessiontypes")]
     public class SessionTypesController : PassThroughController<SessionTypeDto>
     {
         private readonly ISessionTypesService _service;
@@ -16,7 +18,8 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
             _service = sessiontypesService;
         }
 
-        //{id}/Histories endpoint
+        //{id}/Sessions endpoint
+        [HttpGet("{id:guid}/Sessions")]
         public async Task<IActionResult> GetAllSessionsOfType(Guid id)
         {
             var result = await _service.GetSessionsOfTypeAsync<SessionDto>(EndpointUrl, id);

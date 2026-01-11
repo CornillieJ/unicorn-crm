@@ -5,35 +5,42 @@ using Wx1.Unicorn.Api.Gateway.Core.Services.Api.Interfaces;
 using Wx1.Unicorn.Api.Gateway.Core.Services.Interfaces;
 using Wx1.Unicorn.Api.Shared.Extensions;
 
-namespace Wx1.Unicorn.Api.Gateway.Controllers;
-
-public class TopicsController : PassThroughController<TopicDto>
+namespace Wx1.Unicorn.Api.Gateway.Controllers
 {
-    private readonly ITopicsService _service;
-    public TopicsController(IApiService apiService, ITopicsService topicsService)
-        : base(apiService, "api/topics") 
-    {
-        _service = topicsService;
-    }
 
-    //{id}/Meetings endpoint
-    public async Task<IActionResult> GetAllMeetingsWithinTopic(Guid id)
+    [ApiController]
+    [Route("api/topics")]
+    public class TopicsController : PassThroughController<TopicDto>
     {
-        var result = await _service.GetMeetingsWithinTopicAsync<IEnumerable<MeetingDto>>(EndpointUrl, id);
-        return result.ToActionResult(this, x => Ok(x));
-    }
+        private readonly ITopicsService _service;
+        public TopicsController(IApiService apiService, ITopicsService topicsService)
+            : base(apiService, "api/topics")
+        {
+            _service = topicsService;
+        }
 
-    //{id}/Projects endpoint
-    public async Task<IActionResult> GetAllProjectsWithinTopic(Guid id)
-    {
-        var result = await _service.GetProjectsWithinTopicAsync<IEnumerable<ProjectDto>>(EndpointUrl, id);
-        return result.ToActionResult(this, x => Ok(x));
-    }
+        //{id}/Meetings endpoint
+        [HttpGet("{id:guid}/Meetings")]
+        public async Task<IActionResult> GetAllMeetingsWithinTopic(Guid id)
+        {
+            var result = await _service.GetMeetingsWithinTopicAsync<IEnumerable<MeetingDto>>(EndpointUrl, id);
+            return result.ToActionResult(this, x => Ok(x));
+        }
 
-    //{id}/Sessions endpoint
-    public async Task<IActionResult> GetAllSessionsWithinTopic(Guid id)
-    {
-        var result = await _service.GetSessionsWithinTopicAsync<IEnumerable<SessionDto>>(EndpointUrl, id);
-        return result.ToActionResult(this, x => Ok(x));
+        //{id}/Projects endpoint
+        [HttpGet("{id:guid}/Projects")]
+        public async Task<IActionResult> GetAllProjectsWithinTopic(Guid id)
+        {
+            var result = await _service.GetProjectsWithinTopicAsync<IEnumerable<ProjectDto>>(EndpointUrl, id);
+            return result.ToActionResult(this, x => Ok(x));
+        }
+
+        //{id}/Sessions endpoint
+        [HttpGet("{id:guid}/Sessions")]
+        public async Task<IActionResult> GetAllSessionsWithinTopic(Guid id)
+        {
+            var result = await _service.GetSessionsWithinTopicAsync<IEnumerable<SessionDto>>(EndpointUrl, id);
+            return result.ToActionResult(this, x => Ok(x));
+        }
     }
 }

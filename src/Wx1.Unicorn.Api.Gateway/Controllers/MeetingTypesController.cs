@@ -7,6 +7,8 @@ using Wx1.Unicorn.Api.Shared.Extensions;
 
 namespace Wx1.Unicorn.Api.Gateway.Controllers
 {
+    [ApiController]
+    [Route("api/meetingtypes")]
     public class MeetingTypesController : PassThroughController<MeetingTypeDto>
     {
         private readonly IMeetingTypesService _service;
@@ -17,6 +19,7 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
         }
 
         //{id}/Meetings endpoint
+        [HttpGet("{id:guid}/Meetings")]
         public async Task<IActionResult> GetAllMeetingsOfType(Guid id)
         {
             var result = await _service.GetMeetingsOfTypeAsync<IEnumerable<MeetingDto>>(EndpointUrl, id);

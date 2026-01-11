@@ -7,6 +7,8 @@ using Wx1.Unicorn.Api.Shared.Extensions;
 
 namespace Wx1.Unicorn.Api.Gateway.Controllers
 {
+    [ApiController]
+    [Route("api/sessions")]
     public class SessionsController : PassThroughController<SessionDto>
     {
         private readonly ISessionsService _service;
@@ -16,14 +18,16 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
             _service = sessionsService;
         }
 
-        //{id}/Meetings endpoint
+        //{id}/Topics endpoint
+        [HttpGet("{id:guid}/Topics")]
         public async Task<IActionResult> GetAllTopicsWithinSession(Guid id)
         {
             var result = await _service.GetTopicsWithinSessionAsync<IEnumerable<TopicDto>>(EndpointUrl, id);
             return result.ToActionResult(this, x => Ok(x));
         }
 
-        //{id}/Projects endpoint
+        //{id}/Meetings endpoint
+        [HttpGet("{id:guid}/Meetings")]
         public async Task<IActionResult> GetAllMeetingsWithinSession(Guid id)
         {
             var result = await _service.GetMeetingsWithinSessionAsync<IEnumerable<MeetingDto>>(EndpointUrl, id);

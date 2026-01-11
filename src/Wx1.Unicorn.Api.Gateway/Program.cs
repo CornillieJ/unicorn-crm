@@ -1,4 +1,6 @@
-﻿using Wx1.Unicorn.Api.Gateway.Extensions;
+﻿using Wx1.Unicorn.Api.Gateway.Core.Services;
+using Wx1.Unicorn.Api.Gateway.Core.Services.Interfaces;
+using Wx1.Unicorn.Api.Gateway.Extensions;
 
 var builder = WebApplication.CreateBuilder(args);
 

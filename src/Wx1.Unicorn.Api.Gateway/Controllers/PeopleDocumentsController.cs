@@ -7,6 +7,8 @@ using Wx1.Unicorn.Api.Shared.Extensions;
 
 namespace Wx1.Unicorn.Api.Gateway.Controllers
 {
+    [ApiController]
+    [Route("localhost:7127/api/documents")]
     public class PeopleDocumentsController : PassThroughController<DocumentDto>
     {
         private readonly IPeopleDocumentsService _service;
@@ -17,6 +19,7 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
         }
 
         //{id}/download endpoint
+        [HttpGet("{id:guid}/Download")]
         public async Task<IActionResult> DownloadDocument(Guid id)
         {
             var result = await _service.DownloadDocumentAsync<IEnumerable<DocumentDto>>(EndpointUrl, id);
@@ -24,6 +27,7 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
         }
 
         //by-types endpoint
+        [HttpGet("by-types")]
         public async Task<IActionResult> GetAllDocumentsOfTypes(IEnumerable<Guid> ids)
         {
             var result = await _service.GetDocumentsByTypesAsync<IEnumerable<DocumentDto>>(EndpointUrl, ids);
@@ -31,6 +35,7 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
         }
 
         //{id}/Person endpoint
+        [HttpGet("{id:guid}/Person")]
         public async Task<IActionResult> GetPersonRelatedToDocument(Guid id)
         {
             var result = await _service.GetPersonRelatedToDocumentAsync<IEnumerable<PersonDto>>(EndpointUrl, id);
@@ -38,6 +43,7 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
         }
 
         //{id}/Type endpoint
+        [HttpGet("{id:guid}/Type")]
         public async Task<IActionResult> GetTypeOfDocument(Guid id)
         {
             var result = await _service.GetTypeOfDocumentAsync<IEnumerable<DocumentTypeDto>>(EndpointUrl, id);

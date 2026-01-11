@@ -7,6 +7,8 @@ using Wx1.Unicorn.Api.Shared.Extensions;
 
 namespace Wx1.Unicorn.Api.Gateway.Controllers
 {
+    [ApiController]
+    [Route("api/securitylevels")]
     public class SecurityLevelsController : PassThroughController<SecurityLevelDto>
     {
         private readonly ISecurityLevelsService _service;
@@ -16,7 +18,8 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
             _service = securityLevelService;
         }
 
-        //{id}/Histories endpoint
+        //{id}/Meetings endpoint
+        [HttpGet("{id:guid}/Meetings")]
         public async Task<IActionResult> GetAllMeetingsOfSecurityLevel(Guid id)
         {
             var result = await _service.GetMeetingsWithSecurityLevelAsync<IEnumerable<MeetingDto>>(EndpointUrl, id);

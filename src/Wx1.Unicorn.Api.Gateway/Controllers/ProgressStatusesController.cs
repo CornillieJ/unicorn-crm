@@ -8,6 +8,8 @@ using Wx1.Unicorn.Api.Shared.Extensions;
 
 namespace Wx1.Unicorn.Api.Gateway.Controllers
 {
+    [ApiController]
+    [Route("api/progressstatuses")]
     public class ProgressStatusesController : PassThroughController<ProgressStatusDto>
     {
         private readonly IProgressStatusesService _service;
@@ -18,6 +20,7 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
         }
 
         //{id}/Projects endpoint
+        [HttpGet("{id:guid}/Projects")]
         public async Task<IActionResult> GetAllProjectsByProgressStatus(Guid id)
         {
             var result = await _service.GetProjectsByProgressStatusAsync<IEnumerable<ProjectDto>>(EndpointUrl, id);

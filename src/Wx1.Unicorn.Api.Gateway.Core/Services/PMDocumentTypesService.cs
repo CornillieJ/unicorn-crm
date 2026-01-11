@@ -29,6 +29,7 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Services
 
         public PMDocumentTypesService(HttpClient httpClient, ITokenService tokenService)
         {
+            httpClient.BaseAddress = new Uri("https://localhost:7259/swagger/index.html");
             HttpClient = httpClient;
             _tokenService = tokenService;
         }

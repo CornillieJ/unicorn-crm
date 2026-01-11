@@ -7,6 +7,8 @@ using Wx1.Unicorn.Api.Shared.Extensions;
 
 namespace Wx1.Unicorn.Api.Gateway.Controllers
 {
+    [ApiController]
+    [Route("api/insighttypes")]
     public class InsightTypesController : PassThroughController<InsightTypeDto>
     {
         private readonly IInsightTypesService _service;
@@ -17,6 +19,7 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
         }
 
         //{id}/Insights endpoint
+        [HttpGet("{id:guid}/Insights")]
         public async Task<IActionResult> GetAllInsightsOfType(Guid id)
         {
             var result = await _service.GetInsightsOfTypeAsync<IEnumerable<InsightDto>>(EndpointUrl, id);

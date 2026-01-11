@@ -7,6 +7,8 @@ using Wx1.Unicorn.Api.Shared.Extensions;
 
 namespace Wx1.Unicorn.Api.Gateway.Controllers
 {
+    [ApiController]
+    [Route("api/licenseplates")]
     public class LicensePlatesController : PassThroughController<LicensePlateDto>
     {
         private readonly ILicensePlatesService _service;
@@ -17,6 +19,7 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
         }
 
         //{id}/People endpoint
+        [HttpGet("{id:guid}/People")]
         public async Task<IActionResult> GetAllPeopleWithLicensePlate(Guid id)
         {
             var result = await _service.GetPeopleWithLicensePlateAsync<IEnumerable<PersonDto>>(EndpointUrl, id);
@@ -24,6 +27,7 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
         }
 
         //{id}/Departments endpoint
+        [HttpGet("{id:guid}/Departments")]
         public async Task<IActionResult> GetAllDepartmentsWithLicensePlate(Guid id)
         {
             var result = await _service.GetDepartmentsWithLicensePlateAsync<IEnumerable<DepartmentDto>>(EndpointUrl, id);

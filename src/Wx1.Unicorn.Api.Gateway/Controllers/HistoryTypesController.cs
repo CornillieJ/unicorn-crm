@@ -7,6 +7,8 @@ using Wx1.Unicorn.Api.Shared.Extensions;
 
 namespace Wx1.Unicorn.Api.Gateway.Controllers
 {
+    [ApiController]
+    [Route("api/historytypes")]
     public class HistoryTypesController : PassThroughController<HistoryTypeDto>
     {
         private readonly IHistoryTypesService _service;

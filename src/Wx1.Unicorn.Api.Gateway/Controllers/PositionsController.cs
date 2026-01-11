@@ -7,6 +7,8 @@ using Wx1.Unicorn.Api.Shared.Extensions;
 
 namespace Wx1.Unicorn.Api.Gateway.Controllers
 {
+    [ApiController]
+    [Route("api/positions")]
     public class PositionsController : PassThroughController<PositionDto>
     {
         private readonly IPositionsService _service;
@@ -17,6 +19,7 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
         }
 
         //{id}/People endpoint
+        [HttpGet("{id:guid}/People")]
         public async Task<IActionResult> GetAllPeopleWithPosition(Guid id)
         {
             var result = await _service.GetPeopleWithinPositionAsync<IEnumerable<PersonDto>>(EndpointUrl, id);

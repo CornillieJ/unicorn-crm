@@ -7,6 +7,8 @@ using Wx1.Unicorn.Api.Shared.Extensions;
 
 namespace Wx1.Unicorn.Api.Gateway.Controllers
 {
+    [ApiController]
+    [Route("api/organisationtypes")]
     public class OrganisationTypesController : PassThroughController<OrganisationTypeDto>
     {
         private readonly IOrganisationTypesService _service;
@@ -17,6 +19,7 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
         }
 
         //{id}/Organisations endpoint
+        [HttpGet("{id:guid}/Organisations")]
         public async Task<IActionResult> GetAllOrganisationsOfType(Guid id)
         {
             var result = await _service.GetOrganisationsOfTypeAsync<IEnumerable<OrganisationDto>>(EndpointUrl, id);

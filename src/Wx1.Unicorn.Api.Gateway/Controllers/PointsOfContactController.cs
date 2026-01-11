@@ -8,6 +8,8 @@ using Wx1.Unicorn.Api.Shared.Extensions;
 
 namespace Wx1.Unicorn.Api.Gateway.Controllers
 {
+    [ApiController]
+    [Route("api/pointsofcontact")]
     public class PointsOfContactController : PassThroughController<PointOfContactDto>
     {
         private readonly IPointsOfContactService _service;
@@ -18,6 +20,7 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
         }
 
         //by-department/{departmentId} endpoint
+        [HttpGet("by-department/{departmentId:guid}")]
         public async Task<IActionResult> GetAllPOCByDepartment(Guid id)
         {
             var result = await _service.GetPOCByDepartmentAsync<IEnumerable<PointOfContactDto>>(EndpointUrl, id);
@@ -25,6 +28,7 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
         }
 
         //{id}/Projects endpoint
+        [HttpGet("{id:guid}/Projects")]
         public async Task<IActionResult> GetAllPOCByDepartmentIds(IEnumerable<Guid> ids)
         {
             var result = await _service.GetPOCByDepartmentsAsync<IEnumerable<PointOfContactDto>>(EndpointUrl, ids);

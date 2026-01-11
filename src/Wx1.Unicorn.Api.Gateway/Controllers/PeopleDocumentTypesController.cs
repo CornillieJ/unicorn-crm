@@ -7,6 +7,8 @@ using Wx1.Unicorn.Api.Shared.Extensions;
 
 namespace Wx1.Unicorn.Api.Gateway.Controllers
 {
+    [ApiController]
+    [Route("localhost:7127/api/documenttypes")]
     public class PeopleDocumentTypesController : PassThroughController<DocumentTypeDto>
     {
         private readonly IPeopleDocumentTypesService _service;
@@ -17,6 +19,7 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
         }
 
         //{id}/Documents endpoint
+        [HttpGet("{id:guid}/Documents")]
         public async Task<IActionResult> GetAllDocumentsOfType(Guid id)
         {
             var result = await _service.GetDocumentsOfTypeAsync<IEnumerable<DocumentDto>>(EndpointUrl, id);
