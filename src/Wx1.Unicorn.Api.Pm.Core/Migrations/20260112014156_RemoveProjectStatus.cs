@@ -74,14 +74,14 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
         }
 
         private static readonly string[] columns = new[]
-                {
-                    "Id",
-                    "CreatedAt",
-                    "DeletedAt",
-                    "Description",
-                    "Name",
-                    "UpdatedAt",
-                };
+        {
+            "Id",
+            "CreatedAt",
+            "DeletedAt",
+            "Description",
+            "Name",
+            "UpdatedAt",
+        };
 
         /// <inheritdoc />
         protected override void Down(MigrationBuilder migrationBuilder)
