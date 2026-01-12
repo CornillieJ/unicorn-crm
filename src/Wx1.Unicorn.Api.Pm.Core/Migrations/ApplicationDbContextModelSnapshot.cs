@@ -369,7 +369,7 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                             LockoutEnabled = false,
                             NormalizedEmail = "ADMIN@HOWEST.BE",
                             NormalizedUserName = "ADMIN",
-                            PasswordHash = "AQAAAAIAAYagAAAAEIu/xfnazM9e6/pxwaP4J9ZxZkHhEAHDZ8ZzZRdjbUQXjQbkGs4uEenrUTgjRATF3g==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEE/EjWLm494nMTIPxiUd7JXjh5M4kJUozNDzV41c5f1dwZZn1RwxDniz8vbegk6AQw==",
                             PhoneNumberConfirmed = false,
                             SecurityStamp = "MQJ6FFIGKZG6HDXPLT2ZKZ7RY9AK1LMN",
                             TwoFactorEnabled = false,
@@ -385,7 +385,7 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                             LockoutEnabled = false,
                             NormalizedEmail = "USER@HOWEST.BE",
                             NormalizedUserName = "USER",
-                            PasswordHash = "AQAAAAIAAYagAAAAEMyuhQ0GuX0/ezuU5mPGIsYEGB3O21tUyNm4OJPyMavhfDUDlAtYpN/O4iDjwvsitQ==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEHWLWHYxJlxvW+GpU23B0fQJ1BG5eHVrlBwRihhjut2kA2qKjlxcPZ65fv35smlwjA==",
                             PhoneNumberConfirmed = false,
                             SecurityStamp = "MQJ6FFIGKZG6HDXPLT2ZKZ7RY9AK1LMN",
                             TwoFactorEnabled = false,
@@ -990,8 +990,6 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
 
                     b.HasIndex("ProgressStatusId");
 
-                    b.HasIndex("ProjectStatusId");
-
                     b.HasIndex("ProjectTypeId");
 
                     b.HasIndex("RequestStatusId");
@@ -1008,7 +1006,7 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                             GeographicZone = "Rode Zee",
                             Name = "Rode Zee - Maritieme bescherming",
                             ProgressStatusId = new Guid("44444444-dddd-dddd-dddd-ddddddddd003"),
-                            ProjectStatusId = new Guid("66666666-ffff-ffff-ffff-fffffffff003"),
+                            ProjectStatusId = new Guid("00000000-0000-0000-0000-000000000000"),
                             ProjectTypeId = new Guid("55555555-eeee-eeee-eeee-eeeeeeeee001"),
                             RequestStatusId = new Guid("33333333-cccc-cccc-cccc-ccccccccc002")
                         },
@@ -1021,7 +1019,7 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                             GeographicZone = "Europa",
                             Name = "Cyber defence samenwerking EU",
                             ProgressStatusId = new Guid("44444444-dddd-dddd-dddd-ddddddddd002"),
-                            ProjectStatusId = new Guid("66666666-ffff-ffff-ffff-fffffffff002"),
+                            ProjectStatusId = new Guid("00000000-0000-0000-0000-000000000000"),
                             ProjectTypeId = new Guid("55555555-eeee-eeee-eeee-eeeeeeeee002"),
                             RequestStatusId = new Guid("33333333-cccc-cccc-cccc-ccccccccc002")
                         },
@@ -1034,68 +1032,9 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                             GeographicZone = "Midden-Oosten",
                             Name = "Joint intelligence exercise",
                             ProgressStatusId = new Guid("44444444-dddd-dddd-dddd-ddddddddd001"),
-                            ProjectStatusId = new Guid("66666666-ffff-ffff-ffff-fffffffff001"),
+                            ProjectStatusId = new Guid("00000000-0000-0000-0000-000000000000"),
                             ProjectTypeId = new Guid("55555555-eeee-eeee-eeee-eeeeeeeee001"),
                             RequestStatusId = new Guid("33333333-cccc-cccc-cccc-ccccccccc001")
-                        });
-                });
-
-            modelBuilder.Entity("Wx1.Unicorn.Api.Pm.Core.Entities.ProjectStatus", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("datetime2");
-
-                    b.Property<DateTime?>("DeletedAt")
-                        .HasColumnType("datetime2");
-
-                    b.Property<string>("Description")
-                        .HasMaxLength(500)
-                        .HasColumnType("nvarchar(500)");
-
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
-
-                    b.Property<DateTime?>("UpdatedAt")
-                        .HasColumnType("datetime2");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("ProjectStatuses", "Pm");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = new Guid("66666666-ffff-ffff-ffff-fffffffff001"),
-                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "Voorstel voor project",
-                            Name = "Voorstel"
-                        },
-                        new
-                        {
-                            Id = new Guid("66666666-ffff-ffff-ffff-fffffffff002"),
-                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "Project is ingepland",
-                            Name = "Gepland"
-                        },
-                        new
-                        {
-                            Id = new Guid("66666666-ffff-ffff-ffff-fffffffff003"),
-                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "Project loopt",
-                            Name = "Aan de gang"
-                        },
-                        new
-                        {
-                            Id = new Guid("66666666-ffff-ffff-ffff-fffffffff004"),
-                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "Project afgerond",
-                            Name = "Afgehandeld"
                         });
                 });
 
@@ -1682,12 +1621,6 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("Wx1.Unicorn.Api.Pm.Core.Entities.ProjectStatus", "ProjectStatus")
-                        .WithMany("Projects")
-                        .HasForeignKey("ProjectStatusId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
                     b.HasOne("Wx1.Unicorn.Api.Pm.Core.Entities.ProjectType", "ProjectType")
                         .WithMany("Projects")
                         .HasForeignKey("ProjectTypeId")
@@ -1703,8 +1636,6 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                     b.Navigation("ClassificationLevel");
 
                     b.Navigation("ProgressStatus");
-
-                    b.Navigation("ProjectStatus");
 
                     b.Navigation("ProjectType");
 
@@ -1800,11 +1731,6 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
             modelBuilder.Entity("Wx1.Unicorn.Api.Pm.Core.Entities.Project", b =>
                 {
                     b.Navigation("Events");
-                });
-
-            modelBuilder.Entity("Wx1.Unicorn.Api.Pm.Core.Entities.ProjectStatus", b =>
-                {
-                    b.Navigation("Projects");
                 });
 
             modelBuilder.Entity("Wx1.Unicorn.Api.Pm.Core.Entities.ProjectType", b =>

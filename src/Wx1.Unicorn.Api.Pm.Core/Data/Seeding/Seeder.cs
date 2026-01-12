@@ -22,7 +22,6 @@ public static class Seeder
         IEnumerable<ProgressStatus> progressStatuses = GetProgressStatuses();
 
         IEnumerable<ProjectType> projectTypes = GetProjectTypes();
-        IEnumerable<ProjectStatus> projectStatuses = GetProjectStatuses();
 
         IEnumerable<MeetingType> meetingTypes = GetMeetingTypes();
         IEnumerable<MeetingRoom> meetingRooms = GetMeetingRooms();
@@ -69,7 +68,6 @@ public static class Seeder
         modelBuilder.Entity<ProgressStatus>().HasData(progressStatuses);
 
         modelBuilder.Entity<ProjectType>().HasData(projectTypes);
-        modelBuilder.Entity<ProjectStatus>().HasData(projectStatuses);
 
         modelBuilder.Entity<MeetingType>().HasData(meetingTypes);
         modelBuilder.Entity<MeetingRoom>().HasData(meetingRooms);
@@ -288,41 +286,6 @@ public static class Seeder
         };
     }
 
-    private static IEnumerable<ProjectStatus> GetProjectStatuses()
-    {
-        return new[]
-        {
-            new ProjectStatus
-            {
-                Id = Guid.Parse("66666666-ffff-ffff-ffff-fffffffff001"),
-                Name = "Voorstel",
-                Description = "Voorstel voor project",
-                CreatedAt = SeededAt,
-            },
-            new ProjectStatus
-            {
-                Id = Guid.Parse("66666666-ffff-ffff-ffff-fffffffff002"),
-                Name = "Gepland",
-                Description = "Project is ingepland",
-                CreatedAt = SeededAt,
-            },
-            new ProjectStatus
-            {
-                Id = Guid.Parse("66666666-ffff-ffff-ffff-fffffffff003"),
-                Name = "Aan de gang",
-                Description = "Project loopt",
-                CreatedAt = SeededAt,
-            },
-            new ProjectStatus
-            {
-                Id = Guid.Parse("66666666-ffff-ffff-ffff-fffffffff004"),
-                Name = "Afgehandeld",
-                Description = "Project afgerond",
-                CreatedAt = SeededAt,
-            },
-        };
-    }
-
     private static IEnumerable<MeetingType> GetMeetingTypes()
     {
         return new[]
@@ -497,7 +460,6 @@ public static class Seeder
                 Description = "Coördinatie en voorbereiding rond bescherming van schepen",
                 GeographicZone = "Rode Zee",
                 ProjectTypeId = Guid.Parse("55555555-eeee-eeee-eeee-eeeeeeeee001"), // Operatie
-                ProjectStatusId = Guid.Parse("66666666-ffff-ffff-ffff-fffffffff003"), // Aan de gang
                 ClassificationLevelId = Guid.Parse("11111111-aaaa-aaaa-aaaa-aaaaaaaaa002"), // Vertrouwelijk
                 RequestStatusId = Guid.Parse("33333333-cccc-cccc-cccc-ccccccccc002"), // Approved
                 ProgressStatusId = Guid.Parse("44444444-dddd-dddd-dddd-ddddddddd003"), // Ongoing
@@ -510,7 +472,6 @@ public static class Seeder
                 Description = "Samenwerking rond cyberdefensie en kennisdeling",
                 GeographicZone = "Europa",
                 ProjectTypeId = Guid.Parse("55555555-eeee-eeee-eeee-eeeeeeeee002"), // Innovatie
-                ProjectStatusId = Guid.Parse("66666666-ffff-ffff-ffff-fffffffff002"), // Gepland
                 ClassificationLevelId = Guid.Parse("11111111-aaaa-aaaa-aaaa-aaaaaaaaa001"), // Publiek
                 RequestStatusId = Guid.Parse("33333333-cccc-cccc-cccc-ccccccccc002"), // Approved
                 ProgressStatusId = Guid.Parse("44444444-dddd-dddd-dddd-ddddddddd002"), // Planned
@@ -523,7 +484,6 @@ public static class Seeder
                 Description = "Internationale oefening met partnerdiensten",
                 GeographicZone = "Midden-Oosten",
                 ProjectTypeId = Guid.Parse("55555555-eeee-eeee-eeee-eeeeeeeee001"), // Operatie
-                ProjectStatusId = Guid.Parse("66666666-ffff-ffff-ffff-fffffffff001"), // Voorstel
                 ClassificationLevelId = Guid.Parse("11111111-aaaa-aaaa-aaaa-aaaaaaaaa003"), // Geheim
                 RequestStatusId = Guid.Parse("33333333-cccc-cccc-cccc-ccccccccc001"), // Requested
                 ProgressStatusId = Guid.Parse("44444444-dddd-dddd-dddd-ddddddddd001"), // ToPlan
