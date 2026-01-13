@@ -347,7 +347,7 @@ else if (countriesResult?.IsSuccess == false)
 
     private void NavigateToOrganisation(Guid organisationId)
     {
-        NavigationManager.NavigateTo($"/Organisations#{organisationId}");
+        NavigationManager.NavigateTo($"/Organisations?organisationId={organisationId}");
     }
 
     private void NavigateToDepartment(Guid departmentId)

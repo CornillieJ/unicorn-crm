@@ -52,4 +52,5 @@ public interface ICrmApiService
     Task<ResultModel<CountryDto>> UpdateCountryAsync(Guid countryId, CountryDto country);
     Task<ResultModel<CountryDto>> CreateCountryAsync(CountryDto country);
     Task<ResultModel<bool>> DeleteCountryAsync(Guid countryId);
+    Task<ResultModel<OrganisationDto>> GetOrganisationByIdAsync(Guid organisationId);
 }

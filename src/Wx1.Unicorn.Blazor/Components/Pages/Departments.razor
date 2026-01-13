@@ -31,11 +31,18 @@
         </a>
     </div>
 </div>
+@if (organisationResult is not null && organisationResult.IsSuccess)
+{
+    <div>
+        <h5 class="text-primary"><i class="bi bi-building"></i> Organisatie: @organisationResult.Data.Name</h5>
+    </div>
+}
 <div class="w-25">
     <button class="btn btn-primary btn-sm" @onclick="ShowAddDepartmentModal">
         <i class="bi bi-plus-circle"></i> Departement Toevoegen
     </button>
 </div>
+
 @if (loadingDepartments)
 {
     <p><em>Departementen laden...</em></p>
@@ -306,6 +313,7 @@ else if (departmentsResult?.IsSuccess == false)
     private bool loadingDepartments = true;
     private bool loadingOrganisations = false;
     private ResultModel<List<DepartmentDto>>? departmentsResult;
+    private ResultModel<OrganisationDto>? organisationResult;
     private List<OrganisationDto> organisations = new List<OrganisationDto>();
     private List<Guid> DepartmentsWithHiddenPeople = new();
 
@@ -375,6 +383,7 @@ else if (departmentsResult?.IsSuccess == false)
         loadingDepartments = true;
         try
         {
+            organisationResult = await CrmApiService.GetOrganisationByIdAsync(OrganisationId.Value);
             departmentsResult = await CrmApiService.GetDepartmentsByOrganisationAsync(OrganisationId.Value);
             
             // Hide all departments by default

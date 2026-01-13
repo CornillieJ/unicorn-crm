@@ -256,4 +256,8 @@ public class CrmApiService : ApiService, ICrmApiService
     {
         return await DeleteAsync("api/countries", countryId);
     }
+    public async Task<ResultModel<OrganisationDto>> GetOrganisationByIdAsync(Guid organisationId)
+    {
+        return await GetAsync<OrganisationDto>("api/organisations", organisationId);
+    }
 }

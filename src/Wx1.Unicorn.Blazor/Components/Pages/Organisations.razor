@@ -1,5 +1,4 @@
 @page "/Organisations"
-@page "/Organisations/{organisationId}"
 @using Wx1.Unicorn.Api.Contracts.Dtos.Crm
 @using Wx1.Unicorn.Api.Shared.Services.Models.ResultModels
 @using Wx1.Unicorn.Blazor.Services.Api.Interfaces
@@ -14,9 +13,9 @@
         <a class="btn btn-outline-primary" href="/countries">
             <i class="bi bi-globe2"></i> Landen
         </a>
-        <a class="btn btn-outline-success" href="/Organisations">
+        <button class="btn btn-outline-success" @onclick="RefreshPage">
             <i class="bi bi-building"></i> Organisaties
-        </a>
+        </button>
         <a class="btn btn-outline-info" href="/Departments">
             <i class="bi bi-diagram-3"></i> Departementen
         </a>
@@ -50,62 +49,69 @@ else if (organisationsResult?.IsSuccess == true)
     <div class="row g-4">
         @foreach (var organisation in organisationsResult.Data)
         {
-            <div class="col-md-6 col-lg-4">
-                <div class="card h-100 shadow-sm border-0 @(selectedOrganisationId == organisation.Id ? "border-primary border-2" : "")">
-                    <div class="card-header bg-primary text-white">
-                        <div class="d-flex justify-content-between align-items-center">
-                            <h5 class="card-title mb-0">@organisation.Name</h5>
-                            <span class="badge bg-light text-primary">
+            if (selectedOrganisationId is null || organisation.Id == selectedOrganisationId)
+            {
+                <div class="@(selectedOrganisationId is null ?  "col-md-6 col-lg-4" : "")">
+                    <div
+                        class="card h-100 shadow-sm border-0 @(selectedOrganisationId == organisation.Id ? "border-primary border-2" : "")">
+                        <div class="card-header bg-primary text-white">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <h5 class="card-title mb-0">@organisation.Name</h5>
+                                <span class="badge bg-light text-primary">
                                 <i class="bi bi-flag"></i> @organisation.Country?.Abbreviation
                             </span>
-                        </div>
-                    </div>
-                    <div class="card-body">
-                        @if (!string.IsNullOrEmpty(organisation.Description))
-                        {
-                            <p class="card-text text-muted">@organisation.Description</p>
-                        }
-                        
-                        <div class="mt-3">
-                            <div class="small text-muted mb-2">
-                                <i class="bi bi-tag"></i> <strong>Type:</strong> @organisation.Type?.Name
                             </div>
-                            @if (!string.IsNullOrEmpty(organisation.Country?.Name))
-                            {
-                                <div class="small text-muted mb-2">
-                                    <i class="bi bi-globe"></i> <strong>Land:</strong> @organisation.Country.Name
-                                </div>
-                            }
-                            else
-                            {
-                                <div class="small text-muted mb-2">
-                                    <i class="bi bi-globe"></i> <strong>MULTILATERAAL</strong>
-                                </div>
-                            }
                         </div>
-                    </div>
-                    <div class="card-footer bg-transparent border-top-0">
-                        <div class="d-flex justify-content-between align-items-center">
-                            <div class="btn-group btn-group-sm" role="group">
-                                <button class="btn btn-outline-primary" @onclick="() => ShowEditOrganisationModal(organisation)">
-                                    <i class="bi bi-pencil"></i>
-                                </button>
-                                <button class="btn btn-outline-danger" @onclick="() => DeleteOrganisation(organisation.Id)">
-                                    <i class="bi bi-trash"></i>
-                                </button>
+                        <div class="card-body">
+                            @if (!string.IsNullOrEmpty(organisation.Description))
+                            {
+                                <p class="card-text text-muted">@organisation.Description</p>
+                            }
+
+                            <div class="mt-3">
+                                <div class="small text-muted mb-2">
+                                    <i class="bi bi-tag"></i> <strong>Type:</strong> @organisation.Type?.Name
+                                </div>
+                                @if (!string.IsNullOrEmpty(organisation.Country?.Name))
+                                {
+                                    <div class="small text-muted mb-2">
+                                        <i class="bi bi-globe"></i> <strong>Land:</strong> @organisation.Country.Name
+                                    </div>
+                                }
+                                else
+                                {
+                                    <div class="small text-muted mb-2">
+                                        <i class="bi bi-globe"></i> <strong>MULTILATERAAL</strong>
+                                    </div>
+                                }
                             </div>
-                            <div>
-                                <button class="btn btn-primary btn-sm" @onclick="() => NavigateToDepartments(organisation.Id)">
-                                    <i class="bi bi-building"></i> Bekijk departementen
-                                </button>
-                                <span class="badge bg-secondary text-white ms-2">
+                        </div>
+                        <div class="card-footer bg-transparent border-top-0">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div class="btn-group btn-group-sm" role="group">
+                                    <button class="btn btn-outline-primary"
+                                            @onclick="() => ShowEditOrganisationModal(organisation)">
+                                        <i class="bi bi-pencil"></i>
+                                    </button>
+                                    <button class="btn btn-outline-danger"
+                                            @onclick="() => DeleteOrganisation(organisation.Id)">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </div>
+                                <div>
+                                    <button class="btn btn-primary btn-sm"
+                                            @onclick="() => NavigateToDepartments(organisation.Id)">
+                                        <i class="bi bi-building"></i> Bekijk departementen
+                                    </button>
+                                    <span class="badge bg-secondary text-white ms-2">
                                     <i class="bi bi-building"></i> @(organisation.Departments?.Count ?? 0)
                                 </span>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
-            </div>
+            }
         }
     </div>
 }
@@ -221,8 +227,10 @@ else if (organisationsResult?.IsSuccess == false)
 }
 
 @code {
-    [Parameter] public string? organisationId { get; set; }
     
+    [SupplyParameterFromQuery] 
+    private Guid? OrganisationId { get; set; }
+
     private bool loading = true;
     private bool loadingTypes = false;
     private bool loadingCountries = false;
@@ -238,11 +246,11 @@ else if (organisationsResult?.IsSuccess == false)
 
     protected override async Task OnInitializedAsync()
     {
-        if (!string.IsNullOrEmpty(organisationId) && Guid.TryParse(organisationId, out var id))
+        if (OrganisationId.HasValue && OrganisationId != Guid.Empty)
         {
-            selectedOrganisationId = id;
+            selectedOrganisationId = OrganisationId;
         }
-        
+
         await LoadOrganisations();
     }
 
@@ -252,7 +260,7 @@ else if (organisationsResult?.IsSuccess == false)
         try
         {
             organisationsResult = await CrmApiService.GetAllOrganisationsAsync();
-            
+
             // Load types and countries
             await LoadTypes();
             await LoadCountries();
@@ -341,7 +349,7 @@ else if (organisationsResult?.IsSuccess == false)
             if (result.IsSuccess)
             {
                 showOrganisationModal = false;
-                await LoadOrganisations(); // Reload all data
+                await LoadOrganisations();// Reload all data
             }
             else
             {
@@ -361,7 +369,7 @@ else if (organisationsResult?.IsSuccess == false)
             var result = await CrmApiService.DeleteOrganisationAsync(organisationId);
             if (result.IsSuccess)
             {
-                await LoadOrganisations(); // Reload all data
+                await LoadOrganisations();// Reload all data
             }
             else
             {
@@ -372,5 +380,12 @@ else if (organisationsResult?.IsSuccess == false)
         {
             Console.WriteLine($"Organisatie verwijderen fout: {ex.Message}");
         }
+    }
+    private async Task RefreshPage()
+    {
+        NavigationManager.NavigateTo("/Organisations");
+        OrganisationId = null;
+        selectedOrganisationId = null;
+        await OnInitializedAsync();
     }
 }
