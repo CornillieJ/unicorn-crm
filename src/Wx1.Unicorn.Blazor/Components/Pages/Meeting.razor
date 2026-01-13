@@ -38,7 +38,7 @@
 else if (meetingResult?.IsSuccess == true)
 {
     var meeting = meetingResult.Data;
-    
+
     <div class="row">
         <div class="col-md-8">
             <div class="intelligence-header">
@@ -56,9 +56,9 @@ else if (meetingResult?.IsSuccess == true)
                         <span class="badge bg-primary">@meeting.RequestStatus.Name</span>
                     }
                 </div>
-                
+
                 <p class="text-muted mb-3">@meeting.Description</p>
-                
+
                 <div class="row">
                     <div class="col-md-6">
                         <h6 class="glow-text"><i class="bi bi-calendar"></i> TIJDSCHEMA</h6>
@@ -68,7 +68,7 @@ else if (meetingResult?.IsSuccess == true)
                         </div>
                     </div>
                 </div>
-                
+
                 @if (meeting.MeetingType != null)
                 {
                     <div class="mt-3">
@@ -76,7 +76,7 @@ else if (meetingResult?.IsSuccess == true)
                         <span class="badge bg-info">@meeting.MeetingType.Name</span>
                     </div>
                 }
-                
+
                 @if (meeting.MeetingRoom != null)
                 {
                     <div class="mt-3">
@@ -86,13 +86,12 @@ else if (meetingResult?.IsSuccess == true)
                 }
             </div>
         </div>
-        
+
         <div class="col-md-4">
             <div class="intelligence-header">
                 <h5 class="glow-text"><i class="bi bi-gear"></i> Meetings INSTELLINGEN</h5>
             </div>
             <div class="data-panel">
-                
                 @if (meeting.MeetingType != null)
                 {
                     <div class="mt-3">
@@ -100,12 +99,77 @@ else if (meetingResult?.IsSuccess == true)
                         <span class="badge bg-info">@meeting.MeetingType.Name</span>
                     </div>
                 }
-                
+
                 @if (meeting.MeetingRoom != null)
                 {
                     <div class="mt-3">
                         <h6 class="glow-text"><i class="bi bi-door-closed"></i> RUIMTE</h6>
                         <span class="badge bg-warning">@meeting.MeetingRoom.Name</span>
+                    </div>
+                }
+
+                @if (meeting.Sessions?.Any() == true)
+                {
+                    <div class="mt-3">
+                        <div class="intelligence-header">
+                            <h6 class="glow-text"><i class="bi bi-clock-history"></i> TIJDSPLANNING
+                                (@meeting.Sessions.Count)</h6>
+                        </div>
+                        <div class="data-panel">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <h6 class="mb-0">Sessies</h6>
+                                <button class="btn btn-primary btn-sm" @onclick="ShowAddSessionModal">
+                                    <i class="bi bi-plus-circle"></i> Sessie Toevoegen
+                                </button>
+                            </div>
+                            <div class="timesheet">
+                                @foreach (var session in meeting.Sessions.OrderBy(s => s.StartDateTime))
+                                {
+                                    <div
+                                        class="timeslot d-flex justify-content-between align-items-center p-2 mb-2 border-bottom">
+                                        <div class="flex-grow-1">
+                                            <div class="d-flex align-items-center mb-1">
+                                                <i class="bi bi-clock text-primary me-2"></i>
+                                                <strong>@session.StartDateTime.ToString("HH:mm") - @session.EndDateTime.ToString("HH:mm")</strong>
+                                            </div>
+                                            <div class="ms-4">
+                                                <button class="btn btn-outline-primary btn-sm"
+                                                        @onclick="() => NavigateToSession(session.Id)">
+                                                    <i class="bi bi-arrow-right"></i> @session.Name
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <div class="small text-muted ms-4">
+                                            @if (session.SessionType != null)
+                                            {
+                                                <span class="badge bg-light text-dark me-2">
+                                                    <i class="bi bi-tag"></i> @session.SessionType.Name
+                                                </span>
+                                            }
+                                            @if (session.Topic != null)
+                                            {
+                                                <span class="badge bg-light text-dark">
+                                                    <i class="bi bi-bookmark"></i> @session.Topic.Name
+                                                </span>
+                                            }
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                }
+                else
+                {
+                    <div class="mt-3">
+                        <div class="intelligence-header">
+                            <h6 class="glow-text"><i class="bi bi-clock-history"></i> TIJDSPLANNING</h6>
+                        </div>
+                        <div class="data-panel">
+                            <small class="text-muted">
+                                <i class="bi bi-info-circle"></i> Geen sessies gepland
+                            </small>
+                        </div>
                     </div>
                 }
             </div>
@@ -123,11 +187,70 @@ else if (meetingResult?.IsSuccess == false)
     </div>
 }
 
+<!-- Add/Edit Session Modal -->
+@if (showSessionModal)
+{
+    <div class="modal fade show d-block" tabindex="-1" style="background-color: rgba(0,0,0,0.5);">
+        <div class="modal-dialog">
+            <div class="modal-content" style="background: var(--mi-light); border: 1px solid var(--mi-primary);">
+                <div class="modal-header">
+                    <h5 class="modal-title glow-text">
+                        <i class="bi bi-clock-history"></i> @(isEditMode ? "Sessie Bewerken" : "Sessie Toevoegen")
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white"
+                            @onclick="() => showSessionModal = false"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label text-primary">Sessie Naam</label>
+                                <input type="text" class="form-control" @bind="editSession.Name"
+                                       style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label text-primary">Beschrijving</label>
+                                <textarea class="form-control" @bind="editSession.Description" rows="3"
+                                          style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"></textarea>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label text-primary">Start Tijd</label>
+                                <input type="datetime-local" class="form-control" @bind="editSession.StartDateTime"
+                                       style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label text-primary">Eind Tijd</label>
+                                <input type="datetime-local" class="form-control" @bind="editSession.EndDateTime"
+                                       style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" @onclick="() => showSessionModal = false">
+                        Annuleren
+                    </button>
+                    <button type="button" class="btn btn-primary" @onclick="SaveSession">
+                        <i class="bi bi-check-circle"></i> Opslaan
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
 @code {
     [Parameter] public string meetingId { get; set; }
 
     private bool loading = true;
     private ResultModel<MeetingDto>? meetingResult;
+
+    // Modal state
+    private bool showSessionModal = false;
+    private bool isEditMode = false;
+    private SessionDto editSession = new SessionDto();
 
     protected override async Task OnParametersSetAsync()
     {
@@ -152,6 +275,66 @@ else if (meetingResult?.IsSuccess == false)
         finally
         {
             loading = false;
+        }
+    }
+
+    private void NavigateToSession(Guid sessionId)
+    {
+        NavigationManager.NavigateTo($"/Session/{sessionId}");
+    }
+
+    private void ShowAddSessionModal()
+    {
+        isEditMode = false;
+        editSession = new SessionDto();
+
+        // Use current meeting data if available
+        if (meetingResult?.IsSuccess == true)
+        {
+            editSession.Meeting = meetingResult.Data;
+        }
+
+        showSessionModal = true;
+    }
+
+    private async Task SaveSession()
+    {
+        try
+        {
+            ResultModel<SessionDto> result;
+
+            if (isEditMode)
+            {
+                result = await PMApiService.UpdateSessionAsync(editSession.Id, editSession);
+            }
+            else
+            {
+                // Set MeetingId from current meeting data
+                if (meetingResult?.IsSuccess == true)
+                {
+                    editSession.Meeting = meetingResult.Data;
+                }
+
+                result = await PMApiService.CreateSessionAsync(editSession);
+            }
+
+            if (result.IsSuccess)
+            {
+                showSessionModal = false;
+                // Reload meeting data using current meetingId parameter
+                if (meetingResult?.IsSuccess == true)
+                {
+                    await LoadMeeting(meetingResult.Data.Id);
+                }
+            }
+            else
+            {
+                Console.WriteLine($"Sessie opslaan mislukt: {string.Join(", ", result.Errors)}");
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Sessie opslaan fout: {ex.Message}");
         }
     }
 }
