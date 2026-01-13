@@ -240,4 +240,20 @@ public class CrmApiService : ApiService, ICrmApiService
             return await response.Content.ReadFromJsonAsync<DocumentDto>();
         });
     }
+
+    public async Task<ResultModel<CountryDto>> UpdateCountryAsync(Guid countryId, CountryDto country)
+    {
+        country.Id = countryId;
+        return await PutAsync<CountryDto>("api/countries", country);
+    }
+
+    public async Task<ResultModel<CountryDto>> CreateCountryAsync(CountryDto country)
+    {
+        return await PostAsync<CountryDto>("api/countries", country);
+    }
+
+    public async Task<ResultModel<bool>> DeleteCountryAsync(Guid countryId)
+    {
+        return await DeleteAsync("api/countries", countryId);
+    }
 }

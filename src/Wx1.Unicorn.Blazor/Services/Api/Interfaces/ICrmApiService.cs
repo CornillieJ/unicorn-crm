@@ -49,4 +49,7 @@ public interface ICrmApiService
     Task<ResultModel<AmenityDto>> CreateAmenityAsync(AmenityDto amenity);
     Task<ResultModel<List<LicensePlateDto>>> CreateNewLicensePlates(Guid personId, List<LicensePlateDto> plates);
     Task<ResultModel<DocumentDto>> UploadDocumentAsync(MultipartFormDataContent content);
+    Task<ResultModel<CountryDto>> UpdateCountryAsync(Guid countryId, CountryDto country);
+    Task<ResultModel<CountryDto>> CreateCountryAsync(CountryDto country);
+    Task<ResultModel<bool>> DeleteCountryAsync(Guid countryId);
 }
