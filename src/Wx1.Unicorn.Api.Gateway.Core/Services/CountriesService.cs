@@ -28,12 +28,20 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Services
             _dbContext = dbContext;
         }
 
+        public Task<ResultModel<IEnumerable<CountryDto>>> GetAllAsync()
+            => _apiService.GetAsync<IEnumerable<CountryDto>>(CrmCountriesUrl);
+
+        public Task<ResultModel<CountryDto>> GetByIdAsync(Guid id)
+            => _apiService.GetAsync<CountryDto>(CrmCountriesUrl, id);
+
         public Task<ResultModel<CountryDto>> CreateAsync(CountryDto dto)
-        {
-            throw new NotImplementedException();
-        }
+            => _apiService.PostAsync<CountryDto>(CrmCountriesUrl, dto);
+
+        public Task<ResultModel<CountryDto>> UpdateAsync(Guid id, CountryDto dto)
+            => _apiService.PutAsync<CountryDto>($"{CrmCountriesUrl}/{id}", dto);
 
         public Task<ResultModel<bool>> DeleteAsync(Guid id)
+            => _apiService.DeleteAsync(CrmCountriesUrl, id);
         {
             throw new NotImplementedException();
         }
