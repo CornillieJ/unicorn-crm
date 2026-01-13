@@ -42,23 +42,36 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Services
 
         public Task<ResultModel<bool>> DeleteAsync(Guid id)
             => _apiService.DeleteAsync(CrmCountriesUrl, id);
-        {
-            throw new NotImplementedException();
-        }
 
-        public Task<ResultModel<IEnumerable<CountryDto>>> GetAllAsync()
+        public async Task<ResultModel<IEnumerable<MeetingDto>>> GetHostedMeetings(Guid countryId)
         {
-            throw new NotImplementedException();
-        }
+            var orgsResult = await _apiService.GetAsync<IEnumerable<OrganisationDto>>(CrmOrganisationsUrl);
 
-        public Task<ResultModel<CountryDto>> GetByIdAsync(Guid id)
-        {
-            throw new NotImplementedException();
-        }
+            if (!orgsResult.IsSuccess)
+                return ResultModel<IEnumerable<MeetingDto>>.Copy(orgsResult);
 
-        public Task<ResultModel<IEnumerable<MeetingDto>>> GetHostedMeetings(Guid countryId)
-        {
-            throw new NotImplementedException();
+            var orgsInCountry = orgsResult.Data
+                .Where(o => o.Country.Id == countryId)
+                .Select(o => o.Id)
+                .ToList();
+
+            var meetingIds = _dbContext.MeetingHosts
+                .Where(mh => orgsInCountry.Contains(mh.OrganisationId))
+                .Select(mh => mh.MeetingId)
+                .Distinct()
+                .ToList();
+
+            //For simplicity, we fetch all meetings and filter them here. for future maybe implement get ids in Pm API
+            var meetingsResult = await _apiService.GetAsync<IEnumerable<MeetingDto>>(PmMeetingsUrl);
+            
+            if (!meetingsResult.IsSuccess)
+                return ResultModel<IEnumerable<MeetingDto>>.Copy(meetingsResult);
+
+            var hostedMeetings = meetingsResult.Data
+                .Where(m => meetingIds.Contains(m.Id))
+                .ToList();
+
+            return ResultModel<IEnumerable<MeetingDto>>.Success(hostedMeetings);
         }
 
         public Task<ResultModel<IEnumerable<ProjectDto>>> GetHostedProjects(Guid countryId)
