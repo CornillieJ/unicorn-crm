@@ -22,11 +22,6 @@ public class ApiService : ICrmApiService, IPmApiService
         );
     }
 
-    public void SetUri(string uri)
-    {
-        HttpClient.BaseAddress = new Uri(uri);
-    }
-
     public ApiService(HttpClient httpClient, ITokenService tokenService)
     {
         HttpClient = httpClient;

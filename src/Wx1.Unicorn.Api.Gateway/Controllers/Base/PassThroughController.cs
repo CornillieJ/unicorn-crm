@@ -13,10 +13,9 @@ public class PassThroughController<T> : Controller
     protected IApiService ApiService { get; }
     protected string EndpointUrl { get; }
 
-    public PassThroughController(IApiService apiService, string endpointUrl, string baseUri)
+    public PassThroughController(IApiService apiService, string endpointUrl)
     {
         ApiService = apiService;
-        ApiService.SetUri(baseUri);
         EndpointUrl = endpointUrl;
     }
 
@@ -61,5 +60,11 @@ public class PassThroughController<T> : Controller
     {
         var result = await ApiService.DeleteAsync(EndpointUrl, id.ToString());
         return result.ToActionResult(this, x => NoContent());
+    }
+
+    protected async Task<IActionResult> GetSubEndpoint<TSub>(Guid id, string sub)
+    {
+        var result = await ApiService.GetAsync<TSub>($"{EndpointUrl}/{id}/{sub}");
+        return result.ToActionResult(this, x => Ok(x));
     }
 }

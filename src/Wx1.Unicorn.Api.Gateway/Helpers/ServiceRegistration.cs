@@ -1,6 +1,8 @@
 ﻿using Microsoft.AspNetCore.Authentication;
+using Wx1.Unicorn.Api.Gateway.Core.Services;
 using Wx1.Unicorn.Api.Gateway.Core.Services.Api;
 using Wx1.Unicorn.Api.Gateway.Core.Services.Api.Interfaces;
+using Wx1.Unicorn.Api.Gateway.Core.Services.Interfaces;
 
 namespace Wx1.Unicorn.Api.Gateway.Helpers;
 
@@ -20,7 +22,7 @@ internal static class ServiceRegistration
         services.AddScoped<IAuthenticationService, AuthenticationService>();
         services.AddHttpClient<ICrmApiService, ApiService>(client =>
         {
-            client.BaseAddress = new Uri(builder.Configuration["CRMApiSettings:BaseUrl"] ?? "https://localhost:7001");
+            client.BaseAddress = new Uri(builder.Configuration["CRMApiSettings:BaseUrl"] ?? "https://localhost:7127");
         });
         services.AddHttpClient<IPmApiService, ApiService>(client =>
         {
@@ -28,5 +30,6 @@ internal static class ServiceRegistration
         });
         services.AddScoped<ITokenService, TokenService>();
         services.AddScoped<IDepartmentService, DepartmentService>();
+        services.AddScoped<IMeetingService, MeetingsService>();
     }
 }
