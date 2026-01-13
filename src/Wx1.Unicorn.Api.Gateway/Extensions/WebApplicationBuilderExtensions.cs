@@ -1,9 +1,9 @@
-﻿using Microsoft.AspNetCore.Authentication.JwtBearer;
+﻿using System.Text;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
-using System.Text;
 using Wx1.Unicorn.Api.Gateway.Core.Data;
 using Wx1.Unicorn.Api.Gateway.Core.Entities;
 using Wx1.Unicorn.Api.Gateway.Helpers;
