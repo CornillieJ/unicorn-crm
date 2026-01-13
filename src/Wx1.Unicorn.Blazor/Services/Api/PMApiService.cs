@@ -44,4 +44,8 @@ public class PMApiService : ApiService, IPMApiService
     {
         return await GetAsync<List<ProjectDto>>("api/projects");
     }
+    public async Task<ResultModel<List<MeetingDto>>> GetAllMeetingsAsync()
+    {
+        return await GetAsync<List<MeetingDto>>("api/meetings");
+    }
 }

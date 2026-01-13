@@ -18,7 +18,7 @@
             <i class="bi bi-calendar-event"></i> Evenementen
         </a>
         <a class="btn btn-outline-info" href="/Meetings">
-            <i class="bi bi-people"></i> Vergaderingen
+            <i class="bi bi-people"></i> Meetings
         </a>
         <a class="btn btn-outline-secondary" href="/">
             <i class="bi bi-house"></i> Home
@@ -47,14 +47,6 @@ else if (projectResult?.IsSuccess == true)
             <div class="data-panel">
                 <div class="mb-3">
                     <h4 class="glow-text">@project.Name</h4>
-                    @if (!string.IsNullOrEmpty(project.ProgressStatus?.Name))
-                    {
-                        <span class="badge bg-primary">@project.ProgressStatus.Name</span>
-                    }
-                    @if (!string.IsNullOrEmpty(project.RequestStatus?.Name))
-                    {
-                        <span class="badge bg-primary">@project.RequestStatus.Name</span>
-                    }
                 </div>
                 
                 <p class="text-muted mb-3">@project.Description</p>

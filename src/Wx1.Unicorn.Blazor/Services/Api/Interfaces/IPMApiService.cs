@@ -10,5 +10,6 @@ public interface IPMApiService
     Task<ResultModel<List<MeetingDto>>> GetMeetingsByEventAsync(Guid eventId);
     Task<ResultModel<MeetingDto>> GetMeetingAsync(Guid meetingId);
     Task<ResultModel<ProjectDto>> GetProjectAsync(Guid projectId);
-    Task<ResultModel<List<ProjectDto>>> GetAllProjectsAsync();
+    Task<ResultModel<List<ProjectDto>>> GetAllProjectsAsync(); 
+    Task<ResultModel<List<MeetingDto>>> GetAllMeetingsAsync();
 }

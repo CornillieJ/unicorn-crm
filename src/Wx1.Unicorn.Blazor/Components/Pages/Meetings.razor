@@ -5,10 +5,10 @@
 @inject IPMApiService PMApiService
 @inject NavigationManager NavigationManager
 
-<PageTitle>Vergaderingen</PageTitle>
+<PageTitle>Meetings</PageTitle>
 
 <div class="intelligence-header d-flex justify-content-between align-items-center">
-    <h3 class="glow-text mb-0"><i class="bi bi-people"></i> VERGADERINGEN</h3>
+    <h3 class="glow-text mb-0"><i class="bi bi-people"></i> MEETINGS</h3>
     <div class="btn-group" role="group">
         <a class="btn btn-outline-primary" href="/AllProjects">
             <i class="bi bi-kanban"></i> Projecten
@@ -17,7 +17,7 @@
             <i class="bi bi-calendar-event"></i> Evenementen
         </a>
         <a class="btn btn-outline-info" href="/Meetings">
-            <i class="bi bi-people"></i> Vergaderingen
+            <i class="bi bi-people"></i> Meetings
         </a>
         <a class="btn btn-outline-secondary" href="/">
             <i class="bi bi-house"></i> Home
@@ -29,9 +29,9 @@
 {
     <div class="text-center py-5">
         <div class="spinner-border text-primary" role="status">
-            <span class="visually-hidden">Vergaderingen laden...</span>
+            <span class="visually-hidden">Meetings laden...</span>
         </div>
-        <p class="mt-2"><em>Vergaderingen laden...</em></p>
+        <p class="mt-2"><em>Meetings laden...</em></p>
     </div>
 }
 else if (meetingsResult?.IsSuccess == true)
@@ -106,26 +106,7 @@ else if (meetingsResult?.IsSuccess == false)
         loading = true;
         try
         {
-            // For demo purposes, we'll get all meetings from all events
-            // In a real app, you might have a direct meetings endpoint
-            var eventsResult = await PMApiService.GetAllEventsAsync();
-            if (eventsResult.IsSuccess)
-            {
-                var allMeetings = new List<MeetingDto>();
-                foreach (var eventItem in eventsResult.Data)
-                {
-                    var meetingsResult = await PMApiService.GetMeetingsByEventAsync(eventItem.Id);
-                    if (meetingsResult.IsSuccess)
-                    {
-                        allMeetings.AddRange(meetingsResult.Data);
-                    }
-                }
-                meetingsResult = ResultModel<List<MeetingDto>>.Success(allMeetings);
-            }
-            else
-            {
-                meetingsResult = ResultModel<List<MeetingDto>>.Failure(eventsResult.ErrorType, eventsResult.Errors);
-            }
+            meetingsResult = await PMApiService.GetAllMeetingsAsync();
         }
         finally
         {
