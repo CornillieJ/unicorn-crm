@@ -45,25 +45,14 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Services
 
         public async Task<ResultModel<IEnumerable<MeetingDto>>> GetHostedMeetings(Guid countryId)
         {
-            var orgsResult = await _apiService.GetAsync<IEnumerable<OrganisationDto>>(CrmOrganisationsUrl);
-
-            if (!orgsResult.IsSuccess)
-                return ResultModel<IEnumerable<MeetingDto>>.Copy(orgsResult);
-
-            var orgsInCountry = orgsResult.Data
-                .Where(o => o.Country.Id == countryId)
-                .Select(o => o.Id)
-                .ToList();
-
-            var meetingIds = _dbContext.MeetingHosts
-                .Where(mh => orgsInCountry.Contains(mh.OrganisationId))
-                .Select(mh => mh.MeetingId)
-                .Distinct()
-                .ToList();
+            var meetingIds = await GetMeetingIdsForCountry(countryId);
+            if (meetingIds == null)
+                return ResultModel<IEnumerable<MeetingDto>>.Failure(ErrorType.NotFound, "Failed to retrieve organisations for country.");
+            if (!meetingIds.Any())
+                return ResultModel<IEnumerable<MeetingDto>>.Success(Enumerable.Empty<MeetingDto>());
 
             //For simplicity, we fetch all meetings and filter them here. for future maybe implement get ids in Pm API
             var meetingsResult = await _apiService.GetAsync<IEnumerable<MeetingDto>>(PmMeetingsUrl);
-            
             if (!meetingsResult.IsSuccess)
                 return ResultModel<IEnumerable<MeetingDto>>.Copy(meetingsResult);
 
@@ -79,9 +68,27 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Services
             throw new NotImplementedException();
         }
 
-        public Task<ResultModel<CountryDto>> UpdateAsync(Guid id, CountryDto dto)
+        private async Task<List<Guid>> GetMeetingIdsForCountry(Guid countryId)
         {
-            throw new NotImplementedException();
+            var orgsResult = await _apiService.GetAsync<IEnumerable<OrganisationDto>>(CrmOrganisationsUrl);
+            if (!orgsResult.IsSuccess)
+                return null;
+
+            var orgIds = orgsResult.Data
+                .Where(o => o.Country.Id == countryId)
+                .Select(o => o.Id)
+                .ToList();
+
+            if (!orgIds.Any())
+                return new List<Guid>();
+
+            var meetingIds = _dbContext.MeetingHosts
+                .Where(mh => orgIds.Contains(mh.OrganisationId))
+                .Select(mh => mh.MeetingId)
+                .Distinct()
+                .ToList();
+
+            return meetingIds;
         }
     }
 }
