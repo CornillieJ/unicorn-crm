@@ -16,7 +16,7 @@ internal static class ServiceRegistration
     {
         // Register services
         services.AddScoped<IAuthenticationService, AuthenticationService>();
-        services.AddScoped<IApiService, ApiService>();
+        services.AddHttpClient<IApiService, ApiService>();
         services.AddScoped<ITokenService, TokenService>();
     }
 }
