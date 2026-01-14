@@ -51,4 +51,5 @@ public interface IPMApiService
     Task<ResultModel<DocumentTypeDto>> CreateDocumentTypeAsync(DocumentTypeDto documentType);
     Task<ResultModel<List<DocumentTypeDto>>> GetAllDocumentTypesAsync();
     Task<ResultModel<ProjectTypeDto>> CreateProjectTypeAsync(ProjectTypeDto newProjectType);
+    Task<ResultModel<ProjectDto>> AddTopicsToProjectAsync(Guid projectId, List<TopicDto> topics);
 }

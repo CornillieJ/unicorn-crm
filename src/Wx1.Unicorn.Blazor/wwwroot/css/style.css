@@ -15,6 +15,107 @@
     --mi-glow: 0 0 10px rgba(0, 255, 65, 0.5);
     --mi-glow-blue: 0 0 10px rgba(0, 212, 255, 0.5);
     --mi-glow-red: 0 0 10px rgba(255, 51, 102, 0.5);
+    --mi-white: #ffffff;
+    --mi-success-alt: #00cc33;
+    --mi-info-alt: #0099cc;
+    --mi-warning-alt: #ff8800;
+    --mi-accent-alt: #ff8800;
+    --mi-container-bg: rgba(26, 26, 46, 0.8);
+    --mi-data-panel-bg: rgba(22, 33, 62, 0.8);
+    --mi-hover-bg: rgba(0, 255, 65, 0.1);
+    --mi-hover-border: rgba(0, 255, 65, 0.2);
+    --mi-hover-glow: rgba(0, 255, 65, 0.3);
+    --mi-hover-strong: rgba(0, 255, 65, 0.15);
+    --mi-btn-shine: rgba(255, 255, 255, 0.2);
+    --mi-outline-glow: rgba(0, 255, 65, 0.3);
+    --mi-danger-hover: rgba(255, 51, 102, 0.7);
+    --mi-warning-glow: rgba(255, 170, 0, 0.5);
+    --mi-accent-glow: rgba(255, 170, 0, 0.5);
+    --mi-secondary-glow: rgba(255, 255, 255, 0.1);
+    --mi-card-glow: rgba(0, 255, 65, 0.2);
+    --mi-form-glow: rgba(0, 255, 65, 0.3);
+    --mi-scrollbar-glow: rgba(0, 212, 255, 0.2);
+    --mi-icon-color: #ffffff;
+}
+
+/* Light Theme */
+.theme-light {
+    --mi-primary: #0066cc;
+    --mi-secondary: #0099ff;
+    --mi-accent: #ff6600;
+    --mi-warning: #ff8800;
+    --mi-danger: #cc3333;
+    --mi-dark: #f8f9fa;
+    --mi-darker: #ffffff;
+    --mi-light: #e9ecef;
+    --mi-lighter: #dee2e6;
+    --mi-text: #212529;
+    --mi-text-dim: #6c757d;
+    --mi-border: #ced4da;
+    --mi-glow: 0 0 10px rgba(0, 102, 204, 0.3);
+    --mi-glow-blue: 0 0 10px rgba(0, 153, 255, 0.3);
+    --mi-glow-red: 0 0 10px rgba(204, 51, 51, 0.3);
+    --mi-white: #ffffff;
+    --mi-success-alt: #00cc33;
+    --mi-info-alt: #0099cc;
+    --mi-warning-alt: #ff8800;
+    --mi-accent-alt: #ff8800;
+    --mi-container-bg: rgba(233, 236, 239, 0.8);
+    --mi-data-panel-bg: rgba(150, 153, 155, 0.8);
+    --mi-hover-bg: rgba(0, 102, 204, 0.1);
+    --mi-hover-border: rgba(0, 102, 204, 0.2);
+    --mi-hover-glow: rgba(0, 102, 204, 0.3);
+    --mi-hover-strong: rgba(0, 102, 204, 0.15);
+    --mi-btn-shine: rgba(255, 255, 255, 0.2);
+    --mi-outline-glow: rgba(0, 102, 204, 0.3);
+    --mi-danger-hover: rgba(204, 51, 51, 0.7);
+    --mi-warning-glow: rgba(255, 136, 0, 0.5);
+    --mi-accent-glow: rgba(255, 136, 0, 0.5);
+    --mi-secondary-glow: rgba(255, 255, 255, 0.1);
+    --mi-card-glow: rgba(0, 102, 204, 0.2);
+    --mi-form-glow: rgba(0, 102, 204, 0.3);
+    --mi-scrollbar-glow: rgba(0, 153, 255, 0.2);
+    --mi-icon-color: #000000;
+}
+
+/* Dark Theme */
+.theme-dark {
+    --mi-primary: #ffffff;
+    --mi-secondary: #cccccc;
+    --mi-accent: #ff0000;
+    --mi-warning: #ffff00;
+    --mi-danger: #ff0000;
+    --mi-dark: #000000;
+    --mi-darker: #000000;
+    --mi-light: #1a1a1a;
+    --mi-lighter: #333333;
+    --mi-text: #ffffff;
+    --mi-text-dim: #999999;
+    --mi-border: #666666;
+    --mi-glow: 0 0 10px rgba(255, 255, 255, 0.3);
+    --mi-glow-blue: 0 0 10px rgba(204, 204, 204, 0.3);
+    --mi-glow-red: 0 0 10px rgba(255, 0, 0, 0.3);
+    --mi-white: #ffffff;
+    --mi-success-alt: #00cc33;
+    --mi-info-alt: #0099cc;
+    --mi-warning-alt: #ff8800;
+    --mi-accent-alt: #ff8800;
+    --mi-container-bg: rgba(26, 26, 26, 0.8);
+    --mi-data-panel-bg: rgba(51, 51, 51, 0.8);
+    --mi-hover-bg: rgba(255, 255, 255, 0.1);
+    --mi-hover-border: rgba(255, 255, 255, 0.2);
+    --mi-hover-glow: rgba(255, 255, 255, 0.3);
+    --mi-hover-strong: rgba(255, 255, 255, 0.15);
+    --mi-btn-shine: rgba(255, 255, 255, 0.2);
+    --mi-outline-glow: rgba(255, 255, 255, 0.3);
+    --mi-danger-hover: rgba(255, 0, 0, 0.7);
+    --mi-warning-glow: rgba(255, 255, 0, 0.5);
+    --mi-accent-glow: rgba(255, 136, 0, 0.5);
+    --mi-secondary-glow: rgba(255, 255, 255, 0.1);
+    --mi-card-glow: rgba(255, 255, 255, 0.2);
+    --mi-form-glow: rgba(255, 255, 255, 0.3);
+    --mi-scrollbar-glow: rgba(204, 204, 204, 0.2);
+    --mi-icon-color: #ffffff;
 }
 
 body {
@@ -26,7 +127,7 @@ body {
 
 /* Main container styling */
 .container, .container-fluid {
-    background: rgba(26, 26, 46, 0.8);
+    background: var(--mi-container-bg);
     border: 1px solid var(--mi-border);
     border-radius: 8px;
     box-shadow: var(--mi-glow);
@@ -127,7 +228,7 @@ h1, h2, h3, h4, h5, h6 {
     color: var(--mi-primary) !important;
     border: 1px solid var(--mi-primary);
     box-shadow: var(--mi-glow);
-    background: rgba(0, 255, 65, 0.1);
+    background: var(--mi-hover-bg);
 }
 
 /* Buttons */
@@ -149,7 +250,7 @@ h1, h2, h3, h4, h5, h6 {
     left: -100%;
     width: 100%;
     height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    background: linear-gradient(90deg, transparent, var(--mi-btn-shine), transparent);
     transition: left 0.5s;
 }
 
@@ -174,7 +275,7 @@ h1, h2, h3, h4, h5, h6 {
     background: transparent;
     border-color: var(--mi-accent);
     color: var(--mi-accent);
-    box-shadow: inset 0 0 5px rgba(0, 255, 65, 0.3);
+    box-shadow: inset 0 0 5px var(--mi-outline-glow);
 }
 
 .btn-outline-primary:hover {
@@ -186,54 +287,54 @@ h1, h2, h3, h4, h5, h6 {
 .btn-danger {
     background: linear-gradient(45deg, var(--mi-danger), var(--mi-accent));
     border-color: var(--mi-danger);
-    color: white;
+    color: var(--mi-white);
     box-shadow: var(--mi-glow-red);
 }
 
 .btn-danger:hover {
     background: linear-gradient(45deg, var(--mi-accent), var(--mi-danger));
-    box-shadow: 0 0 15px rgba(255, 51, 102, 0.7);
+    box-shadow: var(--mi-danger-hover);
     transform: translateY(-2px);
 }
 
 .btn-success {
-    background: linear-gradient(45deg, #00ff41, #00cc33);
+    background: linear-gradient(45deg, var(--mi-primary), var(--mi-success-alt));
     border-color: var(--mi-primary);
     color: var(--mi-dark);
     box-shadow: var(--mi-glow);
 }
 
 .btn-info {
-    background: linear-gradient(45deg, var(--mi-secondary), #0099cc);
+    background: linear-gradient(45deg, var(--mi-secondary), var(--mi-info-alt));
     border-color: var(--mi-secondary);
     color: var(--mi-dark);
     box-shadow: var(--mi-glow-blue);
 }
 
 .btn-warning {
-    background: linear-gradient(45deg, var(--mi-warning), #ff8800);
+    background: linear-gradient(45deg, var(--mi-warning), var(--mi-warning-alt));
     border-color: var(--mi-warning);
     color: var(--mi-dark);
-    box-shadow: 0 0 10px rgba(255, 170, 0, 0.5);
+    box-shadow: var(--mi-warning-glow);
 }
 .btn-accent {
-    background: linear-gradient(45deg, var(--mi-accent), #ff8800);
+    background: linear-gradient(45deg, var(--mi-accent), var(--mi-accent-alt));
     border-color: var(--mi-accent);
     color: var(--mi-dark);
-    box-shadow: 0 0 10px rgba(255, 170, 0, 0.5);
+    box-shadow: var(--mi-accent-glow);
 }
 .btn-secondary {
     background: linear-gradient(45deg, var(--mi-light), var(--mi-lighter));
     border-color: var(--mi-border);
     color: var(--mi-text);
-    box-shadow: 0 0 5px rgba(255, 255, 255, 0.1);
+    box-shadow: var(--mi-secondary-glow);
 }
 
 /* Cards and panels */
 .card, .bg-light, .bg-white {
     background: linear-gradient(135deg, var(--mi-light) 0%, var(--mi-lighter) 100%) !important;
     border: 1px solid var(--mi-border) !important;
-    box-shadow: 0 0 10px rgba(0, 255, 65, 0.2);
+    box-shadow: var(--mi-card-glow);
     color: var(--mi-text);
 }
 
@@ -256,7 +357,7 @@ h1, h2, h3, h4, h5, h6 {
     background: var(--mi-darker);
     border-color: var(--mi-primary);
     color: var(--mi-text);
-    box-shadow: 0 0 10px rgba(0, 255, 65, 0.3);
+    box-shadow: var(--mi-form-glow);
     outline: none;
 }
 
@@ -286,8 +387,8 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .table-hover tbody tr:hover {
-    background: rgba(0, 255, 65, 0.1);
-    box-shadow: inset 0 0 5px rgba(0, 255, 65, 0.2);
+    background: var(--mi-hover-bg);
+    box-shadow: inset 0 0 5px var(--mi-hover-border);
 }
 
 /* List groups */
@@ -299,9 +400,9 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .list-group-item:hover {
-    background: rgba(0, 255, 65, 0.1);
+    background: var(--mi-hover-bg);
     border-color: var(--mi-primary);
-    box-shadow: 0 0 5px rgba(0, 255, 65, 0.3);
+    box-shadow: 0 0 5px var(--mi-hover-glow);
 }
 
 .list-group-item-action {
@@ -309,7 +410,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .list-group-item-action:hover {
-    background: rgba(0, 255, 65, 0.15);
+    background: var(--mi-hover-strong);
 }
 
 /* Badges */
@@ -346,7 +447,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .alert-danger {
-    background: linear-gradient(45deg, rgba(255, 51, 102, 0.2), rgba(255, 0, 128, 0.2));
+    background: linear-gradient(45deg, var(--mi-danger-hover), var(--mi-accent));
     color: var(--mi-danger);
     border: 1px solid var(--mi-danger);
     box-shadow: var(--mi-glow-red);
@@ -361,7 +462,7 @@ h1, h2, h3, h4, h5, h6 {
 
 /* Icons */
 .bi {
-    color: white;
+    color: var(--mi-icon-color);
 }
 
 /* Special effects */
@@ -408,12 +509,12 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .data-panel {
-    background: rgba(22, 33, 62, 0.8);
+    background: var(--mi-data-panel-bg);
     border: 1px solid var(--mi-border);
     border-radius: 8px;
     padding: 20px;
     margin-bottom: 20px;
-    box-shadow: 0 0 10px rgba(0, 212, 255, 0.2);
+    box-shadow: var(--mi-scrollbar-glow);
     display: flex;
     flex-direction: column;
     justify-content: space-between;

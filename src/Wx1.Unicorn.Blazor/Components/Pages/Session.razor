@@ -557,7 +557,7 @@ else if (sessionResult?.IsSuccess == false)
             if (result.IsSuccess)
             {
                 showSessionModal = false;
-                await LoadSession(editSession.Id);// Reload session data
+                await LoadSession(editSession.Id);
             }
             else
             {
@@ -579,8 +579,8 @@ else if (sessionResult?.IsSuccess == false)
 
             if (result.IsSuccess)
             {
-                await LoadSessionTypes();// Reload list
-                selectedSessionType = result.Data;// Auto-select new type
+                await LoadSessionTypes();
+                selectedSessionType = result.Data;
                 newSessionTypeName = "";
                 showNewSessionTypeInput = false;
             }
@@ -600,8 +600,8 @@ else if (sessionResult?.IsSuccess == false)
 
             if (result.IsSuccess)
             {
-                await LoadTopics();// Reload list
-                selectedTopic = result.Data;// Auto-select new topic
+                await LoadTopics();
+                selectedTopic = result.Data;
                 newTopicName = "";
                 showNewTopicInput = false;
             }
@@ -621,8 +621,8 @@ else if (sessionResult?.IsSuccess == false)
 
             if (result.IsSuccess)
             {
-                await LoadProgressStatuses();// Reload list
-                selectedProgressStatus = result.Data;// Auto-select new status
+                await LoadProgressStatuses();
+                selectedProgressStatus = result.Data;
                 newProgressStatusName = "";
                 showNewProgressStatusInput = false;
             }
@@ -642,8 +642,8 @@ else if (sessionResult?.IsSuccess == false)
 
             if (result.IsSuccess)
             {
-                await LoadRequestStatuses();// Reload list
-                selectedRequestStatus = result.Data;// Auto-select new status
+                await LoadRequestStatuses();
+                selectedRequestStatus = result.Data;
                 newRequestStatusName = "";
                 showNewRequestStatusInput = false;
             }

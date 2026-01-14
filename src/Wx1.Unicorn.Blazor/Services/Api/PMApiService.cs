@@ -221,6 +221,15 @@ public class PMApiService : ApiService, IPMApiService
     {
         return await PostAsync<ProjectTypeDto>("api/projecttypes", newProjectType);
     }
+    public async Task<ResultModel<ProjectDto>> AddTopicsToProjectAsync(Guid projectId, List<TopicDto> topics)
+    {
+        var projectResult = await GetAsync<ProjectDto>("api/projects", projectId);
+        if (!projectResult.IsSuccess) return projectResult;
+        
+        var project = projectResult.Data;
+        project.Topics = topics;
+        return await UpdateProjectAsync(projectId, project);
+    }
 
     public async Task<ResultModel<DocumentTypeDto>> CreateDocumentTypeAsync(DocumentTypeDto documentType)
     {

@@ -1,0 +1,62 @@
+@inject IJSRuntime JS
+
+<div class="btn-group" role="group">
+    <button type="button" class="btn @(currentTheme == 0 ? "btn-primary" : "btn-outline-secondary")" @onclick="() => SetTheme(0)" title="Default Theme">
+        <i class="bi bi-palette"></i>
+    </button>
+    <button type="button" class="btn @(currentTheme == 1 ? "btn-primary" : "btn-outline-secondary")" @onclick="() => SetTheme(1)" title="Light Theme">
+        <i class="bi bi-sun"></i>
+    </button>
+    <button type="button" class="btn @(currentTheme == 2 ? "btn-primary" : "btn-outline-secondary")" @onclick="() => SetTheme(2)" title="Dark Theme">
+        <i class="bi bi-moon"></i>
+    </button>
+</div>
+
+@code {
+    private int currentTheme = 0;
+    private bool isInitialized = false;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender && !isInitialized)
+        {
+            if (await JS.InvokeAsync<string>("localStorage.getItem", "currentTheme") is string savedTheme && int.TryParse(savedTheme, out var themeId))
+            {
+                currentTheme = themeId;
+            }
+            else
+            {
+                currentTheme = 0;
+            }
+            
+            ApplyThemeStyles(currentTheme);
+            isInitialized = true;
+            StateHasChanged();
+        }
+    }
+
+    private void SetTheme(int themeId)
+    {
+        currentTheme = themeId;
+        JS.InvokeVoidAsync("localStorage.setItem", "currentTheme", themeId.ToString());
+        
+        ApplyThemeStyles(themeId);
+    }
+
+    private void ApplyThemeStyles(int themeId)
+    {
+        JS.InvokeVoidAsync("document.body.classList.remove", "theme-light", "theme-dark");
+        
+        var themeClass = themeId switch
+        {
+            0 => "",
+            1 => "theme-light", 
+            2 => "theme-dark"
+        };
+        
+        if (!string.IsNullOrEmpty(themeClass))
+        {
+            JS.InvokeVoidAsync("document.body.classList.add", themeClass);
+        }
+    }
+}
