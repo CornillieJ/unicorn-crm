@@ -22,6 +22,9 @@
         <a class="btn btn-outline-info" href="/Meetings">
             <i class="bi bi-people"></i> Meetings
         </a>
+        <a class="btn btn-outline-warning" href="/Calendar">
+            <i class="bi bi-calendar3"></i> Kalender
+        </a>
         <a class="btn btn-outline-secondary" href="/">
             <i class="bi bi-house"></i> Home
         </a>
@@ -53,20 +56,22 @@ else if (meetingResult?.IsSuccess == true)
                 <div class="mb-3 d-flex justify-content-between align-items-center border-bottom pb-3 mb-3">
                     <h4 class="glow-text">@meeting.Name</h4>
                     <div class="d-flex flex-column justify-content-center align-items-end">
-                    @if (!string.IsNullOrEmpty(meeting.RequestStatus?.Name))
-                    {
-                        <div class="d-flex justify-content-between">
-                            <span class="text-muted">Aanvraag: </span>
-                            <span class="badge bg-primary d-flex align-items-center">@meeting.RequestStatus.Name</span>
-                        </div>
-                    }
-                    @if (!string.IsNullOrEmpty(meeting.ProgressStatus?.Name))
-                    {
-                        <div class="d-flex justify-content-between">
-                            <span class="text-muted">Status: </span>
-                            <span class="badge bg-secondary d-flex align-items-center">@meeting.ProgressStatus.Name</span>
-                        </div>
-                    }
+                        @if (!string.IsNullOrEmpty(meeting.RequestStatus?.Name))
+                        {
+                            <div class="d-flex justify-content-between">
+                                <span class="text-muted">Aanvraag: </span>
+                                <span
+                                    class="badge bg-primary d-flex align-items-center">@meeting.RequestStatus.Name</span>
+                            </div>
+                        }
+                        @if (!string.IsNullOrEmpty(meeting.ProgressStatus?.Name))
+                        {
+                            <div class="d-flex justify-content-between">
+                                <span class="text-muted">Status: </span>
+                                <span
+                                    class="badge bg-secondary d-flex align-items-center">@meeting.ProgressStatus.Name</span>
+                            </div>
+                        }
                     </div>
                 </div>
 
@@ -97,8 +102,7 @@ else if (meetingResult?.IsSuccess == true)
                     </div>
                 }
             </div>
-        </div>
-
+            
         <div class="col-md-6">
             <div class="intelligence-header d-flex justify-content-between align-items-center">
                 <h5 class="glow-text mb-0"><i class="bi bi-file-earmark-lock"></i> DOCUMENTEN</h5>
@@ -151,6 +155,8 @@ else if (meetingResult?.IsSuccess == true)
             </div>
         </div>
 
+        </div>
+
         <div class="col-md-4">
             <div class="intelligence-header">
                 <h5 class="glow-text"><i class="bi bi-gear"></i> Meetings INSTELLINGEN</h5>
@@ -188,19 +194,19 @@ else if (meetingResult?.IsSuccess == true)
                     </div>
                 }
 
-                @if (meeting.Sessions?.Any() == true)
-                {
-                    <div class="mt-3">
-                        <div class="intelligence-header">
-                            <h6 class="glow-text"><i class="bi bi-clock-history"></i> TIJDSPLANNING
-                                (@meeting.Sessions.Count)</h6>
-                        </div>
+                <div class="mt-3">
+                    <div class="intelligence-header">
+                        <h6 class="glow-text"><i class="bi bi-clock-history"></i> TIJDSPLANNING
+                            (@meeting.Sessions.Count)</h6>
+                        <button class="btn btn-primary btn-sm" @onclick="ShowAddSessionModal">
+                            <i class="bi bi-plus-circle"></i> Sessie Toevoegen
+                        </button>
+                    </div>
+                    @if (meeting.Sessions?.Any() == true)
+                    {
                         <div class="data-panel border">
                             <div class="d-flex justify-content-between align-items-center mb-5">
                                 <h6 class="mb-0">Sessies</h6>
-                                <button class="btn btn-primary btn-sm" @onclick="ShowAddSessionModal">
-                                    <i class="bi bi-plus-circle"></i> Sessie Toevoegen
-                                </button>
                             </div>
                             <div class="timesheet">
                                 @foreach (var session in meeting.Sessions.OrderBy(s => s.StartDateTime))
@@ -222,7 +228,7 @@ else if (meetingResult?.IsSuccess == true)
                                                             class="d-flex flex-column align-items-center border-start ps-2">
                                                             <strong>@session.StartDateTime.ToString("dd/MM HH:mm")</strong>
                                                             <span class="text-muted">|
-                                                        </span>
+                                                            </span>
                                                             <strong>@session.EndDateTime.ToString("dd/MM HH:mm")</strong>
                                                         </div>
                                                     </div>
@@ -253,23 +259,21 @@ else if (meetingResult?.IsSuccess == true)
                                 }
                             </div>
                         </div>
-                    </div>
-                }
-                else
-                {
-                    <div class="mt-3">
-                        <div class="intelligence-header">
-                            <h6 class="glow-text"><i class="bi bi-clock-history"></i> TIJDSPLANNING</h6>
+                    }
+                    else
+                    {
+                        <div class="mt-3">
+                            <div class="data-panel">
+                                <small class="text-muted">
+                                    <i class="bi bi-info-circle"></i> Geen sessies gepland
+                                </small>
+                            </div>
                         </div>
-                        <div class="data-panel">
-                            <small class="text-muted">
-                                <i class="bi bi-info-circle"></i> Geen sessies gepland
-                            </small>
-                        </div>
-                    </div>
-                }
+                    }
+                </div>
             </div>
         </div>
+        
     </div>
 }
 else if (meetingResult?.IsSuccess == false)
@@ -849,8 +853,8 @@ else if (meetingResult?.IsSuccess == false)
                     </div>
                     <div class="mb-3">
                         <label class="form-label text-primary">Document</label>
-                        <InputFile class="form-control" OnChange="HandleFileSelected" 
-                                  style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);" />
+                        <InputFile class="form-control" OnChange="HandleFileSelected"
+                                   style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
                     </div>
                     <div class="mb-3">
                         <label class="form-label text-primary">Document Naam</label>
@@ -869,7 +873,8 @@ else if (meetingResult?.IsSuccess == false)
                     <button type="button" class="btn btn-secondary" @onclick="() => showUploadDocumentModal = false">
                         Annuleren
                     </button>
-                    <button type="button" class="btn btn-primary" @onclick="UploadDocument" disabled="@(selectedFile == null)">
+                    <button type="button" class="btn btn-primary" @onclick="UploadDocument"
+                            disabled="@(selectedFile == null)">
                         <i class="bi bi-upload"></i> Uploaden
                     </button>
                 </div>
@@ -1462,13 +1467,13 @@ else if (meetingResult?.IsSuccess == false)
         try
         {
             using var content = new MultipartFormDataContent();
-            
+
             // Add file content
-            using var fileStream = selectedFile.OpenReadStream(maxAllowedSize: 10 * 1024 * 1024); // 10MB limit
+            using var fileStream = selectedFile.OpenReadStream(maxAllowedSize: 10 * 1024 * 1024);// 10MB limit
             using var fileContent = new StreamContent(fileStream);
             fileContent.Headers.ContentType = new System.Net.Http.Headers.MediaTypeHeaderValue(selectedFile.ContentType);
             content.Add(fileContent, "File", selectedFile.Name);
-            
+
             // Create SimpleDocumentDto
             var fileName = string.IsNullOrEmpty(documentName) ? selectedFile.Name : documentName;
             var documentDto = new DocumentDto
@@ -1479,7 +1484,7 @@ else if (meetingResult?.IsSuccess == false)
                 Meetings = [meetingResult!.Data],
                 MeetingIds = [meetingResult.Data.Id]
             };
-            
+
             // Add document DTO as form data (not JSON)
             content.Add(new StringContent(documentDto.Name), "DocumentDto.Name");
             content.Add(new StringContent(documentDto.Description ?? ""), "DocumentDto.Description");
@@ -1488,9 +1493,9 @@ else if (meetingResult?.IsSuccess == false)
             {
                 content.Add(new StringContent(id.ToString()), "DocumentDto.MeetingIds");
             }
-            
+
             var result = await PMApiService.UploadDocumentAsync(content);
-            
+
             if (result.IsSuccess)
             {
                 showUploadDocumentModal = false;
@@ -1551,11 +1556,11 @@ else if (meetingResult?.IsSuccess == false)
         {
             var newDocumentType = new DocumentTypeDto { Name = newDocumentTypeText.Trim() };
             var result = await PMApiService.CreateDocumentTypeAsync(newDocumentType);
-            
+
             if (result.IsSuccess)
             {
-                await LoadDocumentTypes(); // Reload the list
-                selectedDocumentType = result.Data; // Auto-select the new type
+                await LoadDocumentTypes();// Reload the list
+                selectedDocumentType = result.Data;// Auto-select the new type
                 newDocumentTypeText = "";
             }
             else
