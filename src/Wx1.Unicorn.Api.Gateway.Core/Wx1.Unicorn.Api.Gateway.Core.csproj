@@ -17,6 +17,7 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Wx1.Unicorn.Api.Contracts\Wx1.Unicorn.Api.Contracts.csproj" />
+    <ProjectReference Include="..\Wx1.Unicorn.Api.Crm.Core\Wx1.Unicorn.Api.Crm.Core.csproj" />
     <ProjectReference Include="..\Wx1.Unicorn.Api.Shared\Wx1.Unicorn.Api.Shared.csproj" />
   </ItemGroup>
 </Project>
