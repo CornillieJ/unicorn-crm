@@ -325,7 +325,7 @@ public static class ToRequestModelExtensions
         {
             Name = dto.Name,
             Description = dto.Description,
-            SessionIds = dto.Sessions?.Select(s=>s.Id)??[],
+            SessionIds = dto.Sessions?.Select(s => s.Id) ?? [],
         };
     }
 

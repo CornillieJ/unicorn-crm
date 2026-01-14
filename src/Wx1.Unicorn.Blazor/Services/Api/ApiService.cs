@@ -5,6 +5,7 @@ using Wx1.Unicorn.Blazor.Exceptions;
 using Wx1.Unicorn.Blazor.Extensions;
 using Wx1.Unicorn.Blazor.Helpers;
 using Wx1.Unicorn.Blazor.Services.Api.Interfaces;
+
 namespace Wx1.Unicorn.Blazor.Services.Api;
 
 public class ApiService : IApiService

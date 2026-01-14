@@ -6,18 +6,21 @@ using Wx1.Unicorn.Blazor.Services.Api.Interfaces;
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
-builder.Services.AddRazorComponents()
-    .AddInteractiveServerComponents();
+builder.Services.AddRazorComponents().AddInteractiveServerComponents();
 
 // Register API services
 builder.Services.AddHttpClient<ICrmApiService, CrmApiService>(client =>
 {
-    client.BaseAddress = new Uri(builder.Configuration["CRMApiSettings:BaseUrl"] ?? "https://localhost:7001/");
+    client.BaseAddress = new Uri(
+        builder.Configuration["CRMApiSettings:BaseUrl"] ?? "https://localhost:7001/"
+    );
 });
 
 builder.Services.AddHttpClient<IPMApiService, PMApiService>(client =>
 {
-    client.BaseAddress = new Uri(builder.Configuration["PMApiSettings:BaseUrl"] ?? "https://localhost:7259");
+    client.BaseAddress = new Uri(
+        builder.Configuration["PMApiSettings:BaseUrl"] ?? "https://localhost:7259"
+    );
 });
 
 builder.Services.AddSingleton<ITokenService, TokenService>();
@@ -37,7 +40,6 @@ app.UseHttpsRedirection();
 app.UseStaticFiles();
 app.UseAntiforgery();
 
-app.MapRazorComponents<App>()
-    .AddInteractiveServerRenderMode();
+app.MapRazorComponents<App>().AddInteractiveServerRenderMode();
 
 app.Run();

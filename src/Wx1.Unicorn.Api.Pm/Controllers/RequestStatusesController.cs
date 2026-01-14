@@ -13,7 +13,11 @@ public class RequestStatusesController
 {
     private readonly ISessionsService _sessionsService;
 
-    public RequestStatusesController(IRequestStatusService requestStatusService, ISessionsService sessionsService, IMapper mapper)
+    public RequestStatusesController(
+        IRequestStatusService requestStatusService,
+        ISessionsService sessionsService,
+        IMapper mapper
+    )
         : base(requestStatusService, mapper)
     {
         _sessionsService = sessionsService;

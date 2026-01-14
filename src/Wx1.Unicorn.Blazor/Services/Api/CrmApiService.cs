@@ -3,23 +3,26 @@ using Wx1.Unicorn.Api.Contracts.Dtos.Crm;
 using Wx1.Unicorn.Api.Gateway.Core.Services.Api.Interfaces;
 using Wx1.Unicorn.Api.Shared;
 using Wx1.Unicorn.Api.Shared.Services.Models.ResultModels;
-using Wx1.Unicorn.Blazor.Services.Api.Interfaces;
 using Wx1.Unicorn.Blazor.Exceptions;
 using Wx1.Unicorn.Blazor.Extensions;
 using Wx1.Unicorn.Blazor.Helpers;
+using Wx1.Unicorn.Blazor.Services.Api.Interfaces;
 
 namespace Wx1.Unicorn.Blazor.Services.Api;
 
 public class CrmApiService : ApiService, ICrmApiService
 {
-    public CrmApiService(HttpClient httpClient, ITokenService tokenService) : base(httpClient, tokenService) {}
+    public CrmApiService(HttpClient httpClient, ITokenService tokenService)
+        : base(httpClient, tokenService) { }
 
     public async Task<ResultModel<List<CountryDto>>> GetCountriesAsync()
     {
         return await GetAsync<List<CountryDto>>("api/countries");
     }
 
-    public async Task<ResultModel<List<OrganisationDto>>> GetOrganisationsByCountryAsync(Guid countryId)
+    public async Task<ResultModel<List<OrganisationDto>>> GetOrganisationsByCountryAsync(
+        Guid countryId
+    )
     {
         return await GetAsync<List<OrganisationDto>>($"api/countries/{countryId}/organisations");
     }
@@ -34,12 +37,17 @@ public class CrmApiService : ApiService, ICrmApiService
         return await GetAsync<List<OrganisationTypeDto>>("api/organisationtypes");
     }
 
-    public async Task<ResultModel<OrganisationDto>> CreateOrganisationAsync(OrganisationDto organisation)
+    public async Task<ResultModel<OrganisationDto>> CreateOrganisationAsync(
+        OrganisationDto organisation
+    )
     {
         return await PostAsync<OrganisationDto>("api/organisations", organisation);
     }
 
-    public async Task<ResultModel<OrganisationDto>> UpdateOrganisationAsync(Guid organisationId, OrganisationDto organisation)
+    public async Task<ResultModel<OrganisationDto>> UpdateOrganisationAsync(
+        Guid organisationId,
+        OrganisationDto organisation
+    )
     {
         organisation.Id = organisationId;
         return await PutAsync<OrganisationDto>("api/organisations", organisation);
@@ -55,9 +63,13 @@ public class CrmApiService : ApiService, ICrmApiService
         return await GetAsync<List<DepartmentDto>>("api/departments");
     }
 
-    public async Task<ResultModel<List<DepartmentDto>>> GetDepartmentsByOrganisationAsync(Guid organisationId)
+    public async Task<ResultModel<List<DepartmentDto>>> GetDepartmentsByOrganisationAsync(
+        Guid organisationId
+    )
     {
-        return await GetAsync<List<DepartmentDto>>($"api/organisations/{organisationId}/departments");
+        return await GetAsync<List<DepartmentDto>>(
+            $"api/organisations/{organisationId}/departments"
+        );
     }
 
     public async Task<ResultModel<DepartmentDto>> GetDepartmentAsync(Guid departmentId)
@@ -70,7 +82,10 @@ public class CrmApiService : ApiService, ICrmApiService
         return await PostAsync<DepartmentDto>("api/departments", department);
     }
 
-    public async Task<ResultModel<DepartmentDto>> UpdateDepartmentAsync(Guid departmentId, DepartmentDto department)
+    public async Task<ResultModel<DepartmentDto>> UpdateDepartmentAsync(
+        Guid departmentId,
+        DepartmentDto department
+    )
     {
         department.Id = departmentId;
         return await PutAsync<DepartmentDto>("api/departments", department);
@@ -90,18 +105,22 @@ public class CrmApiService : ApiService, ICrmApiService
     {
         return await GetAsync<List<PersonDto>>("api/people");
     }
+
     public async Task<ResultModel<PersonDto>> GetPersonAsync(Guid personId)
     {
         return await GetAsync<PersonDto>("api/people", personId);
     }
+
     public Task<ResultModel<PersonDto>> CreatePersonAsync(PersonDto person)
     {
         return PostAsync<PersonDto>("api/people", person);
     }
+
     public Task<ResultModel<bool>> DeletePersonAsync(Guid personId)
     {
         return DeleteAsync("api/people", personId);
     }
+
     public async Task<ResultModel<bool>> DeleteDocumentAsync(Guid documentId)
     {
         return await DeleteAsync("api/documents", documentId);
@@ -161,17 +180,23 @@ public class CrmApiService : ApiService, ICrmApiService
         return await PostAsync<PositionDto>("api/positions", position);
     }
 
-    public async Task<ResultModel<HistoryTypeDto>> CreateHistoryTypeAsync(HistoryTypeDto historyType)
+    public async Task<ResultModel<HistoryTypeDto>> CreateHistoryTypeAsync(
+        HistoryTypeDto historyType
+    )
     {
         return await PostAsync<HistoryTypeDto>("api/historytypes", historyType);
     }
 
-    public async Task<ResultModel<InsightTypeDto>> CreateInsightTypeAsync(InsightTypeDto insightType)
+    public async Task<ResultModel<InsightTypeDto>> CreateInsightTypeAsync(
+        InsightTypeDto insightType
+    )
     {
         return await PostAsync<InsightTypeDto>("api/insighttypes", insightType);
     }
 
-    public async Task<ResultModel<DocumentTypeDto>> CreateDocumentTypeAsync(DocumentTypeDto documentType)
+    public async Task<ResultModel<DocumentTypeDto>> CreateDocumentTypeAsync(
+        DocumentTypeDto documentType
+    )
     {
         return await PostAsync<DocumentTypeDto>("api/documenttypes", documentType);
     }
@@ -181,7 +206,10 @@ public class CrmApiService : ApiService, ICrmApiService
         return await PostAsync<ServiceDto>("api/services", service);
     }
 
-    public async Task<ResultModel<ServiceDto>> UpdateServiceAsync(Guid serviceId, ServiceDto service)
+    public async Task<ResultModel<ServiceDto>> UpdateServiceAsync(
+        Guid serviceId,
+        ServiceDto service
+    )
     {
         service.Id = serviceId;
         return await PutAsync<ServiceDto>("api/services", service);
@@ -197,16 +225,27 @@ public class CrmApiService : ApiService, ICrmApiService
         return await PostAsync<AmenityDto>("api/amenities", amenity);
     }
 
-    public async Task<ResultModel<List<LicensePlateDto>>> CreateNewLicensePlates(Guid personId, List<LicensePlateDto> plates)
+    public async Task<ResultModel<List<LicensePlateDto>>> CreateNewLicensePlates(
+        Guid personId,
+        List<LicensePlateDto> plates
+    )
     {
         var allPlatesResult = await GetAsync<List<LicensePlateDto>>("api/licenseplates");
-        if (!allPlatesResult.IsSuccess) return ResultModel<List<LicensePlateDto>>.Failure(allPlatesResult.ErrorType, allPlatesResult.Errors);
+        if (!allPlatesResult.IsSuccess)
+            return ResultModel<List<LicensePlateDto>>.Failure(
+                allPlatesResult.ErrorType,
+                allPlatesResult.Errors
+            );
         var personResult = await GetAsync<PersonDto>("api/people", personId);
-        if (!personResult.IsSuccess) return ResultModel<List<LicensePlateDto>>.Failure(personResult.ErrorType, personResult.Errors);
-        
+        if (!personResult.IsSuccess)
+            return ResultModel<List<LicensePlateDto>>.Failure(
+                personResult.ErrorType,
+                personResult.Errors
+            );
+
         var newPlates = plates.Where(p => allPlatesResult.Data.All(lp => lp.Plate != p.Plate));
         var existingPlates = plates.Where(p => allPlatesResult.Data.Any(lp => lp.Plate == p.Plate));
-        
+
         var output = new List<LicensePlateDto>();
 
         foreach (var plate in newPlates)
@@ -218,22 +257,26 @@ public class CrmApiService : ApiService, ICrmApiService
         foreach (var plate in existingPlates)
         {
             var plateToUpdate = allPlatesResult.Data.FirstOrDefault(p => p.Plate == plate.Plate);
-            if (plateToUpdate is null) continue;
-            
+            if (plateToUpdate is null)
+                continue;
+
             plateToUpdate.People.ToList().Add(personResult.Data);
-            
+
             var putResult = await PutAsync<LicensePlateDto>("api/licenseplates", plateToUpdate);
-            if (putResult.IsSuccess) 
+            if (putResult.IsSuccess)
                 output.Add(putResult.Data);
         }
         return new ResultModel<List<LicensePlateDto>>(output);
     }
-    public async Task<ResultModel<DocumentDto>> UploadDocumentAsync(MultipartFormDataContent content)
+
+    public async Task<ResultModel<DocumentDto>> UploadDocumentAsync(
+        MultipartFormDataContent content
+    )
     {
         return await ErrorHandlingService.TryAsync(async () =>
         {
             TokenService.ApplyTokenToHttpClient(HttpClient);
-            
+
             var response = await HttpClient.PostAsync("api/documents/upload", content);
             if (!response.IsSuccessStatusCode)
                 await HandleErrorResponse(response);
@@ -241,7 +284,10 @@ public class CrmApiService : ApiService, ICrmApiService
         });
     }
 
-    public async Task<ResultModel<CountryDto>> UpdateCountryAsync(Guid countryId, CountryDto country)
+    public async Task<ResultModel<CountryDto>> UpdateCountryAsync(
+        Guid countryId,
+        CountryDto country
+    )
     {
         country.Id = countryId;
         return await PutAsync<CountryDto>("api/countries", country);
@@ -256,6 +302,7 @@ public class CrmApiService : ApiService, ICrmApiService
     {
         return await DeleteAsync("api/countries", countryId);
     }
+
     public async Task<ResultModel<OrganisationDto>> GetOrganisationByIdAsync(Guid organisationId)
     {
         return await GetAsync<OrganisationDto>("api/organisations", organisationId);

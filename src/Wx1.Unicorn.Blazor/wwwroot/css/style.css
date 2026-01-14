@@ -3,8 +3,8 @@
     --mi-primary: #00ff41;
     --mi-secondary: #00d4ff;
     --mi-accent: #ff0080;
-    --mi-warning: #ffaa00;
-    --mi-danger: #ff3366;
+    --mi-warning: #fa0;
+    --mi-danger: #f36;
     --mi-dark: #0a0a0f;
     --mi-darker: #050508;
     --mi-light: #1a1a2e;
@@ -12,110 +12,110 @@
     --mi-text: #e0e0e0;
     --mi-text-dim: #a0a0a0;
     --mi-border: #2a2a3e;
-    --mi-glow: 0 0 10px rgba(0, 255, 65, 0.5);
-    --mi-glow-blue: 0 0 10px rgba(0, 212, 255, 0.5);
-    --mi-glow-red: 0 0 10px rgba(255, 51, 102, 0.5);
-    --mi-white: #ffffff;
-    --mi-success-alt: #00cc33;
-    --mi-info-alt: #0099cc;
-    --mi-warning-alt: #ff8800;
-    --mi-accent-alt: #ff8800;
-    --mi-container-bg: rgba(26, 26, 46, 0.8);
-    --mi-data-panel-bg: rgba(22, 33, 62, 0.8);
-    --mi-hover-bg: rgba(0, 255, 65, 0.1);
-    --mi-hover-border: rgba(0, 255, 65, 0.2);
-    --mi-hover-glow: rgba(0, 255, 65, 0.3);
-    --mi-hover-strong: rgba(0, 255, 65, 0.15);
-    --mi-btn-shine: rgba(255, 255, 255, 0.2);
-    --mi-outline-glow: rgba(0, 255, 65, 0.3);
-    --mi-danger-hover: rgba(255, 51, 102, 0.7);
-    --mi-warning-glow: rgba(255, 170, 0, 0.5);
-    --mi-accent-glow: rgba(255, 170, 0, 0.5);
-    --mi-secondary-glow: rgba(255, 255, 255, 0.1);
-    --mi-card-glow: rgba(0, 255, 65, 0.2);
-    --mi-form-glow: rgba(0, 255, 65, 0.3);
-    --mi-scrollbar-glow: rgba(0, 212, 255, 0.2);
-    --mi-icon-color: #ffffff;
+    --mi-glow: 0 0 10px rgb(0 255 65 / 50%);
+    --mi-glow-blue: 0 0 10px rgb(0 212 255 / 50%);
+    --mi-glow-red: 0 0 10px rgb(255 51 102 / 50%);
+    --mi-white: #fff;
+    --mi-success-alt: #0c3;
+    --mi-info-alt: #09c;
+    --mi-warning-alt: #f80;
+    --mi-accent-alt: #f80;
+    --mi-container-bg: rgb(26 26 46 / 80%);
+    --mi-data-panel-bg: rgb(22 33 62 / 80%);
+    --mi-hover-bg: rgb(0 255 65 / 10%);
+    --mi-hover-border: rgb(0 255 65 / 20%);
+    --mi-hover-glow: rgb(0 255 65 / 30%);
+    --mi-hover-strong: rgb(0 255 65 / 15%);
+    --mi-btn-shine: rgb(255 255 255 / 20%);
+    --mi-outline-glow: rgb(0 255 65 / 30%);
+    --mi-danger-hover: rgb(255 51 102 / 70%);
+    --mi-warning-glow: rgb(255 170 0 / 50%);
+    --mi-accent-glow: rgb(255 170 0 / 50%);
+    --mi-secondary-glow: rgb(255 255 255 / 10%);
+    --mi-card-glow: rgb(0 255 65 / 20%);
+    --mi-form-glow: rgb(0 255 65 / 30%);
+    --mi-scrollbar-glow: rgb(0 212 255 / 20%);
+    --mi-icon-color: #fff;
 }
 
 /* Light Theme */
 .theme-light {
-    --mi-primary: #0066cc;
-    --mi-secondary: #0099ff;
-    --mi-accent: #ff6600;
-    --mi-warning: #ff8800;
-    --mi-danger: #cc3333;
+    --mi-primary: #06c;
+    --mi-secondary: #09f;
+    --mi-accent: #f60;
+    --mi-warning: #f80;
+    --mi-danger: #c33;
     --mi-dark: #f8f9fa;
-    --mi-darker: #ffffff;
+    --mi-darker: #fff;
     --mi-light: #e9ecef;
     --mi-lighter: #dee2e6;
     --mi-text: #212529;
     --mi-text-dim: #6c757d;
     --mi-border: #ced4da;
-    --mi-glow: 0 0 10px rgba(0, 102, 204, 0.3);
-    --mi-glow-blue: 0 0 10px rgba(0, 153, 255, 0.3);
-    --mi-glow-red: 0 0 10px rgba(204, 51, 51, 0.3);
-    --mi-white: #ffffff;
-    --mi-success-alt: #00cc33;
-    --mi-info-alt: #0099cc;
-    --mi-warning-alt: #ff8800;
-    --mi-accent-alt: #ff8800;
-    --mi-container-bg: rgba(233, 236, 239, 0.8);
-    --mi-data-panel-bg: rgba(156, 199, 199, 0.8);
-    --mi-hover-bg: rgba(0, 102, 204, 0.1);
-    --mi-hover-border: rgba(0, 102, 204, 0.2);
-    --mi-hover-glow: rgba(0, 102, 204, 0.3);
-    --mi-hover-strong: rgba(0, 102, 204, 0.15);
-    --mi-btn-shine: rgba(255, 255, 255, 0.2);
-    --mi-outline-glow: rgba(0, 102, 204, 0.3);
-    --mi-danger-hover: rgba(204, 51, 51, 0.7);
-    --mi-warning-glow: rgba(255, 136, 0, 0.5);
-    --mi-accent-glow: rgba(255, 136, 0, 0.5);
-    --mi-secondary-glow: rgba(255, 255, 255, 0.1);
-    --mi-card-glow: rgba(0, 102, 204, 0.2);
-    --mi-form-glow: rgba(0, 102, 204, 0.3);
-    --mi-scrollbar-glow: rgba(0, 153, 255, 0.2);
-    --mi-icon-color: #000000;
+    --mi-glow: 0 0 10px rgb(0 102 204 / 30%);
+    --mi-glow-blue: 0 0 10px rgb(0 153 255 / 30%);
+    --mi-glow-red: 0 0 10px rgb(204 51 51 / 30%);
+    --mi-white: #fff;
+    --mi-success-alt: #0c3;
+    --mi-info-alt: #09c;
+    --mi-warning-alt: #f80;
+    --mi-accent-alt: #f80;
+    --mi-container-bg: rgb(233 236 239 / 80%);
+    --mi-data-panel-bg: rgb(156 199 199 / 80%);
+    --mi-hover-bg: rgb(0 102 204 / 10%);
+    --mi-hover-border: rgb(0 102 204 / 20%);
+    --mi-hover-glow: rgb(0 102 204 / 30%);
+    --mi-hover-strong: rgb(0 102 204 / 15%);
+    --mi-btn-shine: rgb(255 255 255 / 20%);
+    --mi-outline-glow: rgb(0 102 204 / 30%);
+    --mi-danger-hover: rgb(204 51 51 / 70%);
+    --mi-warning-glow: rgb(255 136 0 / 50%);
+    --mi-accent-glow: rgb(255 136 0 / 50%);
+    --mi-secondary-glow: rgb(255 255 255 / 10%);
+    --mi-card-glow: rgb(0 102 204 / 20%);
+    --mi-form-glow: rgb(0 102 204 / 30%);
+    --mi-scrollbar-glow: rgb(0 153 255 / 20%);
+    --mi-icon-color: #000;
 }
 
 /* Dark Theme */
 .theme-dark {
-    --mi-primary: #ffffff;
-    --mi-secondary: #cccccc;
-    --mi-accent: #ff0000;
-    --mi-warning: #ffff00;
-    --mi-danger: #ff0000;
-    --mi-dark: #000000;
-    --mi-darker: #000000;
+    --mi-primary: #fff;
+    --mi-secondary: #ccc;
+    --mi-accent: #f00;
+    --mi-warning: #ff0;
+    --mi-danger: #f00;
+    --mi-dark: #000;
+    --mi-darker: #000;
     --mi-light: #1a1a1a;
-    --mi-lighter: #333333;
-    --mi-text: #ffffff;
-    --mi-text-dim: #999999;
-    --mi-border: #666666;
-    --mi-glow: 0 0 10px rgba(255, 255, 255, 0.3);
-    --mi-glow-blue: 0 0 10px rgba(204, 204, 204, 0.3);
-    --mi-glow-red: 0 0 10px rgba(255, 0, 0, 0.3);
-    --mi-white: #ffffff;
-    --mi-success-alt: #00cc33;
-    --mi-info-alt: #0099cc;
-    --mi-warning-alt: #ff8800;
-    --mi-accent-alt: #ff8800;
-    --mi-container-bg: rgba(26, 26, 26, 0.8);
-    --mi-data-panel-bg: rgba(51, 51, 51, 0.8);
-    --mi-hover-bg: rgba(255, 255, 255, 0.1);
-    --mi-hover-border: rgba(255, 255, 255, 0.2);
-    --mi-hover-glow: rgba(255, 255, 255, 0.3);
-    --mi-hover-strong: rgba(255, 255, 255, 0.15);
-    --mi-btn-shine: rgba(255, 255, 255, 0.2);
-    --mi-outline-glow: rgba(255, 255, 255, 0.3);
-    --mi-danger-hover: rgba(255, 0, 0, 0.7);
-    --mi-warning-glow: rgba(255, 255, 0, 0.5);
-    --mi-accent-glow: rgba(255, 136, 0, 0.5);
-    --mi-secondary-glow: rgba(255, 255, 255, 0.1);
-    --mi-card-glow: rgba(255, 255, 255, 0.2);
-    --mi-form-glow: rgba(255, 255, 255, 0.3);
-    --mi-scrollbar-glow: rgba(204, 204, 204, 0.2);
-    --mi-icon-color: #ffffff;
+    --mi-lighter: #333;
+    --mi-text: #fff;
+    --mi-text-dim: #999;
+    --mi-border: #666;
+    --mi-glow: 0 0 10px rgb(255 255 255 / 30%);
+    --mi-glow-blue: 0 0 10px rgb(204 204 204 / 30%);
+    --mi-glow-red: 0 0 10px rgb(255 0 0 / 30%);
+    --mi-white: #fff;
+    --mi-success-alt: #0c3;
+    --mi-info-alt: #09c;
+    --mi-warning-alt: #f80;
+    --mi-accent-alt: #f80;
+    --mi-container-bg: rgb(26 26 26 / 80%);
+    --mi-data-panel-bg: rgb(51 51 51 / 80%);
+    --mi-hover-bg: rgb(255 255 255 / 10%);
+    --mi-hover-border: rgb(255 255 255 / 20%);
+    --mi-hover-glow: rgb(255 255 255 / 30%);
+    --mi-hover-strong: rgb(255 255 255 / 15%);
+    --mi-btn-shine: rgb(255 255 255 / 20%);
+    --mi-outline-glow: rgb(255 255 255 / 30%);
+    --mi-danger-hover: rgb(255 0 0 / 70%);
+    --mi-warning-glow: rgb(255 255 0 / 50%);
+    --mi-accent-glow: rgb(255 136 0 / 50%);
+    --mi-secondary-glow: rgb(255 255 255 / 10%);
+    --mi-card-glow: rgb(255 255 255 / 20%);
+    --mi-form-glow: rgb(255 255 255 / 30%);
+    --mi-scrollbar-glow: rgb(204 204 204 / 20%);
+    --mi-icon-color: #fff;
 }
 
 body {
@@ -243,7 +243,7 @@ h1, h2, h3, h4, h5, h6 {
     overflow: hidden;
 }
 
-.btn:before {
+.btn::before {
     content: '';
     position: absolute;
     top: 0;
@@ -254,7 +254,7 @@ h1, h2, h3, h4, h5, h6 {
     transition: left 0.5s;
 }
 
-.btn:hover:before {
+.btn:hover::before {
     left: 100%;
 }
 
@@ -317,12 +317,14 @@ h1, h2, h3, h4, h5, h6 {
     color: var(--mi-dark);
     box-shadow: var(--mi-warning-glow);
 }
+
 .btn-accent {
     background: linear-gradient(45deg, var(--mi-accent), var(--mi-accent-alt));
     border-color: var(--mi-accent);
     color: var(--mi-dark);
     box-shadow: var(--mi-accent-glow);
 }
+
 .btn-secondary {
     background: linear-gradient(45deg, var(--mi-light), var(--mi-lighter));
     border-color: var(--mi-border);
@@ -435,10 +437,12 @@ h1, h2, h3, h4, h5, h6 {
     background: var(--mi-primary) !important;
     color: var(--mi-dark) !important;
 }
+
 /* inputs */
 .form-check-input:checked{
     background-color: var(--mi-primary) !important;
 }
+
 /* Alerts */
 .alert {
     border: none;
@@ -528,8 +532,10 @@ h1, h2, h3, h4, h5, h6 {
 
 .text-muted {
     --bs-text-opacity: 1;
+
     color: var(--mi-secondary) !important;
 }
+
 /* Scrollbar styling */
 ::-webkit-scrollbar {
     width: 8px;
