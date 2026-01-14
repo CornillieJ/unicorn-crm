@@ -198,7 +198,7 @@ else if (eventResult?.IsSuccess == false)
                                     }
                                     <button type="button"
                                             class="btn btn-outline-success btn-sm"
-                                            @onclick="() => { showNewMeetingTypeInput = !showNewMeetingTypeInput; }">
+                                            @onclick="ToggleNewMeetingModal">
                                         <i class="bi bi-plus-circle"></i> Nieuw
                                     </button>
                                 </div>
@@ -676,6 +676,7 @@ else if (eventResult?.IsSuccess == false)
             endDate = DateOnly.FromDateTime(eventResult.Data.EndDate);
             endTime = TimeOnly.FromDateTime(eventResult.Data.EndDate);
 
+            ClearSelections();
             showEventModal = true;
         }
     }
@@ -892,5 +893,19 @@ else if (eventResult?.IsSuccess == false)
     {
         showNewMeetingTypeInput = false;
         newMeetingTypeName = "";
+    }
+    private void ClearSelections()
+    {
+        selectedClassificationLevel = null;
+        selectedMeetingRoom = null;
+        selectedMeetingType = null;
+        selectedProgressStatus = null;
+        selectedRequestStatus = null;
+        selectedSecurityLevel = null;
+    }
+    private void ToggleNewMeetingModal()
+    {
+        showNewMeetingTypeInput = !showNewMeetingTypeInput;
+        ClearSelections();
     }
 }

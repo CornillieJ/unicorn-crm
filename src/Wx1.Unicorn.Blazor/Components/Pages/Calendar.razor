@@ -93,17 +93,20 @@ else if (meetingsResult?.IsSuccess == true)
                 {
                     var currentDate = new DateTime(currentYear, currentMonth, day);
                     var dayOfWeekStartingFromSunday = (int)currentDate.DayOfWeek;
-                    var amountOfMeetings = meetingsByDate.Count(pair => pair.Key.Date == currentDate.Date);
+                    bool isToday = currentDate.Date == DateTime.Today.Date;
+                    DateOnly thisDateOnly = DateOnly.FromDateTime(currentDate);
+                    bool hasMeetings = meetingsByDate.ContainsKey(thisDateOnly);
                     
                     <div
-                        class="calendar-day @(dayOfWeekStartingFromSunday == 0 ? "calendar-sunday" : "") @(currentDate.Date == DateTime.Today.Date ? "calendar-today" : "")">
-                        <div class="calendar-day-number">@day</div>
+                        class="calendar-day @(dayOfWeekStartingFromSunday == 0 ? "calendar-sunday" : "") 
+                                @(isToday ? "calendar-today" : "") @(hasMeetings && meetingsByDate[thisDateOnly].Count > 0 ? "calendar-clickable" : "")">
+                        <div class="calendar-day-number" @onclick="() => ShowAllMeetingsModal(thisDateOnly)">@day</div>
 
                         @* Meetings for this day *@
-                        @if (amountOfMeetings > 0)
+                        @if (hasMeetings)
                         {
                             <div class="calendar-meetings">
-                                @foreach (var meeting in meetingsByDate.First(pair=>pair.Key.Date == currentDate.Date).Value.Take(3))
+                                @foreach (var meeting in meetingsByDate[thisDateOnly].Take(2))
                                 {
                                     <button class="calendar-meeting" @onclick="() => NavigateToMeeting(meeting.Id)"
                                             title="@meeting.Name">
@@ -111,11 +114,11 @@ else if (meetingsResult?.IsSuccess == true)
                                         <small>@meeting.Name</small>
                                     </button>
                                 }
-                                @if (amountOfMeetings > 3)
+                                @if (meetingsByDate[thisDateOnly].Count > 2)
                                 {
-                                    <div class="calendar-more">
-                                        +@(amountOfMeetings-3) more
-                                    </div>
+                                    <button class="calendar-more" @onclick="() => ShowAllMeetingsModal(thisDateOnly)">
+                                        +@(meetingsByDate[thisDateOnly].Count-2) more
+                                    </button>
                                 }
                             </div>
                         }
@@ -129,22 +132,33 @@ else if (meetingsResult?.IsSuccess == true)
             <div class="calendar-week-grid">
                 @for (int day = 0; day < 7; day++)
                 {
-                    var currentDate = weekStart.AddDays(day);
                     DutchWeekDay dayName = (DutchWeekDay)day;
-                    <div class="calendar-day @(day == 6 ? "calendar - sunday" : "") @(currentDate.Date == DateTime.Today.Date ? "calendar-today" : "")">
+                    var currentDate = weekStart.AddDays(day);
+                    bool isToday = currentDate.Date == DateTime.Today.Date;
+                    DateOnly thisDateOnly = DateOnly.FromDateTime(currentDate);
+                    bool hasMeetings = meetingsByDate.ContainsKey(thisDateOnly);
+                    
+                    <div class="calendar-day @(day == 6 ? "calendar - sunday" : "") @(isToday ? "calendar-today" : "") 
+                                        @(hasMeetings && meetingsByDate[thisDateOnly].Count > 0 ? "calendar-clickable" : "")">
                         <div class="calendar-day-header">
-                            <div class="calendar-day-number"> @currentDate.Day </div>
+                            <div class="calendar-day-number" @onclick="() => ShowAllMeetingsModal(thisDateOnly)">@currentDate.Day</div>
                             <div class="calendar-day-name">@dayName.ToString()</div>
                         </div>
                         @* Meetings for this day *@
-                        @if (meetingsByDate.Keys.Any(d=>d.Date == currentDate.Date))
+                        @if (hasMeetings)
                         {
                             <div class="calendar-meetings">
-                                @foreach (var meeting in meetingsByDate.First(pair=>pair.Key.Date == currentDate.Date).Value)
+                                @foreach (var meeting in meetingsByDate[thisDateOnly].Take(3))
                                 {
                                     <button class="calendar-meeting" @onclick="() => NavigateToMeeting(meeting.Id)"
                                             title="@meeting.Name">
-                                        <i class="bi bi-people"></i> @meeting.StartDate.ToString("HH:mm") - @meeting.Name
+                                        <i class="bi bi-calendar"></i> @meeting.StartDate.ToString("HH:mm") - @meeting.Name
+                                    </button>
+                                }
+                                @if (meetingsByDate[thisDateOnly].Count > 3)
+                                {
+                                    <button class="calendar-more" @onclick="() => ShowAllMeetingsModal(thisDateOnly)">
+                                        +@(meetingsByDate[thisDateOnly].Count-3) more
                                     </button>
                                 }
                             </div>
@@ -163,6 +177,70 @@ else if (meetingsResult?.IsSuccess == true)
             {
                 <p class="mb-0">@error</p>
             }
+        </div>
+    }
+
+    <!-- All Meetings Modal -->
+    @if (showAllMeetingsModal)
+    {
+        <div class="modal fade show d-block" tabindex="-1" style="background-color: rgba(0,0,0,0.5);">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content" style="background: var(--mi-light); border: 1px solid var(--mi-primary);">
+                    <div class="modal-header">
+                        <h5 class="modal-title glow-text">
+                            <i class="bi bi-calendar3"></i> Alle Meetings - @selectedDate.ToString("dd MMMM yyyy")
+                        </h5>
+                        <button type="button" class="btn-close btn-close-white"
+                                @onclick="() => showAllMeetingsModal = false"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="data-panel">
+                            @if (selectedDateMeetings?.Any() == true)
+                            {
+                                <div class="list-group list-group-flush">
+                                    @foreach (var meeting in selectedDateMeetings.OrderBy(m => m.StartDate))
+                                    {
+                                        <button class="list-group-item list-group-item-action d-flex justify-content-between align-items-center"
+                                                @onclick="() => NavigateToMeeting(meeting.Id)">
+                                            <div class="flex-grow-1">
+                                                <h6 class="mb-1">@meeting.Name</h6>
+                                                <div class="text-muted small">
+                                                    <i class="bi bi-clock"></i> @meeting.StartDate.ToString("HH:mm") - @meeting.EndDate.ToString("HH:mm")
+                                                </div>
+                                                @if (!string.IsNullOrEmpty(meeting.RequestStatus?.Name))
+                                                {
+                                                    <div class="text-muted small">
+                                                        <i class="bi bi-info-circle"></i> @meeting.RequestStatus.Name
+                                                    </div>
+                                                }
+                                                @if (!string.IsNullOrEmpty(meeting.ProgressStatus?.Name))
+                                                {
+                                                    <div class="text-muted small">
+                                                        <i class="bi bi-speedometer2"></i> @meeting.ProgressStatus.Name
+                                                    </div>
+                                                }
+                                            </div>
+                                            <i class="bi bi-arrow-right text-muted"></i>
+                                        </button>
+                                    }
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="text-center py-4">
+                                    <i class="bi bi-calendar-x display-4 text-muted"></i>
+                                    <p class="text-muted mt-2">Geen meetings gevonden voor @selectedDate.ToString("dd MMMM yyyy")</p>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" @onclick="() => showAllMeetingsModal = false">
+                            Sluiten
+                        </button>
+                    </div>
+                </div>
+            </div>
         </div>
     }
 
@@ -225,6 +303,19 @@ else if (meetingsResult?.IsSuccess == true)
             font-weight: bold;
             color: var(--mi-text);
             margin-bottom: 4px;
+            cursor: default;
+        }
+
+        .calendar-day.calendar-clickable .calendar-day-number {
+            cursor: pointer;
+            color: var(--mi-primary);
+            transition: all 0.2s ease;
+        }
+
+        .calendar-day.calendar-clickable .calendar-day-number:hover {
+            color: var(--mi-secondary);
+            transform: scale(1.1);
+            text-shadow: var(--mi-glow);
         }
 
         .calendar-day-header {
@@ -276,7 +367,12 @@ else if (meetingsResult?.IsSuccess == true)
     private bool loading = true;
     private ResultModel<List<MeetingDto>>? meetingsResult;
     private List<MeetingDto>? allMeetings;
-    private Dictionary<DateTime, List<MeetingDto>> meetingsByDate = new();
+    private Dictionary<DateOnly, List<MeetingDto>> meetingsByDate = new();
+
+    // Modal state for showing all meetings
+    private bool showAllMeetingsModal = false;
+    private DateOnly selectedDate;
+    private List<MeetingDto>? selectedDateMeetings;
 
     private int currentYear = DateTime.Now.Year;
     private int currentMonth = DateTime.Now.Month;
@@ -320,12 +416,12 @@ else if (meetingsResult?.IsSuccess == true)
         {
             foreach (var meeting in allMeetings)
             {
-                if (!meetingsByDate.ContainsKey(meeting.StartDate))
+                if (!meetingsByDate.ContainsKey(DateOnly.FromDateTime(meeting.StartDate)))
                 {
-                    meetingsByDate[meeting.StartDate] = new List<MeetingDto>();
+                    meetingsByDate[DateOnly.FromDateTime(meeting.StartDate)] = new List<MeetingDto>();
                 }
 
-                meetingsByDate[meeting.StartDate].Add(meeting);
+                meetingsByDate[DateOnly.FromDateTime(meeting.StartDate)].Add(meeting);
             }
         }
 
@@ -390,5 +486,15 @@ else if (meetingsResult?.IsSuccess == true)
     private void NavigateToMeeting(Guid meetingId)
     {
         NavigationManager.NavigateTo($"/Meeting/{meetingId}");
+    }
+
+    private void ShowAllMeetingsModal(DateOnly date)
+    {
+        selectedDate = date;
+        selectedDateMeetings = meetingsByDate[date]
+            .OrderBy(m => m.StartDate)
+            .ToList()??[];
+        
+        showAllMeetingsModal = true;
     }
 }
