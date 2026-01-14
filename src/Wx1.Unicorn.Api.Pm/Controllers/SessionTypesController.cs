@@ -13,27 +13,20 @@ namespace Wx1.Unicorn.Api.Pm.Controllers
     public class SessionTypesController
         : CrudController<SessionType, SessionTypeDto, ISessionTypeService>
     {
-        private readonly ISessionsService _sessionsService;
-        private readonly ISessionTypeService _sessionTypeService;
+        private readonly ISessionsService _sessionService;
 
-        public SessionTypesController(ISessionsService sessionsService, ISessionTypeService sessionTypeService, IMapper mapper)
-            : base(sessionTypeService, mapper)
+        public SessionTypesController(ISessionsService sessionService, IMapper mapper)
+            : base(sessionService.Types, mapper)
         {
-            _sessionsService = sessionsService;
-            _sessionTypeService = sessionTypeService;
+            _sessionService = sessionService;
         }
 
         [HttpGet("{id:guid}/Sessions")]
-        [ProducesResponseType(StatusCodes.Status200OK)]
         public async Task<IActionResult> GetSessionsWithType(Guid id)
         {
-            var typeResult = await _sessionTypeService.GetByIdAsync(id);
-            if (!typeResult.IsSuccess)
-                return typeResult.ToActionResult(this, null);
-
-            var sessionIds = typeResult.Data.Sessions?.Select(s => s.Id) ?? [];
-
-            var result = await _sessionsService.GetByIdsAsync(sessionIds);
+            var result = await _sessionService.GetByTypeIdAsync(id);
+            if (!result.IsSuccess)
+                return result.ToActionResult(this, null);
             return result.ToActionResult(
                 this,
                 s => Ok(Mapper.Map<IEnumerable<Session>, IEnumerable<SessionDto>>(s))
