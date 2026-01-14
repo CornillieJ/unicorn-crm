@@ -50,7 +50,16 @@ public class PMApiService : ApiService, IPMApiService
     }
     public async Task<ResultModel<SessionDto>> GetSessionAsync(Guid id)
     {
-        return await GetAsync<SessionDto>("api/sessions",id);
+        return await GetAsync<SessionDto>($"api/sessions/{id}");
+    }
+
+    public async Task<ResultModel<List<SessionDto>>> GetSessionsByIdsAsync(List<Guid> sessionIds)
+    {
+        if (sessionIds == null || !sessionIds.Any())
+            return ResultModel<List<SessionDto>>.Success(new List<SessionDto>());
+
+        var queryString = string.Join("&", sessionIds.Select(id => $"ids={id}"));
+        return await GetAsync<List<SessionDto>>($"api/sessions?{queryString}");
     }
 
     public async Task<ResultModel<EventDto>> CreateEventAsync(EventDto eventDto)
@@ -123,14 +132,29 @@ public class PMApiService : ApiService, IPMApiService
         return await GetAsync<List<SessionTypeDto>>("api/sessiontypes");
     }
 
+    public async Task<ResultModel<SessionTypeDto>> CreateSessionTypeAsync(SessionTypeDto sessionTypeDto)
+    {
+        return await PostAsync<SessionTypeDto>("api/sessiontypes", sessionTypeDto);
+    }
+
     public async Task<ResultModel<List<ProgressStatusDto>>> GetAllProgressStatusesAsync()
     {
         return await GetAsync<List<ProgressStatusDto>>("api/progressstatuses");
     }
 
+    public async Task<ResultModel<ProgressStatusDto>> CreateProgressStatusAsync(ProgressStatusDto progressStatusDto)
+    {
+        return await PostAsync<ProgressStatusDto>("api/progressstatuses", progressStatusDto);
+    }
+
     public async Task<ResultModel<List<RequestStatusDto>>> GetAllRequestStatusesAsync()
     {
         return await GetAsync<List<RequestStatusDto>>("api/requeststatuses");
+    }
+
+    public async Task<ResultModel<RequestStatusDto>> CreateRequestStatusAsync(RequestStatusDto requestStatusDto)
+    {
+        return await PostAsync<RequestStatusDto>("api/requeststatuses", requestStatusDto);
     }
 
     public async Task<ResultModel<List<MeetingTypeDto>>> GetAllMeetingTypesAsync()
@@ -146,5 +170,60 @@ public class PMApiService : ApiService, IPMApiService
     public async Task<ResultModel<List<ProgressStatusDto>>> GetAllProjectStatusesAsync()
     {
         return await GetAsync<List<ProgressStatusDto>>("api/progressstatuses");
+    }
+
+    public async Task<ResultModel<List<TopicDto>>> GetAllTopicsAsync()
+    {
+        return await GetAsync<List<TopicDto>>("api/topics");
+    }
+
+    public async Task<ResultModel<TopicDto>> CreateTopicAsync(TopicDto topicDto)
+    {
+        return await PostAsync<TopicDto>("api/topics", topicDto);
+    }
+    public async Task<ResultModel<List<MeetingRoomDto>>> GetAllMeetingRoomsAsync()
+    {
+        return await GetAsync<List<MeetingRoomDto>>("api/meetingrooms");
+    }
+    public async Task<ResultModel<MeetingTypeDto>> CreateMeetingTypeAsync(MeetingTypeDto meetingTypeDto)
+    {
+        return await PostAsync<MeetingTypeDto>("api/meetingtypes", meetingTypeDto);
+    }
+    public async Task<ResultModel<List<ClassificationLevelDto>>> GetAllClassificationLevelsAsync()
+    {
+        return await GetAsync<List<ClassificationLevelDto>>("api/classificationlevels");
+    }
+    public async Task<ResultModel<List<SecurityLevelDto>>> GetAllSecurityLevelsAsync()
+    {
+        return await GetAsync<List<SecurityLevelDto>>("api/securitylevels");
+    }
+    public async Task<ResultModel<bool>> DeleteDocumentAsync(Guid documentId)
+    {
+        return await DeleteAsync("api/documents", documentId);
+    }
+    public async Task<ResultModel<DocumentDto>> UploadDocumentAsync(MultipartFormDataContent content)
+    {
+        return await ErrorHandlingService.TryAsync(async () =>
+        {
+            TokenService.ApplyTokenToHttpClient(HttpClient);
+            
+            var response = await HttpClient.PostAsync("api/documents/upload", content);
+            if (!response.IsSuccessStatusCode)
+                await HandleErrorResponse(response);
+            return await response.Content.ReadFromJsonAsync<DocumentDto>();
+        });
+    }
+    public async Task<ResultModel<List<DocumentTypeDto>>> GetAllDocumentTypesAsync()
+    {
+        return await GetAsync<List<DocumentTypeDto>>("api/documenttypes");
+    }
+    public async Task<ResultModel<ProjectTypeDto>> CreateProjectTypeAsync(ProjectTypeDto newProjectType)
+    {
+        return await PostAsync<ProjectTypeDto>("api/projecttypes", newProjectType);
+    }
+
+    public async Task<ResultModel<DocumentTypeDto>> CreateDocumentTypeAsync(DocumentTypeDto documentType)
+    {
+        return await PostAsync<DocumentTypeDto>("api/documenttypes", documentType);
     }
 }

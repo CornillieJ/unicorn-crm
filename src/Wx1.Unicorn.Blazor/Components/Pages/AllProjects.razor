@@ -13,10 +13,10 @@
         <a class="btn btn-outline-primary" href="/AllProjects">
             <i class="bi bi-kanban"></i> Projecten
         </a>
-        <a class="btn btn-outline-success" href="/Events">
+        <a class="btn btn-outline-info" href="/Events">
             <i class="bi bi-calendar-event"></i> Evenementen
         </a>
-        <a class="btn btn-outline-info" href="/Meetings">
+        <a class="btn btn-outline-secondary" href="/Meetings">
             <i class="bi bi-people"></i> Meetings
         </a>
         <a class="btn btn-outline-secondary" href="/">
@@ -25,6 +25,11 @@
     </div>
 </div>
 
+<div class="w-25">
+    <button class="btn btn-primary" @onclick="ShowAddProjectModal">
+        <i class="bi bi-plus-circle"></i> Nieuw Project
+    </button>
+</div>
 @if (loading)
 {
     <div class="text-center py-5">
@@ -142,14 +147,283 @@ else if (projectsResult?.IsSuccess == false)
     </div>
 }
 
+<!-- Add Project Modal -->
+@if (showAddProjectModal)
+{
+    <div class="modal fade show d-block" tabindex="-1" style="background-color: rgba(0,0,0,0.5);">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content" style="background: var(--mi-light); border: 1px solid var(--mi-primary);">
+                <div class="modal-header">
+                    <h5 class="modal-title glow-text"><i class="bi bi-plus-circle"></i> Nieuw Project Aanmaken</h5>
+                    <button type="button" class="btn-close btn-close-white"
+                            @onclick="() => showAddProjectModal = false"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="mb-3">
+                                <label class="form-label text-primary">Project Naam</label>
+                                <input type="text" class="form-control" @bind="editProject.Name"
+                                       placeholder="Project naam..."
+                                       style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label text-primary">Beschrijving</label>
+                                <textarea class="form-control" @bind="editProject.Description" rows="3"
+                                       placeholder="Beschrijving van het project..."
+                                          style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"></textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label text-primary">Geographische Zone</label>
+                                <input type="text" class="form-control" @bind="editProject.GeographicZone"
+                                       placeholder="Geographische zone..."
+                                       style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="mb-3">
+                                <label class="form-label text-primary">Project Type</label>
+                                @if (loadingLookupData)
+                                {
+                                    <div class="text-center">
+                                        <div class="spinner-border spinner-border-sm text-primary" role="status">
+                                            <span class="visually-hidden">Types laden...</span>
+                                        </div>
+                                        <p class="text-muted mt-2">Types laden...</p>
+                                    </div>
+                                }
+                                else if (projectTypes?.Any() == true)
+                                {
+                                    <div class="d-flex flex-wrap gap-2">
+                                        @foreach (var projectType in projectTypes)
+                                        {
+                                            <button type="button"
+                                                    class="btn @(selectedProjectType?.Id == projectType.Id ? "btn-primary" : "btn-outline-primary") btn-sm"
+                                                    @onclick="() => selectedProjectType = projectType">
+                                                <i class="bi bi-tag"></i> @projectType.Name
+                                            </button>
+                                        }
+                                    </div>
+                                }
+                                else
+                                {
+                                    <div class="alert alert-warning">
+                                        <i class="bi bi-exclamation-triangle"></i> Geen project types beschikbaar
+                                    </div>
+                                }
+                                <button type="button"
+                                        class="btn btn-outline-success btn-sm"
+                                        @onclick="() => { showNewProjectTypeInput = !showNewProjectTypeInput; }">
+                                    <i class="bi bi-plus-circle"></i> Nieuw
+                                </button>
+                                @if (showNewProjectTypeInput)
+                                {
+                                    <div class="d-flex gap-2 mt-2">
+                                        <input type="text" class="form-control form-control-sm"
+                                               placeholder="Nieuwe project type naam..."
+                                               @bind="newProjectTypeName"
+                                               style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+                                        <button type="button" class="btn btn-success btn-sm"
+                                                @onclick="CreateNewProjectType">
+                                            <i class="bi bi-check"></i>
+                                        </button>
+                                        <button type="button" class="btn btn-secondary btn-sm"
+                                                @onclick="CancelNewProjectType">
+                                            <i class="bi bi-x"></i>
+                                        </button>
+                                    </div>
+                                }
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label text-primary">Voortgang</label>
+                                @if (loadingLookupData)
+                                {
+                                    <div class="text-center">
+                                        <div class="spinner-border spinner-border-sm text-primary" role="status">
+                                            <span class="visually-hidden">Statussen laden...</span>
+                                        </div>
+                                        <p class="text-muted mt-2">Statussen laden...</p>
+                                    </div>
+                                }
+                                else if (progressStatuses?.Any() == true)
+                                {
+                                    <div class="d-flex flex-wrap gap-2">
+                                        @foreach (var progressStatus in progressStatuses)
+                                        {
+                                            <button type="button"
+                                                    class="btn @(selectedProgressStatus?.Id == progressStatus.Id ? "btn-primary" : "btn-outline-primary") btn-sm"
+                                                    @onclick="() => selectedProgressStatus = progressStatus">
+                                                <i class="bi bi-flag"></i> @progressStatus.Name
+                                            </button>
+                                        }
+                                    </div>
+                                }
+                                else
+                                {
+                                    <div class="alert alert-warning">
+                                        <i class="bi bi-exclamation-triangle"></i> Geen progress statussen beschikbaar
+                                    </div>
+                                }
+                                <button type="button"
+                                        class="btn btn-outline-success btn-sm"
+                                        @onclick="() => { showNewProgressStatusInput = !showNewProgressStatusInput; }">
+                                    <i class="bi bi-plus-circle"></i> Nieuw
+                                </button>
+                                @if (showNewProgressStatusInput)
+                                {
+                                    <div class="d-flex gap-2 mt-2">
+                                        <input type="text" class="form-control form-control-sm"
+                                               placeholder="Nieuwe progress status naam..."
+                                               @bind="newProgressStatusName"
+                                               style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+                                        <button type="button" class="btn btn-success btn-sm"
+                                                @onclick="CreateNewProgressStatus">
+                                            <i class="bi bi-check"></i>
+                                        </button>
+                                        <button type="button" class="btn btn-secondary btn-sm"
+                                                @onclick="CancelNewProgressStatus">
+                                            <i class="bi bi-x"></i>
+                                        </button>
+                                    </div>
+                                }
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label text-primary">Aanvraag status</label>
+                                @if (loadingLookupData)
+                                {
+                                    <div class="text-center">
+                                        <div class="spinner-border spinner-border-sm text-primary" role="status">
+                                            <span class="visually-hidden">Statussen laden...</span>
+                                        </div>
+                                        <p class="text-muted mt-2">Statussen laden...</p>
+                                    </div>
+                                }
+                                else if (requestStatuses?.Any() == true)
+                                {
+                                    <div class="d-flex flex-wrap gap-2">
+                                        @foreach (var requestStatus in requestStatuses)
+                                        {
+                                            <button type="button"
+                                                    class="btn @(selectedRequestStatus?.Id == requestStatus.Id ? "btn-primary" : "btn-outline-primary") btn-sm"
+                                                    @onclick="() => selectedRequestStatus = requestStatus">
+                                                <i class="bi bi-exclamation-circle"></i> @requestStatus.Name
+                                            </button>
+                                        }
+                                    </div>
+                                }
+                                else
+                                {
+                                    <div class="alert alert-warning">
+                                        <i class="bi bi-exclamation-triangle"></i> Geen request statussen beschikbaar
+                                    </div>
+                                }
+                                <button type="button"
+                                        class="btn btn-outline-success btn-sm"
+                                        @onclick="() => { showNewRequestStatusInput = !showNewRequestStatusInput; }">
+                                    <i class="bi bi-plus-circle"></i> Nieuw
+                                </button>
+                                @if (showNewRequestStatusInput)
+                                {
+                                    <div class="d-flex gap-2 mt-2">
+                                        <input type="text" class="form-control form-control-sm"
+                                               placeholder="Nieuwe request status naam..."
+                                               @bind="newRequestStatusName"
+                                               style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+                                        <button type="button" class="btn btn-success btn-sm"
+                                                @onclick="CreateNewRequestStatus">
+                                            <i class="bi bi-check"></i>
+                                        </button>
+                                        <button type="button" class="btn btn-secondary btn-sm"
+                                                @onclick="CancelNewRequestStatus">
+                                            <i class="bi bi-x"></i>
+                                        </button>
+                                    </div>
+                                }
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label text-primary">Classificatie</label>
+                                @if (loadingLookupData)
+                                {
+                                    <div class="text-center">
+                                        <div class="spinner-border spinner-border-sm text-primary" role="status">
+                                            <span class="visually-hidden">Classificaties laden...</span>
+                                        </div>
+                                        <p class="text-muted mt-2">Classificaties laden...</p>
+                                    </div>
+                                }
+                                else if (classificationLevels?.Any() == true)
+                                {
+                                    <div class="d-flex flex-wrap gap-2">
+                                        @foreach (var classificationLevel in classificationLevels)
+                                        {
+                                            <button type="button"
+                                                    class="btn @(selectedClassificationLevel?.Id == classificationLevel.Id ? "btn-primary" : "btn-outline-primary") btn-sm"
+                                                    @onclick="() => selectedClassificationLevel = classificationLevel">
+                                                <i class="bi bi-tag"></i> @classificationLevel.Name
+                                            </button>
+                                        }
+                                    </div>
+                                }
+                                else
+                                {
+                                    <div class="alert alert-warning">
+                                        <i class="bi bi-exclamation-triangle"></i> Geen classificaties beschikbaar
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" @onclick="() => showAddProjectModal = false">
+                        Annuleren
+                    </button>
+                    <button type="button" class="btn btn-primary" @onclick="CreateProject">
+                        <i class="bi bi-check-circle"></i> Aanmaken
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
 @code {
     private bool loading = true;
     private ResultModel<List<ProjectDto>>? projectsResult;
     private ProjectDto? selectedProject;
 
+    // Modal state
+    private bool showAddProjectModal = false;
+    private ProjectDto editProject = new ProjectDto();
+
+    // Type data
+    private bool loadingLookupData = false;
+    private List<ProjectTypeDto>? projectTypes;
+    private List<ProgressStatusDto>? progressStatuses;
+    private List<RequestStatusDto>? requestStatuses;
+    private List<ClassificationLevelDto>? classificationLevels;
+    private ProjectTypeDto? selectedProjectType;
+    private ProgressStatusDto? selectedProgressStatus;
+    private RequestStatusDto? selectedRequestStatus;
+    private ClassificationLevelDto? selectedClassificationLevel;
+
+    // New item creation state
+    private bool showNewProjectTypeInput = false;
+    private bool showNewProgressStatusInput = false;
+    private bool showNewRequestStatusInput = false;
+    private string newProjectTypeName = "";
+    private string newProgressStatusName = "";
+    private string newRequestStatusName = "";
+
     protected override async Task OnInitializedAsync()
     {
         await LoadProjects();
+        await LoadProjectTypes();
+        await LoadProgressStatuses();
+        await LoadRequestStatuses();
+        await LoadClassificationLevels();
     }
 
     private async Task LoadProjects()
@@ -174,5 +448,198 @@ else if (projectsResult?.IsSuccess == false)
     private void NavigateToEvent(Guid eventId)
     {
         NavigationManager.NavigateTo($"/Event/{eventId}");
+    }
+
+    private void ShowAddProjectModal()
+    {
+        editProject = new ProjectDto();
+        selectedProjectType = null;
+        selectedProgressStatus = null;
+        selectedRequestStatus = null;
+        selectedClassificationLevel = null;
+        showNewProjectTypeInput = false;
+        showNewProgressStatusInput = false;
+        showNewRequestStatusInput = false;
+        newProjectTypeName = "";
+        newProgressStatusName = "";
+        newRequestStatusName = "";
+        showAddProjectModal = true;
+    }
+
+    private async Task LoadProjectTypes()
+    {
+        loadingLookupData = true;
+        try
+        {
+            var result = await PMApiService.GetAllProjectTypesAsync();
+            if (result.IsSuccess)
+            {
+                projectTypes = result.Data;
+            }
+        }
+        finally
+        {
+            loadingLookupData = false;
+        }
+    }
+
+    private async Task LoadProgressStatuses()
+    {
+        loadingLookupData = true;
+        try
+        {
+            var result = await PMApiService.GetAllProjectStatusesAsync();
+            if (result.IsSuccess)
+            {
+                progressStatuses = result.Data;
+            }
+        }
+        finally
+        {
+            loadingLookupData = false;
+        }
+    }
+
+    private async Task LoadRequestStatuses()
+    {
+        loadingLookupData = true;
+        try
+        {
+            var result = await PMApiService.GetAllRequestStatusesAsync();
+            if (result.IsSuccess)
+            {
+                requestStatuses = result.Data;
+            }
+        }
+        finally
+        {
+            loadingLookupData = false;
+        }
+    }
+
+    private async Task LoadClassificationLevels()
+    {
+        loadingLookupData = true;
+        try
+        {
+            var result = await PMApiService.GetAllClassificationLevelsAsync();
+            if (result.IsSuccess)
+            {
+                classificationLevels = result.Data;
+            }
+        }
+        finally
+        {
+            loadingLookupData = false;
+        }
+    }
+
+    private async Task CreateNewProjectType()
+    {
+        if (!string.IsNullOrWhiteSpace(newProjectTypeName))
+        {
+            var newProjectType = new ProjectTypeDto { Name = newProjectTypeName.Trim() };
+            var result = await PMApiService.CreateProjectTypeAsync(newProjectType);
+            
+            if (result.IsSuccess)
+            {
+                await LoadProjectTypes();
+                selectedProjectType = result.Data;
+                newProjectTypeName = "";
+                showNewProjectTypeInput = false;
+            }
+            else
+            {
+                Console.WriteLine($"Project type aanmaken mislukt: {string.Join(", ", result.Errors)}");
+            }
+        }
+    }
+
+    private void CancelNewProjectType()
+    {
+        showNewProjectTypeInput = false;
+        newProjectTypeName = "";
+    }
+
+    private async Task CreateNewProgressStatus()
+    {
+        if (!string.IsNullOrWhiteSpace(newProgressStatusName))
+        {
+            var newProgressStatus = new ProgressStatusDto { Name = newProgressStatusName.Trim() };
+            var result = await PMApiService.CreateProgressStatusAsync(newProgressStatus);
+            
+            if (result.IsSuccess)
+            {
+                await LoadProgressStatuses(); // Reload list
+                selectedProgressStatus = result.Data; // Auto-select new status
+                newProgressStatusName = "";
+                showNewProgressStatusInput = false;
+            }
+            else
+            {
+                Console.WriteLine($"Progress status aanmaken mislukt: {string.Join(", ", result.Errors)}");
+            }
+        }
+    }
+
+    private void CancelNewProgressStatus()
+    {
+        showNewProgressStatusInput = false;
+        newProgressStatusName = "";
+    }
+
+    private async Task CreateNewRequestStatus()
+    {
+        if (!string.IsNullOrWhiteSpace(newRequestStatusName))
+        {
+            var newRequestStatus = new RequestStatusDto { Name = newRequestStatusName.Trim() };
+            var result = await PMApiService.CreateRequestStatusAsync(newRequestStatus);
+            
+            if (result.IsSuccess)
+            {
+                await LoadRequestStatuses(); // Reload list
+                selectedRequestStatus = result.Data; // Auto-select new status
+                newRequestStatusName = "";
+                showNewRequestStatusInput = false;
+            }
+            else
+            {
+                Console.WriteLine($"Request status aanmaken mislukt: {string.Join(", ", result.Errors)}");
+            }
+        }
+    }
+
+    private void CancelNewRequestStatus()
+    {
+        showNewRequestStatusInput = false;
+        newRequestStatusName = "";
+    }
+
+    private async Task CreateProject()
+    {
+        try
+        {
+            // Assign selected types
+            editProject.ProjectType = selectedProjectType;
+            editProject.ProgressStatus = selectedProgressStatus;
+            editProject.RequestStatus = selectedRequestStatus;
+            editProject.ClassificationLevel = selectedClassificationLevel;
+            
+            var result = await PMApiService.CreateProjectAsync(editProject);
+
+            if (result.IsSuccess)
+            {
+                showAddProjectModal = false;
+                await LoadProjects(); 
+            }
+            else
+            {
+                Console.WriteLine($"Project aanmaken mislukt: {string.Join(", ", result.Errors)}");
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Project aanmaken fout: {ex.Message}");
+        }
     }
 }

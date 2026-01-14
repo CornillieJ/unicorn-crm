@@ -156,6 +156,7 @@ public static class ToRequestModelExtensions
 
         return new MeetingUpdateRequestModel
         {
+            Id = dto.Id,
             Name = dto.Name,
             Description = dto.Description,
             StartDate = dto.StartDate,
@@ -324,6 +325,7 @@ public static class ToRequestModelExtensions
         {
             Name = dto.Name,
             Description = dto.Description,
+            SessionIds = dto.Sessions?.Select(s=>s.Id)??[],
         };
     }
 

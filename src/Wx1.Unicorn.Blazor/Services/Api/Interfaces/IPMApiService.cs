@@ -25,15 +25,30 @@ public interface IPMApiService
     Task<ResultModel<bool>> DeleteProjectAsync(Guid projectId);
     
     Task<ResultModel<SessionDto>> GetSessionAsync(Guid id);
+    Task<ResultModel<List<SessionDto>>> GetSessionsByIdsAsync(List<Guid> sessionIds);
     Task<ResultModel<SessionDto>> CreateSessionAsync(SessionDto sessionDto);
     Task<ResultModel<SessionDto>> UpdateSessionAsync(Guid sessionId, SessionDto sessionDto);
     Task<ResultModel<bool>> DeleteSessionAsync(Guid sessionId);
     
     // Type methods
     Task<ResultModel<List<SessionTypeDto>>> GetAllSessionTypesAsync();
+    Task<ResultModel<SessionTypeDto>> CreateSessionTypeAsync(SessionTypeDto sessionTypeDto);
     Task<ResultModel<List<ProgressStatusDto>>> GetAllProgressStatusesAsync();
+    Task<ResultModel<ProgressStatusDto>> CreateProgressStatusAsync(ProgressStatusDto progressStatusDto);
     Task<ResultModel<List<RequestStatusDto>>> GetAllRequestStatusesAsync();
+    Task<ResultModel<RequestStatusDto>> CreateRequestStatusAsync(RequestStatusDto requestStatusDto);
     Task<ResultModel<List<MeetingTypeDto>>> GetAllMeetingTypesAsync();
     Task<ResultModel<List<ProjectTypeDto>>> GetAllProjectTypesAsync();
     Task<ResultModel<List<ProgressStatusDto>>> GetAllProjectStatusesAsync();
+    Task<ResultModel<List<TopicDto>>> GetAllTopicsAsync();
+    Task<ResultModel<TopicDto>> CreateTopicAsync(TopicDto topicDto);
+    Task<ResultModel<List<MeetingRoomDto>>> GetAllMeetingRoomsAsync();
+    Task<ResultModel<MeetingTypeDto>> CreateMeetingTypeAsync(MeetingTypeDto meetingTypeDto);
+    Task<ResultModel<List<ClassificationLevelDto>>> GetAllClassificationLevelsAsync();
+    Task<ResultModel<List<SecurityLevelDto>>> GetAllSecurityLevelsAsync();
+    Task<ResultModel<bool>> DeleteDocumentAsync(Guid documentId);
+    Task<ResultModel<DocumentDto>> UploadDocumentAsync(MultipartFormDataContent content);
+    Task<ResultModel<DocumentTypeDto>> CreateDocumentTypeAsync(DocumentTypeDto documentType);
+    Task<ResultModel<List<DocumentTypeDto>>> GetAllDocumentTypesAsync();
+    Task<ResultModel<ProjectTypeDto>> CreateProjectTypeAsync(ProjectTypeDto newProjectType);
 }

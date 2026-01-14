@@ -11,9 +11,6 @@
 <div class="intelligence-header d-flex justify-content-between align-items-center">
     <h3 class="glow-text mb-0"><i class="bi bi-clock-history"></i> SESSION DETAILS</h3>
     <div class="btn-group" role="group">
-        <button class="btn btn-outline-warning" @onclick="ShowEditSessionModal">
-            <i class="bi bi-pencil"></i> Bewerken
-        </button>
         <a class="btn btn-outline-primary" href="/AllProjects">
             <i class="bi bi-kanban"></i> Projecten
         </a>
@@ -41,30 +38,35 @@
 else if (sessionResult?.IsSuccess == true)
 {
     var session = sessionResult.Data;
-    
+
     <div class="row">
         <div class="col-md-8">
-            <div class="intelligence-header">
+            <div class="intelligence-header d-flex justify-content-between align-items-center">
                 <h5 class="glow-text"><i class="bi bi-info-circle"></i> SESSION INFO</h5>
+                <button class="btn btn-outline-warning" @onclick="ShowEditSessionModal">
+                    <i class="bi bi-pencil"></i> Bewerken
+                </button>
             </div>
             <div class="data-panel">
                 <div class="mb-3">
                     <h4 class="glow-text">@session.Name</h4>
                 </div>
-                
+
                 <p class="text-muted mb-3">@session.Description</p>
-                
+
                 <div class="row">
                     <div class="col-md-6">
                         <h6 class="glow-text"><i class="bi bi-clock"></i> TIJDSCHEMA</h6>
                         <div class="mt-2">
                             <div><strong>Start:</strong> @session.StartDateTime.ToString("dd-MM-yyyy HH:mm")</div>
                             <div><strong>Eind:</strong> @session.EndDateTime.ToString("dd-MM-yyyy HH:mm")</div>
-                            <div><strong>Duur:</strong> @(session.EndDateTime - session.StartDateTime):hh\:mm</div>
+                            <div>
+                                <strong>Duur:</strong> @($"{(session.EndDateTime - session.StartDateTime).Hours:D2}:{(session.EndDateTime - session.StartDateTime).Minutes:D2}")
+                            </div>
                         </div>
                     </div>
                 </div>
-                
+
                 @if (session.SessionType != null)
                 {
                     <div class="mt-3">
@@ -72,7 +74,7 @@ else if (sessionResult?.IsSuccess == true)
                         <span class="badge bg-info">@session.SessionType.Name</span>
                     </div>
                 }
-                
+
                 @if (session.Topic != null)
                 {
                     <div class="mt-3">
@@ -82,7 +84,7 @@ else if (sessionResult?.IsSuccess == true)
                 }
             </div>
         </div>
-        
+
         <div class="col-md-4">
             <div class="intelligence-header">
                 <h5 class="glow-text"><i class="bi bi-gear"></i> SESSION INSTELLINGEN</h5>
@@ -95,7 +97,7 @@ else if (sessionResult?.IsSuccess == true)
                         <span class="badge bg-success">@session.ProgressStatus.Name</span>
                     </div>
                 }
-                
+
                 @if (session.RequestStatus != null)
                 {
                     <div class="mt-3">
@@ -103,12 +105,13 @@ else if (sessionResult?.IsSuccess == true)
                         <span class="badge bg-info">@session.RequestStatus.Name</span>
                     </div>
                 }
-                
+
                 @if (session.Meeting != null)
                 {
                     <div class="mt-3">
                         <h6 class="glow-text"><i class="bi bi-people"></i> MEETING</h6>
-                        <button class="btn btn-outline-primary btn-sm" @onclick="() => NavigateToMeeting(session.Meeting.Id)">
+                        <button class="btn btn-outline-primary btn-sm"
+                                @onclick="() => NavigateToMeeting(session.Meeting.Id)">
                             <i class="bi bi-arrow-right"></i> @session.Meeting.Name
                         </button>
                     </div>
@@ -143,7 +146,7 @@ else if (sessionResult?.IsSuccess == false)
                 </div>
                 <div class="modal-body">
                     <div class="row">
-                        <div class="col-md-6">
+                        <div class="col-md-12">
                             <div class="mb-3">
                                 <label class="form-label text-primary">Session Naam</label>
                                 <input type="text" class="form-control" @bind="editSession.Name"
@@ -152,23 +155,45 @@ else if (sessionResult?.IsSuccess == false)
                             <div class="mb-3">
                                 <label class="form-label text-primary">Beschrijving</label>
                                 <textarea class="form-control" @bind="editSession.Description" rows="3"
-                                          style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"></textarea>
+                                          style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
                             </div>
                         </div>
-                        <div class="col-md-6">
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
                             <div class="mb-3">
                                 <label class="form-label text-primary">Start Tijd</label>
-                                <input type="datetime-local" class="form-control" @bind="editSession.StartDateTime"
-                                       style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+                                <div class="d-flex gap-2">
+                                    <div class="flex-grow-1">
+                                        <input type="date" class="form-control" @bind="startDate"
+                                               style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+                                    </div>
+                                    <div class="flex-grow-1">
+                                        <input type="time" class="form-control" @bind="startTime"
+                                               style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+                                    </div>
+                                </div>
                             </div>
                             <div class="mb-3">
                                 <label class="form-label text-primary">Eind Tijd</label>
-                                <input type="datetime-local" class="form-control" @bind="editSession.EndDateTime"
-                                       style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+                                <div class="d-flex gap-2">
+                                    <div class="flex-grow-1">
+                                        <input type="date" class="form-control" @bind="endDate"
+                                               style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+                                    </div>
+                                    <div class="flex-grow-1">
+                                        <input type="time" class="form-control" @bind="endTime"
+                                               style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+                                    </div>
+                                </div>
                             </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
                             <div class="mb-3">
                                 <label class="form-label text-primary">Session Type</label>
-                                @if (loadingSessionTypes)
+                                @if (loadingLookupData)
                                 {
                                     <div class="text-center">
                                         <div class="spinner-border spinner-border-sm text-primary" role="status">
@@ -180,53 +205,147 @@ else if (sessionResult?.IsSuccess == false)
                                 else if (sessionTypes?.Any() == true)
                                 {
                                     <div class="d-flex flex-wrap gap-2">
-                                        @foreach (var type in sessionTypes.OrderBy(t => t.Name))
+                                        @foreach (var sessionType in sessionTypes)
                                         {
-                                            <button
-                                                class="btn @(editSession.SessionType?.Id == type.Id ? "btn-primary" : "btn-outline-primary")"
-                                                @onclick="() => editSession.SessionType = type"
-                                                style="@(editSession.SessionType?.Id == type.Id ? "border: 2px solid var(--mi-primary) !important;" : "")">
-                                                <i class="bi bi-tag"></i> @type.Name
+                                            <button type="button"
+                                                    class="btn @(selectedSessionType?.Id == sessionType.Id ? "btn-primary" : "btn-outline-primary") btn-sm"
+                                                    @onclick="() => selectedSessionType = sessionType">
+                                                <i class="bi bi-tag"></i> @sessionType.Name
+                                            </button>
+                                        }
+                                        <button type="button"
+                                                class="btn btn-outline-success btn-sm"
+                                                @onclick="() => { showNewSessionTypeInput = !showNewSessionTypeInput; }">
+                                            <i class="bi bi-plus-circle"></i> Nieuw
+                                        </button>
+                                        @if (showNewSessionTypeInput)
+                                        {
+                                            <input type="text" class="form-control form-control-sm"
+                                                   placeholder="Nieuwe session type naam..."
+                                                   @bind="newSessionTypeName"
+                                                   style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+                                            <button type="button" class="btn btn-success btn-sm"
+                                                    @onclick="CreateNewSessionType">
+                                                <i class="bi bi-check"></i>
+                                            </button>
+                                            <button type="button" class="btn btn-secondary btn-sm"
+                                                    @onclick="CancelNewSessionType">
+                                                <i class="bi bi-x"></i>
                                             </button>
                                         }
                                     </div>
                                 }
-                                else
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label text-primary">Topic</label>
+                                <div class="d-flex flex-wrap gap-2 mb-2">
+                                    @if (topics != null)
+                                    {
+                                        @foreach (var topic in topics)
+                                        {
+                                            <button type="button"
+                                                    class="btn @(selectedTopic?.Id == topic.Id ? "btn-primary" : "btn-outline-primary") btn-sm"
+                                                    @onclick="() => selectedTopic = topic">
+                                                <i class="bi bi-bookmark"></i> @topic.Name
+                                            </button>
+                                        }
+                                    }
+                                    <button type="button"
+                                            class="btn btn-outline-success btn-sm"
+                                            @onclick="() => { showNewTopicInput = !showNewTopicInput; }">
+                                        <i class="bi bi-plus-circle"></i> Nieuw
+                                    </button>
+                                </div>
+                                @if (showNewTopicInput)
                                 {
-                                    <div class="alert alert-warning">
-                                        <i class="bi bi-exclamation-triangle"></i> Geen session types beschikbaar
+                                    <div class="d-flex gap-2 mt-2">
+                                        <input type="text" class="form-control form-control-sm"
+                                               placeholder="Nieuwe topic naam..."
+                                               @bind="newTopicName"
+                                               style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+                                        <button type="button" class="btn btn-success btn-sm" @onclick="CreateNewTopic">
+                                            <i class="bi bi-check"></i>
+                                        </button>
+                                        <button type="button" class="btn btn-secondary btn-sm"
+                                                @onclick="CancelNewTopic">
+                                            <i class="bi bi-x"></i>
+                                        </button>
                                     </div>
                                 }
                             </div>
                             <div class="mb-3">
                                 <label class="form-label text-primary">Progress Status</label>
-                                @if (loadingProgressStatuses)
-                                {
-                                    <div class="text-center">
-                                        <div class="spinner-border spinner-border-sm text-primary" role="status">
-                                            <span class="visually-hidden">Statussen laden...</span>
-                                        </div>
-                                        <p class="text-muted mt-2">Statussen laden...</p>
-                                    </div>
-                                }
-                                else if (progressStatuses?.Any() == true)
-                                {
-                                    <div class="d-flex flex-wrap gap-2">
-                                        @foreach (var status in progressStatuses.OrderBy(s => s.Name))
+                                <div class="d-flex flex-wrap gap-2 mb-2">
+                                    @if (progressStatuses != null)
+                                    {
+                                        @foreach (var progressStatus in progressStatuses)
                                         {
-                                            <button
-                                                class="btn @(editSession.ProgressStatus?.Id == status.Id ? "btn-success" : "btn-outline-success")"
-                                                @onclick="() => editSession.ProgressStatus = status"
-                                                style="@(editSession.ProgressStatus?.Id == status.Id ? "border: 2px solid var(--mi-success) !important;" : "")">
-                                                <i class="bi bi-speedometer2"></i> @status.Name
+                                            <button type="button"
+                                                    class="btn @(selectedProgressStatus?.Id == progressStatus.Id ? "btn-primary" : "btn-outline-primary") btn-sm"
+                                                    @onclick="() => selectedProgressStatus = progressStatus">
+                                                <i class="bi bi-flag"></i> @progressStatus.Name
                                             </button>
                                         }
+                                    }
+                                    <button type="button"
+                                            class="btn btn-outline-success btn-sm"
+                                            @onclick="() => { showNewProgressStatusInput = !showNewProgressStatusInput; }">
+                                        <i class="bi bi-plus-circle"></i> Nieuw
+                                    </button>
+                                </div>
+                                @if (showNewProgressStatusInput)
+                                {
+                                    <div class="d-flex gap-2 mt-2">
+                                        <input type="text" class="form-control form-control-sm"
+                                               placeholder="Nieuwe progress status naam..."
+                                               @bind="newProgressStatusName"
+                                               style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+                                        <button type="button" class="btn btn-success btn-sm"
+                                                @onclick="CreateNewProgressStatus">
+                                            <i class="bi bi-check"></i>
+                                        </button>
+                                        <button type="button" class="btn btn-secondary btn-sm"
+                                                @onclick="CancelNewProgressStatus">
+                                            <i class="bi bi-x"></i>
+                                        </button>
                                     </div>
                                 }
-                                else
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label text-primary">Request Status</label>
+                                <div class="d-flex flex-wrap gap-2 mb-2">
+                                    @if (requestStatuses != null)
+                                    {
+                                        @foreach (var requestStatus in requestStatuses)
+                                        {
+                                            <button type="button"
+                                                    class="btn @(selectedRequestStatus?.Id == requestStatus.Id ? "btn-primary" : "btn-outline-primary") btn-sm"
+                                                    @onclick="() => selectedRequestStatus = requestStatus">
+                                                <i class="bi bi-exclamation-circle"></i> @requestStatus.Name
+                                            </button>
+                                        }
+                                    }
+                                    <button type="button"
+                                            class="btn btn-outline-success btn-sm"
+                                            @onclick="() => { showNewRequestStatusInput = !showNewRequestStatusInput; }">
+                                        <i class="bi bi-plus-circle"></i> Nieuw
+                                    </button>
+                                </div>
+                                @if (showNewRequestStatusInput)
                                 {
-                                    <div class="alert alert-warning">
-                                        <i class="bi bi-exclamation-triangle"></i> Geen progress statussen beschikbaar
+                                    <div class="d-flex gap-2 mt-2">
+                                        <input type="text" class="form-control form-control-sm"
+                                               placeholder="Nieuwe request status naam..."
+                                               @bind="newRequestStatusName"
+                                               style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+                                        <button type="button" class="btn btn-success btn-sm"
+                                                @onclick="CreateNewRequestStatus">
+                                            <i class="bi bi-check"></i>
+                                        </button>
+                                        <button type="button" class="btn btn-secondary btn-sm"
+                                                @onclick="CancelNewRequestStatus">
+                                            <i class="bi bi-x"></i>
+                                        </button>
                                     </div>
                                 }
                             </div>
@@ -252,15 +371,36 @@ else if (sessionResult?.IsSuccess == false)
     private bool loading = true;
     private ResultModel<SessionDto>? sessionResult;
 
+    // Type data
+    private bool loadingLookupData = false;
+    private List<SessionTypeDto>? sessionTypes;
+    private List<TopicDto>? topics;
+    private List<ProgressStatusDto>? progressStatuses;
+    private List<RequestStatusDto>? requestStatuses;
+    private SessionTypeDto? selectedSessionType;
+
     // Modal state
     private bool showSessionModal = false;
     private SessionDto editSession = new SessionDto();
+    private TopicDto? selectedTopic;
+    private ProgressStatusDto? selectedProgressStatus;
+    private RequestStatusDto? selectedRequestStatus;
 
-    // Type data
-    private bool loadingSessionTypes = false;
-    private bool loadingProgressStatuses = false;
-    private List<SessionTypeDto> sessionTypes = new List<SessionTypeDto>();
-    private List<ProgressStatusDto> progressStatuses = new List<ProgressStatusDto>();
+    // New item creation state
+    private bool showNewSessionTypeInput = false;
+    private bool showNewTopicInput = false;
+    private bool showNewProgressStatusInput = false;
+    private bool showNewRequestStatusInput = false;
+    private string newSessionTypeName = "";
+    private string newTopicName = "";
+    private string newProgressStatusName = "";
+    private string newRequestStatusName = "";
+
+    // Separate date/time state
+    private DateOnly startDate = DateOnly.FromDateTime(DateTime.Now);
+    private TimeOnly startTime = TimeOnly.FromDateTime(DateTime.Now);
+    private DateOnly endDate = DateOnly.FromDateTime(DateTime.Now);
+    private TimeOnly endTime = TimeOnly.FromDateTime(DateTime.Now.AddHours(1));
 
     protected override async Task OnParametersSetAsync()
     {
@@ -278,12 +418,12 @@ else if (sessionResult?.IsSuccess == false)
 
     private async Task LoadTypes()
     {
-        await Task.WhenAll(LoadSessionTypes(), LoadProgressStatuses());
+        await Task.WhenAll(LoadSessionTypes(), LoadProgressStatuses(), LoadTopics(), LoadRequestStatuses());
     }
 
     private async Task LoadSessionTypes()
     {
-        loadingSessionTypes = true;
+        loadingLookupData = true;
         try
         {
             var result = await PMApiService.GetAllSessionTypesAsync();
@@ -294,13 +434,13 @@ else if (sessionResult?.IsSuccess == false)
         }
         finally
         {
-            loadingSessionTypes = false;
+            loadingLookupData = false;
         }
     }
 
     private async Task LoadProgressStatuses()
     {
-        loadingProgressStatuses = true;
+        loadingLookupData = true;
         try
         {
             var result = await PMApiService.GetAllProgressStatusesAsync();
@@ -311,7 +451,41 @@ else if (sessionResult?.IsSuccess == false)
         }
         finally
         {
-            loadingProgressStatuses = false;
+            loadingLookupData = false;
+        }
+    }
+
+    private async Task LoadTopics()
+    {
+        loadingLookupData = true;
+        try
+        {
+            var result = await PMApiService.GetAllTopicsAsync();
+            if (result.IsSuccess)
+            {
+                topics = result.Data;
+            }
+        }
+        finally
+        {
+            loadingLookupData = false;
+        }
+    }
+
+    private async Task LoadRequestStatuses()
+    {
+        loadingLookupData = true;
+        try
+        {
+            var result = await PMApiService.GetAllRequestStatusesAsync();
+            if (result.IsSuccess)
+            {
+                requestStatuses = result.Data;
+            }
+        }
+        finally
+        {
+            loadingLookupData = false;
         }
     }
 
@@ -344,9 +518,22 @@ else if (sessionResult?.IsSuccess == false)
                 Description = sessionResult.Data.Description,
                 StartDateTime = sessionResult.Data.StartDateTime,
                 EndDateTime = sessionResult.Data.EndDateTime,
-                SessionType= sessionResult.Data.SessionType,
+                SessionType = sessionResult.Data.SessionType,
                 ProgressStatus = sessionResult.Data.ProgressStatus
             };
+
+            // Set selected types
+            selectedSessionType = sessionResult.Data.SessionType;
+            selectedTopic = sessionResult.Data.Topic;
+            selectedProgressStatus = sessionResult.Data.ProgressStatus;
+            selectedRequestStatus = sessionResult.Data.RequestStatus;
+
+            // Set separate date/time variables
+            startDate = DateOnly.FromDateTime(sessionResult.Data.StartDateTime);
+            startTime = TimeOnly.FromDateTime(sessionResult.Data.StartDateTime);
+            endDate = DateOnly.FromDateTime(sessionResult.Data.EndDateTime);
+            endTime = TimeOnly.FromDateTime(sessionResult.Data.EndDateTime);
+
             showSessionModal = true;
         }
     }
@@ -355,12 +542,22 @@ else if (sessionResult?.IsSuccess == false)
     {
         try
         {
+            // Combine separate date/time inputs
+            editSession.StartDateTime = new DateTime(startDate.Year, startDate.Month, startDate.Day, startTime.Hour, 0, 0);
+            editSession.EndDateTime = new DateTime(endDate.Year, endDate.Month, endDate.Day, endTime.Hour, 0, 0);
+
+            // Assign selected types
+            editSession.SessionType = selectedSessionType;
+            editSession.Topic = selectedTopic;
+            editSession.ProgressStatus = selectedProgressStatus;
+            editSession.RequestStatus = selectedRequestStatus;
+
             var result = await PMApiService.UpdateSessionAsync(editSession.Id, editSession);
 
             if (result.IsSuccess)
             {
                 showSessionModal = false;
-                await LoadSession(editSession.Id); // Reload session data
+                await LoadSession(editSession.Id);// Reload session data
             }
             else
             {
@@ -371,5 +568,113 @@ else if (sessionResult?.IsSuccess == false)
         {
             Console.WriteLine($"Session opslaan fout: {ex.Message}");
         }
+    }
+
+    private async Task CreateNewSessionType()
+    {
+        if (!string.IsNullOrWhiteSpace(newSessionTypeName))
+        {
+            var newSessionType = new SessionTypeDto { Name = newSessionTypeName.Trim() };
+            var result = await PMApiService.CreateSessionTypeAsync(newSessionType);
+
+            if (result.IsSuccess)
+            {
+                await LoadSessionTypes();// Reload list
+                selectedSessionType = result.Data;// Auto-select new type
+                newSessionTypeName = "";
+                showNewSessionTypeInput = false;
+            }
+            else
+            {
+                Console.WriteLine($"Session type aanmaken mislukt: {string.Join(", ", result.Errors)}");
+            }
+        }
+    }
+
+    private async Task CreateNewTopic()
+    {
+        if (!string.IsNullOrWhiteSpace(newTopicName))
+        {
+            var newTopic = new TopicDto { Name = newTopicName.Trim() };
+            var result = await PMApiService.CreateTopicAsync(newTopic);
+
+            if (result.IsSuccess)
+            {
+                await LoadTopics();// Reload list
+                selectedTopic = result.Data;// Auto-select new topic
+                newTopicName = "";
+                showNewTopicInput = false;
+            }
+            else
+            {
+                Console.WriteLine($"Topic aanmaken mislukt: {string.Join(", ", result.Errors)}");
+            }
+        }
+    }
+
+    private async Task CreateNewProgressStatus()
+    {
+        if (!string.IsNullOrWhiteSpace(newProgressStatusName))
+        {
+            var newProgressStatus = new ProgressStatusDto { Name = newProgressStatusName.Trim() };
+            var result = await PMApiService.CreateProgressStatusAsync(newProgressStatus);
+
+            if (result.IsSuccess)
+            {
+                await LoadProgressStatuses();// Reload list
+                selectedProgressStatus = result.Data;// Auto-select new status
+                newProgressStatusName = "";
+                showNewProgressStatusInput = false;
+            }
+            else
+            {
+                Console.WriteLine($"Progress status aanmaken mislukt: {string.Join(", ", result.Errors)}");
+            }
+        }
+    }
+
+    private async Task CreateNewRequestStatus()
+    {
+        if (!string.IsNullOrWhiteSpace(newRequestStatusName))
+        {
+            var newRequestStatus = new RequestStatusDto { Name = newRequestStatusName.Trim() };
+            var result = await PMApiService.CreateRequestStatusAsync(newRequestStatus);
+
+            if (result.IsSuccess)
+            {
+                await LoadRequestStatuses();// Reload list
+                selectedRequestStatus = result.Data;// Auto-select new status
+                newRequestStatusName = "";
+                showNewRequestStatusInput = false;
+            }
+            else
+            {
+                Console.WriteLine($"Request status aanmaken mislukt: {string.Join(", ", result.Errors)}");
+            }
+        }
+    }
+
+    private void CancelNewSessionType()
+    {
+        showNewSessionTypeInput = false;
+        newSessionTypeName = "";
+    }
+
+    private void CancelNewTopic()
+    {
+        showNewTopicInput = false;
+        newTopicName = "";
+    }
+
+    private void CancelNewProgressStatus()
+    {
+        showNewProgressStatusInput = false;
+        newProgressStatusName = "";
+    }
+
+    private void CancelNewRequestStatus()
+    {
+        showNewRequestStatusInput = false;
+        newRequestStatusName = "";
     }
 }

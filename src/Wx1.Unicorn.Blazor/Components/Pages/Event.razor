@@ -41,8 +41,11 @@ else if (eventResult?.IsSuccess == true)
     
     <div class="row">
         <div class="col-md-8">
-            <div class="intelligence-header">
+            <div class="intelligence-header d-flex justify-content-between align-items-center">
                 <h5 class="glow-text"><i class="bi bi-info-circle"></i> EVENEMENT INFO</h5>
+                <button class="btn btn-outline-warning" @onclick="ShowEditEventModal">
+                    <i class="bi bi-pencil"></i> Bewerken
+                </button>
             </div>
             <div class="data-panel">
                 <div class="mb-3">
@@ -141,7 +144,7 @@ else if (eventResult?.IsSuccess == false)
                 </div>
                 <div class="modal-body">
                     <div class="row">
-                        <div class="col-md-6">
+                        <div class="col-md-12">
                             <div class="mb-3">
                                 <label class="form-label text-primary">Meeting Naam</label>
                                 <input type="text" class="form-control" @bind="editMeeting.Name"
@@ -152,17 +155,266 @@ else if (eventResult?.IsSuccess == false)
                                 <textarea class="form-control" @bind="editMeeting.Description" rows="3"
                                           style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"></textarea>
                             </div>
+                            <div class="mb-3">
+                                <label class="form-label text-primary">Extra Vereisten</label>
+                                <textarea class="form-control" @bind="editMeeting.ExtraRequirements" rows="3"
+                                          style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"></textarea>
+                            </div>
                         </div>
-                        <div class="col-md-6">
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="mb-3">
+                                <label class="form-label text-primary">Meeting Type</label>
+                                <div class="d-flex flex-wrap gap-2 mb-2">
+                                    @if (loadingLookupData)
+                                    {
+                                        <div class="text-center">
+                                            <div class="spinner-border spinner-border-sm text-primary" role="status">
+                                                <span class="visually-hidden">Types laden...</span>
+                                            </div>
+                                            <p class="text-muted mt-2">Types laden...</p>
+                                        </div>
+                                    }
+                                    else if (meetingTypes?.Any() == true)
+                                    {
+                                        @foreach (var meetingType in meetingTypes)
+                                        {
+                                            <button type="button"
+                                                    class="btn @(selectedMeetingType?.Id == meetingType.Id ? "btn-primary" : "btn-outline-primary") btn-sm"
+                                                    @onclick="() => selectedMeetingType = meetingType">
+                                                <i class="bi bi-tag"></i> @meetingType.Name
+                                            </button>
+                                        }
+                                    }
+                                    else
+                                    {
+                                        <div class="alert alert-warning">
+                                            <i class="bi bi-exclamation-triangle"></i> Geen meeting types beschikbaar
+                                        </div>
+                                    }
+                                    <button type="button"
+                                            class="btn btn-outline-success btn-sm"
+                                            @onclick="() => { showNewMeetingTypeInput = !showNewMeetingTypeInput; }">
+                                        <i class="bi bi-plus-circle"></i> Nieuw
+                                    </button>
+                                </div>
+                                @if (showNewMeetingTypeInput)
+                                {
+                                    <div class="d-flex gap-2 mt-2">
+                                        <input type="text" class="form-control form-control-sm"
+                                               placeholder="Nieuwe meeting type naam..."
+                                               @bind="newMeetingTypeName"
+                                               style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+                                        <button type="button" class="btn btn-success btn-sm"
+                                                @onclick="CreateNewMeetingType">
+                                            <i class="bi bi-check"></i>
+                                        </button>
+                                        <button type="button" class="btn btn-secondary btn-sm"
+                                                @onclick="CancelNewMeetingType">
+                                            <i class="bi bi-x"></i>
+                                        </button>
+                                    </div>
+                                }
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label text-primary">Classificatie</label>
+                                @if (loadingLookupData)
+                                {
+                                    <div class="text-center">
+                                        <div class="spinner-border spinner-border-sm text-primary" role="status">
+                                            <span class="visually-hidden">Classificaties laden...</span>
+                                        </div>
+                                        <p class="text-muted mt-2">Classificaties laden...</p>
+                                    </div>
+                                }
+                                else if (classificationLevels?.Any() == true)
+                                {
+                                    <div class="d-flex flex-wrap gap-2">
+                                        @foreach (var classificationLevel in classificationLevels)
+                                        {
+                                            <button type="button"
+                                                    class="btn @(selectedClassificationLevel?.Id == classificationLevel.Id ? "btn-primary" : "btn-outline-primary") btn-sm"
+                                                    @onclick="() => selectedClassificationLevel = classificationLevel">
+                                                <i class="bi bi-tag"></i> @classificationLevel.Name
+                                            </button>
+                                        }
+                                    </div>
+                                }
+                                else
+                                {
+                                    <div class="alert alert-warning">
+                                        <i class="bi bi-exclamation-triangle"></i> Geen classificaties beschikbaar
+                                    </div>
+                                }
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label text-primary">Security Level</label>
+                                @if (loadingLookupData)
+                                {
+                                    <div class="text-center">
+                                        <div class="spinner-border spinner-border-sm text-primary" role="status">
+                                            <span class="visually-hidden">Security levels laden...</span>
+                                        </div>
+                                        <p class="text-muted mt-2">Security levels laden...</p>
+                                    </div>
+                                }
+                                else if (securityLevels?.Any() == true)
+                                {
+                                    <div class="d-flex flex-wrap gap-2">
+                                        @foreach (var securityLevel in securityLevels)
+                                        {
+                                            <button type="button"
+                                                    class="btn @(selectedSecurityLevel?.Id == securityLevel.Id ? "btn-primary" : "btn-outline-primary") btn-sm"
+                                                    @onclick="() => selectedSecurityLevel = securityLevel">
+                                                <i class="bi bi-shield-lock"></i> @securityLevel.Name
+                                            </button>
+                                        }
+                                    </div>
+                                }
+                                else
+                                {
+                                    <div class="alert alert-warning">
+                                        <i class="bi bi-exclamation-triangle"></i> Geen security levels beschikbaar
+                                    </div>
+                                }
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label text-primary">Meeting Room</label>
+                                @if (loadingLookupData)
+                                {
+                                    <div class="text-center">
+                                        <div class="spinner-border spinner-border-sm text-primary" role="status">
+                                            <span class="visually-hidden">Ruimtes laden...</span>
+                                        </div>
+                                        <p class="text-muted mt-2">Ruimtes laden...</p>
+                                    </div>
+                                }
+                                else if (meetingRooms?.Any() == true)
+                                {
+                                    <div class="d-flex flex-wrap gap-2">
+                                        @foreach (var room in meetingRooms)
+                                        {
+                                            <button type="button"
+                                                    class="btn @(selectedMeetingRoom?.Id == room.Id ? "btn-primary" : "btn-outline-primary") btn-sm"
+                                                    @onclick="() => selectedMeetingRoom = room">
+                                                <i class="bi bi-door-closed"></i> @room.Name
+                                            </button>
+                                        }
+                                    </div>
+                                }
+                                else
+                                {
+                                    <div class="alert alert-warning">
+                                        <i class="bi bi-exclamation-triangle"></i> Geen meeting rooms beschikbaar
+                                    </div>
+                                }
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label text-primary">Progress Status</label>
+                                <div class="d-flex flex-wrap gap-2 mb-2">
+                                    @if (progressStatuses != null)
+                                    {
+                                        @foreach (var progressStatus in progressStatuses)
+                                        {
+                                            <button type="button"
+                                                    class="btn @(selectedProgressStatus?.Id == progressStatus.Id ? "btn-primary" : "btn-outline-primary") btn-sm"
+                                                    @onclick="() => selectedProgressStatus = progressStatus">
+                                                <i class="bi bi-flag"></i> @progressStatus.Name
+                                            </button>
+                                        }
+                                    }
+                                    <button type="button"
+                                            class="btn btn-outline-success btn-sm"
+                                            @onclick="() => { showNewProgressStatusInput = !showNewProgressStatusInput; }">
+                                        <i class="bi bi-plus-circle"></i> Nieuw
+                                    </button>
+                                </div>
+                                @if (showNewProgressStatusInput)
+                                {
+                                    <div class="d-flex gap-2 mt-2">
+                                        <input type="text" class="form-control form-control-sm"
+                                               placeholder="Nieuwe progress status naam..."
+                                               @bind="newProgressStatusName"
+                                               style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+                                        <button type="button" class="btn btn-success btn-sm"
+                                                @onclick="CreateNewProgressStatus">
+                                            <i class="bi bi-check"></i>
+                                        </button>
+                                        <button type="button" class="btn btn-secondary btn-sm"
+                                                @onclick="CancelNewProgressStatus">
+                                            <i class="bi bi-x"></i>
+                                        </button>
+                                    </div>
+                                }
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label text-primary">Request Status</label>
+                                <div class="d-flex flex-wrap gap-2 mb-2">
+                                    @if (requestStatuses != null)
+                                    {
+                                        @foreach (var requestStatus in requestStatuses)
+                                        {
+                                            <button type="button"
+                                                    class="btn @(selectedRequestStatus?.Id == requestStatus.Id ? "btn-primary" : "btn-outline-primary") btn-sm"
+                                                    @onclick="() => selectedRequestStatus = requestStatus">
+                                                <i class="bi bi-exclamation-circle"></i> @requestStatus.Name
+                                            </button>
+                                        }
+                                    }
+                                    <button type="button"
+                                            class="btn btn-outline-success btn-sm"
+                                            @onclick="() => { showNewRequestStatusInput = !showNewRequestStatusInput; }">
+                                        <i class="bi bi-plus-circle"></i> Nieuw
+                                    </button>
+                                </div>
+                                @if (showNewRequestStatusInput)
+                                {
+                                    <div class="d-flex gap-2 mt-2">
+                                        <input type="text" class="form-control form-control-sm"
+                                               placeholder="Nieuwe request status naam..."
+                                               @bind="newRequestStatusName"
+                                               style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+                                        <button type="button" class="btn btn-success btn-sm"
+                                                @onclick="CreateNewRequestStatus">
+                                            <i class="bi bi-check"></i>
+                                        </button>
+                                        <button type="button" class="btn btn-secondary btn-sm"
+                                                @onclick="CancelNewRequestStatus">
+                                            <i class="bi bi-x"></i>
+                                        </button>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
                             <div class="mb-3">
                                 <label class="form-label text-primary">Start Tijd</label>
-                                <input type="datetime-local" class="form-control" @bind="editMeeting.StartDate"
-                                       style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+                                <div class="d-flex gap-2">
+                                    <div class="flex-grow-1">
+                                        <input type="date" class="form-control" @bind="startDate"
+                                               style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+                                    </div>
+                                    <div class="flex-grow-1">
+                                        <input type="time" class="form-control" @bind="startTime"
+                                               style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+                                    </div>
+                                </div>
                             </div>
                             <div class="mb-3">
                                 <label class="form-label text-primary">Eind Tijd</label>
-                                <input type="datetime-local" class="form-control" @bind="editMeeting.EndDate"
-                                       style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+                                <div class="d-flex gap-2">
+                                    <div class="flex-grow-1">
+                                        <input type="date" class="form-control" @bind="endDate"
+                                               style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+                                    </div>
+                                    <div class="flex-grow-1">
+                                        <input type="time" class="form-control" @bind="endTime"
+                                               style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -180,22 +432,131 @@ else if (eventResult?.IsSuccess == false)
     </div>
 }
 
+<!-- Edit Event Modal -->
+@if (showEventModal)
+{
+    <div class="modal fade show d-block" tabindex="-1" style="background-color: rgba(0,0,0,0.5);">
+        <div class="modal-dialog">
+            <div class="modal-content" style="background: var(--mi-light); border: 1px solid var(--mi-primary);">
+                <div class="modal-header">
+                    <h5 class="modal-title glow-text">
+                        <i class="bi bi-calendar-event"></i> Evenement Bewerken
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white"
+                            @onclick="() => showEventModal = false"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="mb-3">
+                                <label class="form-label text-primary">Evenement Naam</label>
+                                <input type="text" class="form-control" @bind="editEvent.Name"
+                                       style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label text-primary">Beschrijving</label>
+                                <textarea class="form-control" @bind="editEvent.Description" rows="3"
+                                          style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="mb-3">
+                                <label class="form-label text-primary">Start Tijd</label>
+                                <div class="d-flex gap-2">
+                                    <div class="flex-grow-1">
+                                        <input type="date" class="form-control" @bind="startDate"
+                                               style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+                                    </div>
+                                    <div class="flex-grow-1">
+                                        <input type="time" class="form-control" @bind="startTime"
+                                               style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label text-primary">Eind Tijd</label>
+                                <div class="d-flex gap-2">
+                                    <div class="flex-grow-1">
+                                        <input type="date" class="form-control" @bind="endDate"
+                                               style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+                                    </div>
+                                    <div class="flex-grow-1">
+                                        <input type="time" class="form-control" @bind="endTime"
+                                               style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" @onclick="() => showEventModal = false">
+                        Annuleren
+                    </button>
+                    <button type="button" class="btn btn-primary" @onclick="SaveEvent">
+                        <i class="bi bi-check-circle"></i> Opslaan
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
 @code {
     [Parameter] public string eventId { get; set; }
 
     private bool loading = true;
+    private bool loadingLookupData = false;
     private ResultModel<EventDto>? eventResult;
 
     // Modal state
     private bool showMeetingModal = false;
     private bool isEditMode = false;
+    private bool showEventModal = false;
+    private EventDto editEvent = new EventDto();
     private MeetingDto editMeeting = new MeetingDto();
+
+    // Meeting type selection state
+    private List<MeetingTypeDto>? meetingTypes;
+    private List<MeetingRoomDto>? meetingRooms;
+    private List<ProgressStatusDto>? progressStatuses;
+    private List<RequestStatusDto>? requestStatuses;
+    private List<ClassificationLevelDto>? classificationLevels;
+    private List<SecurityLevelDto>? securityLevels;
+    private MeetingTypeDto? selectedMeetingType;
+    private MeetingRoomDto? selectedMeetingRoom;
+    private ProgressStatusDto? selectedProgressStatus;
+    private RequestStatusDto? selectedRequestStatus;
+    private ClassificationLevelDto? selectedClassificationLevel;
+    private SecurityLevelDto? selectedSecurityLevel;
+
+    // New item creation state for meeting
+    private bool showNewProgressStatusInput = false;
+    private bool showNewRequestStatusInput = false;
+    private bool showNewMeetingTypeInput = false;
+    private string newProgressStatusName = "";
+    private string newRequestStatusName = "";
+    private string newMeetingTypeName = "";
+
+    // Separate date/time state
+    private DateOnly startDate = DateOnly.FromDateTime(DateTime.Now);
+    private TimeOnly startTime = TimeOnly.FromDateTime(DateTime.Now);
+    private DateOnly endDate = DateOnly.FromDateTime(DateTime.Now);
+    private TimeOnly endTime = TimeOnly.FromDateTime(DateTime.Now.AddHours(1));
 
     protected override async Task OnParametersSetAsync()
     {
         if (Guid.TryParse(eventId, out var guid))
         {
             await LoadEvent(guid);
+            await LoadMeetingTypes();
+            await LoadMeetingRooms();
+            await LoadProgressStatuses();
+            await LoadRequestStatuses();
+            await LoadClassificationLevels();
+            await LoadSecurityLevels();
         }
         else
         {
@@ -226,8 +587,12 @@ else if (eventResult?.IsSuccess == false)
     {
         isEditMode = false;
         editMeeting = new MeetingDto();
+        startDate = DateOnly.FromDateTime(eventResult?.Data?.StartDate ?? DateTime.Now);
+        startTime = TimeOnly.FromDateTime(eventResult?.Data?.StartDate ?? DateTime.Now);
+        endDate = DateOnly.FromDateTime(eventResult?.Data?.StartDate ?? DateTime.Now);
+        endTime = TimeOnly.FromDateTime(eventResult?.Data?.StartDate.AddHours(1) ?? DateTime.Now.AddHours(1));
         
-        // Use current event data if available
+        showMeetingModal = true;
         if (eventResult?.IsSuccess == true)
         {
             editMeeting.Event = eventResult.Data;
@@ -240,6 +605,18 @@ else if (eventResult?.IsSuccess == false)
     {
         try
         {
+            // Combine separate date/time inputs
+            editMeeting.StartDate = new DateTime(startDate.Year, startDate.Month, startDate.Day, startTime.Hour, 0, 0);
+            editMeeting.EndDate = new DateTime(endDate.Year, endDate.Month, endDate.Day, endTime.Hour, 0, 0);
+
+            // Assign selected types
+            editMeeting.MeetingType = selectedMeetingType;
+            editMeeting.MeetingRoom = selectedMeetingRoom;
+            editMeeting.ProgressStatus = selectedProgressStatus;
+            editMeeting.RequestStatus = selectedRequestStatus;
+            editMeeting.ClassificationLevel = selectedClassificationLevel;
+            editMeeting.SecurityLevel = selectedSecurityLevel;
+
             ResultModel<MeetingDto> result;
 
             if (isEditMode)
@@ -275,5 +652,242 @@ else if (eventResult?.IsSuccess == false)
         {
             Console.WriteLine($"Meeting opslaan fout: {ex.Message}");
         }
+    }
+
+    private void ShowEditEventModal()
+    {
+        if (eventResult?.IsSuccess == true)
+        {
+            editEvent = new EventDto
+            {
+                Id = eventResult.Data.Id,
+                Name = eventResult.Data.Name,
+                Description = eventResult.Data.Description,
+                StartDate = eventResult.Data.StartDate,
+                EndDate = eventResult.Data.EndDate,
+            };
+
+            // Set separate date/time variables
+            startDate = DateOnly.FromDateTime(eventResult.Data.StartDate);
+            startTime = TimeOnly.FromDateTime(eventResult.Data.StartDate);
+            endDate = DateOnly.FromDateTime(eventResult.Data.EndDate);
+            endTime = TimeOnly.FromDateTime(eventResult.Data.EndDate);
+
+            showEventModal = true;
+        }
+    }
+
+    private async Task SaveEvent()
+    {
+        try
+        {
+            // Combine separate date/time inputs
+            editEvent.StartDate = new DateTime(startDate.Year, startDate.Month, startDate.Day, startTime.Hour, 0, 0);
+            editEvent.EndDate = new DateTime(endDate.Year, endDate.Month, endDate.Day, endTime.Hour, 0, 0);
+            if (eventResult?.IsSuccess == true)
+            {
+                editEvent.Project = eventResult.Data.Project;
+                editEvent.Id = eventResult.Data.Id;
+                editEvent.Meetings = eventResult.Data.Meetings;
+            }
+            var result = await PMApiService.UpdateEventAsync(editEvent.Id, editEvent);
+
+            if (result.IsSuccess)
+            {
+                showEventModal = false;
+                await LoadEvent(editEvent.Id); // Reload event data
+            }
+            else
+            {
+                Console.WriteLine($"Evenement opslaan mislukt: {string.Join(", ", result.Errors)}");
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Evenement opslaan fout: {ex.Message}");
+        }
+    }
+
+    private async Task LoadMeetingTypes()
+    {
+        loadingLookupData = true;
+        try
+        {
+            var result = await PMApiService.GetAllMeetingTypesAsync();
+            if (result.IsSuccess)
+            {
+                meetingTypes = result.Data;
+            }
+        }
+        finally
+        {
+            loadingLookupData = false;
+        }
+    }
+
+    private async Task LoadMeetingRooms()
+    {
+        loadingLookupData = true;
+        try
+        {
+            var result = await PMApiService.GetAllMeetingRoomsAsync();
+            if (result.IsSuccess)
+            {
+                meetingRooms = result.Data;
+            }
+        }
+        finally
+        {
+            loadingLookupData = false;
+        }
+    }
+
+    private async Task LoadProgressStatuses()
+    {
+        loadingLookupData = true;
+        try
+        {
+            var result = await PMApiService.GetAllProgressStatusesAsync();
+            if (result.IsSuccess)
+            {
+                progressStatuses = result.Data;
+            }
+        }
+        finally
+        {
+            loadingLookupData = false;
+        }
+    }
+
+    private async Task LoadRequestStatuses()
+    {
+        loadingLookupData = true;
+        try
+        {
+            var result = await PMApiService.GetAllRequestStatusesAsync();
+            if (result.IsSuccess)
+            {
+                requestStatuses = result.Data;
+            }
+        }
+        finally
+        {
+            loadingLookupData = false;
+        }
+    }
+
+    private async Task LoadClassificationLevels()
+    {
+        loadingLookupData = true;
+        try
+        {
+            var result = await PMApiService.GetAllClassificationLevelsAsync();
+            if (result.IsSuccess)
+            {
+                classificationLevels = result.Data;
+            }
+        }
+        finally
+        {
+            loadingLookupData = false;
+        }
+    }
+
+    private async Task LoadSecurityLevels()
+    {
+        loadingLookupData = true;
+        try
+        {
+            var result = await PMApiService.GetAllSecurityLevelsAsync();
+            if (result.IsSuccess)
+            {
+                securityLevels = result.Data;
+            }
+        }
+        finally
+        {
+            loadingLookupData = false;
+        }
+    }
+
+    private async Task CreateNewProgressStatus()
+    {
+        if (!string.IsNullOrWhiteSpace(newProgressStatusName))
+        {
+            var newProgressStatus = new ProgressStatusDto { Name = newProgressStatusName.Trim() };
+            var result = await PMApiService.CreateProgressStatusAsync(newProgressStatus);
+            
+            if (result.IsSuccess)
+            {
+                await LoadProgressStatuses(); // Reload the list
+                selectedProgressStatus = result.Data; // Auto-select the new type
+                newProgressStatusName = "";
+                showNewProgressStatusInput = false;
+            }
+            else
+            {
+                Console.WriteLine($"Progress status aanmaken mislukt: {string.Join(", ", result.Errors)}");
+            }
+        }
+    }
+
+    private void CancelNewProgressStatus()
+    {
+        showNewProgressStatusInput = false;
+        newProgressStatusName = "";
+    }
+
+    private async Task CreateNewRequestStatus()
+    {
+        if (!string.IsNullOrWhiteSpace(newRequestStatusName))
+        {
+            var newRequestStatus = new RequestStatusDto { Name = newRequestStatusName.Trim() };
+            var result = await PMApiService.CreateRequestStatusAsync(newRequestStatus);
+            
+            if (result.IsSuccess)
+            {
+                await LoadRequestStatuses(); // Reload the list
+                selectedRequestStatus = result.Data; // Auto-select the new type
+                newRequestStatusName = "";
+                showNewRequestStatusInput = false;
+            }
+            else
+            {
+                Console.WriteLine($"Request status aanmaken mislukt: {string.Join(", ", result.Errors)}");
+            }
+        }
+    }
+
+    private void CancelNewRequestStatus()
+    {
+        showNewRequestStatusInput = false;
+        newRequestStatusName = "";
+    }
+
+    private async Task CreateNewMeetingType()
+    {
+        if (!string.IsNullOrWhiteSpace(newMeetingTypeName))
+        {
+            var newMeetingType = new MeetingTypeDto { Name = newMeetingTypeName.Trim() };
+            var result = await PMApiService.CreateMeetingTypeAsync(newMeetingType);
+            
+            if (result.IsSuccess)
+            {
+                await LoadMeetingTypes(); // Reload the list
+                selectedMeetingType = result.Data; // Auto-select the new type
+                newMeetingTypeName = "";
+                showNewMeetingTypeInput = false;
+            }
+            else
+            {
+                Console.WriteLine($"Meeting type aanmaken mislukt: {string.Join(", ", result.Errors)}");
+            }
+        }
+    }
+
+    private void CancelNewMeetingType()
+    {
+        showNewMeetingTypeInput = false;
+        newMeetingTypeName = "";
     }
 }
