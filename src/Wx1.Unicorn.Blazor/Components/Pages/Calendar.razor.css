@@ -1,0 +1,116 @@
+﻿ .calendar-grid {
+     display: grid;
+     grid-template-columns: repeat(7, 1fr);
+     gap: 1px;
+     background: var(--mi-border);
+     border: 1px solid var(--mi-border);
+     border-radius: 8px;
+     overflow: hidden;
+ }
+
+.calendar-week-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 1px;
+    background: var(--mi-border);
+    border: 1px solid var(--mi-border);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.calendar-weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 1px;
+    background: var(--mi-border);
+}
+
+.calendar-weekday {
+    background: var(--mi-darker);
+    color: var(--mi-primary);
+    text-align: center;
+    padding: 10px;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    text-shadow: var(--mi-glow);
+}
+
+.calendar-day {
+    background: var(--mi-light);
+    min-height: 100px;
+    padding: 8px;
+    position: relative;
+}
+
+.calendar-day.calendar-today {
+    background: var(--mi-hover-bg);
+    border: 2px solid var(--mi-primary);
+}
+
+.calendar-day.calendar-sunday {
+    background: rgba(255, 51, 102, 0.1);
+}
+
+.calendar-day-number {
+    font-weight: bold;
+    color: var(--mi-text);
+    margin-bottom: 4px;
+    cursor: default;
+}
+
+.calendar-day.calendar-clickable .calendar-day-number {
+    cursor: pointer;
+    color: var(--mi-primary);
+    transition: all 0.2s ease;
+}
+
+.calendar-day.calendar-clickable .calendar-day-number:hover {
+    color: var(--mi-secondary);
+    transform: scale(1.1);
+    text-shadow: var(--mi-glow);
+}
+
+.calendar-day-header {
+    border-bottom: 1px solid var(--mi-border);
+    padding-bottom: 4px;
+    margin-bottom: 8px;
+}
+
+.calendar-day-name {
+    font-size: 0.8rem;
+    color: var(--mi-text-dim);
+}
+
+.calendar-meetings {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.calendar-meeting {
+    background: var(--mi-primary);
+    color: var(--mi-dark);
+    border: none;
+    border-radius: 3px;
+    padding: 2px 4px;
+    font-size: 0.7rem;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.calendar-meeting:hover {
+    background: var(--mi-secondary);
+    transform: translateY(-1px);
+    box-shadow: var(--mi-glow);
+}
+
+.calendar-more {
+    font-size: 0.7rem;
+    color: var(--mi-text-dim);
+    font-style: italic;
+}

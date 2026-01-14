@@ -206,6 +206,9 @@ else if (personResult?.IsSuccess == true)
                                              style="border-color: var(--mi-primary) !important;">
                                             <h6 class="text-primary mb-2">@history.HistoryType</h6>
                                             <p class="mb-0">@history.Description</p>
+                                            <small class="text-muted">@history.StartDate.ToString("dd-MM-yyyy")</small>
+                                            <small class="text-muted">-</small>
+                                            <small class="text-muted">@history.EndDate.ToString("dd-MM-yyyy")</small>
                                         </div>
                                     </div>
                                 }
