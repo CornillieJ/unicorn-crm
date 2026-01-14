@@ -10,9 +10,7 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
     public class SecurityLevelsController : PassThroughController<SecurityLevelDto>
     {
         public SecurityLevelsController(IPmApiService pmApiService)
-            : base(pmApiService, "api/securitylevels")
-        {
-        }
+            : base(pmApiService, "api/securitylevels") { }
 
         [HttpGet("{id:guid}/Meetings")]
         public async Task<IActionResult> GetAllMeetingsOfSecurityLevel(Guid id) =>

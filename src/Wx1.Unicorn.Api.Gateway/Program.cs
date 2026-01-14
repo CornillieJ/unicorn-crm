@@ -16,11 +16,15 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 builder.Services.AddHttpClient<ICrmApiService, ApiService>(client =>
 {
-    client.BaseAddress = new Uri(builder.Configuration["CRMApiSettings:BaseUrl"] ?? "https://localhost:7127");
+    client.BaseAddress = new Uri(
+        builder.Configuration["CRMApiSettings:BaseUrl"] ?? "https://localhost:7127"
+    );
 });
 builder.Services.AddHttpClient<IPmApiService, ApiService>(client =>
 {
-    client.BaseAddress = new Uri(builder.Configuration["PMApiSettings:BaseUrl"] ?? "https://localhost:7259");
+    client.BaseAddress = new Uri(
+        builder.Configuration["PMApiSettings:BaseUrl"] ?? "https://localhost:7259"
+    );
 });
 
 var app = builder.Build();

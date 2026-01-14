@@ -59,7 +59,6 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers.Base
             return result.ToActionResult(this, x => NoContent());
         }
 
-        
         protected async Task<IActionResult> GetSubEndpoint<TSub>(Guid id, string sub)
         {
             var result = await ApiService.GetAsync<TSub>($"{EndpointUrl}/{id}/{sub}");

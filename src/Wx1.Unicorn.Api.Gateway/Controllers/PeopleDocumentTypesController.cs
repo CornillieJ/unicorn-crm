@@ -10,9 +10,7 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
     public class PeopleDocumentTypesController : PassThroughController<PeopleDocumentTypeDto>
     {
         public PeopleDocumentTypesController(ICrmApiService crmApiService)
-            : base(crmApiService, "api/documenttypes")
-        {
-        }
+            : base(crmApiService, "api/documenttypes") { }
 
         [HttpGet("{id:guid}/Documents")]
         public async Task<IActionResult> GetAllDocumentsOfType(Guid id) =>

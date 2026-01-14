@@ -12,9 +12,7 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
     public class PMDocumentsController : PassThroughController<PMDocumentDto>
     {
         public PMDocumentsController(IPmApiService pmApiService)
-            : base(pmApiService, "api/documents")
-        {
-        }
+            : base(pmApiService, "api/documents") { }
 
         [HttpGet("{id:guid}/Download")]
         public async Task<IActionResult> DownloadDocument(Guid id) =>

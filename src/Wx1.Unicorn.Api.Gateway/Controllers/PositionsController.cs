@@ -9,9 +9,7 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
     public class PositionsController : PassThroughController<PositionDto>
     {
         public PositionsController(ICrmApiService crmApiService)
-            : base(crmApiService, "api/positions")
-        {
-        }
+            : base(crmApiService, "api/positions") { }
 
         [HttpGet("{id:guid}/People")]
         public async Task<IActionResult> GetAllPeopleWithPosition(Guid id) =>

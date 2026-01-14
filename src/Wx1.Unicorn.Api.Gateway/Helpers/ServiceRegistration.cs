@@ -20,6 +20,6 @@ internal static class ServiceRegistration
         services.AddScoped<IApiService, ApiService>();
         services.AddScoped<ICrmApiService, ApiService>();
         services.AddScoped<IPmApiService, ApiService>();
-        services.AddScoped<ITokenService, TokenService>();             
+        services.AddScoped<ITokenService, TokenService>();
     }
 }

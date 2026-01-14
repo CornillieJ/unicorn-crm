@@ -9,9 +9,7 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
     public class LicensePlatesController : PassThroughController<LicensePlateDto>
     {
         public LicensePlatesController(ICrmApiService crmApiService)
-            : base(crmApiService, "api/licenseplates")
-        {
-        }
+            : base(crmApiService, "api/licenseplates") { }
 
         [HttpGet("{id:guid}/People")]
         public async Task<IActionResult> GetAllPeopleWithLicensePlate(Guid id) =>

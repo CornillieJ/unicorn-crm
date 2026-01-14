@@ -10,6 +10,6 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
     public class HistoriesController : PassThroughController<HistoryDto>
     {
         public HistoriesController(ICrmApiService crmApiService)
-        : base(crmApiService, "api/histories") { }
+            : base(crmApiService, "api/histories") { }
     }
 }

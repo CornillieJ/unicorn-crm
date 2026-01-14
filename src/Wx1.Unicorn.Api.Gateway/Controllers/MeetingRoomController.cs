@@ -10,16 +10,16 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
     public class MeetingRoomController : PassThroughController<MeetingRoomDto>
     {
         public MeetingRoomController(IPmApiService apiService)
-            : base(apiService, "api/meetingrooms")
-        {
-        }
+            : base(apiService, "api/meetingrooms") { }
 
         [HttpGet("{id:guid}/Meetings")]
         public async Task<IActionResult> GetAllMeetingsWithinMeetingRoom(Guid id) =>
             await GetSubEndpoint<IEnumerable<MeetingDto>>(id, "Meetings");
 
         [HttpGet("{id:guid}/Meeting/On-date/{date:datetime}")]
-        public async Task<IActionResult> GetAllMeetingsWithinMeetingRoomOnDate(Guid id, DateTime date) =>
-            await GetSubEndpoint<IEnumerable<MeetingDto>>(id, $"Meeting/On-date/{date}");
+        public async Task<IActionResult> GetAllMeetingsWithinMeetingRoomOnDate(
+            Guid id,
+            DateTime date
+        ) => await GetSubEndpoint<IEnumerable<MeetingDto>>(id, $"Meeting/On-date/{date}");
     }
 }

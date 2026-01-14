@@ -8,9 +8,7 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
     public class HistoryTypesController : PassThroughController<HistoryTypeDto>
     {
         public HistoryTypesController(ICrmApiService crmApiService)
-            : base(crmApiService, "api/historytypes")
-        {
-        }
+            : base(crmApiService, "api/historytypes") { }
 
         [HttpGet("{id:guid}/Histories")]
         public async Task<IActionResult> GetHistoriesOfHistoryType(Guid id) =>

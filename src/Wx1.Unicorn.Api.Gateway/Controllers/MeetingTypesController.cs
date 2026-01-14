@@ -10,9 +10,7 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
     public class MeetingTypesController : PassThroughController<MeetingTypeDto>
     {
         public MeetingTypesController(IPmApiService pmApiService)
-            : base(pmApiService, "api/meetingtypes")
-        {
-        }
+            : base(pmApiService, "api/meetingtypes") { }
 
         [HttpGet("{id:guid}/Meetings")]
         public async Task<IActionResult> GetAllMeetingsOfType(Guid id) =>

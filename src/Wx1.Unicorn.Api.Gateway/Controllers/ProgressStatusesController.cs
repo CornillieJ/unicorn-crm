@@ -10,9 +10,7 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
     public class ProgressStatusesController : PassThroughController<ProgressStatusDto>
     {
         public ProgressStatusesController(IPmApiService pmApiService)
-            : base(pmApiService, "api/progressstatuses")
-        {
-        }
+            : base(pmApiService, "api/progressstatuses") { }
 
         [HttpGet("{id:guid}/Projects")]
         public async Task<IActionResult> GetAllProjectsByProgressStatus(Guid id) =>

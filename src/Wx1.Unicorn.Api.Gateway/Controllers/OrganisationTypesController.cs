@@ -9,9 +9,7 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
     public class OrganisationTypesController : PassThroughController<OrganisationTypeDto>
     {
         public OrganisationTypesController(ICrmApiService crmApiService)
-            : base(crmApiService, "api/organisationtypes")
-        {
-        }
+            : base(crmApiService, "api/organisationtypes") { }
 
         [HttpGet("{id:guid}/Organisations")]
         public async Task<IActionResult> GetAllOrganisationsOfType(Guid id) =>

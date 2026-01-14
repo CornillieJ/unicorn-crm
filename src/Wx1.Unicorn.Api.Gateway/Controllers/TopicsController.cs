@@ -10,9 +10,7 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
     public class TopicsController : PassThroughController<TopicDto>
     {
         public TopicsController(IPmApiService pmApiService)
-            : base(pmApiService, "api/topics")
-        {
-        }
+            : base(pmApiService, "api/topics") { }
 
         [HttpGet("{id:guid}/Meetings")]
         public async Task<IActionResult> GetAllMeetingsWithinTopic(Guid id) =>

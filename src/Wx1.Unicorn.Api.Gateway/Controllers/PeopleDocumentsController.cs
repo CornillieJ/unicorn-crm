@@ -10,9 +10,7 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
     public class PeopleDocumentsController : PassThroughController<PeopleDocumentDto>
     {
         public PeopleDocumentsController(ICrmApiService crmApiService)
-            : base(crmApiService, "api/documents")
-        {
-        }
+            : base(crmApiService, "api/documents") { }
 
         [HttpGet("{id:guid}/Download")]
         public async Task<IActionResult> DownloadDocument(Guid id) =>

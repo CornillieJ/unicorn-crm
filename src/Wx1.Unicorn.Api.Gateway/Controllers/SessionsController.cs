@@ -10,9 +10,7 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
     public class SessionsController : PassThroughController<SessionDto>
     {
         public SessionsController(IPmApiService pmApiService)
-            : base(pmApiService, "api/sessions")
-        {
-        }
+            : base(pmApiService, "api/sessions") { }
 
         [HttpGet("{id:guid}/Topics")]
         public async Task<IActionResult> GetAllTopicsWithinSession(Guid id) =>

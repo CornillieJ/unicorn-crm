@@ -10,9 +10,7 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
     public class RequestStatusesController : PassThroughController<RequestStatusDto>
     {
         public RequestStatusesController(IPmApiService pmApiService)
-            : base(pmApiService, "api/requeststatuses")
-        {
-        }
+            : base(pmApiService, "api/requeststatuses") { }
 
         [HttpGet("{id:guid}/Events")]
         public async Task<IActionResult> GetAllEventsByRequestStatus(Guid id) =>

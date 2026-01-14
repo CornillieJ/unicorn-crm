@@ -10,9 +10,7 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
     public class PMDocumentTypesController : PassThroughController<PMDocumentTypeDto>
     {
         public PMDocumentTypesController(IPmApiService pmApiService)
-            : base(pmApiService, "api/documenttypes")
-        {
-        }
+            : base(pmApiService, "api/documenttypes") { }
 
         [HttpGet("{id:guid}/Documents")]
         public async Task<IActionResult> GetAllDocumentsOfType(Guid id) =>

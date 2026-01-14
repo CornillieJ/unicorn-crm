@@ -9,9 +9,7 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
     public class InsightTypesController : PassThroughController<InsightTypeDto>
     {
         public InsightTypesController(ICrmApiService crmApiService)
-            : base(crmApiService, "api/insighttypes")
-        {
-        }
+            : base(crmApiService, "api/insighttypes") { }
 
         [HttpGet("{id:guid}/Insights")]
         public async Task<IActionResult> GetAllInsightsOfType(Guid id) =>
