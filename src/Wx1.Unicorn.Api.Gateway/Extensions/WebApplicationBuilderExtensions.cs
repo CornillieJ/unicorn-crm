@@ -1,5 +1,4 @@
 ﻿using System.Text;
-using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -143,7 +142,7 @@ public static class WebApplicationBuilderExtensions
     /// <returns>The builder to allow method chaining</returns>
     public static WebApplicationBuilder AddEfServices(this WebApplicationBuilder builder)
     {
-        ServiceRegistration.RegisterServices(builder.Services);
+        ServiceRegistration.RegisterServices(builder);
         return builder;
     }
 }
