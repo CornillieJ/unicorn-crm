@@ -27,7 +27,7 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
         [HttpGet("{id:guid}/LicensePlates")]
         public async Task<IActionResult> GetLicensePlatesWithDepartment(Guid id) => await GetSubEndpoint<IEnumerable<LicensePlateDto>>(id, "LicensePlates");
 
-        [HttpGet("{id:guid}/MeetingsAgain")]
+        [HttpGet("{id:guid}/Meetings")]
         public async Task<IActionResult> GetMeetingsByDepartment(Guid id)
         {
             var departmentResult = await ApiService.GetAsync<DepartmentDto>(EndpointUrl, id);
