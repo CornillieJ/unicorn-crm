@@ -7,11 +7,9 @@ using RouteAttribute = Microsoft.AspNetCore.Mvc.RouteAttribute;
 
 namespace Wx1.Unicorn.Api.Gateway.Controllers
 {
-    [ApiController]
-    [Route("api/histories")]
-    public class HistoriesController : CrmPassThroughController<HistoryDto>
+    public class HistoriesController : PassThroughController<HistoryDto>
     {
-        public HistoriesController(ICrmApiService apiService)
-        : base(apiService, "api/histories") { }
+        public HistoriesController(ICrmApiService crmApiService)
+        : base(crmApiService, "api/histories") { }
     }
 }

@@ -10,7 +10,7 @@ using Wx1.Unicorn.Api.Shared.Services.Models.ResultModels;
 
 namespace Wx1.Unicorn.Api.Gateway.Core.Services.Api;
 
-public class ApiService : IApiService
+public class ApiService : ICrmApiService, IPmApiService
 {
     protected readonly HttpClient HttpClient;
     private readonly ITokenService _tokenService;

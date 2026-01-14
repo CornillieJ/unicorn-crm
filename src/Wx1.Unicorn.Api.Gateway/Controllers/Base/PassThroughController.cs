@@ -7,6 +7,8 @@ using Wx1.Unicorn.Api.Shared.Extensions;
 
 namespace Wx1.Unicorn.Api.Gateway.Controllers.Base
 {
+    [ApiController]
+    [Route("api/[controller]")]
     public class PassThroughController<T> : Controller
         where T : IDto
     {
@@ -55,6 +57,19 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers.Base
         {
             var result = await ApiService.DeleteAsync(EndpointUrl, id.ToString());
             return result.ToActionResult(this, x => NoContent());
+        }
+
+        
+        protected async Task<IActionResult> GetSubEndpoint<TSub>(Guid id, string sub)
+        {
+            var result = await ApiService.GetAsync<TSub>($"{EndpointUrl}/{id}/{sub}");
+            return result.ToActionResult(this, x => Ok(x));
+        }
+
+        protected async Task<IActionResult> GetSubEndpoint<TSub>(IEnumerable<Guid> ids, string sub)
+        {
+            var result = await ApiService.GetAsync<TSub>($"{EndpointUrl}/{ids}/{sub}");
+            return result.ToActionResult(this, x => Ok(x));
         }
     }
 }
