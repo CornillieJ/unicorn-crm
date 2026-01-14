@@ -1,9 +1,9 @@
 ﻿using Wx1.Unicorn.Api.Contracts.Dtos;
 using Wx1.Unicorn.Api.Contracts.Dtos.Crm;
 using Wx1.Unicorn.Api.Contracts.Dtos.Pm;
-using Wx1.Unicorn.Api.Shared.Services.Models.Interfaces;
-using Wx1.Unicorn.Api.Pm.Core.Services.Models.RequestModels;
 using Wx1.Unicorn.Api.Crm.Core.Services.Models.RequestModels;
+using Wx1.Unicorn.Api.Pm.Core.Services.Models.RequestModels;
+using Wx1.Unicorn.Api.Shared.Services.Models.Interfaces;
 
 namespace Wx1.Unicorn.Api.Gateway.Extensions
 {
@@ -137,7 +137,11 @@ namespace Wx1.Unicorn.Api.Gateway.Extensions
             if (dto == null)
                 return null;
 
-            return new ApplicationUserCreateRequestModel { Email = dto.Email, UserName = dto.UserName };
+            return new ApplicationUserCreateRequestModel
+            {
+                Email = dto.Email,
+                UserName = dto.UserName,
+            };
         }
 
         public static IUpdateRequestModel ToUpdateRequestModel(this ApplicationUserDto dto)
@@ -176,7 +180,11 @@ namespace Wx1.Unicorn.Api.Gateway.Extensions
             if (dto == null)
                 return null;
 
-            return new CountryCreateRequestModel { Name = dto.Name, Abbreviation = dto.Abbreviation };
+            return new CountryCreateRequestModel
+            {
+                Name = dto.Name,
+                Abbreviation = dto.Abbreviation,
+            };
         }
 
         public static IUpdateRequestModel ToUpdateRequestModel(this CountryDto dto)
@@ -235,7 +243,9 @@ namespace Wx1.Unicorn.Api.Gateway.Extensions
         }
 
         // DocumentDto
-        public static ICreateRequestModel ToCreateRequestModel(this Contracts.Dtos.Crm.DocumentDto dto)
+        public static ICreateRequestModel ToCreateRequestModel(
+            this Contracts.Dtos.Crm.DocumentDto dto
+        )
         {
             if (dto == null)
                 return null;
@@ -249,7 +259,9 @@ namespace Wx1.Unicorn.Api.Gateway.Extensions
             };
         }
 
-        public static IUpdateRequestModel ToUpdateRequestModel(this Contracts.Dtos.Crm.DocumentDto dto)
+        public static IUpdateRequestModel ToUpdateRequestModel(
+            this Contracts.Dtos.Crm.DocumentDto dto
+        )
         {
             if (dto == null)
                 return null;
@@ -293,7 +305,9 @@ namespace Wx1.Unicorn.Api.Gateway.Extensions
         }
 
         // DocumentTypeDto
-        public static ICreateRequestModel ToCreateRequestModel(this Contracts.Dtos.Crm.DocumentTypeDto dto)
+        public static ICreateRequestModel ToCreateRequestModel(
+            this Contracts.Dtos.Crm.DocumentTypeDto dto
+        )
         {
             if (dto == null)
                 return null;
@@ -305,7 +319,9 @@ namespace Wx1.Unicorn.Api.Gateway.Extensions
             };
         }
 
-        public static IUpdateRequestModel ToUpdateRequestModel(this Contracts.Dtos.Crm.DocumentTypeDto dto)
+        public static IUpdateRequestModel ToUpdateRequestModel(
+            this Contracts.Dtos.Crm.DocumentTypeDto dto
+        )
         {
             if (dto == null)
                 return null;
@@ -358,7 +374,11 @@ namespace Wx1.Unicorn.Api.Gateway.Extensions
             if (dto == null)
                 return null;
 
-            return new HistoryTypeCreateRequestModel { Name = dto.Name, Description = dto.Description };
+            return new HistoryTypeCreateRequestModel
+            {
+                Name = dto.Name,
+                Description = dto.Description,
+            };
         }
 
         public static IUpdateRequestModel ToUpdateRequestModel(this HistoryTypeDto dto)
@@ -408,7 +428,11 @@ namespace Wx1.Unicorn.Api.Gateway.Extensions
             if (dto == null)
                 return null;
 
-            return new InsightTypeCreateRequestModel { Name = dto.Name, Description = dto.Description };
+            return new InsightTypeCreateRequestModel
+            {
+                Name = dto.Name,
+                Description = dto.Description,
+            };
         }
 
         public static IUpdateRequestModel ToUpdateRequestModel(this InsightTypeDto dto)
@@ -809,7 +833,11 @@ namespace Wx1.Unicorn.Api.Gateway.Extensions
             if (dto == null)
                 return null;
 
-            return new MeetingTypeCreateRequestModel { Name = dto.Name, Description = dto.Description };
+            return new MeetingTypeCreateRequestModel
+            {
+                Name = dto.Name,
+                Description = dto.Description,
+            };
         }
 
         public static IUpdateRequestModel ToUpdateRequestModel(this MeetingTypeDto dto)
@@ -897,7 +925,11 @@ namespace Wx1.Unicorn.Api.Gateway.Extensions
             if (dto == null)
                 return null;
 
-            return new ProjectTypeCreateRequestModel { Name = dto.Name, Description = dto.Description };
+            return new ProjectTypeCreateRequestModel
+            {
+                Name = dto.Name,
+                Description = dto.Description,
+            };
         }
 
         public static IUpdateRequestModel ToUpdateRequestModel(this ProjectTypeDto dto)
@@ -1011,7 +1043,11 @@ namespace Wx1.Unicorn.Api.Gateway.Extensions
             if (dto == null)
                 return null;
 
-            return new SessionTypeCreateRequestModel { Name = dto.Name, Description = dto.Description };
+            return new SessionTypeCreateRequestModel
+            {
+                Name = dto.Name,
+                Description = dto.Description,
+            };
         }
 
         public static IUpdateRequestModel ToUpdateRequestModel(this SessionTypeDto dto)
@@ -1060,7 +1096,9 @@ namespace Wx1.Unicorn.Api.Gateway.Extensions
         }
 
         // DocumentDto
-        public static ICreateRequestModel ToCreateRequestModel(this Contracts.Dtos.Pm.DocumentDto dto)
+        public static ICreateRequestModel ToCreateRequestModel(
+            this Contracts.Dtos.Pm.DocumentDto dto
+        )
         {
             if (dto == null)
                 return null;
@@ -1077,7 +1115,9 @@ namespace Wx1.Unicorn.Api.Gateway.Extensions
             };
         }
 
-        public static IUpdateRequestModel ToUpdateRequestModel(this Contracts.Dtos.Pm.DocumentDto dto)
+        public static IUpdateRequestModel ToUpdateRequestModel(
+            this Contracts.Dtos.Pm.DocumentDto dto
+        )
         {
             if (dto == null)
                 return null;
@@ -1096,7 +1136,9 @@ namespace Wx1.Unicorn.Api.Gateway.Extensions
         }
 
         // DocumentTypeDto
-        public static ICreateRequestModel ToCreateRequestModel(this Contracts.Dtos.Pm.DocumentTypeDto dto)
+        public static ICreateRequestModel ToCreateRequestModel(
+            this Contracts.Dtos.Pm.DocumentTypeDto dto
+        )
         {
             if (dto == null)
                 return null;
@@ -1108,7 +1150,9 @@ namespace Wx1.Unicorn.Api.Gateway.Extensions
             };
         }
 
-        public static IUpdateRequestModel ToUpdateRequestModel(this Contracts.Dtos.Pm.DocumentTypeDto dto)
+        public static IUpdateRequestModel ToUpdateRequestModel(
+            this Contracts.Dtos.Pm.DocumentTypeDto dto
+        )
         {
             if (dto == null)
                 return null;
