@@ -9,8 +9,7 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
 {
     public class MeetingRoomController : PassThroughController<MeetingRoomDto>
     {
-        private readonly IMeetingRoomsService _service;
-        public MeetingRoomController(IPmApiService apiService, IMeetingRoomsService meetingRoomsService)
+        public MeetingRoomController(IPmApiService apiService)
             : base(apiService, "api/meetingrooms")
         {
         }
