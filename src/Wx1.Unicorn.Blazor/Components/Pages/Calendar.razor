@@ -1,0 +1,394 @@
+@page "/Calendar"
+@using System.Diagnostics
+@using Wx1.Unicorn.Api.Contracts.Dtos.Pm
+@using Wx1.Unicorn.Api.Shared
+@using Wx1.Unicorn.Api.Shared.Services.Models.ResultModels
+@using Wx1.Unicorn.Blazor.Models
+@using Wx1.Unicorn.Blazor.Services.Api.Interfaces
+@inject IPMApiService PMApiService
+@inject NavigationManager NavigationManager
+
+<PageTitle>Kalender</PageTitle>
+
+<div class="intelligence-header d-flex justify-content-between align-items-center">
+    <h3 class="glow-text mb-0"><i class="bi bi-calendar3"></i> KALENDER</h3>
+    <div class="btn-group" role="group">
+        <a class="btn btn-outline-primary" href="/AllProjects">
+            <i class="bi bi-kanban"></i> Projecten
+        </a>
+        <a class="btn btn-outline-success" href="/Events">
+            <i class="bi bi-calendar-event"></i> Evenementen
+        </a>
+        <a class="btn btn-outline-info" href="/Meetings">
+            <i class="bi bi-people"></i> Meetings
+        </a>
+        <a class="btn btn-outline-warning" href="/Calendar">
+            <i class="bi bi-calendar3"></i> Kalender
+        </a>
+        <a class="btn btn-outline-secondary" href="/">
+            <i class="bi bi-house"></i> Home
+        </a>
+    </div>
+</div>
+
+@if (loading)
+{
+    <div class="text-center py-5">
+        <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Kalender aan het laden...</span>
+        </div>
+        <p class="mt-2"><em>Kalender aan het laden...</em></p>
+    </div>
+}
+else if (meetingsResult?.IsSuccess == true)
+{
+    <div class="data-panel">
+        <!-- Calendar Controls -->
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div class="btn-group" role="group">
+                <button class="btn btn-outline-primary" @onclick="PreviousPeriod">
+                    <i class="bi bi-chevron-left"></i>
+                </button>
+                <button class="btn btn-primary" disabled>
+                    @currentPeriodDisplay
+                </button>
+                <button class="btn btn-outline-primary" @onclick="NextPeriod">
+                    <i class="bi bi-chevron-right"></i>
+                </button>
+            </div>
+
+            <div class="btn-group" role="group">
+                <button class="btn @(viewMode == "MONTH" ? "btn-primary" : "btn-outline-primary")"
+                        @onclick="() => SetViewMode(0)">
+                    <i class="bi bi-calendar-month"></i> MAAND
+                </button>
+                <button class="btn @(viewMode == "WEEK" ? "btn-primary" : "btn-outline-primary")"
+                        @onclick="() => SetViewMode(1)">
+                    <i class="bi bi-calendar-week"></i> Week
+                </button>
+            </div>
+
+            <button class="btn btn-success" @onclick="GoToToday">
+                <i class="bi bi-calendar-check"></i> VANDAAG
+            </button>
+        </div>
+
+        <!-- Calendar Grid -->
+        @if (viewMode == "month")
+        {
+            @* Month View *@
+            <div class="calendar-grid">
+                <!-- Weekday Headers -->
+                @foreach (var day in Enum.GetValues(typeof(DutchWeekDay)))
+                {
+                    <div class="calendar-weekday">@day.ToString()</div>
+                }
+
+                @for (int i = 0; i < ((int)(new DateTime(currentYear, currentMonth, 1).DayOfWeek) + 6) % 7; i++)
+                {
+                    <div class="calendar-day bg-dark"></div>
+                }
+                <!-- Calendar Days -->
+                @for (int day = 1; day <= daysInMonth; day++)
+                {
+                    var currentDate = new DateTime(currentYear, currentMonth, day);
+                    var dayOfWeekStartingFromSunday = (int)currentDate.DayOfWeek;
+                    var amountOfMeetings = meetingsByDate.Count(pair => pair.Key.Date == currentDate.Date);
+                    
+                    <div
+                        class="calendar-day @(dayOfWeekStartingFromSunday == 0 ? "calendar-sunday" : "") @(currentDate.Date == DateTime.Today.Date ? "calendar-today" : "")">
+                        <div class="calendar-day-number">@day</div>
+
+                        @* Meetings for this day *@
+                        @if (amountOfMeetings > 0)
+                        {
+                            <div class="calendar-meetings">
+                                @foreach (var meeting in meetingsByDate.First(pair=>pair.Key.Date == currentDate.Date).Value.Take(3))
+                                {
+                                    <button class="calendar-meeting" @onclick="() => NavigateToMeeting(meeting.Id)"
+                                            title="@meeting.Name">
+                                        <i class="bi bi-calendar"></i> @meeting.StartDate.ToString("HH:mm")
+                                        <small>@meeting.Name</small>
+                                    </button>
+                                }
+                                @if (amountOfMeetings > 3)
+                                {
+                                    <div class="calendar-more">
+                                        +@(amountOfMeetings-3) more
+                                    </div>
+                                }
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            @* Week View *@
+            <div class="calendar-week-grid">
+                @for (int day = 0; day < 7; day++)
+                {
+                    var currentDate = weekStart.AddDays(day);
+                    DutchWeekDay dayName = (DutchWeekDay)day;
+                    <div class="calendar-day @(day == 6 ? "calendar - sunday" : "") @(currentDate.Date == DateTime.Today.Date ? "calendar-today" : "")">
+                        <div class="calendar-day-header">
+                            <div class="calendar-day-number"> @currentDate.Day </div>
+                            <div class="calendar-day-name">@dayName.ToString()</div>
+                        </div>
+                        @* Meetings for this day *@
+                        @if (meetingsByDate.Keys.Any(d=>d.Date == currentDate.Date))
+                        {
+                            <div class="calendar-meetings">
+                                @foreach (var meeting in meetingsByDate.First(pair=>pair.Key.Date == currentDate.Date).Value)
+                                {
+                                    <button class="calendar-meeting" @onclick="() => NavigateToMeeting(meeting.Id)"
+                                            title="@meeting.Name">
+                                        <i class="bi bi-people"></i> @meeting.StartDate.ToString("HH:mm") - @meeting.Name
+                                    </button>
+                                }
+                            </div>
+                        }
+                    </div>
+                }
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-danger">
+            <strong><i class="bi bi-exclamation-circle"></i> Fout:</strong>
+            @foreach (string error in meetingsResult.Errors)
+            {
+                <p class="mb-0">@error</p>
+            }
+        </div>
+    }
+
+    <style>
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 1px;
+            background: var(--mi-border);
+            border: 1px solid var(--mi-border);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .calendar-week-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 1px;
+            background: var(--mi-border);
+            border: 1px solid var(--mi-border);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .calendar-weekdays {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 1px;
+            background: var(--mi-border);
+        }
+
+        .calendar-weekday {
+            background: var(--mi-darker);
+            color: var(--mi-primary);
+            text-align: center;
+            padding: 10px;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            text-shadow: var(--mi-glow);
+        }
+
+        .calendar-day {
+            background: var(--mi-light);
+            min-height: 100px;
+            padding: 8px;
+            position: relative;
+        }
+
+        .calendar-day.calendar-today {
+            background: var(--mi-hover-bg);
+            border: 2px solid var(--mi-primary);
+        }
+
+        .calendar-day.calendar-sunday {
+            background: rgba(255, 51, 102, 0.1);
+        }
+
+        .calendar-day-number {
+            font-weight: bold;
+            color: var(--mi-text);
+            margin-bottom: 4px;
+        }
+
+        .calendar-day-header {
+            border-bottom: 1px solid var(--mi-border);
+            padding-bottom: 4px;
+            margin-bottom: 8px;
+        }
+
+        .calendar-day-name {
+            font-size: 0.8rem;
+            color: var(--mi-text-dim);
+        }
+
+        .calendar-meetings {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .calendar-meeting {
+            background: var(--mi-primary);
+            color: var(--mi-dark);
+            border: none;
+            border-radius: 3px;
+            padding: 2px 4px;
+            font-size: 0.7rem;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .calendar-meeting:hover {
+            background: var(--mi-secondary);
+            transform: translateY(-1px);
+            box-shadow: var(--mi-glow);
+        }
+
+        .calendar-more {
+            font-size: 0.7rem;
+            color: var(--mi-text-dim);
+            font-style: italic;
+        }
+    </style>
+
+@code {
+    private bool loading = true;
+    private ResultModel<List<MeetingDto>>? meetingsResult;
+    private List<MeetingDto>? allMeetings;
+    private Dictionary<DateTime, List<MeetingDto>> meetingsByDate = new();
+
+    private int currentYear = DateTime.Now.Year;
+    private int currentMonth = DateTime.Now.Month;
+    private DateTime weekStart = DateTime.Now.AddDays((-(int)DateTime.Now.DayOfWeek) + 1);
+    private string viewMode = "month";
+
+    private int daysInMonth => DateTime.DaysInMonth(currentYear, currentMonth);
+
+    private string currentPeriodDisplay => viewMode == "month"
+        ? $"{new DateTime(currentYear, currentMonth, 1):MMMM yyyy}"
+        : $"{weekStart:dd MMM} - {weekStart.AddDays(6):dd MMM yyyy}";
+
+    protected override async Task OnParametersSetAsync()
+    {
+        await LoadMeetings();
+    }
+
+    private async Task LoadMeetings()
+    {
+        loading = true;
+        try
+        {
+            meetingsResult = await PMApiService.GetAllMeetingsAsync();
+            if (meetingsResult?.IsSuccess == true)
+            {
+                allMeetings = meetingsResult.Data;
+                OrganizeMeetingsByDate();
+            }
+        }
+        finally
+        {
+            loading = false;
+        }
+    }
+
+    private void OrganizeMeetingsByDate()
+    {
+        meetingsByDate.Clear();
+
+        if (allMeetings != null)
+        {
+            foreach (var meeting in allMeetings)
+            {
+                if (!meetingsByDate.ContainsKey(meeting.StartDate))
+                {
+                    meetingsByDate[meeting.StartDate] = new List<MeetingDto>();
+                }
+
+                meetingsByDate[meeting.StartDate].Add(meeting);
+            }
+        }
+
+        foreach (var dateMeetings in meetingsByDate.Values)
+        {
+            dateMeetings.Sort((x, y) => x.StartDate.CompareTo(y.StartDate));
+        }
+    }
+
+    private void SetViewMode(int mode)
+    {
+        viewMode = mode switch
+        {
+            0 => "month",
+            1 => "week",
+        };
+        if (viewMode == "week")
+        {
+            weekStart = DateTime.Now.AddDays((-(int)DateTime.Now.DayOfWeek) + 1);
+        }
+    }
+
+    private void PreviousPeriod()
+    {
+        if (viewMode == "month")
+        {
+            currentMonth = currentMonth == 1 ? 12 : currentMonth - 1;
+            if (currentMonth == 12)
+            {
+                currentYear--;
+            }
+        }
+        else
+        {
+            weekStart = weekStart.AddDays(-7);
+        }
+    }
+
+    private void NextPeriod()
+    {
+        if (viewMode == "month")
+        {
+            currentMonth = currentMonth == 12 ? 1 : currentMonth + 1;
+            if (currentMonth == 1)
+            {
+                currentYear++;
+            }
+        }
+        else
+        {
+            weekStart = weekStart.AddDays(7);
+        }
+    }
+
+    private void GoToToday()
+    {
+        currentMonth = DateTime.Now.Month;
+        currentYear = DateTime.Now.Year;
+        weekStart = DateTime.Now.AddDays((-(int)DateTime.Now.DayOfWeek) + 1);
+    }
+
+    private void NavigateToMeeting(Guid meetingId)
+    {
+        NavigationManager.NavigateTo($"/Meeting/{meetingId}");
+    }
+}

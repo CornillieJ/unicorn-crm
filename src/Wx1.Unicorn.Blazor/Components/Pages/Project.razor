@@ -20,6 +20,9 @@
         <a class="btn btn-outline-info" href="/Meetings">
             <i class="bi bi-people"></i> Meetings
         </a>
+        <a class="btn btn-outline-warning" href="/Calendar">
+            <i class="bi bi-calendar3"></i> Kalender
+        </a>
         <a class="btn btn-outline-secondary" href="/">
             <i class="bi bi-house"></i> Home
         </a>
@@ -102,13 +105,16 @@ else if (projectResult?.IsSuccess == true)
                 </div>
             </div>
 
-            @if (project.Events?.Any() == true)
-            {
-                <div class="mt-3">
-                    <div class="intelligence-header">
-                        <h6 class="glow-text"><i class="bi bi-calendar-event"></i> EVENEMENTEN (@project.Events.Count)
-                        </h6>
-                    </div>
+            <div class="mt-3">
+                <div class="intelligence-header">
+                    <h6 class="glow-text"><i class="bi bi-calendar-event"></i> EVENEMENTEN (@project.Events.Count)
+                    </h6>
+                    <button class="btn btn-primary btn-sm" @onclick="ShowAddEventModal">
+                        <i class="bi bi-plus-circle"></i> Event Toevoegen
+                    </button>
+                </div>
+                @if (project.Events?.Any() == true)
+                {
                     <div class="data-panel">
                         <div class="list-group list-group-flush">
                             @foreach (var eventItem in project.Events)
@@ -127,21 +133,18 @@ else if (projectResult?.IsSuccess == true)
                             }
                         </div>
                     </div>
-                </div>
-            }
-            else
-            {
-                <div class="mt-3">
-                    <div class="intelligence-header">
-                        <h6 class="glow-text"><i class="bi bi-calendar-event"></i> EVENEMENTEN</h6>
+                }
+                else
+                {
+                    <div class="mt-3">
+                        <div class="data-panel">
+                            <small class="text-muted">
+                                <i class="bi bi-info-circle"></i> Geen evenementen gepland
+                            </small>
+                        </div>
                     </div>
-                    <div class="data-panel">
-                        <small class="text-muted">
-                            <i class="bi bi-info-circle"></i> Geen evenementen gepland
-                        </small>
-                    </div>
-                </div>
-            }
+                }
+            </div>
         </div>
     </div>
 
@@ -184,9 +187,6 @@ else if (projectResult?.IsSuccess == true)
         else
         {
             <div class="mt-3">
-                <div class="intelligence-header">
-                    <h6 class="glow-text"><i class="bi bi-tags"></i> TOPICS</h6>
-                </div>
                 <div class="data-panel">
                     <small class="text-muted">
                         <i class="bi bi-info-circle"></i> Geen topics beschikbaar
@@ -532,6 +532,78 @@ else if (projectResult?.IsSuccess == false)
     </div>
 }
 
+<!-- Add Event Modal -->
+@if (showAddEventModal)
+{
+    <div class="modal fade show d-block" tabindex="-1" style="background-color: rgba(0,0,0,0.5);">
+        <div class="modal-dialog">
+            <div class="modal-content" style="background: var(--mi-light); border: 1px solid var(--mi-primary);">
+                <div class="modal-header">
+                    <h5 class="modal-title glow-text">
+                        <i class="bi bi-calendar-event"></i> Evenement Toevoegen
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white"
+                            @onclick="() => showAddEventModal = false"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="mb-3">
+                                <label class="form-label text-primary">Evenement Naam</label>
+                                <input type="text" class="form-control" @bind="newEvent.Name"
+                                       style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label text-primary">Beschrijving</label>
+                                <textarea class="form-control" @bind="newEvent.Description" rows="3"
+                                          style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="mb-3">
+                                <label class="form-label text-primary">Start Tijd</label>
+                                <div class="d-flex gap-2">
+                                    <div class="flex-grow-1">
+                                        <input type="date" class="form-control" @bind="startDate"
+                                               style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+                                    </div>
+                                    <div class="flex-grow-1">
+                                        <input type="time" class="form-control" @bind="startTime"
+                                               style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label text-primary">Eind Tijd</label>
+                                <div class="d-flex gap-2">
+                                    <div class="flex-grow-1">
+                                        <input type="date" class="form-control" @bind="endDate"
+                                               style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+                                    </div>
+                                    <div class="flex-grow-1">
+                                        <input type="time" class="form-control" @bind="endTime"
+                                               style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" @onclick="() => showAddEventModal = false">
+                        Annuleren
+                    </button>
+                    <button type="button" class="btn btn-primary" @onclick="CreateEvent">
+                        <i class="bi bi-check-circle"></i> Toevoegen
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
 @code {
     [Parameter] public string projectId { get; set; }
 
@@ -541,7 +613,16 @@ else if (projectResult?.IsSuccess == false)
     // Modal state
     private bool showEditProjectModal = false;
     private bool showEditTopicsModal = false;
+    private bool showAddEventModal = false;
     private ProjectDto editProject = new ProjectDto();
+    private List<Guid> selectedTopics = new List<Guid>();
+    private EventDto newEvent = new EventDto();
+
+    // Separate date/time state for event creation
+    private DateOnly startDate = DateOnly.FromDateTime(DateTime.Now);
+    private TimeOnly startTime = TimeOnly.FromDateTime(DateTime.Now);
+    private DateOnly endDate = DateOnly.FromDateTime(DateTime.Now);
+    private TimeOnly endTime = TimeOnly.FromDateTime(DateTime.Now.AddHours(1));
 
     // Type data
     private bool loadingLookupData = false;
@@ -554,7 +635,6 @@ else if (projectResult?.IsSuccess == false)
     private ProgressStatusDto? selectedProgressStatus;
     private RequestStatusDto? selectedRequestStatus;
     private ClassificationLevelDto? selectedClassificationLevel;
-    private List<Guid> selectedTopics = new List<Guid>();
 
     // New item creation state
     private bool showNewProjectTypeInput = false;
@@ -794,6 +874,37 @@ else if (projectResult?.IsSuccess == false)
         newRequestStatusName = "";
     }
 
+    private async Task CreateEvent()
+    {
+        if (!string.IsNullOrWhiteSpace(newEvent.Name))
+        {
+            // Combine date and time for start and end
+            var startDateTime = startDate.ToDateTime(startTime);
+            var endDateTime = endDate.ToDateTime(endTime);
+
+            var eventToCreate = new EventDto
+            {
+                Name = newEvent.Name.Trim(),
+                Description = newEvent.Description?.Trim(),
+                StartDate = startDateTime,
+                EndDate = endDateTime,
+                Project = projectResult?.Data,
+            };
+
+            var result = await PMApiService.CreateEventAsync(eventToCreate);
+
+            if (result.IsSuccess)
+            {
+                showAddEventModal = false;
+                await LoadProject(projectResult!.Data.Id);
+            }
+            else
+            {
+                Console.WriteLine($"Evenement aanmaken mislukt: {string.Join(", ", result.Errors)}");
+            }
+        }
+    }
+
     private async Task UpdateProject()
     {
         try
@@ -884,7 +995,7 @@ else if (projectResult?.IsSuccess == false)
         {
             // Create list of TopicDto from selected topic IDs
             var selectedTopicDtos = topics?.Where(t => selectedTopics.Contains(t.Id)).ToList() ?? new List<TopicDto>();
-            
+
             var result = await PMApiService.AddTopicsToProjectAsync(projectResult!.Data.Id, selectedTopicDtos);
 
             if (result.IsSuccess)
@@ -901,5 +1012,18 @@ else if (projectResult?.IsSuccess == false)
         {
             Console.WriteLine($"Topics bijwerken fout: {ex.Message}");
         }
+    }
+    private void ShowAddEventModal()
+    {
+        newEvent = new EventDto()
+        {
+            StartDate = DateTime.Now,
+            EndDate = DateTime.Now,
+            Meetings = [],
+            Project = projectResult.Data,
+            Description = "",
+            Name = "",
+        };
+        showAddEventModal = true;
     }
 }
