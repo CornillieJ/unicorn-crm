@@ -20,13 +20,14 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Services
         {
             return await ServiceHelper.TryAsync<IEnumerable<Logistic>>(async () =>
             {
-                return await _dbContext.Logistics
-                    .Include(l => l.Attendees)
+                return await _dbContext
+                    .Logistics.Include(l => l.Attendees)
                     .Include(l => l.StartLocation)
                     .Include(l => l.EndLocation)
                     .Include(l => l.Type)
                     .Include(l => l.ProgressStatus)
-                    .Where(l => l.ServiceId == serviceId).ToListAsync();
+                    .Where(l => l.ServiceId == serviceId)
+                    .ToListAsync();
             });
         }
     }

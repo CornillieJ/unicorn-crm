@@ -2,7 +2,5 @@
 
 namespace Wx1.Unicorn.Api.Gateway.Core.Services
 {
-    public class ServiceService : IServiceService
-    {
-    }
+    public class ServiceService : IServiceService { }
 }

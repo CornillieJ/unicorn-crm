@@ -2,7 +2,5 @@
 
 namespace Wx1.Unicorn.Api.Gateway.Core.Services
 {
-    public class DepartmentService : IDepartmentService
-    {
-    }
+    public class DepartmentService : IDepartmentService { }
 }
