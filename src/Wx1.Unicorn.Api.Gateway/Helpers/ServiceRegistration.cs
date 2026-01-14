@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Authentication;
+﻿using Mapster;
+using Microsoft.AspNetCore.Authentication;
 using Wx1.Unicorn.Api.Gateway.Core.Services;
 using Wx1.Unicorn.Api.Gateway.Core.Services.Api;
 using Wx1.Unicorn.Api.Gateway.Core.Services.Api.Interfaces;
@@ -32,5 +33,7 @@ internal static class ServiceRegistration
         services.AddScoped<IDepartmentService, DepartmentService>();
         services.AddScoped<IMeetingService, MeetingsService>();
         services.AddScoped<IServiceService, ServiceService>();
+        services.AddScoped<ILogisticService, LogisticService>();
+        services.AddMapster();
     }
 }

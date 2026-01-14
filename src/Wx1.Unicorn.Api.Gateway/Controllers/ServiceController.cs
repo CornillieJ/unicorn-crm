@@ -1,17 +1,25 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using MapsterMapper;
+using Microsoft.AspNetCore.Mvc;
 using Wx1.Unicorn.Api.Contracts.Dtos.Crm;
+using Wx1.Unicorn.Api.Contracts.Dtos.Gateway;
 using Wx1.Unicorn.Api.Gateway.Controllers.Base;
-using Wx1.Unicorn.Api.Gateway.Core.Extensions;
+using Wx1.Unicorn.Api.Gateway.Core.Entities;
 using Wx1.Unicorn.Api.Gateway.Core.Services.Api.Interfaces;
+using Wx1.Unicorn.Api.Gateway.Core.Services.Interfaces;
+using Wx1.Unicorn.Api.Gateway.Extensions;
 using Wx1.Unicorn.Api.Shared.Extensions;
 
 namespace Wx1.Unicorn.Api.Gateway.Controllers
 {
     public class ServiceController : PassThroughController<ServiceDto>
     {
+        private readonly ILogisticService _logisticService;
+        private readonly IMapper _mapper;
 
-        public ServiceController(IPmApiService pmApiService) : base(pmApiService, "api/services")
+        public ServiceController(ICrmApiService crmApiService, ILogisticService logisticService, IMapper mapper) : base(crmApiService, "api/services")
         {
+            _logisticService = logisticService;
+            _mapper = mapper;
         }
 
         [HttpGet("{id:guid}/Amenities")]
@@ -22,8 +30,17 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
         [ProducesResponseType(StatusCodes.Status200OK)]
         public async Task<IActionResult> GetServicesFromAmenities([FromQuery] List<Guid> amenityIds)
         {
-            var result = await ApiService.GetAsync<IEnumerable<ServiceDto>>($"api/services/by-amenities?{amenityIds.ToIdsQueryString()}");
+
+            var result = await ApiService.GetAsync<IEnumerable<ServiceDto>>($"api/services/by-amenities?{amenityIds.ToIdsQueryString("amenityIds")}");
             return result.ToActionResult(this, x => Ok(x));
+        }
+
+        [HttpGet("{id:guid}/Logistics")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        public async Task<IActionResult> GetLogisticsFromService(Guid id)
+        {
+            var result = await _logisticService.GetLogisticsForService(id);
+            return result.ToActionResult(this, x => Ok(_mapper.Map<IEnumerable<Logistic>, IEnumerable<LogisticGwDto>>(x)));
         }
     }
 }
