@@ -49,6 +49,7 @@ namespace Wx1.Unicorn.Api.Gateway.Extensions
                 return null;
             return new EventRequestModel
             {
+                Id = dto.Id,
                 Name = dto.Name,
                 Description = dto.Description,
                 StartDate = dto.StartDate,

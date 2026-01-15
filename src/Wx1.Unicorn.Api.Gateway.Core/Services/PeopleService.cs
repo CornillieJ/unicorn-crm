@@ -31,7 +31,7 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Services
 
             var peopleIds = meetingAttendees.Select(a => a.PersonId).Distinct();
 
-            return await _crmApiService.GetAsync<IEnumerable<PersonDto>>($"people/{peopleIds.ToIdsQueryString()}");
+            return await _crmApiService.GetAsync<IEnumerable<PersonDto>>($"people/{peopleIds.ToIdsQueryString("peopleIds")}");
         }
     }
 }

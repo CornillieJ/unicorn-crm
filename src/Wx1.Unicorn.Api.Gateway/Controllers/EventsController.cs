@@ -18,7 +18,7 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
             _peopleService = peopleService;
         }
 
-        [HttpGet("{id}/project")]
+        [HttpGet("{id:guid}/project")]
         public async Task<IActionResult> GetProjectByEventId(Guid id) => await GetSubEndpoint<ProjectDto>(id, "project");
 
         [HttpGet("{id:guid}/People")]
@@ -31,6 +31,5 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
             var peopleResult = await _peopleService.GetPeopleWithEvent((EventRequestModel)eventResult.Data.ToRequestModel());
             return peopleResult.ToActionResult(this, x => Ok(x));
         }
-
     }
 }
