@@ -23,11 +23,11 @@ internal static class ServiceRegistration
         services.AddScoped<IPmApiService, ApiService>();
         services.AddScoped<ITokenService, TokenService>();
         services.AddHttpClient<ICrmApiService, ApiService>(client =>
-         {
-             client.BaseAddress = new Uri(
-                 builder.Configuration["CRMApiSettings:BaseUrl"] ?? "https://localhost:7127"
-             );
-         });
+        {
+            client.BaseAddress = new Uri(
+                builder.Configuration["CRMApiSettings:BaseUrl"] ?? "https://localhost:7127"
+            );
+        });
         services.AddHttpClient<IPmApiService, ApiService>(client =>
         {
             client.BaseAddress = new Uri(
