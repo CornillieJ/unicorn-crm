@@ -1,6 +1,8 @@
-﻿using Microsoft.AspNetCore.Authentication;
+﻿using Mapster;
+using Microsoft.AspNetCore.Authentication;
 using Wx1.Unicorn.Api.Gateway.Core.Services.Api;
 using Wx1.Unicorn.Api.Gateway.Core.Services.Api.Interfaces;
+using Wx1.Unicorn.Api.Gateway.Mapper;
 
 namespace Wx1.Unicorn.Api.Gateway.Helpers;
 
@@ -14,9 +16,13 @@ internal static class ServiceRegistration
     /// <returns>The builder to allow method chaining</returns>
     internal static void RegisterServices(IServiceCollection services)
     {
+        // Register Mapper
+        MappingConfig.RegisterMappings();
         // Register services
         services.AddScoped<IAuthenticationService, AuthenticationService>();
         services.AddHttpClient<IApiService, ApiService>();
         services.AddScoped<ITokenService, TokenService>();
+        services.AddScoped<ILogisticProgressStatusService, LogisticProgressStatusService>();
+        services.AddMapster();
     }
 }
