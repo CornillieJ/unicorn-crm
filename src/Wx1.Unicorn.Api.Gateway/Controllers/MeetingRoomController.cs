@@ -16,10 +16,10 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
         public async Task<IActionResult> GetAllMeetingsWithinMeetingRoom(Guid id) =>
             await GetSubEndpoint<IEnumerable<MeetingDto>>(id, "Meetings");
 
-        [HttpGet("{id:guid}/Meeting/On-date/{date:datetime}")]
+        [HttpGet("{id:guid}/Meetings/on-date/{dateTime:datetime}")]
         public async Task<IActionResult> GetAllMeetingsWithinMeetingRoomOnDate(
             Guid id,
             DateTime date
-        ) => await GetSubEndpoint<IEnumerable<MeetingDto>>(id, $"Meeting/On-date/{date}");
+        ) => await GetSubEndpoint<IEnumerable<MeetingDto>>(id, $"Meetings/On-date/{date}");
     }
 }

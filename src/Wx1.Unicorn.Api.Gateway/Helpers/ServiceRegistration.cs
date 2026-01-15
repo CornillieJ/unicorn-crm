@@ -1,5 +1,4 @@
 ﻿using Microsoft.AspNetCore.Authentication;
-using Wx1.Unicorn.Api.Gateway.Core.Services;
 using Wx1.Unicorn.Api.Gateway.Core.Services.Api;
 using Wx1.Unicorn.Api.Gateway.Core.Services.Api.Interfaces;
 
@@ -13,13 +12,27 @@ internal static class ServiceRegistration
     /// </summary>
     /// <param name="builder"></param>
     /// <returns>The builder to allow method chaining</returns>
-    internal static void RegisterServices(IServiceCollection services)
+    internal static void RegisterServices(WebApplicationBuilder builder)
     {
+        var services = builder.Services;
+
         // Register services
         services.AddScoped<IAuthenticationService, AuthenticationService>();
         services.AddScoped<IApiService, ApiService>();
         services.AddScoped<ICrmApiService, ApiService>();
         services.AddScoped<IPmApiService, ApiService>();
         services.AddScoped<ITokenService, TokenService>();
+        services.AddHttpClient<ICrmApiService, ApiService>(client =>
+         {
+             client.BaseAddress = new Uri(
+                 builder.Configuration["CRMApiSettings:BaseUrl"] ?? "https://localhost:7127"
+             );
+         });
+        services.AddHttpClient<IPmApiService, ApiService>(client =>
+        {
+            client.BaseAddress = new Uri(
+                builder.Configuration["PMApiSettings:BaseUrl"] ?? "https://localhost:7259"
+            );
+        });
     }
 }

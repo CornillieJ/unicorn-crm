@@ -70,5 +70,11 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers.Base
             var result = await ApiService.GetAsync<TSub>($"{EndpointUrl}/{ids}/{sub}");
             return result.ToActionResult(this, x => Ok(x));
         }
+
+        protected async Task<IActionResult> GetSubEndpointWithoutId<TSub>(string sub)
+        {
+            var result = await ApiService.GetAsync<TSub>($"{EndpointUrl}/{sub}");
+            return result.ToActionResult(this, x => Ok(x));
+        }
     }
 }

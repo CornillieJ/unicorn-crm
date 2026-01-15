@@ -29,5 +29,9 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
         [HttpGet("{id:guid}/Type")]
         public async Task<IActionResult> GetProjectRelatedToDocument(Guid id) =>
             await GetSubEndpoint<IEnumerable<ProjectDto>>(id, "Type");
+
+        [HttpPost("Upload")]
+        public async Task<IActionResult> UploadDocument(Guid id) =>
+            await GetSubEndpointWithoutId<IEnumerable<PMDocumentDto>>("Upload");
     }
 }

@@ -14,7 +14,7 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
 
         [HttpGet("{id:guid}/Meetings")]
         public async Task<IActionResult> GetAllMeetingsWithinTopic(Guid id) =>
-            await GetSubEndpoint<IEnumerable<MeetingDto>>(id, "HiMeetingsstories");
+            await GetSubEndpoint<IEnumerable<MeetingDto>>(id, "Meetings");
 
         [HttpGet("{id:guid}/Projects")]
         public async Task<IActionResult> GetAllProjectsWithinTopic(Guid id) =>
