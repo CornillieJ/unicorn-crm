@@ -19,7 +19,8 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
         [HttpGet("{id:guid}/Meetings/on-date/{dateTime:datetime}")]
         public async Task<IActionResult> GetAllMeetingsWithinMeetingRoomOnDate(
             Guid id,
-System.DateTime dateTime, DateTime date
+            System.DateTime dateTime,
+            DateTime date
         ) => await GetSubEndpoint<IEnumerable<MeetingDto>>(id, $"Meetings/On-date/{date}");
     }
 }
