@@ -33,7 +33,7 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Services.Api
             if (await DoesEntityAlreadyExist(createRequestModel))
                 return ResultModel<LogisticProgressStatus>.Failure(ErrorType.Conflict, "A logistic progressstatus with this name already exists");
 
-            return await ServiceHelper.TryAsync<LogisticProgressStatus>(async () =>
+            return await ServiceHelper.TryAsync(async () =>
             {
                 var logisticProgressStatus = new LogisticProgressStatus()
                 {
@@ -57,7 +57,7 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Services.Api
             if (await DoesEntityAlreadyExist(updateRequestModel))
                 return ResultModel<LogisticProgressStatus>.Failure(ErrorType.Conflict, "A logistic progressstatus with this name already exists");
 
-            return await ServiceHelper.TryAsync<LogisticProgressStatus>(async () =>
+            return await ServiceHelper.TryAsync(async () =>
             {
                 var logisticProgressStatus = await _dbContext.LogisticsProgressStatuses.FirstOrDefaultAsync(sl =>
                     sl.Id == updateRequestModel.Id
