@@ -101,10 +101,7 @@ namespace Wx1.Unicorn.Api.Gateway.Tests.Services
         public async Task CreateNewAsync_ValidData_CreatesLogisticType()
         {
             // Arrange
-            var newType = new LogisticTypeCreateRequestModel
-            {
-                Name = "TestType",
-            };
+            var newType = new LogisticTypeCreateRequestModel { Name = "TestType" };
 
             // Act
             var result = await _service.CreateNewAsync(newType);

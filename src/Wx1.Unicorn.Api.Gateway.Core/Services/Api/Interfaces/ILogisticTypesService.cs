@@ -8,7 +8,5 @@ using Wx1.Unicorn.Api.Shared.Services.Interfaces;
 
 namespace Wx1.Unicorn.Api.Gateway.Core.Services.Api.Interfaces
 {
-    public interface ILogisticTypesService : IHasCrud<LogisticType>
-    {
-    }
+    public interface ILogisticTypesService : IHasCrud<LogisticType> { }
 }

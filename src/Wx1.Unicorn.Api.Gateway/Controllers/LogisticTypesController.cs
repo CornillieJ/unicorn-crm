@@ -7,8 +7,10 @@ using Wx1.Unicorn.Api.Gateway.Core.Services.Api.Interfaces;
 
 namespace Wx1.Unicorn.Api.Gateway.Controllers
 {
-    public class LogisticTypesController : CrudController<LogisticType, LogisticTypeGwDto, ILogisticTypesService>
+    public class LogisticTypesController
+        : CrudController<LogisticType, LogisticTypeGwDto, ILogisticTypesService>
     {
-        public LogisticTypesController(ILogisticTypesService service, IMapper mapper) : base(service, mapper) { }
+        public LogisticTypesController(ILogisticTypesService service, IMapper mapper)
+            : base(service, mapper) { }
     }
 }
