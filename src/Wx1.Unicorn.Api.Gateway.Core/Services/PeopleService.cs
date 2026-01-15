@@ -20,18 +20,23 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Services
             _crmApiService = crmApiService;
         }
 
-        public async Task<ResultModel<IEnumerable<PersonDto>>> GetPeopleWithEvent(EventRequestModel eventRequestModel)
+        public async Task<ResultModel<IEnumerable<PersonDto>>> GetPeopleWithEvent(
+            EventRequestModel eventRequestModel
+        )
         {
             var meetingIds = eventRequestModel.Meetings?.Select(p => p.Id) ?? [];
 
             var meetingAttendees = await _dbContext
-                .MeetingAttendees
-                .Where(a => eventRequestModel.Meetings.Select(m => m.Id).Contains(a.MeetingId))
+                .MeetingAttendees.Where(a =>
+                    eventRequestModel.Meetings.Select(m => m.Id).Contains(a.MeetingId)
+                )
                 .ToListAsync();
 
             var peopleIds = meetingAttendees.Select(a => a.PersonId).Distinct();
 
-            return await _crmApiService.GetAsync<IEnumerable<PersonDto>>($"people/{peopleIds.ToIdsQueryString("peopleIds")}");
+            return await _crmApiService.GetAsync<IEnumerable<PersonDto>>(
+                $"people/{peopleIds.ToIdsQueryString("peopleIds")}"
+            );
         }
     }
 }

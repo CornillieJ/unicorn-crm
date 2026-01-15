@@ -2,7 +2,5 @@
 
 namespace Wx1.Unicorn.Api.Gateway.Core.Services
 {
-    public class EventService : IEventService
-    {
-    }
+    public class EventService : IEventService { }
 }
