@@ -1,5 +1,4 @@
 ﻿using System.Net.Http.Headers;
-using Wx1.Unicorn.Api.Gateway.Core.Services.Api.Interfaces;
 using Wx1.Unicorn.Api.Shared.Services.Models.ResultModels;
 using Wx1.Unicorn.Blazor.Exceptions;
 using Wx1.Unicorn.Blazor.Extensions;

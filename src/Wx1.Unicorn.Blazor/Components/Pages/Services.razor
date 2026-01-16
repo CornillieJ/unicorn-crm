@@ -1,7 +1,5 @@
 @page "/Services"
-@using Wx1.Unicorn.Api.Contracts.Dtos.Crm
-@using Wx1.Unicorn.Api.Shared
-@using Wx1.Unicorn.Api.Shared.Services.Models.ResultModels
+@using Wx1.Unicorn.Blazor.Models.Crm
 @using Wx1.Unicorn.Blazor.Services.Api.Interfaces
 @inject ICrmApiService CrmApiService
 
@@ -25,7 +23,7 @@
         <a class="btn btn-outline-secondary" href="/People">
             <i class="bi bi-people"></i> Personen
         </a>
-        <a class="btn btn-outline-dark" href="/">
+        <a class="btn btn-outline-secondary" href="/">
             <i class="bi bi-house"></i> Home
         </a>
     </div>
@@ -40,7 +38,7 @@
         <p class="mt-2"><em>Services laden...</em></p>
     </div>
 }
-else if (servicesResult?.IsSuccess == true)
+else if (services != null)
 {
     <div class="row">
         <!-- Filter Panel -->
@@ -213,14 +211,11 @@ else if (servicesResult?.IsSuccess == true)
         </div>
     </div>
 }
-else if (servicesResult?.IsSuccess == false)
+else
 {
     <div class="alert alert-danger">
         <strong><i class="bi bi-exclamation-circle"></i> Fout:</strong>
-        @foreach (string error in servicesResult.Errors)
-        {
-            <p class="mb-0">@error</p>
-        }
+        <p class="mb-0">Er is een fout opgetreden bij het laden van de services.</p>
     </div>
 }
 
@@ -368,20 +363,20 @@ else if (servicesResult?.IsSuccess == false)
     private bool loading = true;
     private bool loadingAmenities = false;
     private bool loadingCountries = false;
-    private ResultModel<List<ServiceDto>> servicesResult;
-    private List<ServiceDto> allServices = new List<ServiceDto>();
-    private List<AmenityDto> amenities = new List<AmenityDto>();
-    private List<CountryDto> countries = new List<CountryDto>();
+    private List<ServiceModel>? services;
+    private List<ServiceModel> allServices = new List<ServiceModel>();
+    private List<AmenityModel> amenities = new List<AmenityModel>();
+    private List<CountryModel> countries = new List<CountryModel>();
 
     // Filter state
     private Dictionary<Guid, bool> selectedAmenities = new Dictionary<Guid, bool>();
-    private List<AmenityDto> activeAmenityFilters = new List<AmenityDto>();
-    private IEnumerable<ServiceDto> filteredServices = new List<ServiceDto>();
+    private List<AmenityModel> activeAmenityFilters = new List<AmenityModel>();
+    private IEnumerable<ServiceModel> filteredServices = new List<ServiceModel>();
 
     // Modal state
     private bool showServiceModal = false;
     private bool isEditMode = false;
-    private ServiceDto editService = new ServiceDto();
+    private ServiceModel editService = new ServiceModel();
     private Dictionary<Guid, bool> selectedServiceAmenities = new Dictionary<Guid, bool>();
     private string newAmenityText = "";
 
@@ -396,10 +391,10 @@ else if (servicesResult?.IsSuccess == false)
         try
         {
             // Load services
-            servicesResult = await CrmApiService.GetAllServicesAsync();
-            if (servicesResult.IsSuccess)
+            services = await CrmApiService.GetAllServicesAsync();
+            if (services != null)
             {
-                allServices = servicesResult.Data ?? new List<ServiceDto>();
+                allServices = services ?? new List<ServiceModel>();
                 filteredServices = allServices;
             }
 
@@ -423,11 +418,7 @@ else if (servicesResult?.IsSuccess == false)
         loadingAmenities = true;
         try
         {
-            var amenitiesResult = await CrmApiService.GetAllAmenitiesAsync();
-            if (amenitiesResult.IsSuccess)
-            {
-                amenities = amenitiesResult.Data ?? new List<AmenityDto>();
-            }
+            amenities = await CrmApiService.GetAllAmenitiesAsync() ?? new List<AmenityModel>();
         }
         finally
         {
@@ -440,11 +431,7 @@ else if (servicesResult?.IsSuccess == false)
         loadingCountries = true;
         try
         {
-            var countriesResult = await CrmApiService.GetCountriesAsync();
-            if (countriesResult.IsSuccess)
-            {
-                countries = countriesResult.Data ?? new List<CountryDto>();
-            }
+            countries = await CrmApiService.GetCountriesAsync() ?? new List<CountryModel>();
         }
         finally
         {
@@ -482,7 +469,7 @@ else if (servicesResult?.IsSuccess == false)
     private void ClearFilters()
     {
         selectedAmenities = amenities.ToDictionary(a => a.Id, a => false);
-        activeAmenityFilters = new List<AmenityDto>();
+        activeAmenityFilters = new List<AmenityModel>();
         filteredServices = allServices;
     }
 
@@ -498,16 +485,16 @@ else if (servicesResult?.IsSuccess == false)
     private void ShowAddServiceModal()
     {
         isEditMode = false;
-        editService = new ServiceDto();
+        editService = new ServiceModel();
         selectedServiceAmenities = amenities.ToDictionary(a => a.Id, a => false);
         newAmenityText = "";
         showServiceModal = true;
     }
 
-    private void ShowEditServiceModal(ServiceDto service)
+    private void ShowEditServiceModal(ServiceModel service)
     {
         isEditMode = true;
-        editService = new ServiceDto
+        editService = new ServiceModel
         {
             Id = service.Id,
             Name = service.Name,
@@ -531,18 +518,18 @@ else if (servicesResult?.IsSuccess == false)
 
         try
         {
-            var newAmenity = new AmenityDto { Name = newAmenityText.Trim() };
+            var newAmenity = new AmenityModel { Name = newAmenityText.Trim() };
             var result = await CrmApiService.CreateAmenityAsync(newAmenity);
 
-            if (result.IsSuccess)
+            if (result != null)
             {
-                amenities.Add(result.Data);
-                selectedServiceAmenities[result.Data.Id] = true;// Auto-select the newly created amenity
+                amenities.Add(result);
+                selectedServiceAmenities[result.Id] = true;// Auto-select the newly created amenity
                 newAmenityText = "";
             }
             else
             {
-                Console.WriteLine($"Amenity aanmaken mislukt: {string.Join(", ", result.Errors)}");
+                Console.WriteLine("Amenity aanmaken mislukt");
             }
         }
         catch (Exception ex)
@@ -561,7 +548,18 @@ else if (servicesResult?.IsSuccess == false)
                 .Select(kvp => kvp.Key)
                 .ToList();
 
-            ResultModel<ServiceDto> result;
+            // Fill navigation properties from current model when editing
+            if (isEditMode)
+            {
+                var currentService = services?.FirstOrDefault(s => s.Id == editService.Id);
+                if (currentService != null)
+                {
+                    editService.Country = currentService.Country;
+                    editService.Amenities = currentService.Amenities;
+                }
+            }
+
+            ServiceModel? result;
 
             if (isEditMode)
             {
@@ -572,14 +570,14 @@ else if (servicesResult?.IsSuccess == false)
                 result = await CrmApiService.CreateServiceAsync(editService);
             }
 
-            if (result.IsSuccess)
+            if (result != null)
             {
                 showServiceModal = false;
                 await LoadData();// Reload all data
             }
             else
             {
-                Console.WriteLine($"Service opslaan mislukt: {string.Join(", ", result.Errors)}");
+                Console.WriteLine("Service opslaan mislukt");
             }
         }
         catch (Exception ex)
@@ -592,14 +590,14 @@ else if (servicesResult?.IsSuccess == false)
     {
         try
         {
-            var result = await CrmApiService.DeleteServiceAsync(serviceId);
-            if (result.IsSuccess)
+            var success = await CrmApiService.DeleteServiceAsync(serviceId);
+            if (success)
             {
                 await LoadData();// Reload all data
             }
             else
             {
-                Console.WriteLine($"Service verwijderen mislukt: {string.Join(", ", result.Errors)}");
+                Console.WriteLine("Service verwijderen mislukt");
             }
         }
         catch (Exception ex)

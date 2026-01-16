@@ -1,219 +1,278 @@
-using System.Net.Http;
+using MapsterMapper;
 using Wx1.Unicorn.Api.Contracts.Dtos.Crm;
-using Wx1.Unicorn.Api.Gateway.Core.Services.Api.Interfaces;
-using Wx1.Unicorn.Api.Shared;
-using Wx1.Unicorn.Api.Shared.Services.Models.ResultModels;
 using Wx1.Unicorn.Blazor.Services.Api.Interfaces;
 using Wx1.Unicorn.Blazor.Exceptions;
 using Wx1.Unicorn.Blazor.Extensions;
 using Wx1.Unicorn.Blazor.Helpers;
+using Wx1.Unicorn.Blazor.Models.Crm;
 
 namespace Wx1.Unicorn.Blazor.Services.Api;
 
 public class CrmApiService : ApiService, ICrmApiService
 {
-    public CrmApiService(HttpClient httpClient, ITokenService tokenService) : base(httpClient, tokenService) {}
-
-    public async Task<ResultModel<List<CountryDto>>> GetCountriesAsync()
+    private readonly IMapper _mapper;
+    public CrmApiService(HttpClient httpClient, ITokenService tokenService, IMapper mapper) : base(httpClient, tokenService)
     {
-        return await GetAsync<List<CountryDto>>("api/countries");
+        _mapper = mapper;
     }
 
-    public async Task<ResultModel<List<OrganisationDto>>> GetOrganisationsByCountryAsync(Guid countryId)
+    public async Task<List<CountryModel>> GetCountriesAsync()
     {
-        return await GetAsync<List<OrganisationDto>>($"api/countries/{countryId}/organisations");
+        var result = await GetAsync<List<CountryDto>>("api/countries");
+        return _mapper.Map<List<CountryDto>, List<CountryModel>>(result.Data);
     }
 
-    public async Task<ResultModel<List<OrganisationDto>>> GetAllOrganisationsAsync()
+    public async Task<List<OrganisationModel>> GetOrganisationsByCountryAsync(Guid countryId)
     {
-        return await GetAsync<List<OrganisationDto>>("api/organisations?includeDepartments=true");
+        var result = await GetAsync<List<OrganisationDto>>($"api/countries/{countryId}/organisations");
+        return _mapper.Map<List<OrganisationDto>, List<OrganisationModel>>(result.Data);
     }
 
-    public async Task<ResultModel<List<OrganisationTypeDto>>> GetAllOrganisationTypesAsync()
+    public async Task<List<OrganisationModel>> GetAllOrganisationsAsync()
     {
-        return await GetAsync<List<OrganisationTypeDto>>("api/organisationtypes");
+        var result = await GetAsync<List<OrganisationDto>>("api/organisations");
+        return _mapper.Map<List<OrganisationDto>, List<OrganisationModel>>(result.Data);
     }
 
-    public async Task<ResultModel<OrganisationDto>> CreateOrganisationAsync(OrganisationDto organisation)
+    public async Task<List<OrganisationTypeModel>> GetAllOrganisationTypesAsync()
     {
-        return await PostAsync<OrganisationDto>("api/organisations", organisation);
+        var result = await GetAsync<List<OrganisationTypeDto>>("api/organisationtypes");
+        return _mapper.Map<List<OrganisationTypeDto>, List<OrganisationTypeModel>>(result.Data);
     }
 
-    public async Task<ResultModel<OrganisationDto>> UpdateOrganisationAsync(Guid organisationId, OrganisationDto organisation)
+    public async Task<OrganisationModel> CreateOrganisationAsync(OrganisationModel organisation)
+    {
+        var organisationDto = _mapper.Map<OrganisationModel, OrganisationDto>(organisation);
+        var result = await PostAsync<OrganisationDto>("api/organisations", organisationDto);
+        return _mapper.Map<OrganisationDto, OrganisationModel>(result.Data);
+    }
+
+    public async Task<OrganisationModel> UpdateOrganisationAsync(Guid organisationId, OrganisationModel organisation)
     {
         organisation.Id = organisationId;
-        return await PutAsync<OrganisationDto>("api/organisations", organisation);
+        var organisationDto = _mapper.Map<OrganisationModel, OrganisationDto>(organisation);
+        var result = await PutAsync<OrganisationDto>("api/organisations", organisationDto);
+        return _mapper.Map<OrganisationDto, OrganisationModel>(result.Data);
     }
 
-    public async Task<ResultModel<bool>> DeleteOrganisationAsync(Guid organisationId)
+    public async Task<bool> DeleteOrganisationAsync(Guid organisationId)
     {
-        return await DeleteAsync("api/organisations", organisationId);
+        var result = await DeleteAsync("api/organisations", organisationId);
+        return result.IsSuccess;
     }
 
-    public async Task<ResultModel<List<DepartmentDto>>> GetAllDepartmentsAsync()
+    public async Task<List<DepartmentModel>> GetAllDepartmentsAsync()
     {
-        return await GetAsync<List<DepartmentDto>>("api/departments");
+        var result = await GetAsync<List<DepartmentDto>>("api/departments");
+        return _mapper.Map<List<DepartmentDto>, List<DepartmentModel>>(result.Data);
     }
 
-    public async Task<ResultModel<List<DepartmentDto>>> GetDepartmentsByOrganisationAsync(Guid organisationId)
+    public async Task<List<DepartmentModel>> GetDepartmentsByOrganisationAsync(Guid organisationId)
     {
-        return await GetAsync<List<DepartmentDto>>($"api/organisations/{organisationId}/departments");
+        var result = await GetAsync<List<DepartmentDto>>($"api/organisations/{organisationId}/departments");
+        return _mapper.Map<List<DepartmentDto>, List<DepartmentModel>>(result.Data);
     }
 
-    public async Task<ResultModel<DepartmentDto>> GetDepartmentAsync(Guid departmentId)
+    public async Task<DepartmentModel> GetDepartmentAsync(Guid departmentId)
     {
-        return await GetAsync<DepartmentDto>("api/departments", departmentId);
+        var result = await GetAsync<DepartmentDto>("api/departments", departmentId);
+        return _mapper.Map<DepartmentDto, DepartmentModel>(result.Data);
     }
 
-    public async Task<ResultModel<DepartmentDto>> CreateDepartmentAsync(DepartmentDto department)
+    public async Task<DepartmentModel> CreateDepartmentAsync(DepartmentModel department)
     {
-        return await PostAsync<DepartmentDto>("api/departments", department);
+        var departmentDto = _mapper.Map<DepartmentModel, DepartmentDto>(department);
+        var result = await PostAsync<DepartmentDto>("api/departments", departmentDto);
+        return _mapper.Map<DepartmentDto, DepartmentModel>(result.Data);
     }
 
-    public async Task<ResultModel<DepartmentDto>> UpdateDepartmentAsync(Guid departmentId, DepartmentDto department)
+    public async Task<DepartmentModel> UpdateDepartmentAsync(Guid departmentId, DepartmentModel department)
     {
         department.Id = departmentId;
-        return await PutAsync<DepartmentDto>("api/departments", department);
+        var departmentDto = _mapper.Map<DepartmentModel, DepartmentDto>(department);
+        var result = await PutAsync<DepartmentDto>("api/departments", departmentDto);
+        return _mapper.Map<DepartmentDto, DepartmentModel>(result.Data);
     }
 
-    public async Task<ResultModel<bool>> DeleteDepartmentAsync(Guid departmentId)
+    public async Task<bool> DeleteDepartmentAsync(Guid departmentId)
     {
-        return await DeleteAsync("api/departments", departmentId);
+        var result = await DeleteAsync("api/departments", departmentId);
+        return result.IsSuccess;
     }
 
-    public async Task<ResultModel<List<PersonDto>>> GetPeopleByDepartmentAsync(Guid departmentId)
+    public async Task<List<PersonModel>> GetPeopleByDepartmentAsync(Guid departmentId)
     {
-        return await GetAsync<List<PersonDto>>($"api/departments/{departmentId}/people");
+        var result = await GetAsync<List<PersonDto>>($"api/departments/{departmentId}/people");
+        return _mapper.Map<List<PersonDto>, List<PersonModel>>(result.Data);
     }
 
-    public async Task<ResultModel<List<PersonDto>>> GetAllPeopleAsync()
+    public async Task<List<PersonModel>> GetAllPeopleAsync()
     {
-        return await GetAsync<List<PersonDto>>("api/people");
+        var result = await GetAsync<List<PersonDto>>("api/people");
+        return _mapper.Map<List<PersonDto>, List<PersonModel>>(result.Data);
     }
-    public async Task<ResultModel<PersonDto>> GetPersonAsync(Guid personId)
+    public async Task<PersonModel> GetPersonAsync(Guid personId)
     {
-        return await GetAsync<PersonDto>("api/people", personId);
+        var result = await GetAsync<PersonDto>("api/people", personId);
+        return _mapper.Map<PersonDto, PersonModel>(result.Data);
     }
-    public Task<ResultModel<PersonDto>> CreatePersonAsync(PersonDto person)
-    {
-        return PostAsync<PersonDto>("api/people", person);
+    public async Task<PersonModel> CreatePersonAsync(PersonModel person)
+    { 
+        var personDto = _mapper.Map<PersonModel, PersonDto>(person);
+        var result = await PostAsync<PersonDto>("api/people", personDto);
+        return _mapper.Map<PersonDto, PersonModel>(result.Data);
     }
-    public Task<ResultModel<bool>> DeletePersonAsync(Guid personId)
+    public async Task<bool> DeletePersonAsync(Guid personId)
     {
-        return DeleteAsync("api/people", personId);
+        var result = await DeleteAsync("api/people", personId);
+        return result.IsSuccess;
     }
-    public async Task<ResultModel<bool>> DeleteDocumentAsync(Guid documentId)
+    public async Task<bool> DeleteDocumentAsync(Guid documentId)
     {
-        return await DeleteAsync("api/documents", documentId);
+        var result = await DeleteAsync("api/documents", documentId);
+        return result.IsSuccess;
     }
 
-    public async Task<ResultModel<InsightDto>> AddInsightAsync(Guid personId, InsightDto insight)
+    public async Task<InsightModel> AddInsightAsync(Guid personId, InsightModel insight)
     {
         insight.PersonId = personId;
-        return await PostAsync<InsightDto>("api/insights", insight);
+        var insightDto = _mapper.Map<InsightModel, InsightDto>(insight);
+        var result = await PostAsync<InsightDto>("api/insights", insightDto);
+        return _mapper.Map<InsightDto, InsightModel>(result.Data);
     }
 
-    public async Task<ResultModel<HistoryDto>> AddHistoryAsync(Guid personId, HistoryDto history)
+    public async Task<HistoryModel> AddHistoryAsync(Guid personId, HistoryModel history)
     {
         history.PersonId = personId;
-        return await PostAsync<HistoryDto>("api/histories", history);
+        var historyDto = _mapper.Map<HistoryModel, HistoryDto>(history);
+        var result = await PostAsync<HistoryDto>("api/histories", historyDto);
+        return _mapper.Map<HistoryDto, HistoryModel>(result.Data);
     }
 
-    public async Task<ResultModel<PersonDto>> UpdatePersonAsync(Guid personId, PersonDto person)
+    public async Task<PersonModel> UpdatePersonAsync(Guid personId, PersonModel person)
     {
         person.Id = personId;
-        return await PutAsync<PersonDto>("api/people", person);
+        var personDto = _mapper.Map<PersonModel, PersonDto>(person);
+        var result = await PutAsync<PersonDto>("api/people", personDto);
+        return _mapper.Map<PersonDto, PersonModel>(result.Data);
     }
 
     // Methods to get lookup data
-    public async Task<ResultModel<List<HistoryTypeDto>>> GetAllHistoryTypesAsync()
+    public async Task<List<HistoryTypeModel>> GetAllHistoryTypesAsync()
     {
-        return await GetAsync<List<HistoryTypeDto>>("api/historytypes");
+        var result = await GetAsync<List<HistoryTypeDto>>("api/historytypes");
+        return _mapper.Map<List<HistoryTypeDto>, List<HistoryTypeModel>>(result.Data);
     }
 
-    public async Task<ResultModel<List<InsightTypeDto>>> GetAllInsightTypesAsync()
+    public async Task<List<InsightTypeModel>> GetAllInsightTypesAsync()
     {
-        return await GetAsync<List<InsightTypeDto>>("api/insighttypes");
+        var result = await GetAsync<List<InsightTypeDto>>("api/insighttypes");
+        return _mapper.Map<List<InsightTypeDto>, List<InsightTypeModel>>(result.Data);
     }
 
-    public async Task<ResultModel<List<PositionDto>>> GetAllPositionsAsync()
+    public async Task<List<PositionModel>> GetAllPositionsAsync()
     {
-        return await GetAsync<List<PositionDto>>("api/positions");
+        var result = await GetAsync<List<PositionDto>>("api/positions");
+        return _mapper.Map<List<PositionDto>, List<PositionModel>>(result.Data);
     }
 
-    public async Task<ResultModel<List<DocumentTypeDto>>> GetAllDocumentTypesAsync()
+    public async Task<List<DocumentTypeModel>> GetAllDocumentTypesAsync()
     {
-        return await GetAsync<List<DocumentTypeDto>>("api/documenttypes");
+        var result = await GetAsync<List<DocumentTypeDto>>("api/documenttypes");
+        return _mapper.Map<List<DocumentTypeDto>, List<DocumentTypeModel>>(result.Data);
+        
     }
 
-    public async Task<ResultModel<List<ServiceDto>>> GetAllServicesAsync()
+    public async Task<List<ServiceModel>> GetAllServicesAsync()
     {
-        return await GetAsync<List<ServiceDto>>("api/services");
+        var result = await GetAsync<List<ServiceDto>>("api/services");
+        return _mapper.Map<List<ServiceDto>, List<ServiceModel>>(result.Data);
     }
 
-    public async Task<ResultModel<List<AmenityDto>>> GetAllAmenitiesAsync()
+    public async Task<List<AmenityModel>> GetAllAmenitiesAsync()
     {
-        return await GetAsync<List<AmenityDto>>("api/amenities");
+        var result = await GetAsync<List<AmenityDto>>("api/amenities");
+        return _mapper.Map<List<AmenityDto>, List<AmenityModel>>(result.Data);
     }
 
-    public async Task<ResultModel<PositionDto>> CreatePositionAsync(PositionDto position)
+    public async Task<PositionModel> CreatePositionAsync(PositionModel position)
     {
-        return await PostAsync<PositionDto>("api/positions", position);
+        var positionDto = _mapper.Map<PositionModel, PositionDto>(position);
+        var result = await PostAsync<PositionDto>("api/positions", positionDto);
+        return _mapper.Map<PositionDto, PositionModel>(result.Data);
     }
 
-    public async Task<ResultModel<HistoryTypeDto>> CreateHistoryTypeAsync(HistoryTypeDto historyType)
+    public async Task<HistoryTypeModel> CreateHistoryTypeAsync(HistoryTypeModel historyType)
     {
-        return await PostAsync<HistoryTypeDto>("api/historytypes", historyType);
+        var historyTypeDto = _mapper.Map<HistoryTypeModel, HistoryTypeDto>(historyType);
+        var result = await PostAsync<HistoryTypeDto>("api/historytypes", historyTypeDto);
+        return _mapper.Map<HistoryTypeDto, HistoryTypeModel>(result.Data);
     }
 
-    public async Task<ResultModel<InsightTypeDto>> CreateInsightTypeAsync(InsightTypeDto insightType)
+    public async Task<InsightTypeModel> CreateInsightTypeAsync(InsightTypeModel insightType)
     {
-        return await PostAsync<InsightTypeDto>("api/insighttypes", insightType);
+        var insightTypeDto = _mapper.Map<InsightTypeModel, InsightTypeDto>(insightType);
+        var result = await PostAsync<InsightTypeDto>("api/insighttypes", insightTypeDto);
+        return _mapper.Map<InsightTypeDto, InsightTypeModel>(result.Data);
     }
 
-    public async Task<ResultModel<DocumentTypeDto>> CreateDocumentTypeAsync(DocumentTypeDto documentType)
+    public async Task<DocumentTypeModel> CreateDocumentTypeAsync(DocumentTypeModel documentType)
     {
-        return await PostAsync<DocumentTypeDto>("api/documenttypes", documentType);
+        var documentTypeDto = _mapper.Map<DocumentTypeModel, DocumentTypeDto>(documentType);
+        var result = await PostAsync<DocumentTypeDto>("api/documenttypes", documentTypeDto);
+        return _mapper.Map<DocumentTypeDto, DocumentTypeModel>(result.Data);
     }
 
-    public async Task<ResultModel<ServiceDto>> CreateServiceAsync(ServiceDto service)
+    public async Task<ServiceModel> CreateServiceAsync(ServiceModel service)
     {
-        return await PostAsync<ServiceDto>("api/services", service);
+        var serviceDto = _mapper.Map<ServiceModel, ServiceDto>(service);
+        var result = await PostAsync<ServiceDto>("api/services", serviceDto);
+        return _mapper.Map<ServiceDto, ServiceModel>(result.Data);
     }
 
-    public async Task<ResultModel<ServiceDto>> UpdateServiceAsync(Guid serviceId, ServiceDto service)
+    public async Task<ServiceModel> UpdateServiceAsync(Guid serviceId, ServiceModel service)
     {
         service.Id = serviceId;
-        return await PutAsync<ServiceDto>("api/services", service);
+        var serviceDto = _mapper.Map<ServiceModel, ServiceDto>(service);
+        var result = await PutAsync<ServiceDto>("api/services", serviceDto);
+        return _mapper.Map<ServiceDto, ServiceModel>(result.Data);
     }
 
-    public async Task<ResultModel<bool>> DeleteServiceAsync(Guid serviceId)
+    public async Task<bool> DeleteServiceAsync(Guid serviceId)
     {
-        return await DeleteAsync("api/services", serviceId);
+        var result = await DeleteAsync("api/services", serviceId);
+        return result.IsSuccess;
     }
 
-    public async Task<ResultModel<AmenityDto>> CreateAmenityAsync(AmenityDto amenity)
+    public async Task<AmenityModel> CreateAmenityAsync(AmenityModel amenity)
     {
-        return await PostAsync<AmenityDto>("api/amenities", amenity);
+        var amenityDto = _mapper.Map<AmenityModel, AmenityDto>(amenity);
+        var result = await PostAsync<AmenityDto>("api/amenities", amenityDto);
+        return _mapper.Map<AmenityDto, AmenityModel>(result.Data);
     }
 
-    public async Task<ResultModel<List<LicensePlateDto>>> CreateNewLicensePlates(Guid personId, List<LicensePlateDto> plates)
+    public async Task<List<LicensePlateModel>> CreateNewLicensePlates(Guid personId, List<LicensePlateModel> plates)
     {
+        var plateDtos = _mapper.Map<List<LicensePlateModel>, List<LicensePlateDto>>(plates);
+        
         var allPlatesResult = await GetAsync<List<LicensePlateDto>>("api/licenseplates");
-        if (!allPlatesResult.IsSuccess) return ResultModel<List<LicensePlateDto>>.Failure(allPlatesResult.ErrorType, allPlatesResult.Errors);
+        if (!allPlatesResult.IsSuccess) return [];
         var personResult = await GetAsync<PersonDto>("api/people", personId);
-        if (!personResult.IsSuccess) return ResultModel<List<LicensePlateDto>>.Failure(personResult.ErrorType, personResult.Errors);
+        if (!personResult.IsSuccess) return [];
         
-        var newPlates = plates.Where(p => allPlatesResult.Data.All(lp => lp.Plate != p.Plate));
-        var existingPlates = plates.Where(p => allPlatesResult.Data.Any(lp => lp.Plate == p.Plate));
+        var newPlates = plateDtos.Where(p => allPlatesResult.Data.All(lp => lp.Plate != p.Plate));
+        var existingPlates = plateDtos.Where(p => allPlatesResult.Data.Any(lp => lp.Plate == p.Plate));
         
-        var output = new List<LicensePlateDto>();
+        var output = new List<LicensePlateModel>();
 
-        foreach (var plate in newPlates)
+        foreach (LicensePlateDto plate in newPlates)
         {
             var result = await PostAsync<LicensePlateDto>("api/licenseplates", plate);
             if (result.IsSuccess)
-                output.Add(result.Data);
+            {
+                var plateToAdd = _mapper.Map<LicensePlateDto, LicensePlateModel>(result.Data);
+                output.Add(plateToAdd);
+            }
         }
         foreach (var plate in existingPlates)
         {
@@ -223,14 +282,17 @@ public class CrmApiService : ApiService, ICrmApiService
             plateToUpdate.People.ToList().Add(personResult.Data);
             
             var putResult = await PutAsync<LicensePlateDto>("api/licenseplates", plateToUpdate);
-            if (putResult.IsSuccess) 
-                output.Add(putResult.Data);
+            if (putResult.IsSuccess)
+            {
+                var plateToAdd = _mapper.Map<LicensePlateDto, LicensePlateModel>(putResult.Data);
+                output.Add(plateToAdd);
+            }
         }
-        return new ResultModel<List<LicensePlateDto>>(output);
+        return output;
     }
-    public async Task<ResultModel<DocumentDto>> UploadDocumentAsync(MultipartFormDataContent content)
+    public async Task<DocumentModel> UploadDocumentAsync(MultipartFormDataContent content)
     {
-        return await ErrorHandlingService.TryAsync(async () =>
+        var result = await ErrorHandlingService.TryAsync(async () =>
         {
             TokenService.ApplyTokenToHttpClient(HttpClient);
             
@@ -239,25 +301,35 @@ public class CrmApiService : ApiService, ICrmApiService
                 await HandleErrorResponse(response);
             return await response.Content.ReadFromJsonAsync<DocumentDto>();
         });
+        if (result.IsSuccess)
+            return _mapper.Map<DocumentDto, DocumentModel>(result.Data);
+        
+        return null;
     }
 
-    public async Task<ResultModel<CountryDto>> UpdateCountryAsync(Guid countryId, CountryDto country)
+    public async Task<CountryModel> UpdateCountryAsync(Guid countryId, CountryModel country)
     {
         country.Id = countryId;
-        return await PutAsync<CountryDto>("api/countries", country);
+        var countryDto = _mapper.Map<CountryModel, CountryDto>(country);
+        var result = await PutAsync<CountryDto>("api/countries", countryDto);
+        return _mapper.Map<CountryDto, CountryModel>(result.Data);
     }
 
-    public async Task<ResultModel<CountryDto>> CreateCountryAsync(CountryDto country)
+    public async Task<CountryModel> CreateCountryAsync(CountryModel country)
     {
-        return await PostAsync<CountryDto>("api/countries", country);
+        var countryDto = _mapper.Map<CountryModel, CountryDto>(country);
+        var result = await PostAsync<CountryDto>("api/countries", countryDto);
+        return _mapper.Map<CountryDto, CountryModel>(result.Data);
     }
 
-    public async Task<ResultModel<bool>> DeleteCountryAsync(Guid countryId)
+    public async Task<bool> DeleteCountryAsync(Guid countryId)
     {
-        return await DeleteAsync("api/countries", countryId);
+        var result = await DeleteAsync("api/countries", countryId);
+        return result.IsSuccess;
     }
-    public async Task<ResultModel<OrganisationDto>> GetOrganisationByIdAsync(Guid organisationId)
+    public async Task<OrganisationModel> GetOrganisationByIdAsync(Guid organisationId)
     {
-        return await GetAsync<OrganisationDto>("api/organisations", organisationId);
+        var result = await GetAsync<OrganisationDto>("api/organisations", organisationId);
+        return _mapper.Map<OrganisationDto, OrganisationModel>(result.Data);
     }
 }

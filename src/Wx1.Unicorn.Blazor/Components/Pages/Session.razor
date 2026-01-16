@@ -1,7 +1,5 @@
 @page "/Session/{sessionId}"
-@using Wx1.Unicorn.Api.Contracts.Dtos.Pm
-@using Wx1.Unicorn.Api.Shared
-@using Wx1.Unicorn.Api.Shared.Services.Models.ResultModels
+@using Wx1.Unicorn.Blazor.Models.Pm
 @using Wx1.Unicorn.Blazor.Services.Api.Interfaces
 @inject IPMApiService PMApiService
 @inject NavigationManager NavigationManager
@@ -35,10 +33,8 @@
         <p class="mt-2"><em>Session laden...</em></p>
     </div>
 }
-else if (sessionResult?.IsSuccess == true)
+else if (session != null)
 {
-    var session = sessionResult.Data;
-
     <div class="row">
         <div class="col-md-8">
             <div class="intelligence-header d-flex justify-content-between align-items-center">
@@ -120,14 +116,11 @@ else if (sessionResult?.IsSuccess == true)
         </div>
     </div>
 }
-else if (sessionResult?.IsSuccess == false)
+else
 {
     <div class="alert alert-danger">
         <strong><i class="bi bi-exclamation-circle"></i> Fout:</strong>
-        @foreach (string error in sessionResult.Errors)
-        {
-            <p class="mb-0">@error</p>
-        }
+        <p class="mb-0">Er is een fout opgetreden bij het laden van de sessie.</p>
     </div>
 }
 
@@ -369,22 +362,22 @@ else if (sessionResult?.IsSuccess == false)
     [Parameter] public string sessionId { get; set; }
 
     private bool loading = true;
-    private ResultModel<SessionDto>? sessionResult;
+    private SessionModel? session;
 
     // Type data
     private bool loadingLookupData = false;
-    private List<SessionTypeDto>? sessionTypes;
-    private List<TopicDto>? topics;
-    private List<ProgressStatusDto>? progressStatuses;
-    private List<RequestStatusDto>? requestStatuses;
-    private SessionTypeDto? selectedSessionType;
+    private List<SessionTypeModel>? sessionTypes;
+    private List<TopicModel>? topics;
+    private List<ProgressStatusModel>? progressStatuses;
+    private List<RequestStatusModel>? requestStatuses;
+    private SessionTypeModel? selectedSessionType;
 
     // Modal state
     private bool showSessionModal = false;
-    private SessionDto editSession = new SessionDto();
-    private TopicDto? selectedTopic;
-    private ProgressStatusDto? selectedProgressStatus;
-    private RequestStatusDto? selectedRequestStatus;
+    private SessionModel editSession = new SessionModel();
+    private TopicModel? selectedTopic;
+    private ProgressStatusModel? selectedProgressStatus;
+    private RequestStatusModel? selectedRequestStatus;
 
     // New item creation state
     private bool showNewSessionTypeInput = false;
@@ -411,7 +404,7 @@ else if (sessionResult?.IsSuccess == false)
         }
         else
         {
-            sessionResult = ResultModel<SessionDto>.Failure(ErrorType.BadRequest, "Ongeldig session ID");
+            session = null;
             loading = false;
         }
     }
@@ -426,11 +419,7 @@ else if (sessionResult?.IsSuccess == false)
         loadingLookupData = true;
         try
         {
-            var result = await PMApiService.GetAllSessionTypesAsync();
-            if (result.IsSuccess)
-            {
-                sessionTypes = result.Data ?? new List<SessionTypeDto>();
-            }
+            sessionTypes = await PMApiService.GetAllSessionTypesAsync() ?? new List<SessionTypeModel>();
         }
         finally
         {
@@ -443,11 +432,7 @@ else if (sessionResult?.IsSuccess == false)
         loadingLookupData = true;
         try
         {
-            var result = await PMApiService.GetAllProgressStatusesAsync();
-            if (result.IsSuccess)
-            {
-                progressStatuses = result.Data ?? new List<ProgressStatusDto>();
-            }
+            progressStatuses = await PMApiService.GetAllProgressStatusesAsync() ?? new List<ProgressStatusModel>();
         }
         finally
         {
@@ -460,11 +445,7 @@ else if (sessionResult?.IsSuccess == false)
         loadingLookupData = true;
         try
         {
-            var result = await PMApiService.GetAllTopicsAsync();
-            if (result.IsSuccess)
-            {
-                topics = result.Data;
-            }
+            topics = await PMApiService.GetAllTopicsAsync();
         }
         finally
         {
@@ -477,11 +458,7 @@ else if (sessionResult?.IsSuccess == false)
         loadingLookupData = true;
         try
         {
-            var result = await PMApiService.GetAllRequestStatusesAsync();
-            if (result.IsSuccess)
-            {
-                requestStatuses = result.Data;
-            }
+            requestStatuses = await PMApiService.GetAllRequestStatusesAsync();
         }
         finally
         {
@@ -494,7 +471,7 @@ else if (sessionResult?.IsSuccess == false)
         loading = true;
         try
         {
-            sessionResult = await PMApiService.GetSessionAsync(id);
+            session = await PMApiService.GetSessionAsync(id);
         }
         finally
         {
@@ -509,30 +486,30 @@ else if (sessionResult?.IsSuccess == false)
 
     private void ShowEditSessionModal()
     {
-        if (sessionResult?.IsSuccess == true)
+        if (session != null)
         {
-            editSession = new SessionDto
+            editSession = new SessionModel
             {
-                Id = sessionResult.Data.Id,
-                Name = sessionResult.Data.Name,
-                Description = sessionResult.Data.Description,
-                StartDateTime = sessionResult.Data.StartDateTime,
-                EndDateTime = sessionResult.Data.EndDateTime,
-                SessionType = sessionResult.Data.SessionType,
-                ProgressStatus = sessionResult.Data.ProgressStatus
+                Id = session.Id,
+                Name = session.Name,
+                Description = session.Description,
+                StartDateTime = session.StartDateTime,
+                EndDateTime = session.EndDateTime,
+                SessionType = session.SessionType,
+                ProgressStatus = session.ProgressStatus
             };
 
             // Set selected types
-            selectedSessionType = sessionResult.Data.SessionType;
-            selectedTopic = sessionResult.Data.Topic;
-            selectedProgressStatus = sessionResult.Data.ProgressStatus;
-            selectedRequestStatus = sessionResult.Data.RequestStatus;
+            selectedSessionType = session.SessionType;
+            selectedTopic = session.Topic;
+            selectedProgressStatus = session.ProgressStatus;
+            selectedRequestStatus = session.RequestStatus;
 
             // Set separate date/time variables
-            startDate = DateOnly.FromDateTime(sessionResult.Data.StartDateTime);
-            startTime = TimeOnly.FromDateTime(sessionResult.Data.StartDateTime);
-            endDate = DateOnly.FromDateTime(sessionResult.Data.EndDateTime);
-            endTime = TimeOnly.FromDateTime(sessionResult.Data.EndDateTime);
+            startDate = DateOnly.FromDateTime(session.StartDateTime);
+            startTime = TimeOnly.FromDateTime(session.StartDateTime);
+            endDate = DateOnly.FromDateTime(session.EndDateTime);
+            endTime = TimeOnly.FromDateTime(session.EndDateTime);
 
             showSessionModal = true;
         }
@@ -552,16 +529,19 @@ else if (sessionResult?.IsSuccess == false)
             editSession.ProgressStatus = selectedProgressStatus;
             editSession.RequestStatus = selectedRequestStatus;
 
+            // Fill navigation properties from current model
+            editSession.Meeting = session?.Meeting;
+
             var result = await PMApiService.UpdateSessionAsync(editSession.Id, editSession);
 
-            if (result.IsSuccess)
+            if (result != null)
             {
                 showSessionModal = false;
                 await LoadSession(editSession.Id);
             }
             else
             {
-                Console.WriteLine($"Session opslaan mislukt: {string.Join(", ", result.Errors)}");
+                Console.WriteLine("Session opslaan mislukt");
             }
         }
         catch (Exception ex)
@@ -574,19 +554,19 @@ else if (sessionResult?.IsSuccess == false)
     {
         if (!string.IsNullOrWhiteSpace(newSessionTypeName))
         {
-            var newSessionType = new SessionTypeDto { Name = newSessionTypeName.Trim() };
+            var newSessionType = new SessionTypeModel { Name = newSessionTypeName.Trim() };
             var result = await PMApiService.CreateSessionTypeAsync(newSessionType);
 
-            if (result.IsSuccess)
+            if (result != null)
             {
                 await LoadSessionTypes();
-                selectedSessionType = result.Data;
+                selectedSessionType = result;
                 newSessionTypeName = "";
                 showNewSessionTypeInput = false;
             }
             else
             {
-                Console.WriteLine($"Session type aanmaken mislukt: {string.Join(", ", result.Errors)}");
+                Console.WriteLine("Session type aanmaken mislukt");
             }
         }
     }
@@ -595,19 +575,19 @@ else if (sessionResult?.IsSuccess == false)
     {
         if (!string.IsNullOrWhiteSpace(newTopicName))
         {
-            var newTopic = new TopicDto { Name = newTopicName.Trim() };
+            var newTopic = new TopicModel { Name = newTopicName.Trim() };
             var result = await PMApiService.CreateTopicAsync(newTopic);
 
-            if (result.IsSuccess)
+            if (result != null)
             {
                 await LoadTopics();
-                selectedTopic = result.Data;
+                selectedTopic = result;
                 newTopicName = "";
                 showNewTopicInput = false;
             }
             else
             {
-                Console.WriteLine($"Topic aanmaken mislukt: {string.Join(", ", result.Errors)}");
+                Console.WriteLine("Topic aanmaken mislukt");
             }
         }
     }
@@ -616,19 +596,19 @@ else if (sessionResult?.IsSuccess == false)
     {
         if (!string.IsNullOrWhiteSpace(newProgressStatusName))
         {
-            var newProgressStatus = new ProgressStatusDto { Name = newProgressStatusName.Trim() };
+            var newProgressStatus = new ProgressStatusModel { Name = newProgressStatusName.Trim() };
             var result = await PMApiService.CreateProgressStatusAsync(newProgressStatus);
 
-            if (result.IsSuccess)
+            if (result != null)
             {
                 await LoadProgressStatuses();
-                selectedProgressStatus = result.Data;
+                selectedProgressStatus = result;
                 newProgressStatusName = "";
                 showNewProgressStatusInput = false;
             }
             else
             {
-                Console.WriteLine($"Progress status aanmaken mislukt: {string.Join(", ", result.Errors)}");
+                Console.WriteLine("Progress status aanmaken mislukt");
             }
         }
     }
@@ -637,19 +617,19 @@ else if (sessionResult?.IsSuccess == false)
     {
         if (!string.IsNullOrWhiteSpace(newRequestStatusName))
         {
-            var newRequestStatus = new RequestStatusDto { Name = newRequestStatusName.Trim() };
+            var newRequestStatus = new RequestStatusModel { Name = newRequestStatusName.Trim() };
             var result = await PMApiService.CreateRequestStatusAsync(newRequestStatus);
 
-            if (result.IsSuccess)
+            if (result != null)
             {
                 await LoadRequestStatuses();
-                selectedRequestStatus = result.Data;
+                selectedRequestStatus = result;
                 newRequestStatusName = "";
                 showNewRequestStatusInput = false;
             }
             else
             {
-                Console.WriteLine($"Request status aanmaken mislukt: {string.Join(", ", result.Errors)}");
+                Console.WriteLine("Request status aanmaken mislukt");
             }
         }
     }

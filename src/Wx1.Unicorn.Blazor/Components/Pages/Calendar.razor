@@ -1,8 +1,6 @@
 @page "/Calendar"
 @using System.Diagnostics
-@using Wx1.Unicorn.Api.Contracts.Dtos.Pm
-@using Wx1.Unicorn.Api.Shared
-@using Wx1.Unicorn.Api.Shared.Services.Models.ResultModels
+@using Wx1.Unicorn.Blazor.Models.Pm
 @using Wx1.Unicorn.Blazor.Models
 @using Wx1.Unicorn.Blazor.Services.Api.Interfaces
 @inject IPMApiService PMApiService
@@ -40,7 +38,7 @@
         <p class="mt-2"><em>Kalender aan het laden...</em></p>
     </div>
 }
-else if (meetingsResult?.IsSuccess == true)
+else if (meetings != null)
 {
     <div class="data-panel">
         <!-- Calendar Controls -->
@@ -173,10 +171,7 @@ else if (meetingsResult?.IsSuccess == true)
     {
         <div class="alert alert-danger">
             <strong><i class="bi bi-exclamation-circle"></i> Fout:</strong>
-            @foreach (string error in meetingsResult.Errors)
-            {
-                <p class="mb-0">@error</p>
-            }
+            <p class="mb-0">Er is een fout opgetreden bij het laden van de kalender.</p>
         </div>
     }
 
@@ -245,14 +240,13 @@ else if (meetingsResult?.IsSuccess == true)
     }
 @code {
     private bool loading = true;
-    private ResultModel<List<MeetingDto>>? meetingsResult;
-    private List<MeetingDto>? allMeetings;
-    private Dictionary<DateOnly, List<MeetingDto>> meetingsByDate = new();
+    private List<MeetingModel>? meetings;
+    private Dictionary<DateOnly, List<MeetingModel>> meetingsByDate = new();
 
     // Modal state for showing all meetings
     private bool showAllMeetingsModal = false;
     private DateOnly selectedDate;
-    private List<MeetingDto>? selectedDateMeetings;
+    private List<MeetingModel>? selectedDateMeetings;
 
     private int currentYear = DateTime.Now.Year;
     private int currentMonth = DateTime.Now.Month;
@@ -275,10 +269,9 @@ else if (meetingsResult?.IsSuccess == true)
         loading = true;
         try
         {
-            meetingsResult = await PMApiService.GetAllMeetingsAsync();
-            if (meetingsResult?.IsSuccess == true)
+            meetings = await PMApiService.GetAllMeetingsAsync();
+            if (meetings != null)
             {
-                allMeetings = meetingsResult.Data;
                 OrganizeMeetingsByDate();
             }
         }
@@ -292,13 +285,13 @@ else if (meetingsResult?.IsSuccess == true)
     {
         meetingsByDate.Clear();
 
-        if (allMeetings != null)
+        if (meetings != null)
         {
-            foreach (var meeting in allMeetings)
+            foreach (var meeting in meetings)
             {
                 if (!meetingsByDate.ContainsKey(DateOnly.FromDateTime(meeting.StartDate)))
                 {
-                    meetingsByDate[DateOnly.FromDateTime(meeting.StartDate)] = new List<MeetingDto>();
+                    meetingsByDate[DateOnly.FromDateTime(meeting.StartDate)] = new List<MeetingModel>();
                 }
 
                 meetingsByDate[DateOnly.FromDateTime(meeting.StartDate)].Add(meeting);

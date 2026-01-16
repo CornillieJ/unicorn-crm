@@ -1,7 +1,5 @@
 @page "/Project/{projectId}"
-@using Wx1.Unicorn.Api.Contracts.Dtos.Pm
-@using Wx1.Unicorn.Api.Shared
-@using Wx1.Unicorn.Api.Shared.Services.Models.ResultModels
+@using Wx1.Unicorn.Blazor.Models.Pm
 @using Wx1.Unicorn.Blazor.Services.Api.Interfaces
 @inject IPMApiService PMApiService
 @inject NavigationManager NavigationManager
@@ -38,10 +36,8 @@
         <p class="mt-2"><em>Project laden...</em></p>
     </div>
 }
-else if (projectResult?.IsSuccess == true)
+else if (project != null)
 {
-    var project = projectResult.Data;
-
     <div class="row">
         <div class="col-md-8">
             <div class="intelligence-header d-flex justify-content-between align-items-center">
@@ -196,14 +192,11 @@ else if (projectResult?.IsSuccess == true)
         }
     </div>
 }
-else if (projectResult?.IsSuccess == false)
+else
 {
     <div class="alert alert-danger">
         <strong><i class="bi bi-exclamation-circle"></i> Fout:</strong>
-        @foreach (string error in projectResult.Errors)
-        {
-            <p class="mb-0">@error</p>
-        }
+        <p class="mb-0">Er is een fout opgetreden bij het laden van het project.</p>
     </div>
 }
 
@@ -608,15 +601,15 @@ else if (projectResult?.IsSuccess == false)
     [Parameter] public string projectId { get; set; }
 
     private bool loading = true;
-    private ResultModel<ProjectDto>? projectResult;
+    private ProjectModel? project;
 
     // Modal state
     private bool showEditProjectModal = false;
     private bool showEditTopicsModal = false;
     private bool showAddEventModal = false;
-    private ProjectDto editProject = new ProjectDto();
+    private ProjectModel editProject = new ProjectModel();
     private List<Guid> selectedTopics = new List<Guid>();
-    private EventDto newEvent = new EventDto();
+    private EventModel newEvent = new EventModel();
 
     // Separate date/time state for event creation
     private DateOnly startDate = DateOnly.FromDateTime(DateTime.Now);
@@ -626,15 +619,15 @@ else if (projectResult?.IsSuccess == false)
 
     // Type data
     private bool loadingLookupData = false;
-    private List<ProjectTypeDto>? projectTypes;
-    private List<ProgressStatusDto>? progressStatuses;
-    private List<RequestStatusDto>? requestStatuses;
-    private List<ClassificationLevelDto>? classificationLevels;
-    private List<TopicDto>? topics;
-    private ProjectTypeDto? selectedProjectType;
-    private ProgressStatusDto? selectedProgressStatus;
-    private RequestStatusDto? selectedRequestStatus;
-    private ClassificationLevelDto? selectedClassificationLevel;
+    private List<ProjectTypeModel>? projectTypes;
+    private List<ProgressStatusModel>? progressStatuses;
+    private List<RequestStatusModel>? requestStatuses;
+    private List<ClassificationLevelModel>? classificationLevels;
+    private List<TopicModel>? topics;
+    private ProjectTypeModel? selectedProjectType;
+    private ProgressStatusModel? selectedProgressStatus;
+    private RequestStatusModel? selectedRequestStatus;
+    private ClassificationLevelModel? selectedClassificationLevel;
 
     // New item creation state
     private bool showNewProjectTypeInput = false;
@@ -659,7 +652,7 @@ else if (projectResult?.IsSuccess == false)
         }
         else
         {
-            projectResult = ResultModel<ProjectDto>.Failure(ErrorType.BadRequest, "Ongeldig project ID");
+            project = null;
             loading = false;
         }
     }
@@ -669,7 +662,7 @@ else if (projectResult?.IsSuccess == false)
         loading = true;
         try
         {
-            projectResult = await PMApiService.GetProjectAsync(id);
+            project = await PMApiService.GetProjectAsync(id);
         }
         finally
         {
@@ -684,24 +677,24 @@ else if (projectResult?.IsSuccess == false)
 
     private void ShowEditProjectModal()
     {
-        if (projectResult?.Data != null)
+        if (project != null)
         {
-            editProject = new ProjectDto
+            editProject = new ProjectModel
             {
-                Id = projectResult.Data.Id,
-                Name = projectResult.Data.Name,
-                Description = projectResult.Data.Description,
-                GeographicZone = projectResult.Data.GeographicZone,
-                ProjectType = projectResult.Data.ProjectType,
-                ProgressStatus = projectResult.Data.ProgressStatus,
-                RequestStatus = projectResult.Data.RequestStatus,
-                ClassificationLevel = projectResult.Data.ClassificationLevel
+                Id = project.Id,
+                Name = project.Name,
+                Description = project.Description,
+                GeographicZone = project.GeographicZone,
+                ProjectType = project.ProjectType,
+                ProgressStatus = project.ProgressStatus,
+                RequestStatus = project.RequestStatus,
+                ClassificationLevel = project.ClassificationLevel
             };
-            selectedProjectType = projectResult.Data.ProjectType;
-            selectedProgressStatus = projectResult.Data.ProgressStatus;
-            selectedRequestStatus = projectResult.Data.RequestStatus;
-            selectedClassificationLevel = projectResult.Data.ClassificationLevel;
-            selectedTopics = projectResult.Data.Topics?.Select(t => t.Id).ToList() ?? new List<Guid>();
+            selectedProjectType = project.ProjectType;
+            selectedProgressStatus = project.ProgressStatus;
+            selectedRequestStatus = project.RequestStatus;
+            selectedClassificationLevel = project.ClassificationLevel;
+            selectedTopics = project.Topics?.Select(t => t.Id).ToList() ?? new List<Guid>();
             showNewProjectTypeInput = false;
             showNewProgressStatusInput = false;
             showNewRequestStatusInput = false;
@@ -716,9 +709,9 @@ else if (projectResult?.IsSuccess == false)
 
     private void ShowEditTopicsModal()
     {
-        if (projectResult?.Data != null)
+        if (project != null)
         {
-            selectedTopics = projectResult.Data.Topics?.Select(t => t.Id).ToList() ?? new List<Guid>();
+            selectedTopics = project.Topics?.Select(t => t.Id).ToList() ?? new List<Guid>();
             showNewTopicInput = false;
             newTopicName = "";
             showEditTopicsModal = true;
@@ -730,11 +723,7 @@ else if (projectResult?.IsSuccess == false)
         loadingLookupData = true;
         try
         {
-            var result = await PMApiService.GetAllProjectTypesAsync();
-            if (result.IsSuccess)
-            {
-                projectTypes = result.Data;
-            }
+            projectTypes = await PMApiService.GetAllProjectTypesAsync();
         }
         finally
         {
@@ -747,11 +736,7 @@ else if (projectResult?.IsSuccess == false)
         loadingLookupData = true;
         try
         {
-            var result = await PMApiService.GetAllProjectStatusesAsync();
-            if (result.IsSuccess)
-            {
-                progressStatuses = result.Data;
-            }
+            progressStatuses = await PMApiService.GetAllProjectStatusesAsync();
         }
         finally
         {
@@ -764,11 +749,7 @@ else if (projectResult?.IsSuccess == false)
         loadingLookupData = true;
         try
         {
-            var result = await PMApiService.GetAllRequestStatusesAsync();
-            if (result.IsSuccess)
-            {
-                requestStatuses = result.Data;
-            }
+            requestStatuses = await PMApiService.GetAllRequestStatusesAsync();
         }
         finally
         {
@@ -781,11 +762,7 @@ else if (projectResult?.IsSuccess == false)
         loadingLookupData = true;
         try
         {
-            var result = await PMApiService.GetAllClassificationLevelsAsync();
-            if (result.IsSuccess)
-            {
-                classificationLevels = result.Data;
-            }
+            classificationLevels = await PMApiService.GetAllClassificationLevelsAsync();
         }
         finally
         {
@@ -797,19 +774,19 @@ else if (projectResult?.IsSuccess == false)
     {
         if (!string.IsNullOrWhiteSpace(newProjectTypeName))
         {
-            var newProjectType = new ProjectTypeDto { Name = newProjectTypeName.Trim() };
+            var newProjectType = new ProjectTypeModel { Name = newProjectTypeName.Trim() };
             var result = await PMApiService.CreateProjectTypeAsync(newProjectType);
 
-            if (result.IsSuccess)
+            if (result != null)
             {
                 await LoadProjectTypes();// Reload list
-                selectedProjectType = result.Data;// Auto-select new type
+                selectedProjectType = result;// Auto-select new type
                 newProjectTypeName = "";
                 showNewProjectTypeInput = false;
             }
             else
             {
-                Console.WriteLine($"Project type aanmaken mislukt: {string.Join(", ", result.Errors)}");
+                Console.WriteLine("Project type aanmaken mislukt");
             }
         }
     }
@@ -824,19 +801,19 @@ else if (projectResult?.IsSuccess == false)
     {
         if (!string.IsNullOrWhiteSpace(newProgressStatusName))
         {
-            var newProgressStatus = new ProgressStatusDto { Name = newProgressStatusName.Trim() };
+            var newProgressStatus = new ProgressStatusModel { Name = newProgressStatusName.Trim() };
             var result = await PMApiService.CreateProgressStatusAsync(newProgressStatus);
 
-            if (result.IsSuccess)
+            if (result != null)
             {
                 await LoadProgressStatuses();// Reload list
-                selectedProgressStatus = result.Data;// Auto-select new status
+                selectedProgressStatus = result;// Auto-select new status
                 newProgressStatusName = "";
                 showNewProgressStatusInput = false;
             }
             else
             {
-                Console.WriteLine($"Progress status aanmaken mislukt: {string.Join(", ", result.Errors)}");
+                Console.WriteLine("Progress status aanmaken mislukt");
             }
         }
     }
@@ -851,19 +828,19 @@ else if (projectResult?.IsSuccess == false)
     {
         if (!string.IsNullOrWhiteSpace(newRequestStatusName))
         {
-            var newRequestStatus = new RequestStatusDto { Name = newRequestStatusName.Trim() };
+            var newRequestStatus = new RequestStatusModel { Name = newRequestStatusName.Trim() };
             var result = await PMApiService.CreateRequestStatusAsync(newRequestStatus);
 
-            if (result.IsSuccess)
+            if (result != null)
             {
                 await LoadRequestStatuses();// Reload list
-                selectedRequestStatus = result.Data;// Auto-select new status
+                selectedRequestStatus = result;// Auto-select new status
                 newRequestStatusName = "";
                 showNewRequestStatusInput = false;
             }
             else
             {
-                Console.WriteLine($"Request status aanmaken mislukt: {string.Join(", ", result.Errors)}");
+                Console.WriteLine("Request status aanmaken mislukt");
             }
         }
     }
@@ -882,25 +859,25 @@ else if (projectResult?.IsSuccess == false)
             var startDateTime = startDate.ToDateTime(startTime);
             var endDateTime = endDate.ToDateTime(endTime);
 
-            var eventToCreate = new EventDto
+            var eventToCreate = new EventModel
             {
                 Name = newEvent.Name.Trim(),
                 Description = newEvent.Description?.Trim(),
                 StartDate = startDateTime,
                 EndDate = endDateTime,
-                Project = projectResult?.Data,
+                Project = project,
             };
 
             var result = await PMApiService.CreateEventAsync(eventToCreate);
 
-            if (result.IsSuccess)
+            if (result != null)
             {
                 showAddEventModal = false;
-                await LoadProject(projectResult!.Data.Id);
+                await LoadProject(project!.Id);
             }
             else
             {
-                Console.WriteLine($"Evenement aanmaken mislukt: {string.Join(", ", result.Errors)}");
+                Console.WriteLine("Evenement aanmaken mislukt");
             }
         }
     }
@@ -915,16 +892,21 @@ else if (projectResult?.IsSuccess == false)
             editProject.RequestStatus = selectedRequestStatus;
             editProject.ClassificationLevel = selectedClassificationLevel;
 
+            // Fill navigation properties from current model
+            editProject.Events = project?.Events;
+            editProject.Topics = project?.Topics;
+            editProject.Documents = project?.Documents;
+
             var result = await PMApiService.UpdateProjectAsync(editProject.Id, editProject);
 
-            if (result.IsSuccess)
+            if (result != null)
             {
                 showEditProjectModal = false;
                 await LoadProject(editProject.Id);// Reload project data
             }
             else
             {
-                Console.WriteLine($"Project bijwerken mislukt: {string.Join(", ", result.Errors)}");
+                Console.WriteLine("Project bijwerken mislukt");
             }
         }
         catch (Exception ex)
@@ -938,11 +920,7 @@ else if (projectResult?.IsSuccess == false)
         loadingLookupData = true;
         try
         {
-            var result = await PMApiService.GetAllTopicsAsync();
-            if (result.IsSuccess)
-            {
-                topics = result.Data;
-            }
+            topics = await PMApiService.GetAllTopicsAsync();
         }
         finally
         {
@@ -950,7 +928,7 @@ else if (projectResult?.IsSuccess == false)
         }
     }
 
-    private void ToggleTopicSelection(TopicDto topic)
+    private void ToggleTopicSelection(TopicModel topic)
     {
         if (selectedTopics.Contains(topic.Id))
         {
@@ -966,19 +944,19 @@ else if (projectResult?.IsSuccess == false)
     {
         if (!string.IsNullOrWhiteSpace(newTopicName))
         {
-            var newTopic = new TopicDto { Name = newTopicName.Trim() };
+            var newTopic = new TopicModel { Name = newTopicName.Trim() };
             var result = await PMApiService.CreateTopicAsync(newTopic);
 
-            if (result.IsSuccess)
+            if (result != null)
             {
                 await LoadTopics();// Reload list
-                selectedTopics.Add(result.Data.Id);// Auto-select new topic
+                selectedTopics.Add(result.Id);// Auto-select new topic
                 newTopicName = "";
                 showNewTopicInput = false;
             }
             else
             {
-                Console.WriteLine($"Topic aanmaken mislukt: {string.Join(", ", result.Errors)}");
+                Console.WriteLine("Topic aanmaken mislukt");
             }
         }
     }
@@ -993,19 +971,19 @@ else if (projectResult?.IsSuccess == false)
     {
         try
         {
-            // Create list of TopicDto from selected topic IDs
-            var selectedTopicDtos = topics?.Where(t => selectedTopics.Contains(t.Id)).ToList() ?? new List<TopicDto>();
+            // Create list of TopicModel from selected topic IDs
+            var selectedTopicModels = topics?.Where(t => selectedTopics.Contains(t.Id)).ToList() ?? new List<TopicModel>();
 
-            var result = await PMApiService.AddTopicsToProjectAsync(projectResult!.Data.Id, selectedTopicDtos);
+            var result = await PMApiService.AddTopicsToProjectAsync(project!.Id, selectedTopicModels);
 
-            if (result.IsSuccess)
+            if (result != null)
             {
                 showEditTopicsModal = false;
-                await LoadProject(projectResult!.Data.Id);// Reload project data
+                await LoadProject(project!.Id);// Reload project data
             }
             else
             {
-                Console.WriteLine($"Topics bijwerken mislukt: {string.Join(", ", result.Errors)}");
+                Console.WriteLine("Topics bijwerken mislukt");
             }
         }
         catch (Exception ex)
@@ -1015,12 +993,12 @@ else if (projectResult?.IsSuccess == false)
     }
     private void ShowAddEventModal()
     {
-        newEvent = new EventDto()
+        newEvent = new EventModel()
         {
             StartDate = DateTime.Now,
             EndDate = DateTime.Now,
-            Meetings = [],
-            Project = projectResult.Data,
+            Meetings = new List<MeetingModel>(),
+            Project = project,
             Description = "",
             Name = "",
         };

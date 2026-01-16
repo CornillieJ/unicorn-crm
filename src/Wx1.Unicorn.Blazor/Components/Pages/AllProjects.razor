@@ -1,6 +1,5 @@
 @page "/AllProjects"
-@using Wx1.Unicorn.Api.Contracts.Dtos.Pm
-@using Wx1.Unicorn.Api.Shared.Services.Models.ResultModels
+@using Wx1.Unicorn.Blazor.Models.Pm
 @using Wx1.Unicorn.Blazor.Services.Api.Interfaces
 @inject IPMApiService PMApiService
 @inject NavigationManager NavigationManager
@@ -42,10 +41,10 @@
         <p class="mt-2"><em>Projecten laden...</em></p>
     </div>
 }
-else if (projectsResult?.IsSuccess == true)
+else if (projects != null)
 {
     <div class="row">
-        @foreach (var project in projectsResult.Data)
+        @foreach (var project in projects)
         {
             <div class="col-md-6 col-lg-4 mb-4">
                 <div class="data-panel h-100">
@@ -136,16 +135,6 @@ else if (projectsResult?.IsSuccess == true)
                     </div>
                 </div>
             </div>
-        }
-    </div>
-}
-else if (projectsResult?.IsSuccess == false)
-{
-    <div class="alert alert-danger">
-        <strong><i class="bi bi-exclamation-circle"></i> Fout:</strong>
-        @foreach (string error in projectsResult.Errors)
-        {
-            <p class="mb-0">@error</p>
         }
     </div>
 }
@@ -394,23 +383,23 @@ else if (projectsResult?.IsSuccess == false)
 
 @code {
     private bool loading = true;
-    private ResultModel<List<ProjectDto>>? projectsResult;
-    private ProjectDto? selectedProject;
+    private List<ProjectModel>? projects;
+    private ProjectModel? selectedProject;
 
     // Modal state
     private bool showAddProjectModal = false;
-    private ProjectDto editProject = new ProjectDto();
+    private ProjectModel editProject = new ProjectModel();
 
     // Type data
     private bool loadingLookupData = false;
-    private List<ProjectTypeDto>? projectTypes;
-    private List<ProgressStatusDto>? progressStatuses;
-    private List<RequestStatusDto>? requestStatuses;
-    private List<ClassificationLevelDto>? classificationLevels;
-    private ProjectTypeDto? selectedProjectType;
-    private ProgressStatusDto? selectedProgressStatus;
-    private RequestStatusDto? selectedRequestStatus;
-    private ClassificationLevelDto? selectedClassificationLevel;
+    private List<ProjectTypeModel>? projectTypes;
+    private List<ProgressStatusModel>? progressStatuses;
+    private List<RequestStatusModel>? requestStatuses;
+    private List<ClassificationLevelModel>? classificationLevels;
+    private ProjectTypeModel? selectedProjectType;
+    private ProgressStatusModel? selectedProgressStatus;
+    private RequestStatusModel? selectedRequestStatus;
+    private ClassificationLevelModel? selectedClassificationLevel;
 
     // New item creation state
     private bool showNewProjectTypeInput = false;
@@ -434,7 +423,7 @@ else if (projectsResult?.IsSuccess == false)
         loading = true;
         try
         {
-            projectsResult = await PMApiService.GetAllProjectsAsync();
+            projects = await PMApiService.GetAllProjectsAsync();
         }
         finally
         {
@@ -442,7 +431,7 @@ else if (projectsResult?.IsSuccess == false)
         }
     }
 
-    private void SelectProject(ProjectDto project)
+    private void SelectProject(ProjectModel project)
     {
         selectedProject = project;
         NavigationManager.NavigateTo($"/Project/{project.Id}");
@@ -455,7 +444,7 @@ else if (projectsResult?.IsSuccess == false)
 
     private void ShowAddProjectModal()
     {
-        editProject = new ProjectDto();
+        editProject = new ProjectModel();
         selectedProjectType = null;
         selectedProgressStatus = null;
         selectedRequestStatus = null;
@@ -474,11 +463,7 @@ else if (projectsResult?.IsSuccess == false)
         loadingLookupData = true;
         try
         {
-            var result = await PMApiService.GetAllProjectTypesAsync();
-            if (result.IsSuccess)
-            {
-                projectTypes = result.Data;
-            }
+            projectTypes = await PMApiService.GetAllProjectTypesAsync();
         }
         finally
         {
@@ -491,11 +476,7 @@ else if (projectsResult?.IsSuccess == false)
         loadingLookupData = true;
         try
         {
-            var result = await PMApiService.GetAllProjectStatusesAsync();
-            if (result.IsSuccess)
-            {
-                progressStatuses = result.Data;
-            }
+            progressStatuses = await PMApiService.GetAllProjectStatusesAsync();
         }
         finally
         {
@@ -508,11 +489,7 @@ else if (projectsResult?.IsSuccess == false)
         loadingLookupData = true;
         try
         {
-            var result = await PMApiService.GetAllRequestStatusesAsync();
-            if (result.IsSuccess)
-            {
-                requestStatuses = result.Data;
-            }
+            requestStatuses = await PMApiService.GetAllRequestStatusesAsync();
         }
         finally
         {
@@ -525,11 +502,7 @@ else if (projectsResult?.IsSuccess == false)
         loadingLookupData = true;
         try
         {
-            var result = await PMApiService.GetAllClassificationLevelsAsync();
-            if (result.IsSuccess)
-            {
-                classificationLevels = result.Data;
-            }
+            classificationLevels = await PMApiService.GetAllClassificationLevelsAsync();
         }
         finally
         {
@@ -541,19 +514,19 @@ else if (projectsResult?.IsSuccess == false)
     {
         if (!string.IsNullOrWhiteSpace(newProjectTypeName))
         {
-            var newProjectType = new ProjectTypeDto { Name = newProjectTypeName.Trim() };
+            var newProjectType = new ProjectTypeModel { Name = newProjectTypeName.Trim() };
             var result = await PMApiService.CreateProjectTypeAsync(newProjectType);
             
-            if (result.IsSuccess)
+            if (result != null)
             {
                 await LoadProjectTypes();
-                selectedProjectType = result.Data;
+                selectedProjectType = result;
                 newProjectTypeName = "";
                 showNewProjectTypeInput = false;
             }
             else
             {
-                Console.WriteLine($"Project type aanmaken mislukt: {string.Join(", ", result.Errors)}");
+                Console.WriteLine("Project type aanmaken mislukt");
             }
         }
     }
@@ -568,19 +541,19 @@ else if (projectsResult?.IsSuccess == false)
     {
         if (!string.IsNullOrWhiteSpace(newProgressStatusName))
         {
-            var newProgressStatus = new ProgressStatusDto { Name = newProgressStatusName.Trim() };
+            var newProgressStatus = new ProgressStatusModel { Name = newProgressStatusName.Trim() };
             var result = await PMApiService.CreateProgressStatusAsync(newProgressStatus);
             
-            if (result.IsSuccess)
+            if (result != null)
             {
                 await LoadProgressStatuses(); // Reload list
-                selectedProgressStatus = result.Data; // Auto-select new status
+                selectedProgressStatus = result; // Auto-select new status
                 newProgressStatusName = "";
                 showNewProgressStatusInput = false;
             }
             else
             {
-                Console.WriteLine($"Progress status aanmaken mislukt: {string.Join(", ", result.Errors)}");
+                Console.WriteLine("Progress status aanmaken mislukt");
             }
         }
     }
@@ -595,19 +568,19 @@ else if (projectsResult?.IsSuccess == false)
     {
         if (!string.IsNullOrWhiteSpace(newRequestStatusName))
         {
-            var newRequestStatus = new RequestStatusDto { Name = newRequestStatusName.Trim() };
+            var newRequestStatus = new RequestStatusModel { Name = newRequestStatusName.Trim() };
             var result = await PMApiService.CreateRequestStatusAsync(newRequestStatus);
             
-            if (result.IsSuccess)
+            if (result != null)
             {
                 await LoadRequestStatuses(); // Reload list
-                selectedRequestStatus = result.Data; // Auto-select new status
+                selectedRequestStatus = result; // Auto-select new status
                 newRequestStatusName = "";
                 showNewRequestStatusInput = false;
             }
             else
             {
-                Console.WriteLine($"Request status aanmaken mislukt: {string.Join(", ", result.Errors)}");
+                Console.WriteLine("Request status aanmaken mislukt");
             }
         }
     }
@@ -630,14 +603,14 @@ else if (projectsResult?.IsSuccess == false)
             
             var result = await PMApiService.CreateProjectAsync(editProject);
 
-            if (result.IsSuccess)
+            if (result != null)
             {
                 showAddProjectModal = false;
                 await LoadProjects(); 
             }
             else
             {
-                Console.WriteLine($"Project aanmaken mislukt: {string.Join(", ", result.Errors)}");
+                Console.WriteLine("Project aanmaken mislukt");
             }
         }
         catch (Exception ex)

@@ -1,6 +1,5 @@
 @page "/Events"
-@using Wx1.Unicorn.Api.Contracts.Dtos.Pm
-@using Wx1.Unicorn.Api.Shared.Services.Models.ResultModels
+@using Wx1.Unicorn.Blazor.Models.Pm
 @using Wx1.Unicorn.Blazor.Services.Api.Interfaces
 @inject IPMApiService PMApiService
 @inject NavigationManager NavigationManager
@@ -37,10 +36,10 @@
         <p class="mt-2"><em>Evenementen laden...</em></p>
     </div>
 }
-else if (eventsResult?.IsSuccess == true)
+else if (events != null)
 {
     <div class="row">
-        @foreach (var eventItem in eventsResult.Data)
+        @foreach (var eventItem in events)
         {
             <div class="col-md-6 col-lg-4 mb-4">
                 <div class="data-panel h-100">
@@ -98,21 +97,11 @@ else if (eventsResult?.IsSuccess == true)
         }
     </div>
 }
-else if (eventsResult?.IsSuccess == false)
-{
-    <div class="alert alert-danger">
-        <strong><i class="bi bi-exclamation-circle"></i> Fout:</strong>
-        @foreach (string error in eventsResult.Errors)
-        {
-            <p class="mb-0">@error</p>
-        }
-    </div>
-}
 
 @code {
     private bool loading = true;
-    private ResultModel<List<EventDto>>? eventsResult;
-    private EventDto? selectedEvent;
+    private List<EventModel>? events;
+    private EventModel? selectedEvent;
 
     protected override async Task OnInitializedAsync()
     {
@@ -124,7 +113,7 @@ else if (eventsResult?.IsSuccess == false)
         loading = true;
         try
         {
-            eventsResult = await PMApiService.GetAllEventsAsync();
+            events = await PMApiService.GetAllEventsAsync();
         }
         finally
         {
@@ -132,7 +121,7 @@ else if (eventsResult?.IsSuccess == false)
         }
     }
 
-    private void SelectEvent(EventDto eventItem)
+    private void SelectEvent(EventModel eventItem)
     {
         selectedEvent = eventItem;
         NavigationManager.NavigateTo($"/Event/{eventItem.Id}");

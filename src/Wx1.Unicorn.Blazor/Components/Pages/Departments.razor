@@ -1,6 +1,5 @@
 @page "/Departments"
-@using Wx1.Unicorn.Api.Contracts.Dtos.Crm
-@using Wx1.Unicorn.Api.Shared.Services.Models.ResultModels
+@using Wx1.Unicorn.Blazor.Models.Crm
 @using Wx1.Unicorn.Blazor.Services.Api.Interfaces
 @inject ICrmApiService CrmApiService
 @inject NavigationManager NavigationManager
@@ -31,10 +30,10 @@
         </a>
     </div>
 </div>
-@if (organisationResult is not null && organisationResult.IsSuccess)
+@if (organisation != null)
 {
     <div>
-        <h5 class="text-primary"><i class="bi bi-building"></i> Organisatie: @organisationResult.Data.Name</h5>
+        <h5 class="text-primary"><i class="bi bi-building"></i> Organisatie: @organisation.Name</h5>
     </div>
 }
 <div class="w-25">
@@ -47,9 +46,9 @@
 {
     <p><em>Departementen laden...</em></p>
 }
-else if (departmentsResult?.IsSuccess == true)
+else if (departments != null)
 {
-    @foreach (var department in departmentsResult.Data)
+    @foreach (var department in departments)
     {
         <div class="card mb-5 shadow-sm border-0 @(DepartmentId == department.Id ? "border-primary border-3" : "")">
             <div class="card-header bg-primary text-white">
@@ -194,16 +193,6 @@ else if (departmentsResult?.IsSuccess == true)
         </div>
     }
 }
-else if (departmentsResult?.IsSuccess == false)
-{
-    <div class="alert alert-danger">
-        <strong>Fout:</strong>
-        @foreach (string error in departmentsResult.Errors)
-        {
-            <p>@error</p>
-        }
-    </div>
-}
 
 <!-- Add/Edit Department Modal -->
 @if (showDepartmentModal)
@@ -233,34 +222,6 @@ else if (departmentsResult?.IsSuccess == false)
                             </div>
                         </div>
                         <div class="col-md-6">
-                            <div class="mb-3">
-                                <label class="form-label text-primary">Organisatie</label>
-                                @if (loadingOrganisations)
-                                {
-                                    <div class="text-center">
-                                        <div class="spinner-border spinner-border-sm text-primary" role="status">
-                                            <span class="visually-hidden">Organisaties laden...</span>
-                                        </div>
-                                    </div>
-                                }
-                                else if (organisations?.Any() == true)
-                                {
-                                    <select class="form-control" @bind="editDepartment.OrganisationId"
-                                            style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);">
-                                        <option value="">Selecteer organisatie</option>
-                                        @foreach (var org in organisations.OrderBy(o => o.Name))
-                                        {
-                                            <option value="@org.Id">@org.Name</option>
-                                        }
-                                    </select>
-                                }
-                                else
-                                {
-                                    <div class="alert alert-warning">
-                                        <i class="bi bi-exclamation-triangle"></i> Geen organisaties beschikbaar
-                                    </div>
-                                }
-                            </div>
                             <div class="mb-3">
                                 <label class="form-label text-primary">Straat</label>
                                 <input type="text" class="form-control" @bind="editDepartment.Street"
@@ -311,16 +272,15 @@ else if (departmentsResult?.IsSuccess == false)
     private Guid? DepartmentId { get; set; }
 
     private bool loadingDepartments = true;
-    private bool loadingOrganisations = false;
-    private ResultModel<List<DepartmentDto>>? departmentsResult;
-    private ResultModel<OrganisationDto>? organisationResult;
-    private List<OrganisationDto> organisations = new List<OrganisationDto>();
+    private List<DepartmentModel>? departments;
+    private OrganisationModel? organisation;
+    private List<OrganisationModel> organisations = new List<OrganisationModel>();
     private List<Guid> DepartmentsWithHiddenPeople = new();
 
     // Modal state
     private bool showDepartmentModal = false;
     private bool isEditMode = false;
-    private DepartmentDto editDepartment = new DepartmentDto();
+    private DepartmentModel editDepartment = new DepartmentModel();
 
     protected override async Task OnParametersSetAsync()
     {
@@ -337,16 +297,13 @@ else if (departmentsResult?.IsSuccess == false)
             loadingDepartments = true; 
             try
             {
-                departmentsResult = await CrmApiService.GetAllDepartmentsAsync();
-                
-                // Load organisations for dropdown
-                await LoadOrganisations();
+                departments = await CrmApiService.GetAllDepartmentsAsync();
                 
                 // Hide all departments by default
-                if (departmentsResult.IsSuccess)
+                if (departments != null)
                 {
                     DepartmentsWithHiddenPeople.Clear();
-                    foreach (var dept in departmentsResult.Data)
+                    foreach (var dept in departments)
                     {
                         DepartmentsWithHiddenPeople.Add(dept.Id);
                     }
@@ -358,24 +315,6 @@ else if (departmentsResult?.IsSuccess == false)
             }
         }
     }
-
-    private async Task LoadOrganisations()
-    {
-        loadingOrganisations = true;
-        try
-        {
-            var orgsResult = await CrmApiService.GetAllOrganisationsAsync();
-            if (orgsResult.IsSuccess)
-            {
-                organisations = orgsResult.Data ?? new List<OrganisationDto>();
-            }
-        }
-        finally
-        {
-            loadingOrganisations = false;
-        }
-    }
-
     private async Task LoadDepartmentsByOrganisation()
     {
         if (!OrganisationId.HasValue) return;
@@ -383,14 +322,14 @@ else if (departmentsResult?.IsSuccess == false)
         loadingDepartments = true;
         try
         {
-            organisationResult = await CrmApiService.GetOrganisationByIdAsync(OrganisationId.Value);
-            departmentsResult = await CrmApiService.GetDepartmentsByOrganisationAsync(OrganisationId.Value);
+            organisation = await CrmApiService.GetOrganisationByIdAsync(OrganisationId.Value);
+            departments = await CrmApiService.GetDepartmentsByOrganisationAsync(OrganisationId.Value);
             
             // Hide all departments by default
-            if (departmentsResult.IsSuccess)
+            if (departments != null)
             {
                 DepartmentsWithHiddenPeople.Clear();
-                foreach (var dept in departmentsResult.Data)
+                foreach (var dept in departments)
                 {
                     DepartmentsWithHiddenPeople.Add(dept.Id);
                 }
@@ -422,14 +361,14 @@ else if (departmentsResult?.IsSuccess == false)
     private void ShowAddDepartmentModal()
     {
         isEditMode = false;
-        editDepartment = new DepartmentDto();
+        editDepartment = new DepartmentModel();
         showDepartmentModal = true;
     }
 
-    private void ShowEditDepartmentModal(DepartmentDto department)
+    private void ShowEditDepartmentModal(DepartmentModel department)
     {
         isEditMode = true;
-        editDepartment = new DepartmentDto
+        editDepartment = new DepartmentModel
         {
             Id = department.Id,
             Name = department.Name,
@@ -447,7 +386,20 @@ else if (departmentsResult?.IsSuccess == false)
     {
         try
         {
-            ResultModel<DepartmentDto> result;
+            // Fill navigation properties from current model when editing
+            if (isEditMode)
+            {
+                var currentDepartment = departments?.FirstOrDefault(d => d.Id == editDepartment.Id);
+                if (currentDepartment != null)
+                {
+                    editDepartment.Organisation = currentDepartment.Organisation;
+                    editDepartment.PointsOfContact = currentDepartment.PointsOfContact;
+                    editDepartment.People = currentDepartment.People;
+                    editDepartment.LicensePlates = currentDepartment.LicensePlates;
+                }
+            }
+
+            DepartmentModel? result;
 
             if (isEditMode)
             {
@@ -458,14 +410,14 @@ else if (departmentsResult?.IsSuccess == false)
                 result = await CrmApiService.CreateDepartmentAsync(editDepartment);
             }
 
-            if (result.IsSuccess)
+            if (result != null)
             {
                 showDepartmentModal = false;
                 await LoadDepartments(); // Reload all data
             }
             else
             {
-                Console.WriteLine($"Departement opslaan mislukt: {string.Join(", ", result.Errors)}");
+                Console.WriteLine("Departement opslaan mislukt");
             }
         }
         catch (Exception ex)
@@ -478,14 +430,14 @@ else if (departmentsResult?.IsSuccess == false)
     {
         try
         {
-            var result = await CrmApiService.DeleteDepartmentAsync(departmentId);
-            if (result.IsSuccess)
+            var success = await CrmApiService.DeleteDepartmentAsync(departmentId);
+            if (success)
             {
                 await LoadDepartments(); // Reload all data
             }
             else
             {
-                Console.WriteLine($"Departement verwijderen mislukt: {string.Join(", ", result.Errors)}");
+                Console.WriteLine("Departement verwijderen mislukt");
             }
         }
         catch (Exception ex)
@@ -501,18 +453,18 @@ else if (departmentsResult?.IsSuccess == false)
         {
             if (OrganisationId.HasValue)
             {
-                departmentsResult = await CrmApiService.GetDepartmentsByOrganisationAsync(OrganisationId.Value);
+                departments = await CrmApiService.GetDepartmentsByOrganisationAsync(OrganisationId.Value);
             }
             else
             {
-                departmentsResult = await CrmApiService.GetAllDepartmentsAsync();
+                departments = await CrmApiService.GetAllDepartmentsAsync();
             }
             
             // Hide all departments by default
-            if (departmentsResult.IsSuccess)
+            if (departments != null)
             {
                 DepartmentsWithHiddenPeople.Clear();
-                foreach (var dept in departmentsResult.Data)
+                foreach (var dept in departments)
                 {
                     DepartmentsWithHiddenPeople.Add(dept.Id);
                 }

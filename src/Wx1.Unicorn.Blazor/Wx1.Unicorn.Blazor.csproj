@@ -6,9 +6,14 @@
         <ImplicitUsings>enable</ImplicitUsings>
     </PropertyGroup>
 
+
     <ItemGroup>
-      <ProjectReference Include="..\Wx1.Unicorn.Api.Shared\Wx1.Unicorn.Api.Shared.csproj" />
-      <ProjectReference Include="..\Wx1.Unicorn.Api.Contracts\Wx1.Unicorn.Api.Contracts.csproj" />
+        <PackageReference Include="Mapster" Version="7.4.0"/>
+        <PackageReference Include="Mapster.DependencyInjection" Version="1.0.1"/>
+    </ItemGroup>
+    <ItemGroup>
+        <ProjectReference Include="..\Wx1.Unicorn.Api.Shared\Wx1.Unicorn.Api.Shared.csproj"/>
+        <ProjectReference Include="..\Wx1.Unicorn.Api.Contracts\Wx1.Unicorn.Api.Contracts.csproj"/>
     </ItemGroup>
 
 </Project>

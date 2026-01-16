@@ -1,7 +1,5 @@
 @page "/People"
-@using Wx1.Unicorn.Api.Contracts.Dtos.Crm
-@using Wx1.Unicorn.Api.Shared
-@using Wx1.Unicorn.Api.Shared.Services.Models.ResultModels
+@using Wx1.Unicorn.Blazor.Models.Crm
 @using Wx1.Unicorn.Blazor.Services.Api.Interfaces
 @inject ICrmApiService CrmApiService
 @inject NavigationManager NavigationManager
@@ -108,9 +106,9 @@
         <p class="mt-2"><em>Personen laden...</em></p>
     </div>
 }
-else if (peopleResult?.IsSuccess == true)
+else if (people != null)
 {
-    var peopleToShow = string.IsNullOrEmpty(searchTerm) ? peopleResult.Data : filteredPeople;
+    var peopleToShow = string.IsNullOrEmpty(searchTerm) ? people : filteredPeople;
 
     if (peopleToShow?.Any() == true)
     {
@@ -211,14 +209,11 @@ else if (peopleResult?.IsSuccess == true)
         </div>
     }
 }
-else if (peopleResult?.IsSuccess == false)
+else
 {
     <div class="alert alert-danger">
         <strong><i class="bi bi-exclamation-circle"></i> Fout:</strong>
-        @foreach (string error in peopleResult.Errors)
-        {
-            <p class="mb-0">@error</p>
-        }
+        <p class="mb-0">Er is een fout opgetreden bij het laden van de personen.</p>
     </div>
 }
 
@@ -368,17 +363,17 @@ else if (peopleResult?.IsSuccess == false)
     private bool loading = true;
     private bool loadingCountries = false;
     private bool loadingDepartments = false;
-    private ResultModel<List<PersonDto>>? peopleResult;
-    private List<PersonDto>? filteredPeople;
-    private List<CountryDto> countries = new List<CountryDto>();
-    private List<DepartmentDto> departments = new List<DepartmentDto>();
+    private List<PersonModel>? people;
+    private List<PersonModel>? filteredPeople;
+    private List<CountryModel> countries = new List<CountryModel>();
+    private List<DepartmentModel> departments = new List<DepartmentModel>();
     private string searchTerm = "";
     private string activeFilter = "all";
     private Timer? searchTimer;
 
     // Modal state
     private bool showPersonModal = false;
-    private PersonDto editPerson = new PersonDto();
+    private PersonModel editPerson = new PersonModel();
 
     protected override async Task OnInitializedAsync()
     {
@@ -391,7 +386,7 @@ else if (peopleResult?.IsSuccess == false)
         try
         {
             // Load people
-            peopleResult = await CrmApiService.GetAllPeopleAsync();
+            people = await CrmApiService.GetAllPeopleAsync();
 
             // Load countries
             await LoadCountries();
@@ -410,7 +405,7 @@ else if (peopleResult?.IsSuccess == false)
         loading = true;
         try
         {
-            peopleResult = await CrmApiService.GetAllPeopleAsync();
+            people = await CrmApiService.GetAllPeopleAsync();
         }
         finally
         {
@@ -423,11 +418,7 @@ else if (peopleResult?.IsSuccess == false)
         loadingCountries = true;
         try
         {
-            var countriesResult = await CrmApiService.GetCountriesAsync();
-            if (countriesResult.IsSuccess)
-            {
-                countries = countriesResult.Data ?? new List<CountryDto>();
-            }
+            countries = await CrmApiService.GetCountriesAsync() ?? new List<CountryModel>();
         }
         finally
         {
@@ -440,11 +431,7 @@ else if (peopleResult?.IsSuccess == false)
         loadingDepartments = true;
         try
         {
-            var departmentsResult = await CrmApiService.GetAllDepartmentsAsync();
-            if (departmentsResult.IsSuccess)
-            {
-                departments = departmentsResult.Data ?? new List<DepartmentDto>();
-            }
+            departments = await CrmApiService.GetAllDepartmentsAsync() ?? new List<DepartmentModel>();
         }
         finally
         {
@@ -470,7 +457,7 @@ else if (peopleResult?.IsSuccess == false)
 
     private void FilterPeople()
     {
-        if (string.IsNullOrEmpty(searchTerm) || peopleResult?.Data == null)
+        if (string.IsNullOrEmpty(searchTerm) || people == null)
         {
             filteredPeople = null;
             return;
@@ -478,7 +465,7 @@ else if (peopleResult?.IsSuccess == false)
 
         var searchLower = searchTerm.ToLowerInvariant();
 
-        filteredPeople = peopleResult.Data.Where(person => {
+        filteredPeople = people.Where(person => {
             return activeFilter switch
             {
                 "name" => !string.IsNullOrEmpty(person.FirstName) && person.FirstName.ToLowerInvariant().Contains(searchLower) ||
@@ -509,7 +496,7 @@ else if (peopleResult?.IsSuccess == false)
 
     private void ShowAddPersonModal()
     {
-        editPerson = new PersonDto();
+        editPerson = new PersonModel();
         showPersonModal = true;
     }
 
@@ -518,14 +505,14 @@ else if (peopleResult?.IsSuccess == false)
         try
         {
             var result = await CrmApiService.CreatePersonAsync(editPerson);
-            if (result.IsSuccess)
+            if (result != null)
             {
                 showPersonModal = false;
                 await LoadData();// Reload all data
             }
             else
             {
-                Console.WriteLine($"Persoon opslaan mislukt: {string.Join(", ", result.Errors)}");
+                Console.WriteLine("Persoon opslaan mislukt");
             }
         }
         catch (Exception ex)
@@ -538,14 +525,14 @@ else if (peopleResult?.IsSuccess == false)
     {
         try
         {
-            var result = await CrmApiService.DeletePersonAsync(personId);
-            if (result.IsSuccess)
+            var success = await CrmApiService.DeletePersonAsync(personId);
+            if (success)
             {
                 await LoadData();// Reload all data
             }
             else
             {
-                Console.WriteLine($"Persoon verwijderen mislukt: {string.Join(", ", result.Errors)}");
+                Console.WriteLine("Persoon verwijderen mislukt");
             }
         }
         catch (Exception ex)

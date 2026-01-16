@@ -1,5 +1,6 @@
-using Wx1.Unicorn.Api.Gateway.Core.Services.Api.Interfaces;
+using Mapster;
 using Wx1.Unicorn.Blazor.Components;
+using Wx1.Unicorn.Blazor.Mappers;
 using Wx1.Unicorn.Blazor.Services.Api;
 using Wx1.Unicorn.Blazor.Services.Api.Interfaces;
 
@@ -8,6 +9,10 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
+
+//Register Mapper
+MappingConfig.RegisterMappings();
+builder.Services.AddMapster();
 
 // Register API services
 builder.Services.AddHttpClient<ICrmApiService, CrmApiService>(client =>
@@ -21,7 +26,6 @@ builder.Services.AddHttpClient<IPMApiService, PMApiService>(client =>
 });
 
 builder.Services.AddSingleton<ITokenService, TokenService>();
-
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.

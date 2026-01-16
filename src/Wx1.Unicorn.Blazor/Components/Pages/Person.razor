@@ -1,7 +1,6 @@
 @page "/Person/{personId}"
-@using Wx1.Unicorn.Api.Contracts.Dtos.Crm
+@using Wx1.Unicorn.Blazor.Models.Crm
 @using Wx1.Unicorn.Api.Shared
-@using Wx1.Unicorn.Api.Shared.Services.Models.ResultModels
 @using Wx1.Unicorn.Blazor.Services.Api.Interfaces
 @inject ICrmApiService CrmApiService
 @inject NavigationManager NavigationManager
@@ -42,9 +41,8 @@
         <p class="mt-2"><em>Persoonsgegevens laden...</em></p>
     </div>
 }
-else if (personResult?.IsSuccess == true)
+else if (person != null)
 {
-    var person = personResult.Data;
 
     <div class="row">
         <div class="col-md-4">
@@ -280,14 +278,11 @@ else if (personResult?.IsSuccess == true)
         </div>
     </div>
 }
-else if (personResult?.IsSuccess == false)
+else
 {
     <div class="alert alert-danger">
         <strong><i class="bi bi-exclamation-circle"></i> Fout:</strong>
-        @foreach (string error in personResult.Errors)
-        {
-            <p class="mb-0">@error</p>
-        }
+        <p class="mb-0">Persoon niet gevonden of er is een fout opgetreden.</p>
     </div>
 }
 
@@ -743,7 +738,7 @@ else if (personResult?.IsSuccess == false)
     [Parameter] public string personId { get; set; }
 
     private bool loading = true;
-    private ResultModel<PersonDto>? personResult;
+    private PersonModel? person;
 
     // Modal state
     private bool showEditPersonModal = false;
@@ -753,17 +748,17 @@ else if (personResult?.IsSuccess == false)
     private bool showUploadDocumentModal = false;
 
     // Edit person
-    private PersonDto editPerson = new PersonDto();
+    private PersonModel editPerson = new PersonModel();
 
     // New insight
-    private InsightDto newInsight = new InsightDto();
+    private InsightModel newInsight = new InsightModel();
     private string newInsightTypeName = "";
-    private InsightTypeDto selectedInsightType = null;
+    private InsightTypeModel selectedInsightType = null;
 
     // New history
-    private HistoryDto newHistory = new HistoryDto();
+    private HistoryModel newHistory = new HistoryModel();
     private string newHistoryTypeName = "";
-    private HistoryTypeDto selectedHistoryType = null;
+    private HistoryTypeModel selectedHistoryType = null;
 
     // Upload document
     private IBrowserFile? selectedFile;
@@ -771,22 +766,22 @@ else if (personResult?.IsSuccess == false)
     private string documentName = "";
 
     // Lookup data
-    private List<HistoryTypeDto> historyTypes = new List<HistoryTypeDto>();
-    private List<InsightTypeDto> insightTypes = new List<InsightTypeDto>();
-    private List<PositionDto> allPositions = new List<PositionDto>();
-    private List<DocumentTypeDto> documentTypes = new List<DocumentTypeDto>();
+    private List<HistoryTypeModel> historyTypes = new List<HistoryTypeModel>();
+    private List<InsightTypeModel> insightTypes = new List<InsightTypeModel>();
+    private List<PositionModel> allPositions = new List<PositionModel>();
+    private List<DocumentTypeModel> documentTypes = new List<DocumentTypeModel>();
     private bool loadingLookupData = false;
 
     // Edit Info properties
-    private PersonDto editInfoPerson = new PersonDto();
+    private PersonModel editInfoPerson = new PersonModel();
     private Dictionary<Guid, bool> selectedPositions = new Dictionary<Guid, bool>();
-    private List<LicensePlateDto> licensePlates = new List<LicensePlateDto>();
+    private List<LicensePlateModel> licensePlates = new List<LicensePlateModel>();
     private string newLicensePlateText = "";
     private string newPositionText = "";
     private string newInsightTypeText = "";
     private string newHistoryTypeText = "";
     private string newDocumentTypeText = "";
-    private DocumentTypeDto selectedDocumentType = null;
+    private DocumentTypeModel selectedDocumentType = null;
 
     protected override async Task OnParametersSetAsync()
     {
@@ -798,7 +793,7 @@ else if (personResult?.IsSuccess == false)
         else
         {
             // Handle invalid GUID
-            personResult = ResultModel<PersonDto>.Failure(ErrorType.BadRequest, "Ongeldig persoon ID");
+            person = null;
             loading = false;
         }
     }
@@ -808,29 +803,13 @@ else if (personResult?.IsSuccess == false)
         loadingLookupData = true;
         try
         {
-            var historyTypesResult = await CrmApiService.GetAllHistoryTypesAsync();
-            if (historyTypesResult.IsSuccess)
-            {
-                historyTypes = historyTypesResult.Data ?? new List<HistoryTypeDto>();
-            }
+            historyTypes = await CrmApiService.GetAllHistoryTypesAsync() ?? new List<HistoryTypeModel>();
 
-            var insightTypesResult = await CrmApiService.GetAllInsightTypesAsync();
-            if (insightTypesResult.IsSuccess)
-            {
-                insightTypes = insightTypesResult.Data ?? new List<InsightTypeDto>();
-            }
+            insightTypes = await CrmApiService.GetAllInsightTypesAsync() ?? new List<InsightTypeModel>();
 
-            var positionsResult = await CrmApiService.GetAllPositionsAsync();
-            if (positionsResult.IsSuccess)
-            {
-                allPositions = positionsResult.Data ?? new List<PositionDto>();
-            }
+            allPositions = await CrmApiService.GetAllPositionsAsync() ?? new List<PositionModel>();
 
-            var documentTypesResult = await CrmApiService.GetAllDocumentTypesAsync();
-            if (documentTypesResult.IsSuccess)
-            {
-                documentTypes = documentTypesResult.Data ?? new List<DocumentTypeDto>();
-            }
+            documentTypes = await CrmApiService.GetAllDocumentTypesAsync() ?? new List<DocumentTypeModel>();
         }
         finally
         {
@@ -843,7 +822,7 @@ else if (personResult?.IsSuccess == false)
         loading = true;
         try
         {
-            personResult = await CrmApiService.GetPersonAsync(id);
+            person = await CrmApiService.GetPersonAsync(id);
         }
         finally
         {
@@ -854,36 +833,36 @@ else if (personResult?.IsSuccess == false)
     // Modal methods
     private void ShowEditPersonModal()
     {
-        if (personResult?.Data != null)
+        if (person != null)
         {
-            editPerson = new PersonDto
+            editPerson = new PersonModel
             {
-                Id = personResult.Data.Id,
-                FirstName = personResult.Data.FirstName,
-                LastName = personResult.Data.LastName,
-                Email = personResult.Data.Email,
-                Phone = personResult.Data.Phone,
-                Mobile = personResult.Data.Mobile,
-                Street = personResult.Data.Street,
-                Number = personResult.Data.Number,
-                PostalCode = personResult.Data.PostalCode,
-                City = personResult.Data.City,
-                CountryId = personResult.Data.CountryId,
-                DepartmentId = personResult.Data.DepartmentId,
-                ClearanceLevelId = personResult.Data.ClearanceLevelId,
-                LicensePlates = personResult.Data.LicensePlates,
-                Positions = personResult.Data.Positions,
-                Country = personResult.Data.Country,
-                Department = personResult.Data.Department,
-                LicensePlateIds = personResult.Data.LicensePlateIds,
-                PositionIds = personResult.Data.Positions.Select(p => p.Id).ToList(),
-                ClearanceLevel = personResult.Data.ClearanceLevel,
-                Documents = personResult.Data.Documents,
-                Histories = personResult.Data.Histories,
-                Insights = personResult.Data.Insights,
-                Relations = personResult.Data.Relations,
-                PointsOfContact = personResult.Data.PointsOfContact,
-                Website = personResult.Data.Website
+                Id = person.Id,
+                FirstName = person.FirstName,
+                LastName = person.LastName,
+                Email = person.Email,
+                Phone = person.Phone,
+                Mobile = person.Mobile,
+                Street = person.Street,
+                Number = person.Number,
+                PostalCode = person.PostalCode,
+                City = person.City,
+                CountryId = person.CountryId,
+                DepartmentId = person.DepartmentId,
+                ClearanceLevelId = person.ClearanceLevelId,
+                LicensePlates = person.LicensePlates,
+                Positions = person.Positions,
+                Country = person.Country,
+                Department = person.Department,
+                LicensePlateIds = person.LicensePlateIds,
+                PositionIds = person.Positions.Select(p => p.Id).ToList(),
+                ClearanceLevel = person.ClearanceLevel,
+                Documents = person.Documents,
+                Histories = person.Histories,
+                Insights = person.Insights,
+                Relations = person.Relations,
+                PointsOfContact = person.PointsOfContact,
+                Website = person.Website
             };
             showEditPersonModal = true;
         }
@@ -891,44 +870,44 @@ else if (personResult?.IsSuccess == false)
 
     private void ShowEditInfoModal()
     {
-        if (personResult?.Data == null) return;
+        if (person == null) return;
 
         // Copy current person data for editing
-        editInfoPerson = new PersonDto
+        editInfoPerson = new PersonModel
         {
-            Id = personResult.Data.Id,
-            FirstName = personResult.Data.FirstName,
-            LastName = personResult.Data.LastName,
-            Email = personResult.Data.Email,
-            Phone = personResult.Data.Phone,
-            Mobile = personResult.Data.Mobile,
-            Street = personResult.Data.Street,
-            Number = personResult.Data.Number,
-            PostalCode = personResult.Data.PostalCode,
-            City = personResult.Data.City,
-            CountryId = personResult.Data.CountryId,
-            DepartmentId = personResult.Data.DepartmentId,
-            ClearanceLevelId = personResult.Data.ClearanceLevelId,
-            LicensePlates = personResult.Data.LicensePlates,
-            Positions = personResult.Data.Positions,
-            Country = personResult.Data.Country,
-            Department = personResult.Data.Department,
-            LicensePlateIds = personResult.Data.LicensePlateIds,
-            PositionIds = personResult.Data.Positions.Select(p => p.Id).ToList(),
-            ClearanceLevel = personResult.Data.ClearanceLevel,
-            Documents = personResult.Data.Documents,
-            Histories = personResult.Data.Histories,
-            Insights = personResult.Data.Insights,
-            Relations = personResult.Data.Relations,
-            PointsOfContact = personResult.Data.PointsOfContact,
-            Website = personResult.Data.Website
+            Id = person.Id,
+            FirstName = person.FirstName,
+            LastName = person.LastName,
+            Email = person.Email,
+            Phone = person.Phone,
+            Mobile = person.Mobile,
+            Street = person.Street,
+            Number = person.Number,
+            PostalCode = person.PostalCode,
+            City = person.City,
+            CountryId = person.CountryId,
+            DepartmentId = person.DepartmentId,
+            ClearanceLevelId = person.ClearanceLevelId,
+            LicensePlates = person.LicensePlates,
+            Positions = person.Positions,
+            Country = person.Country,
+            Department = person.Department,
+            LicensePlateIds = person.LicensePlateIds,
+            PositionIds = person.Positions.Select(p => p.Id).ToList(),
+            ClearanceLevel = person.ClearanceLevel,
+            Documents = person.Documents,
+            Histories = person.Histories,
+            Insights = person.Insights,
+            Relations = person.Relations,
+            PointsOfContact = person.PointsOfContact,
+            Website = person.Website
         };
 
         // Set selected positions
-        selectedPositions = allPositions.ToDictionary(p => p.Id, p => personResult.Data.Positions?.Any(pos => pos.Id == p.Id) == true);
+        selectedPositions = allPositions.ToDictionary(p => p.Id, p => person.Positions?.Any(pos => pos.Id == p.Id) == true);
 
         // Set license plates
-        licensePlates = personResult.Data.LicensePlates?.ToList() ?? [];
+        licensePlates = person.LicensePlates?.ToList() ?? new List<LicensePlateModel>();
 
         showEditInfoModal = true;
     }
@@ -941,11 +920,11 @@ else if (personResult?.IsSuccess == false)
         if (licensePlates.Any(p => p.Plate.ToUpper() == plate))
             return;
 
-        licensePlates.Add(new LicensePlateDto { Plate = plate });
+        licensePlates.Add(new LicensePlateModel { Plate = plate });
         newLicensePlateText = "";
     }
 
-    private void RemoveLicensePlate(LicensePlateDto plate)
+    private void RemoveLicensePlate(LicensePlateModel plate)
     {
         licensePlates.Remove(plate);
     }
@@ -956,23 +935,23 @@ else if (personResult?.IsSuccess == false)
 
         try
         {
-            var newPosition = new PositionDto { Title = newPositionText.Trim() };
+            var newPosition = new PositionModel { Title = newPositionText.Trim() };
             var result = await CrmApiService.CreatePositionAsync(newPosition);
 
-            if (result.IsSuccess)
+            if (result != null)
             {
                 // Add to the list of available positions
-                allPositions.Add(result.Data);
+                allPositions.Add(result);
 
                 // Auto-select the newly created position
-                selectedPositions[result.Data.Id] = true;
+                selectedPositions[result.Id] = true;
 
                 // Clear the input
                 newPositionText = "";
             }
             else
             {
-                Console.WriteLine($"Positie aanmaken mislukt: {string.Join(", ", result.Errors)}");
+                Console.WriteLine("Positie aanmaken mislukt");
             }
         }
         catch (Exception ex)
@@ -983,7 +962,7 @@ else if (personResult?.IsSuccess == false)
 
     private async Task SaveEditInfo()
     {
-        if (personResult?.Data == null) return;
+        if (person == null) return;
 
         try
         {
@@ -993,25 +972,25 @@ else if (personResult?.IsSuccess == false)
 
             // Update license plates
             var licensePlateResult = await CrmApiService.CreateNewLicensePlates(editInfoPerson.Id, licensePlates);
-            if (licensePlateResult.IsSuccess)
+            if (licensePlateResult != null)
             {
-                editInfoPerson.LicensePlates = licensePlateResult.Data;
+                editInfoPerson.LicensePlates = licensePlateResult;
                 editInfoPerson.LicensePlateIds = editInfoPerson.LicensePlates.Select(p => p.Id).ToList();
             }
             else
-                Console.WriteLine($"nummerplaat bijwerken mislukt: {string.Join(", ", licensePlateResult.Errors)}");
+                Console.WriteLine("nummerplaat bijwerken mislukt");
 
 
-            var result = await CrmApiService.UpdatePersonAsync(personResult.Data.Id, editInfoPerson);
+            var result = await CrmApiService.UpdatePersonAsync(person.Id, editInfoPerson);
 
-            if (result.IsSuccess)
+            if (result != null)
             {
                 showEditInfoModal = false;
-                await LoadPerson(personResult.Data.Id);
+                await LoadPerson(person.Id);
             }
             else
             {
-                Console.WriteLine($"Info bijwerken mislukt: {string.Join(", ", result.Errors)}");
+                Console.WriteLine("Info bijwerken mislukt");
             }
         }
         catch (Exception ex)
@@ -1021,14 +1000,14 @@ else if (personResult?.IsSuccess == false)
     }
     private void ShowAddInsightModal()
     {
-        newInsight = new InsightDto();
+        newInsight = new InsightModel();
         newInsightTypeName = "";
         showAddInsightModal = true;
     }
 
     private void ShowAddHistoryModal()
     {
-        newHistory = new HistoryDto()
+        newHistory = new HistoryModel()
         {
             StartDate = DateTime.Now,
             EndDate = DateTime.Now
@@ -1057,7 +1036,7 @@ else if (personResult?.IsSuccess == false)
 
     private async Task UploadDocument()
     {
-        if (personResult?.Data == null || selectedFile == null) return;
+        if (person == null || selectedFile == null) return;
 
         try
         {
@@ -1069,32 +1048,32 @@ else if (personResult?.IsSuccess == false)
             fileContent.Headers.ContentType = new System.Net.Http.Headers.MediaTypeHeaderValue(selectedFile.ContentType);
             content.Add(fileContent, "File", selectedFile.Name);
             
-            // Create SimpleDocumentDto
+            // Create SimpleDocumentModel
             var fileName = string.IsNullOrEmpty(documentName) ? selectedFile.Name : documentName;
-            var documentDto = new SimpleDocumentDto
+            var documentModel = new SimpleDocumentModel
             {
                 Name = fileName,
                 Description = documentDescription,
-                PersonId = personResult.Data.Id,
+                PersonId = person.Id,
                 TypeId = selectedDocumentType?.Id ?? Guid.Empty
             };
             
-            // Add document DTO as form data (not JSON)
-            content.Add(new StringContent(documentDto.Name), "DocumentDto.Name");
-            content.Add(new StringContent(documentDto.Description ?? ""), "DocumentDto.Description");
-            content.Add(new StringContent(documentDto.PersonId.ToString()), "DocumentDto.PersonId");
-            content.Add(new StringContent(documentDto.TypeId.ToString()), "DocumentDto.TypeId");
+            // Add document Model as form data (not JSON)
+            content.Add(new StringContent(documentModel.Name), "DocumentDto.Name");
+            content.Add(new StringContent(documentModel.Description ?? ""), "DocumentDto.Description");
+            content.Add(new StringContent(documentModel.PersonId.ToString()), "DocumentDto.PersonId");
+            content.Add(new StringContent(documentModel.TypeId.ToString()), "DocumentDto.TypeId");
 
             var result = await CrmApiService.UploadDocumentAsync(content);
             
-            if (result.IsSuccess)
+            if (result != null)
             {
                 showUploadDocumentModal = false;
-                await LoadPerson(personResult.Data.Id);
+                await LoadPerson(person.Id);
             }
             else
             {
-                Console.WriteLine($"Document upload mislukt: {string.Join(", ", result.Errors)}");
+                Console.WriteLine("Document upload mislukt");
             }
         }
         catch (Exception ex)
@@ -1105,20 +1084,20 @@ else if (personResult?.IsSuccess == false)
 
     private async Task UpdatePerson()
     {
-        if (personResult?.Data == null) return;
+        if (person == null) return;
 
         try
         {
-            var result = await CrmApiService.UpdatePersonAsync(personResult.Data.Id, editPerson);
+            var result = await CrmApiService.UpdatePersonAsync(person.Id, editPerson);
 
-            if (result.IsSuccess)
+            if (result != null)
             {
                 showEditPersonModal = false;
-                await LoadPerson(personResult.Data.Id);
+                await LoadPerson(person.Id);
             }
             else
             {
-                Console.WriteLine($"Update mislukt: {string.Join(", ", result.Errors)}");
+                Console.WriteLine("Update mislukt");
             }
         }
         catch (Exception ex)
@@ -1129,28 +1108,28 @@ else if (personResult?.IsSuccess == false)
 
     private async Task AddInsight()
     {
-        if (personResult?.Data == null || selectedInsightType == null) return;
+        if (person == null || selectedInsightType == null) return;
 
         try
         {
-            var insight = new InsightDto
+            var insight = new InsightModel
             {
                 Content = newInsight.Content,
                 Type = selectedInsightType,
-                PersonId = personResult.Data.Id,
+                PersonId = person.Id,
                 TypeId = selectedInsightType.Id
             };
 
-            var result = await CrmApiService.AddInsightAsync(personResult.Data.Id, insight);
+            var result = await CrmApiService.AddInsightAsync(person.Id, insight);
 
-            if (result.IsSuccess)
+            if (result != null)
             {
                 showAddInsightModal = false;
-                await LoadPerson(personResult.Data.Id);
+                await LoadPerson(person.Id);
             }
             else
             {
-                Console.WriteLine($"Inzicht toevoegen mislukt: {string.Join(", ", result.Errors)}");
+                Console.WriteLine("Inzicht toevoegen mislukt");
             }
         }
         catch (Exception ex)
@@ -1161,31 +1140,31 @@ else if (personResult?.IsSuccess == false)
 
     private async Task AddHistory()
     {
-        if (personResult?.Data == null || selectedHistoryType == null) return;
+        if (person == null || selectedHistoryType == null) return;
 
         try
         {
-            var history = new HistoryDto
+            var history = new HistoryModel
             {
                 Title = newHistory.Title,
                 Description = newHistory.Description,
                 HistoryType = selectedHistoryType,
-                PersonId = personResult.Data.Id,
+                PersonId = person.Id,
                 StartDate = newHistory.StartDate,
                 EndDate = newHistory.EndDate,
                 HistoryTypeId = selectedHistoryType.Id
             };
 
-            var result = await CrmApiService.AddHistoryAsync(personResult.Data.Id, history);
+            var result = await CrmApiService.AddHistoryAsync(person.Id, history);
 
-            if (result.IsSuccess)
+            if (result != null)
             {
                 showAddHistoryModal = false;
-                await LoadPerson(personResult.Data.Id);
+                await LoadPerson(person.Id);
             }
             else
             {
-                Console.WriteLine($"Geschiedenis toevoegen mislukt: {string.Join(", ", result.Errors)}");
+                Console.WriteLine("Geschiedenis toevoegen mislukt");
             }
         }
         catch (Exception ex)
@@ -1215,16 +1194,16 @@ else if (personResult?.IsSuccess == false)
     {
         try
         {
-            var result = await CrmApiService.DeleteDocumentAsync(documentId);
+            var success = await CrmApiService.DeleteDocumentAsync(documentId);
 
-            if (result.IsSuccess)
+            if (success)
             {
                 // Reload person data to refresh documents list
-                await LoadPerson(personResult.Data.Id);
+                await LoadPerson(person.Id);
             }
             else
             {
-                Console.WriteLine($"Verwijderen mislukt: {string.Join(", ", result.Errors)}");
+                Console.WriteLine("Verwijderen mislukt");
             }
         }
         catch (Exception ex)
@@ -1238,17 +1217,17 @@ else if (personResult?.IsSuccess == false)
 
         try
         {
-            var newInsightType = new InsightTypeDto { Name = newInsightTypeText.Trim() };
+            var newInsightType = new InsightTypeModel { Name = newInsightTypeText.Trim() };
             var result = await CrmApiService.CreateInsightTypeAsync(newInsightType);
 
-            if (result.IsSuccess)
+            if (result != null)
             {
-                insightTypes.Add(result.Data);
+                insightTypes.Add(result);
                 newInsightTypeText = "";
             }
             else
             {
-                Console.WriteLine($"Inzicht type aanmaken mislukt: {string.Join(", ", result.Errors)}");
+                Console.WriteLine("Inzicht type aanmaken mislukt");
             }
         }
         catch (Exception ex)
@@ -1262,17 +1241,17 @@ else if (personResult?.IsSuccess == false)
 
         try
         {
-            var newHistoryType = new HistoryTypeDto { Name = newHistoryTypeText.Trim() };
+            var newHistoryType = new HistoryTypeModel { Name = newHistoryTypeText.Trim() };
             var result = await CrmApiService.CreateHistoryTypeAsync(newHistoryType);
 
-            if (result.IsSuccess)
+            if (result != null)
             {
-                historyTypes.Add(result.Data);
+                historyTypes.Add(result);
                 newHistoryTypeText = "";
             }
             else
             {
-                Console.WriteLine($"Geschiedenis type aanmaken mislukt: {string.Join(", ", result.Errors)}");
+                Console.WriteLine("Geschiedenis type aanmaken mislukt");
             }
         }
         catch (Exception ex)
@@ -1287,18 +1266,18 @@ else if (personResult?.IsSuccess == false)
 
         try
         {
-            var newDocumentType = new DocumentTypeDto { Name = newDocumentTypeText.Trim() };
+            var newDocumentType = new DocumentTypeModel { Name = newDocumentTypeText.Trim() };
             var result = await CrmApiService.CreateDocumentTypeAsync(newDocumentType);
 
-            if (result.IsSuccess)
+            if (result != null)
             {
-                documentTypes.Add(result.Data);
-                selectedDocumentType = result.Data;
+                documentTypes.Add(result);
+                selectedDocumentType = result;
                 newDocumentTypeText = "";
             }
             else
             {
-                Console.WriteLine($"Document type aanmaken mislukt: {string.Join(", ", result.Errors)}");
+                Console.WriteLine("Document type aanmaken mislukt");
             }
         }
         catch (Exception ex)

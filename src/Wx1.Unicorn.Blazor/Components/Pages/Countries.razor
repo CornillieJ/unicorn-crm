@@ -1,6 +1,5 @@
 @page "/countries"
-@using Wx1.Unicorn.Api.Contracts.Dtos.Crm
-@using Wx1.Unicorn.Api.Shared.Services.Models.ResultModels
+@using Wx1.Unicorn.Blazor.Models.Crm
 @using Wx1.Unicorn.Blazor.Services.Api.Interfaces
 @inject ICrmApiService CrmApiService
 @inject NavigationManager NavigationManager
@@ -78,7 +77,7 @@
 {
     <p><em>Landen zijn aan het laden...</em></p>
 }
-else if (countriesResult?.IsSuccess == true)
+else if (countries != null)
 {
     <div class="row">
         <div class="col-md-4">
@@ -88,7 +87,7 @@ else if (countriesResult?.IsSuccess == true)
                 </div>
                 <div class="card-body p-2">
                     <div class="list-group list-group-flush">
-                        @foreach (var country in countriesResult.Data)
+                        @foreach (var country in countries)
                         {
                             <button class="list-group-item list-group-item-action @(selectedCountry?.Id == country.Id ? "active" : "")"
                                     @onclick="() => SelectCountry(country)">
@@ -133,10 +132,10 @@ else if (countriesResult?.IsSuccess == true)
                                 <p class="mt-2"><em>Organisaties zijn aan het laden...</em></p>
                             </div>
                         }
-                        else if (organisationsResult?.IsSuccess == true)
+                        else if (organisations != null)
                         {
                             <div class="list-group list-group-flush">
-                                @foreach (var organisation in organisationsResult.Data)
+                                @foreach (var organisation in organisations)
                                 {
                                     <button class="list-group-item list-group-item-action @(selectedOrganisation?.Id == organisation.Id ? "active" : "")"
                                             @onclick="() => SelectOrganisation(organisation)">
@@ -161,16 +160,6 @@ else if (countriesResult?.IsSuccess == true)
                                             </div>
                                         </div>
                                     </button>
-                                }
-                            </div>
-                        }
-                        else if (organisationsResult?.IsSuccess == false)
-                        {
-                            <div class="alert alert-warning">
-                                <strong><i class="bi bi-exclamation-triangle"></i> Waarschuwing:</strong>
-                                @foreach (string error in organisationsResult.Errors)
-                                {
-                                    <p class="mb-0">@error</p>
                                 }
                             </div>
                         }
@@ -205,10 +194,10 @@ else if (countriesResult?.IsSuccess == true)
                                 <p class="mt-2"><em>Departementen zijn aan het laden...</em></p>
                             </div>
                         }
-                        else if (departmentsResult?.IsSuccess == true)
+                        else if (departments != null)
                         {
                             <div class="list-group list-group-flush">
-                                @foreach (var department in departmentsResult.Data)
+                                @foreach (var department in departments)
                                 {
                                     <div class="list-group-item">
                                         <div class="d-flex w-100 justify-content-between align-items-start">
@@ -240,16 +229,6 @@ else if (countriesResult?.IsSuccess == true)
                                 }
                             </div>
                         }
-                        else if (departmentsResult?.IsSuccess == false)
-                        {
-                            <div class="alert alert-warning">
-                                <strong><i class="bi bi-exclamation-triangle"></i> Waarschuwing:</strong>
-                                @foreach (string error in departmentsResult.Errors)
-                                {
-                                    <p class="mb-0">@error</p>
-                                }
-                            </div>
-                        }
                     </div>
                 </div>
             }
@@ -265,33 +244,23 @@ else if (countriesResult?.IsSuccess == true)
         </div>
     </div>
 }
-else if (countriesResult?.IsSuccess == false)
-{
-    <div class="alert alert-danger">
-        <strong>Fout:</strong>
-        @foreach (string error in countriesResult.Errors)
-        {
-            <p>@error</p>
-        }
-    </div>
-}
 
 @code {
     private bool loading = true;
     private bool loadingOrganisations = false;
     private bool loadingDepartments = false;
     
-    private ResultModel<List<CountryDto>>? countriesResult;
-    private ResultModel<List<OrganisationDto>>? organisationsResult;
-    private ResultModel<List<DepartmentDto>>? departmentsResult;
+    private List<CountryModel>? countries;
+    private List<OrganisationModel>? organisations;
+    private List<DepartmentModel>? departments;
     
-    private CountryDto? selectedCountry;
-    private OrganisationDto? selectedOrganisation;
+    private CountryModel? selectedCountry;
+    private OrganisationModel? selectedOrganisation;
 
     // Modal state
     private bool showCountryModal = false;
     private bool isEditMode = false;
-    private CountryDto editCountry = new CountryDto();
+    private CountryModel editCountry = new CountryModel();
 
     protected override async Task OnInitializedAsync()
     {
@@ -303,7 +272,7 @@ else if (countriesResult?.IsSuccess == false)
         loading = true;
         try
         {
-            countriesResult = await CrmApiService.GetCountriesAsync();
+            countries = await CrmApiService.GetCountriesAsync();
         }
         finally
         {
@@ -311,17 +280,17 @@ else if (countriesResult?.IsSuccess == false)
         }
     }
 
-    private async Task SelectCountry(CountryDto country)
+    private async Task SelectCountry(CountryModel country)
     {
         selectedCountry = country;
         selectedOrganisation = null;
-        organisationsResult = null;
-        departmentsResult = null;
+        organisations = null;
+        departments = null;
 
         loadingOrganisations = true;
         try
         {
-            organisationsResult = await CrmApiService.GetOrganisationsByCountryAsync(country.Id);
+            organisations = await CrmApiService.GetOrganisationsByCountryAsync(country.Id);
         }
         finally
         {
@@ -329,15 +298,15 @@ else if (countriesResult?.IsSuccess == false)
         }
     }
 
-    private async Task SelectOrganisation(OrganisationDto organisation)
+    private async Task SelectOrganisation(OrganisationModel organisation)
     {
         selectedOrganisation = organisation;
-        departmentsResult = null;
+        departments = null;
 
         loadingDepartments = true;
         try
         {
-            departmentsResult = await CrmApiService.GetDepartmentsByOrganisationAsync(organisation.Id);
+            departments = await CrmApiService.GetDepartmentsByOrganisationAsync(organisation.Id);
         }
         finally
         {
@@ -358,14 +327,14 @@ else if (countriesResult?.IsSuccess == false)
     private void ShowAddCountryModal()
     {
         isEditMode = false;
-        editCountry = new CountryDto();
+        editCountry = new CountryModel();
         showCountryModal = true;
     }
 
-    private void ShowEditCountryModal(CountryDto country)
+    private void ShowEditCountryModal(CountryModel country)
     {
         isEditMode = true;
-        editCountry = new CountryDto
+        editCountry = new CountryModel
         {
             Id = country.Id,
             Name = country.Name,
@@ -378,7 +347,19 @@ else if (countriesResult?.IsSuccess == false)
     {
         try
         {
-            ResultModel<CountryDto> result;
+            // Fill navigation properties from current model when editing
+            if (isEditMode)
+            {
+                var currentCountry = countries?.FirstOrDefault(c => c.Id == editCountry.Id);
+                if (currentCountry != null)
+                {
+                    editCountry.Services = currentCountry.Services;
+                    editCountry.Organisations = currentCountry.Organisations;
+                    editCountry.People = currentCountry.People;
+                }
+            }
+
+            CountryModel? result;
 
             if (isEditMode)
             {
@@ -389,14 +370,14 @@ else if (countriesResult?.IsSuccess == false)
                 result = await CrmApiService.CreateCountryAsync(editCountry);
             }
 
-            if (result.IsSuccess)
+            if (result != null)
             {
                 showCountryModal = false;
                 await LoadCountries(); // Reload all data
             }
             else
             {
-                Console.WriteLine($"Land opslaan mislukt: {string.Join(", ", result.Errors)}");
+                Console.WriteLine("Land opslaan mislukt");
             }
         }
         catch (Exception ex)
@@ -409,14 +390,14 @@ else if (countriesResult?.IsSuccess == false)
     {
         try
         {
-            var result = await CrmApiService.DeleteCountryAsync(countryId);
-            if (result.IsSuccess)
+            var success = await CrmApiService.DeleteCountryAsync(countryId);
+            if (success)
             {
                 await LoadCountries(); // Reload all data
             }
             else
             {
-                Console.WriteLine($"Land verwijderen mislukt: {string.Join(", ", result.Errors)}");
+                Console.WriteLine("Land verwijderen mislukt");
             }
         }
         catch (Exception ex)

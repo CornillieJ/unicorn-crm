@@ -1,6 +1,4 @@
-using System.Net.Http;
-
-namespace Wx1.Unicorn.Api.Gateway.Core.Services.Api.Interfaces;
+namespace Wx1.Unicorn.Blazor.Services.Api.Interfaces;
 
 public interface ITokenService
 {

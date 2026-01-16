@@ -1,7 +1,6 @@
 @page "/Meeting/{meetingId}"
-@using Wx1.Unicorn.Api.Contracts.Dtos.Pm
+@using Wx1.Unicorn.Blazor.Models.Pm
 @using Wx1.Unicorn.Api.Shared
-@using Wx1.Unicorn.Api.Shared.Services.Models.ResultModels
 @using Wx1.Unicorn.Blazor.Services.Api
 @using Wx1.Unicorn.Blazor.Services.Api.Interfaces
 @inject IPMApiService PMApiService
@@ -40,9 +39,8 @@
         <p class="mt-2"><em>Meetings laden...</em></p>
     </div>
 }
-else if (meetingResult?.IsSuccess == true)
+else if (meeting != null)
 {
-    var meeting = meetingResult.Data;
 
     <div class="row">
         <div class="col-md-8">
@@ -276,14 +274,11 @@ else if (meetingResult?.IsSuccess == true)
         
     </div>
 }
-else if (meetingResult?.IsSuccess == false)
+else
 {
     <div class="alert alert-danger">
         <strong><i class="bi bi-exclamation-circle"></i> Fout:</strong>
-        @foreach (string error in meetingResult.Errors)
-        {
-            <p class="mb-0">@error</p>
-        }
+        <p class="mb-0">Meeting niet gevonden of er is een fout opgetreden.</p>
     </div>
 }
 
@@ -887,7 +882,7 @@ else if (meetingResult?.IsSuccess == false)
     [Parameter] public string meetingId { get; set; }
 
     private bool loading = true;
-    private ResultModel<MeetingDto>? meetingResult;
+    private MeetingModel? meeting;
 
     // Type data
     private bool loadingLookupData = false;
@@ -897,25 +892,25 @@ else if (meetingResult?.IsSuccess == false)
     private bool isEditMode = false;
     private bool showMeetingModal = false;
     private bool showUploadDocumentModal = false;
-    private MeetingDto editMeeting = new MeetingDto();
+    private MeetingModel editMeeting = new MeetingModel();
 
     // Type selection state
-    private List<SessionTypeDto>? sessionTypes;
-    private List<TopicDto>? topics;
-    private List<MeetingTypeDto>? meetingTypes;
-    private List<MeetingRoomDto>? meetingRooms;
-    private List<ProgressStatusDto>? progressStatuses;
-    private List<RequestStatusDto>? requestStatuses;
-    private List<ClassificationLevelDto>? classificationLevels;
-    private List<SecurityLevelDto>? securityLevels;
-    private SessionTypeDto? selectedSessionType;
-    private TopicDto? selectedTopic;
-    private MeetingTypeDto? selectedMeetingType;
-    private MeetingRoomDto? selectedMeetingRoom;
-    private ProgressStatusDto? selectedProgressStatus;
-    private RequestStatusDto? selectedRequestStatus;
-    private ClassificationLevelDto? selectedClassificationLevel;
-    private SecurityLevelDto? selectedSecurityLevel;
+    private List<SessionTypeModel>? sessionTypes;
+    private List<TopicModel>? topics;
+    private List<MeetingTypeModel>? meetingTypes;
+    private List<MeetingRoomModel>? meetingRooms;
+    private List<ProgressStatusModel>? progressStatuses;
+    private List<RequestStatusModel>? requestStatuses;
+    private List<ClassificationLevelModel>? classificationLevels;
+    private List<SecurityLevelModel>? securityLevels;
+    private SessionTypeModel? selectedSessionType;
+    private TopicModel? selectedTopic;
+    private MeetingTypeModel? selectedMeetingType;
+    private MeetingRoomModel? selectedMeetingRoom;
+    private ProgressStatusModel? selectedProgressStatus;
+    private RequestStatusModel? selectedRequestStatus;
+    private ClassificationLevelModel? selectedClassificationLevel;
+    private SecurityLevelModel? selectedSecurityLevel;
 
     // New item creation state
     private bool showNewSessionTypeInput = false;
@@ -931,9 +926,9 @@ else if (meetingResult?.IsSuccess == false)
     private IBrowserFile? selectedFile;
     private string documentName = "";
     private string documentDescription = "";
-    private DocumentTypeDto? selectedDocumentType;
+    private DocumentTypeModel? selectedDocumentType;
     private string newDocumentTypeText = "";
-    private List<DocumentTypeDto>? documentTypes;
+    private List<DocumentTypeModel>? documentTypes;
 
     // Separate date/time state
     private DateOnly startDate = DateOnly.FromDateTime(DateTime.Now);
@@ -941,7 +936,7 @@ else if (meetingResult?.IsSuccess == false)
     private DateOnly endDate = DateOnly.FromDateTime(DateTime.Now);
     private TimeOnly endTime = TimeOnly.FromDateTime(DateTime.Now.AddHours(1));
 
-    private SessionDto editSession = new SessionDto()
+    private SessionModel editSession = new SessionModel()
     {
         StartDateTime = DateTime.Now,
         EndDateTime = DateTime.Now.AddHours(1),
@@ -964,7 +959,7 @@ else if (meetingResult?.IsSuccess == false)
         }
         else
         {
-            meetingResult = ResultModel<MeetingDto>.Failure(ErrorType.BadRequest, "Ongeldig Meeting ID");
+            meeting = null;
             loading = false;
         }
     }
@@ -974,11 +969,7 @@ else if (meetingResult?.IsSuccess == false)
         loadingLookupData = true;
         try
         {
-            var result = await PMApiService.GetAllSessionTypesAsync();
-            if (result.IsSuccess)
-            {
-                sessionTypes = result.Data ?? new List<SessionTypeDto>();
-            }
+            sessionTypes = await PMApiService.GetAllSessionTypesAsync() ?? new List<SessionTypeModel>();
         }
         finally
         {
@@ -991,11 +982,7 @@ else if (meetingResult?.IsSuccess == false)
         loadingLookupData = true;
         try
         {
-            var result = await PMApiService.GetAllTopicsAsync();
-            if (result.IsSuccess)
-            {
-                topics = result.Data;
-            }
+            topics = await PMApiService.GetAllTopicsAsync();
         }
         finally
         {
@@ -1008,11 +995,7 @@ else if (meetingResult?.IsSuccess == false)
         loadingLookupData = true;
         try
         {
-            var result = await PMApiService.GetAllProgressStatusesAsync();
-            if (result.IsSuccess)
-            {
-                progressStatuses = result.Data;
-            }
+            progressStatuses = await PMApiService.GetAllProgressStatusesAsync();
         }
         finally
         {
@@ -1025,11 +1008,7 @@ else if (meetingResult?.IsSuccess == false)
         loadingLookupData = true;
         try
         {
-            var result = await PMApiService.GetAllRequestStatusesAsync();
-            if (result.IsSuccess)
-            {
-                requestStatuses = result.Data;
-            }
+            requestStatuses = await PMApiService.GetAllRequestStatusesAsync();
         }
         finally
         {
@@ -1042,11 +1021,7 @@ else if (meetingResult?.IsSuccess == false)
         loadingLookupData = true;
         try
         {
-            var result = await PMApiService.GetAllMeetingTypesAsync();
-            if (result.IsSuccess)
-            {
-                meetingTypes = result.Data;
-            }
+            meetingTypes = await PMApiService.GetAllMeetingTypesAsync();
         }
         finally
         {
@@ -1059,11 +1034,7 @@ else if (meetingResult?.IsSuccess == false)
         loadingLookupData = true;
         try
         {
-            var result = await PMApiService.GetAllClassificationLevelsAsync();
-            if (result.IsSuccess)
-            {
-                classificationLevels = result.Data;
-            }
+            classificationLevels = await PMApiService.GetAllClassificationLevelsAsync();
         }
         finally
         {
@@ -1076,11 +1047,7 @@ else if (meetingResult?.IsSuccess == false)
         loadingLookupData = true;
         try
         {
-            var result = await PMApiService.GetAllSecurityLevelsAsync();
-            if (result.IsSuccess)
-            {
-                securityLevels = result.Data;
-            }
+            securityLevels = await PMApiService.GetAllSecurityLevelsAsync();
         }
         finally
         {
@@ -1092,11 +1059,7 @@ else if (meetingResult?.IsSuccess == false)
         loadingLookupData = true;
         try
         {
-            var result = await PMApiService.GetAllMeetingRoomsAsync();
-            if (result.IsSuccess)
-            {
-                meetingRooms = result.Data;
-            }
+            meetingRooms = await PMApiService.GetAllMeetingRoomsAsync();
         }
         finally
         {
@@ -1108,19 +1071,19 @@ else if (meetingResult?.IsSuccess == false)
     {
         if (!string.IsNullOrWhiteSpace(newSessionTypeName))
         {
-            var newSessionType = new SessionTypeDto { Name = newSessionTypeName.Trim() };
+            var newSessionType = new SessionTypeModel { Name = newSessionTypeName.Trim() };
             var result = await PMApiService.CreateSessionTypeAsync(newSessionType);
 
-            if (result.IsSuccess)
+            if (result != null)
             {
                 await LoadSessionTypes();// Reload the list
-                selectedSessionType = result.Data;// Auto-select the new type
+                selectedSessionType = result;// Auto-select the new type
                 newSessionTypeName = "";
                 showNewSessionTypeInput = false;
             }
             else
             {
-                Console.WriteLine($"Session type aanmaken mislukt: {string.Join(", ", result.Errors)}");
+                Console.WriteLine("Session type aanmaken mislukt");
             }
         }
     }
@@ -1129,19 +1092,19 @@ else if (meetingResult?.IsSuccess == false)
     {
         if (!string.IsNullOrWhiteSpace(newTopicName))
         {
-            var newTopic = new TopicDto { Name = newTopicName.Trim() };
+            var newTopic = new TopicModel { Name = newTopicName.Trim() };
             var result = await PMApiService.CreateTopicAsync(newTopic);
 
-            if (result.IsSuccess)
+            if (result != null)
             {
                 await LoadTopics();// Reload the list
-                selectedTopic = result.Data;// Auto-select the new topic
+                selectedTopic = result;// Auto-select the new topic
                 newTopicName = "";
                 showNewTopicInput = false;
             }
             else
             {
-                Console.WriteLine($"Topic aanmaken mislukt: {string.Join(", ", result.Errors)}");
+                Console.WriteLine("Topic aanmaken mislukt");
             }
         }
     }
@@ -1162,19 +1125,19 @@ else if (meetingResult?.IsSuccess == false)
     {
         if (!string.IsNullOrWhiteSpace(newProgressStatusName))
         {
-            var newProgressStatus = new ProgressStatusDto { Name = newProgressStatusName.Trim() };
+            var newProgressStatus = new ProgressStatusModel { Name = newProgressStatusName.Trim() };
             var result = await PMApiService.CreateProgressStatusAsync(newProgressStatus);
 
-            if (result.IsSuccess)
+            if (result != null)
             {
                 await LoadProgressStatuses();// Reload list
-                selectedProgressStatus = result.Data;// Auto-select new status
+                selectedProgressStatus = result;// Auto-select new status
                 newProgressStatusName = "";
                 showNewProgressStatusInput = false;
             }
             else
             {
-                Console.WriteLine($"Progress status aanmaken mislukt: {string.Join(", ", result.Errors)}");
+                Console.WriteLine("Progress status aanmaken mislukt");
             }
         }
     }
@@ -1183,19 +1146,19 @@ else if (meetingResult?.IsSuccess == false)
     {
         if (!string.IsNullOrWhiteSpace(newRequestStatusName))
         {
-            var newRequestStatus = new RequestStatusDto { Name = newRequestStatusName.Trim() };
+            var newRequestStatus = new RequestStatusModel { Name = newRequestStatusName.Trim() };
             var result = await PMApiService.CreateRequestStatusAsync(newRequestStatus);
 
-            if (result.IsSuccess)
+            if (result != null)
             {
                 await LoadRequestStatuses();// Reload list
-                selectedRequestStatus = result.Data;// Auto-select new status
+                selectedRequestStatus = result;// Auto-select new status
                 newRequestStatusName = "";
                 showNewRequestStatusInput = false;
             }
             else
             {
-                Console.WriteLine($"Request status aanmaken mislukt: {string.Join(", ", result.Errors)}");
+                Console.WriteLine("Request status aanmaken mislukt");
             }
         }
     }
@@ -1217,17 +1180,17 @@ else if (meetingResult?.IsSuccess == false)
         loading = true;
         try
         {
-            meetingResult = await PMApiService.GetMeetingAsync(id);
+            meeting = await PMApiService.GetMeetingAsync(id);
 
-            if (meetingResult?.IsSuccess == true)
+            if (meeting != null)
             {
                 await LoadMeetingSessions();
             }
         }
         finally
         {
-            if (meetingResult?.IsSuccess == true)
-                meetingResult.Data.Sessions = meetingResult.Data.Sessions
+            if (meeting != null)
+                meeting.Sessions = meeting.Sessions
                     .OrderBy(s => s.StartDateTime)
                     .ToList();
             loading = false;
@@ -1236,14 +1199,14 @@ else if (meetingResult?.IsSuccess == false)
 
     private async Task LoadMeetingSessions()
     {
-        if (meetingResult?.Data.Sessions?.Any() == true)
+        if (meeting?.Sessions?.Any() == true)
         {
-            var sessionIds = meetingResult.Data.Sessions.Select(s => s.Id).ToList();
-            var sessionsResult = await PMApiService.GetSessionsByIdsAsync(sessionIds);
+            var sessionIds = meeting.Sessions.Select(s => s.Id).ToList();
+            var sessions = await PMApiService.GetSessionsByIdsAsync(sessionIds);
 
-            if (sessionsResult.IsSuccess)
+            if (sessions != null)
             {
-                meetingResult.Data.Sessions = sessionsResult.Data;
+                meeting.Sessions = sessions;
             }
         }
     }
@@ -1256,16 +1219,16 @@ else if (meetingResult?.IsSuccess == false)
     private void ShowAddSessionModal()
     {
         isEditMode = false;
-        editSession = new SessionDto()
+        editSession = new SessionModel()
         {
             StartDateTime = DateTime.Now,
             EndDateTime = DateTime.Now.AddHours(1),
         };
-        if (meetingResult?.Data is not null)
+        if (meeting is not null)
         {
-            startDate = DateOnly.FromDateTime(meetingResult.Data?.StartDate ?? DateTime.Now);
+            startDate = DateOnly.FromDateTime(meeting?.StartDate ?? DateTime.Now);
             startTime = TimeOnly.FromDateTime(DateTime.Now);
-            endDate = DateOnly.FromDateTime(meetingResult.Data?.StartDate ?? DateTime.Now);
+            endDate = DateOnly.FromDateTime(meeting?.StartDate ?? DateTime.Now);
             endTime = TimeOnly.FromDateTime(DateTime.Now.AddHours(1));
         }
 
@@ -1275,8 +1238,8 @@ else if (meetingResult?.IsSuccess == false)
         selectedProgressStatus = null;
         selectedRequestStatus = null;
 
-        if (meetingResult?.IsSuccess == true)
-            editSession.Meeting = meetingResult.Data;
+        if (meeting != null)
+            editSession.Meeting = meeting;
 
         showSessionModal = true;
     }
@@ -1294,29 +1257,29 @@ else if (meetingResult?.IsSuccess == false)
             editSession.ProgressStatus = selectedProgressStatus;
             editSession.RequestStatus = selectedRequestStatus;
 
-            ResultModel<SessionDto> result;
+            SessionModel? result;
             if (isEditMode)
             {
                 result = await PMApiService.UpdateSessionAsync(editSession.Id, editSession);
             }
             else
             {
-                if (meetingResult?.IsSuccess == true)
-                    editSession.Meeting = meetingResult.Data;
+                if (meeting != null)
+                    editSession.Meeting = meeting;
 
                 result = await PMApiService.CreateSessionAsync(editSession);
             }
 
-            if (result.IsSuccess)
+            if (result != null)
             {
                 showSessionModal = false;
-                if (meetingResult?.IsSuccess == true)
-                    await LoadMeeting(meetingResult.Data.Id);
+                if (meeting != null)
+                    await LoadMeeting(meeting.Id);
 
             }
             else
             {
-                Console.WriteLine($"Sessie opslaan mislukt: {string.Join(", ", result.Errors)}");
+                Console.WriteLine("Sessie opslaan mislukt");
             }
         }
         catch (Exception ex)
@@ -1325,10 +1288,10 @@ else if (meetingResult?.IsSuccess == false)
         }
     }
 
-    private void ShowEditSessionModal(SessionDto session)
+    private void ShowEditSessionModal(SessionModel session)
     {
         isEditMode = true;
-        editSession = new SessionDto
+        editSession = new SessionModel
         {
             Id = session.Id,
             Name = session.Name,
@@ -1336,7 +1299,11 @@ else if (meetingResult?.IsSuccess == false)
             StartDateTime = session.StartDateTime,
             EndDateTime = session.EndDateTime,
             SessionType = session.SessionType,
-            ProgressStatus = session.ProgressStatus
+            ProgressStatus = session.ProgressStatus,
+            // Navigation properties
+            Meeting = session.Meeting ?? meeting,
+            Topic = session.Topic,
+            RequestStatus = session.RequestStatus
         };
 
         // Set selected types
@@ -1356,41 +1323,41 @@ else if (meetingResult?.IsSuccess == false)
 
     private void ShowEditMeetingModal()
     {
-        if (meetingResult?.IsSuccess == true)
+        if (meeting != null)
         {
-            editMeeting = new MeetingDto
+            editMeeting = new MeetingModel
             {
-                Id = meetingResult.Data.Id,
-                Name = meetingResult.Data.Name,
-                Description = meetingResult.Data.Description,
-                ExtraRequirements = meetingResult.Data.ExtraRequirements,
-                StartDate = meetingResult.Data.StartDate,
-                EndDate = meetingResult.Data.EndDate,
-                MeetingType = meetingResult.Data.MeetingType,
-                MeetingRoom = meetingResult.Data.MeetingRoom,
-                ProgressStatus = meetingResult.Data.ProgressStatus,
-                RequestStatus = meetingResult.Data.RequestStatus,
-                ClassificationLevel = meetingResult.Data.ClassificationLevel,
-                Sessions = meetingResult.Data.Sessions,
-                Documents = meetingResult.Data.Documents,
-                SecurityLevel = meetingResult.Data.SecurityLevel,
-                Event = meetingResult.Data.Event,
-                Topics = meetingResult.Data.Topics
+                Id = meeting.Id,
+                Name = meeting.Name,
+                Description = meeting.Description,
+                ExtraRequirements = meeting.ExtraRequirements,
+                StartDate = meeting.StartDate,
+                EndDate = meeting.EndDate,
+                MeetingType = meeting.MeetingType,
+                MeetingRoom = meeting.MeetingRoom,
+                ProgressStatus = meeting.ProgressStatus,
+                RequestStatus = meeting.RequestStatus,
+                ClassificationLevel = meeting.ClassificationLevel,
+                Sessions = meeting.Sessions,
+                Documents = meeting.Documents,
+                SecurityLevel = meeting.SecurityLevel,
+                Event = meeting.Event,
+                Topics = meeting.Topics
             };
 
             // Set selected types
-            selectedMeetingType = meetingResult.Data.MeetingType;
-            selectedMeetingRoom = meetingResult.Data.MeetingRoom;
-            selectedProgressStatus = meetingResult.Data.ProgressStatus;
-            selectedRequestStatus = meetingResult.Data.RequestStatus;
-            selectedClassificationLevel = meetingResult.Data.ClassificationLevel;
-            selectedSecurityLevel = meetingResult.Data.SecurityLevel;
+            selectedMeetingType = meeting.MeetingType;
+            selectedMeetingRoom = meeting.MeetingRoom;
+            selectedProgressStatus = meeting.ProgressStatus;
+            selectedRequestStatus = meeting.RequestStatus;
+            selectedClassificationLevel = meeting.ClassificationLevel;
+            selectedSecurityLevel = meeting.SecurityLevel;
 
             // Set separate date/time variables
-            startDate = DateOnly.FromDateTime(meetingResult.Data.StartDate);
-            startTime = TimeOnly.FromDateTime(meetingResult.Data.StartDate);
-            endDate = DateOnly.FromDateTime(meetingResult.Data.EndDate);
-            endTime = TimeOnly.FromDateTime(meetingResult.Data.EndDate);
+            startDate = DateOnly.FromDateTime(meeting.StartDate);
+            startTime = TimeOnly.FromDateTime(meeting.StartDate);
+            endDate = DateOnly.FromDateTime(meeting.EndDate);
+            endTime = TimeOnly.FromDateTime(meeting.EndDate);
 
             showMeetingModal = true;
         }
@@ -1412,27 +1379,26 @@ else if (meetingResult?.IsSuccess == false)
             editMeeting.ClassificationLevel = selectedClassificationLevel;
             editMeeting.SecurityLevel = selectedSecurityLevel;
 
-            if (meetingResult?.IsSuccess == true)
+            // Fill navigation properties from current model
+            if (meeting != null)
             {
-                //fill all params 
-                editMeeting.Id = meetingResult.Data.Id;
-                editMeeting.Event = meetingResult.Data.Event;
-                editMeeting.Sessions = meetingResult.Data.Sessions;
-                editMeeting.Documents = meetingResult.Data.Documents;
-                editMeeting.SecurityLevel = meetingResult.Data.SecurityLevel;
-                editMeeting.Event = meetingResult.Data.Event;
-                editMeeting.Topics = meetingResult.Data.Topics;
+                editMeeting.Id = meeting.Id;
+                editMeeting.Event = meeting.Event;
+                editMeeting.Sessions = meeting.Sessions;
+                editMeeting.Documents = meeting.Documents;
+                editMeeting.Topics = meeting.Topics;
             }
+
             var result = await PMApiService.UpdateMeetingAsync(editMeeting.Id, editMeeting);
 
-            if (result.IsSuccess)
+            if (result != null)
             {
                 showMeetingModal = false;
                 await LoadMeeting(editMeeting.Id);// Reload meeting data
             }
             else
             {
-                Console.WriteLine($"Meeting opslaan mislukt: {string.Join(", ", result.Errors)}");
+                Console.WriteLine("Meeting opslaan mislukt");
             }
         }
         catch (Exception ex)
@@ -1462,7 +1428,7 @@ else if (meetingResult?.IsSuccess == false)
 
     private async Task UploadDocument()
     {
-        if (meetingResult?.Data == null || selectedFile == null) return;
+        if (meeting == null || selectedFile == null) return;
 
         try
         {
@@ -1474,36 +1440,36 @@ else if (meetingResult?.IsSuccess == false)
             fileContent.Headers.ContentType = new System.Net.Http.Headers.MediaTypeHeaderValue(selectedFile.ContentType);
             content.Add(fileContent, "File", selectedFile.Name);
 
-            // Create SimpleDocumentDto
+            // Create SimpleDocumentModel
             var fileName = string.IsNullOrEmpty(documentName) ? selectedFile.Name : documentName;
-            var documentDto = new DocumentDto
+            var documentModel = new DocumentModel
             {
                 Name = fileName,
                 Description = documentDescription,
                 TypeId = selectedDocumentType?.Id ?? Guid.Empty,
-                Meetings = [meetingResult!.Data],
-                MeetingIds = [meetingResult.Data.Id]
+                Meetings = new List<MeetingModel> { meeting },
+                MeetingIds = new List<Guid> { meeting.Id }
             };
 
-            // Add document DTO as form data (not JSON)
-            content.Add(new StringContent(documentDto.Name), "DocumentDto.Name");
-            content.Add(new StringContent(documentDto.Description ?? ""), "DocumentDto.Description");
-            content.Add(new StringContent(documentDto.TypeId.ToString()), "DocumentDto.TypeId");
-            foreach (var id in documentDto.MeetingIds)
+            // Add document Model as form data (not JSON)
+            content.Add(new StringContent(documentModel.Name), "DocumentDto.Name");
+            content.Add(new StringContent(documentModel.Description ?? ""), "DocumentDto.Description");
+            content.Add(new StringContent(documentModel.TypeId.ToString()), "DocumentDto.TypeId");
+            foreach (var id in documentModel.MeetingIds)
             {
                 content.Add(new StringContent(id.ToString()), "DocumentDto.MeetingIds");
             }
 
             var result = await PMApiService.UploadDocumentAsync(content);
 
-            if (result.IsSuccess)
+            if (result != null)
             {
                 showUploadDocumentModal = false;
-                await LoadMeeting(meetingResult.Data.Id);
+                await LoadMeeting(meeting.Id);
             }
             else
             {
-                Console.WriteLine($"Document upload mislukt: {result.ErrorType}-{string.Join(", ", result.Errors)}");
+                Console.WriteLine("Document upload mislukt");
             }
         }
         catch (Exception ex)
@@ -1533,15 +1499,15 @@ else if (meetingResult?.IsSuccess == false)
     {
         try
         {
-            var result = await PMApiService.DeleteDocumentAsync(documentId);
+            var success = await PMApiService.DeleteDocumentAsync(documentId);
 
-            if (result.IsSuccess)
+            if (success)
             {
                 await LoadMeeting(Guid.Parse(meetingId));
             }
             else
             {
-                Console.WriteLine($"Document verwijderen mislukt: {string.Join(", ", result.Errors)}");
+                Console.WriteLine("Document verwijderen mislukt");
             }
         }
         catch (Exception ex)
@@ -1554,18 +1520,18 @@ else if (meetingResult?.IsSuccess == false)
     {
         if (!string.IsNullOrWhiteSpace(newDocumentTypeText))
         {
-            var newDocumentType = new DocumentTypeDto { Name = newDocumentTypeText.Trim() };
+            var newDocumentType = new DocumentTypeModel { Name = newDocumentTypeText.Trim() };
             var result = await PMApiService.CreateDocumentTypeAsync(newDocumentType);
 
-            if (result.IsSuccess)
+            if (result != null)
             {
                 await LoadDocumentTypes();// Reload the list
-                selectedDocumentType = result.Data;// Auto-select the new type
+                selectedDocumentType = result;// Auto-select the new type
                 newDocumentTypeText = "";
             }
             else
             {
-                Console.WriteLine($"Document type aanmaken mislukt: {string.Join(", ", result.Errors)}");
+                Console.WriteLine("Document type aanmaken mislukt");
             }
         }
     }
@@ -1575,11 +1541,7 @@ else if (meetingResult?.IsSuccess == false)
         loadingLookupData = true;
         try
         {
-            var result = await PMApiService.GetAllDocumentTypesAsync();
-            if (result.IsSuccess)
-            {
-                documentTypes = result.Data;
-            }
+            documentTypes = await PMApiService.GetAllDocumentTypesAsync();
         }
         finally
         {

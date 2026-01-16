@@ -1,6 +1,5 @@
 @page "/Meetings"
-@using Wx1.Unicorn.Api.Contracts.Dtos.Pm
-@using Wx1.Unicorn.Api.Shared.Services.Models.ResultModels
+@using Wx1.Unicorn.Blazor.Models.Pm
 @using Wx1.Unicorn.Blazor.Services.Api.Interfaces
 @inject IPMApiService PMApiService
 @inject NavigationManager NavigationManager
@@ -37,7 +36,7 @@
         <p class="mt-2"><em>Meetings laden...</em></p>
     </div>
 }
-else if (meetingsResult?.IsSuccess == true)
+else if (meetings != null)
 {
     <div class="row">
         <!-- Filter Panel -->
@@ -277,31 +276,28 @@ else if (meetingsResult?.IsSuccess == true)
         </div>
     </div>
 }
-else if (meetingsResult?.IsSuccess == false)
+else
 {
     <div class="alert alert-danger">
         <strong><i class="bi bi-exclamation-circle"></i> Fout:</strong>
-        @foreach (string error in meetingsResult.Errors)
-        {
-            <p class="mb-0">@error</p>
-        }
+        <p class="mb-0">Er is een fout opgetreden bij het laden van de meetings.</p>
     </div>
 }
 
 @code {
     private bool loading = true;
-    private ResultModel<List<MeetingDto>>? meetingsResult;
-    private MeetingDto? selectedMeeting;
+    private List<MeetingModel>? meetings;
+    private MeetingModel? selectedMeeting;
 
     // Filter state
     private string searchTerm = "";
-    private List<MeetingTypeDto>? meetingTypes;
-    private List<RequestStatusDto>? requestStatuses;
-    private List<ProgressStatusDto>? progressStatuses;
+    private List<MeetingTypeModel>? meetingTypes;
+    private List<RequestStatusModel>? requestStatuses;
+    private List<ProgressStatusModel>? progressStatuses;
     private Dictionary<Guid, bool> selectedMeetingTypes = new Dictionary<Guid, bool>();
     private Dictionary<Guid, bool> selectedRequestStatuses = new Dictionary<Guid, bool>();
     private Dictionary<Guid, bool> selectedProgressStatuses = new Dictionary<Guid, bool>();
-    private List<MeetingDto> filteredMeetings = new List<MeetingDto>();
+    private List<MeetingModel> filteredMeetings = new List<MeetingModel>();
     private List<object> activeFilters = new List<object>();
 
     // Loading states
@@ -319,10 +315,10 @@ else if (meetingsResult?.IsSuccess == false)
         loading = true;
         try
         {
-            meetingsResult = await PMApiService.GetAllMeetingsAsync();
-            if (meetingsResult.IsSuccess)
+            meetings = await PMApiService.GetAllMeetingsAsync();
+            if (meetings != null)
             {
-                filteredMeetings = meetingsResult.Data ?? new List<MeetingDto>();
+                filteredMeetings = meetings ?? new List<MeetingModel>();
 
                 // Load filter data
                 await LoadMeetingTypes();
@@ -347,11 +343,7 @@ else if (meetingsResult?.IsSuccess == false)
         loadingMeetingTypes = true;
         try
         {
-            var result = await PMApiService.GetAllMeetingTypesAsync();
-            if (result.IsSuccess)
-            {
-                meetingTypes = result.Data;
-            }
+            meetingTypes = await PMApiService.GetAllMeetingTypesAsync();
         }
         finally
         {
@@ -364,11 +356,7 @@ else if (meetingsResult?.IsSuccess == false)
         loadingRequestStatuses = true;
         try
         {
-            var result = await PMApiService.GetAllRequestStatusesAsync();
-            if (result.IsSuccess)
-            {
-                requestStatuses = result.Data;
-            }
+            requestStatuses = await PMApiService.GetAllRequestStatusesAsync();
         }
         finally
         {
@@ -381,11 +369,7 @@ else if (meetingsResult?.IsSuccess == false)
         loadingProgressStatuses = true;
         try
         {
-            var result = await PMApiService.GetAllProgressStatusesAsync();
-            if (result.IsSuccess)
-            {
-                progressStatuses = result.Data;
-            }
+            progressStatuses = await PMApiService.GetAllProgressStatusesAsync();
         }
         finally
         {
@@ -404,9 +388,9 @@ else if (meetingsResult?.IsSuccess == false)
     {
         activeFilters.Clear();
 
-        if (meetingsResult?.Data != null)
+        if (meetings != null)
         {
-            filteredMeetings = meetingsResult.Data.Where(meeting => {
+            filteredMeetings = meetings.Where(meeting => {
                 // Search filter - include if search term is empty OR meeting name contains search term
                 if (!string.IsNullOrWhiteSpace(searchTerm) &&
                     !meeting.Name.Contains(searchTerm, StringComparison.OrdinalIgnoreCase))
@@ -510,7 +494,7 @@ else if (meetingsResult?.IsSuccess == false)
         }
     }
 
-    private void SelectMeeting(MeetingDto meeting)
+    private void SelectMeeting(MeetingModel meeting)
     {
         selectedMeeting = meeting;
         NavigationManager.NavigateTo($"/Meeting/{meeting.Id}");
