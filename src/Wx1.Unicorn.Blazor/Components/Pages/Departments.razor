@@ -139,11 +139,16 @@ else if (departments != null)
                                 <i class="bi bi-eye-slash"></i><span> Verberg personen</span>
                             }
                         </button>
-                        <h5 class="text-primary mb-0"><i class="bi bi-people"></i> Personen in dit departement (@(department.People?.Count() ?? 0))</h5>
+                        <div class="d-flex align-items-center gap-3">
+                            <h5 class="text-primary mb-0"><i class="bi bi-people"></i> Personen in dit departement (@(department.People?.Count() ?? 0))</h5>
+                        </div>
                     </div>
                     
                     @if (!DepartmentsWithHiddenPeople.Contains(department.Id))
                     {
+                        <button class="btn btn-primary btn-sm" @onclick="() => ShowAddPersonModal(department)">
+                            <i class="bi bi-person-plus"></i> Voeg persoon toe
+                        </button>
                         @if (department.People?.Any() == true)
                         {
                             <div class="row g-3">
@@ -170,9 +175,12 @@ else if (departments != null)
                                                     }
                                                 </div>
                                             </div>
-                                            <div class="card-footer bg-transparent border-top-0">
-                                                <button class="btn btn-outline-primary btn-sm w-100" @onclick="() => NavigateToPerson(person.Id)">
+                                            <div class="card-footer bg-transparent border-top-0 d-flex gap-2">
+                                                <button class="btn btn-outline-primary btn-sm flex-grow-1" @onclick="() => NavigateToPerson(person.Id)">
                                                     <i class="bi bi-eye"></i> Bekijk details
+                                                </button>
+                                                <button class="btn btn-outline-danger btn-sm" @onclick="() => RemovePersonFromDepartment(person, department)" title="Verwijder uit departement">
+                                                    <i class="bi bi-trash"></i>
                                                 </button>
                                             </div>
                                         </div>
@@ -246,6 +254,16 @@ else if (departments != null)
     </div>
 </Modal>
 
+<!-- Add Person to Department Modal -->
+<PeopleSelectModal @bind-IsOpen="showAddPersonModal"
+                   Title="Persoon Toevoegen aan Departement"
+                   Icon="bi bi-person-plus"
+                   ConfirmButtonText="Voeg toe aan departement"
+                   People="allPeople"
+                   ExcludedPersonIds="excludedPersonIdsForDepartment"
+                   IsLoading="loadingAllPeople"
+                   OnPersonConfirmed="AddPersonToDepartment" />
+
 @code {
     [SupplyParameterFromQuery]
     private Guid? OrganisationId { get; set; }
@@ -263,6 +281,13 @@ else if (departments != null)
     private bool showDepartmentModal = false;
     private bool isEditMode = false;
     private DepartmentModel editDepartment = new DepartmentModel();
+    
+    // Add Person Modal state
+    private bool showAddPersonModal = false;
+    private bool loadingAllPeople = false;
+    private List<PersonModel> allPeople = new List<PersonModel>();
+    private DepartmentModel? selectedDepartmentForPerson;
+    private IEnumerable<Guid> excludedPersonIdsForDepartment => selectedDepartmentForPerson?.People?.Select(p => p.Id) ?? Enumerable.Empty<Guid>();
 
     protected override async Task OnParametersSetAsync()
     {
@@ -455,6 +480,60 @@ else if (departments != null)
         finally
         {
             loadingDepartments = false;
+        }
+    }
+
+    private async Task ShowAddPersonModal(DepartmentModel department)
+    {
+        selectedDepartmentForPerson = department;
+        loadingAllPeople = true;
+        showAddPersonModal = true;
+        
+        try
+        {
+            allPeople = await CrmApiService.GetAllPeopleAsync() ?? new List<PersonModel>();
+        }
+        finally
+        {
+            loadingAllPeople = false;
+        }
+    }
+
+    private async Task AddPersonToDepartment(PersonModel person)
+    {
+        if (selectedDepartmentForPerson == null) return;
+        
+        try
+        {
+            person.DepartmentId = selectedDepartmentForPerson.Id;
+            var result = await CrmApiService.UpdatePersonAsync(person.Id, person);
+            
+            if (result != null)
+            {
+                await LoadDepartments();
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Persoon toevoegen aan departement fout: {ex.Message}");
+        }
+    }
+
+    private async Task RemovePersonFromDepartment(PersonModel person, DepartmentModel department)
+    {
+        try
+        {
+            person.DepartmentId = Guid.Empty;
+            var result = await CrmApiService.UpdatePersonAsync(person.Id, person);
+            
+            if (result != null)
+            {
+                await LoadDepartments();
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Persoon verwijderen uit departement fout: {ex.Message}");
         }
     }
 }

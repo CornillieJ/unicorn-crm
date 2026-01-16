@@ -712,63 +712,14 @@ else
 </Modal>
 
 <!-- Add Connection Modal -->
-<Modal @bind-IsOpen="showAddConnectionModal"
-       Title="Connectie Toevoegen"
-       Icon="bi bi-people-fill"
-       ShowButtons="false"
-       IsLarge="true">
-    <div class="mb-3">
-        <label class="form-label text-primary">Zoek persoon</label>
-        <input type="text" class="form-control" @bind="connectionSearchText" @bind:event="oninput"
-               placeholder="Zoek op naam..."
-               style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
-    </div>
-
-    @if (loadingAllPeople)
-    {
-        <div class="text-center py-4">
-            <div class="spinner-border text-primary" role="status">
-                <span class="visually-hidden">Personen laden...</span>
-            </div>
-            <p class="mt-2"><em>Personen laden...</em></p>
-        </div>
-    }
-    else if (filteredPeopleForConnection?.Any() == true)
-    {
-        <div class="list-group" style="max-height: 400px; overflow-y: auto;">
-            @foreach (var availablePerson in filteredPeopleForConnection)
-            {
-                <button type="button"
-                        class="list-group-item list-group-item-action d-flex justify-content-between align-items-center"
-                        style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"
-                        @onclick="() => AddConnection(availablePerson.Id)">
-                    <div class="d-flex align-items-center">
-                        <div
-                            class="bg-dark rounded-circle d-inline-flex align-items-center justify-content-center me-3"
-                            style="width: 40px; height: 40px; border: 1px solid var(--mi-primary);">
-                            <i class="bi bi-person-fill text-primary"></i>
-                        </div>
-                        <div>
-                            <h6 class="mb-0">@availablePerson.FirstName @availablePerson.LastName</h6>
-                            @if (!string.IsNullOrEmpty(availablePerson.Email))
-                            {
-                                <small class="text-muted">@availablePerson.Email</small>
-                            }
-                        </div>
-                    </div>
-                    <i class="bi bi-plus-circle text-primary fs-5"></i>
-                </button>
-            }
-        </div>
-    }
-    else
-    {
-        <div class="text-center py-4">
-            <i class="bi bi-search display-4 text-muted"></i>
-            <p class="text-muted mt-2">Geen personen gevonden</p>
-        </div>
-    }
-</Modal>
+<PeopleSelectModal @bind-IsOpen="showAddConnectionModal"
+                   Title="Connectie Toevoegen"
+                   Icon="bi bi-people-fill"
+                   ConfirmButtonText="Voeg connectie toe"
+                   People="allPeople"
+                   ExcludedPersonIds="excludedConnectionIds"
+                   IsLoading="loadingAllPeople"
+                   OnPersonConfirmed="AddConnection" />
 
 @code {
     [Parameter] public string personId { get; set; }
@@ -831,15 +782,9 @@ else
     private bool loadingAllPeople = false;
     private List<PersonModel> connectedPeople = new List<PersonModel>();
     private List<PersonModel> allPeople = new List<PersonModel>();
-    private string connectionSearchText = "";
 
-    private IEnumerable<PersonModel> filteredPeopleForConnection =>
-        allPeople?.Where(p =>
-            p.Id != person?.Id &&
-            !connectedPeople.Any(cp => cp.Id == p.Id) &&
-            (string.IsNullOrWhiteSpace(connectionSearchText) ||
-             $"{p.FirstName} {p.LastName}".Contains(connectionSearchText, StringComparison.OrdinalIgnoreCase)))
-        ?? Enumerable.Empty<PersonModel>();
+    private IEnumerable<Guid> excludedConnectionIds =>
+        connectedPeople.Select(cp => cp.Id).Concat(person != null ? [person.Id] : []);
 
     protected override async Task OnParametersSetAsync()
     {
@@ -1592,7 +1537,6 @@ else
     private async Task ShowAddConnectionModal()
     {
         showAddConnectionModal = true;
-        connectionSearchText = "";
 
         if (allPeople?.Any() != true)
         {
@@ -1608,7 +1552,7 @@ else
         }
     }
 
-    private async Task AddConnection(Guid targetPersonId)
+    private async Task AddConnection(PersonModel targetPerson)
     {
         if (person == null) return;
 
@@ -1617,14 +1561,13 @@ else
             var relation = new RelationModel
             {
                 Person1Id = person.Id,
-                Person2Id = targetPersonId
+                Person2Id = targetPerson.Id
             };
 
             var result = await CrmApiService.CreateRelationAsync(relation);
 
             if (result != null)
             {
-                showAddConnectionModal = false;
                 await LoadPerson(person.Id);
                 await LoadConnections();
             }
