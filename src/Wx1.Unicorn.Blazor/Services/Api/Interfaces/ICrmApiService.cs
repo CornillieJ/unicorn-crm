@@ -77,6 +77,7 @@ public interface ICrmApiService
     // DocumentType
     Task<List<DocumentTypeModel>> GetAllDocumentTypesAsync();
     Task<DocumentTypeModel> CreateDocumentTypeAsync(DocumentTypeModel documentType);
+    Task<bool> DeleteDocumentTypeAsync(Guid documentTypeId);
 
     // Service
     Task<List<ServiceModel>> GetAllServicesAsync();

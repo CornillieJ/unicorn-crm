@@ -394,6 +394,12 @@ public class CrmApiService : ApiService, ICrmApiService
         return _mapper.Map<DocumentTypeDto, DocumentTypeModel>(result.Data);
     }
 
+    public async Task<bool> DeleteDocumentTypeAsync(Guid documentTypeId)
+    {
+        var result = await DeleteAsync("api/documenttypes", documentTypeId);
+        return result.IsSuccess;
+    }
+
     #endregion
 
     #region Service

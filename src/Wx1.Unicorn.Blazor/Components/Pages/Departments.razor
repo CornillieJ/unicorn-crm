@@ -195,74 +195,56 @@ else if (departments != null)
 }
 
 <!-- Add/Edit Department Modal -->
-@if (showDepartmentModal)
-{
-    <div class="modal fade show d-block" tabindex="-1" style="background-color: rgba(0,0,0,0.5);">
-        <div class="modal-dialog modal-lg">
-            <div class="modal-content" style="background: var(--mi-light); border: 1px solid var(--mi-primary);">
-                <div class="modal-header">
-                    <h5 class="modal-title glow-text">
-                        <i class="bi bi-diagram-3"></i> @(isEditMode ? "Departement Bewerken" : "Departement Toevoegen")
-                    </h5>
-                    <button type="button" class="btn-close btn-close-white"
-                            @onclick="() => showDepartmentModal = false"></button>
-                </div>
-                <div class="modal-body">
-                    <div class="row">
-                        <div class="col-md-6">
-                            <div class="mb-3">
-                                <label class="form-label text-primary">Departement Naam</label>
-                                <input type="text" class="form-control" @bind="editDepartment.Name"
-                                       style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
-                            </div>
-                            <div class="mb-3">
-                                <label class="form-label text-primary">Beschrijving</label>
-                                <textarea class="form-control" @bind="editDepartment.Description" rows="3"
-                                          style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"></textarea>
-                            </div>
-                        </div>
-                        <div class="col-md-6">
-                            <div class="mb-3">
-                                <label class="form-label text-primary">Straat</label>
-                                <input type="text" class="form-control" @bind="editDepartment.Street"
-                                       style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
-                            </div>
-                            <div class="mb-3">
-                                <label class="form-label text-primary">Nummer</label>
-                                <input type="text" class="form-control" @bind="editDepartment.Number"
-                                       style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
-                            </div>
-                            <div class="row">
-                                <div class="col-md-6">
-                                    <div class="mb-3">
-                                        <label class="form-label text-primary">Postcode</label>
-                                        <input type="text" class="form-control" @bind="editDepartment.PostalCode"
-                                               style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="mb-3">
-                                        <label class="form-label text-primary">Stad</label>
-                                        <input type="text" class="form-control" @bind="editDepartment.City"
-                                               style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+<Modal @bind-IsOpen="showDepartmentModal"
+       Title="@(isEditMode ? "Departement Bewerken" : "Departement Toevoegen")"
+       Icon="bi bi-diagram-3"
+       ConfirmText="Opslaan"
+       ConfirmIcon="bi bi-check-circle"
+       OnConfirm="SaveDepartment"
+       IsLarge="true">
+    <div class="row">
+        <div class="col-md-6">
+            <div class="mb-3">
+                <label class="form-label text-primary">Departement Naam</label>
+                <input type="text" class="form-control" @bind="editDepartment.Name"
+                       style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+            </div>
+            <div class="mb-3">
+                <label class="form-label text-primary">Beschrijving</label>
+                <textarea class="form-control" @bind="editDepartment.Description" rows="3"
+                          style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"></textarea>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="mb-3">
+                <label class="form-label text-primary">Straat</label>
+                <input type="text" class="form-control" @bind="editDepartment.Street"
+                       style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+            </div>
+            <div class="mb-3">
+                <label class="form-label text-primary">Nummer</label>
+                <input type="text" class="form-control" @bind="editDepartment.Number"
+                       style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+            </div>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label class="form-label text-primary">Postcode</label>
+                        <input type="text" class="form-control" @bind="editDepartment.PostalCode"
+                               style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
                     </div>
                 </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" @onclick="() => showDepartmentModal = false">
-                        Annuleren
-                    </button>
-                    <button type="button" class="btn btn-primary" @onclick="SaveDepartment">
-                        <i class="bi bi-check-circle"></i> Opslaan
-                    </button>
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label class="form-label text-primary">Stad</label>
+                        <input type="text" class="form-control" @bind="editDepartment.City"
+                               style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
-}
+</Modal>
 
 @code {
     [SupplyParameterFromQuery]

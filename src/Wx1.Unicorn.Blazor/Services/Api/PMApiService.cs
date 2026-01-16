@@ -112,6 +112,12 @@ public class PMApiService : ApiService, IPMApiService
         return _mapper.Map<MeetingTypeDto, MeetingTypeModel>(result.Data);
     }
 
+    public async Task<bool> DeleteMeetingTypeAsync(Guid meetingTypeId)
+    {
+        var result = await DeleteAsync("api/meetingtypes", meetingTypeId);
+        return result.IsSuccess;
+    }
+
     #endregion
 
     #region MeetingRoom
@@ -184,6 +190,12 @@ public class PMApiService : ApiService, IPMApiService
         return _mapper.Map<ProjectTypeDto, ProjectTypeModel>(result.Data);
     }
 
+    public async Task<bool> DeleteProjectTypeAsync(Guid projectTypeId)
+    {
+        var result = await DeleteAsync("api/projecttypes", projectTypeId);
+        return result.IsSuccess;
+    }
+
     #endregion
 
     #region Session
@@ -240,6 +252,12 @@ public class PMApiService : ApiService, IPMApiService
         var sessionTypeDto = _mapper.Map<SessionTypeModel, SessionTypeDto>(sessionTypeModel);
         var result = await PostAsync<SessionTypeDto>("api/sessiontypes", sessionTypeDto);
         return _mapper.Map<SessionTypeDto, SessionTypeModel>(result.Data);
+    }
+
+    public async Task<bool> DeleteSessionTypeAsync(Guid sessionTypeId)
+    {
+        var result = await DeleteAsync("api/sessiontypes", sessionTypeId);
+        return result.IsSuccess;
     }
 
     #endregion
@@ -361,6 +379,12 @@ public class PMApiService : ApiService, IPMApiService
         var documentTypeDto = _mapper.Map<DocumentTypeModel, DocumentTypeDto>(documentTypeModel);
         var result = await PostAsync<DocumentTypeDto>("api/documenttypes", documentTypeDto);
         return _mapper.Map<DocumentTypeDto, DocumentTypeModel>(result.Data);
+    }
+
+    public async Task<bool> DeleteDocumentTypeAsync(Guid documentTypeId)
+    {
+        var result = await DeleteAsync("api/documenttypes", documentTypeId);
+        return result.IsSuccess;
     }
 
     #endregion

@@ -22,6 +22,7 @@ public interface IPMApiService
     // MeetingType
     Task<List<MeetingTypeModel>> GetAllMeetingTypesAsync();
     Task<MeetingTypeModel> CreateMeetingTypeAsync(MeetingTypeModel meetingTypeModel);
+    Task<bool> DeleteMeetingTypeAsync(Guid meetingTypeId);
 
     // MeetingRoom
     Task<List<MeetingRoomModel>> GetAllMeetingRoomsAsync();
@@ -37,6 +38,7 @@ public interface IPMApiService
     // ProjectType
     Task<List<ProjectTypeModel>> GetAllProjectTypesAsync();
     Task<ProjectTypeModel> CreateProjectTypeAsync(ProjectTypeModel projectTypeModel);
+    Task<bool> DeleteProjectTypeAsync(Guid projectTypeId);
 
     // Session
     Task<SessionModel> GetSessionAsync(Guid id);
@@ -48,6 +50,7 @@ public interface IPMApiService
     // SessionType
     Task<List<SessionTypeModel>> GetAllSessionTypesAsync();
     Task<SessionTypeModel> CreateSessionTypeAsync(SessionTypeModel sessionTypeModel);
+    Task<bool> DeleteSessionTypeAsync(Guid sessionTypeId);
 
     // ProgressStatus
     Task<List<ProgressStatusModel>> GetAllProgressStatusesAsync();
@@ -75,5 +78,6 @@ public interface IPMApiService
     // DocumentType
     Task<List<DocumentTypeModel>> GetAllDocumentTypesAsync();
     Task<DocumentTypeModel> CreateDocumentTypeAsync(DocumentTypeModel documentTypeModel);
+    Task<bool> DeleteDocumentTypeAsync(Guid documentTypeId);
 }
 

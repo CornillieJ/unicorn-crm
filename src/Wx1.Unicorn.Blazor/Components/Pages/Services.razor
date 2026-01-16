@@ -219,144 +219,125 @@ else
 }
 
 <!-- Add/Edit Service Modal -->
-@if (showServiceModal)
-{
-    <div class="modal fade show d-block" tabindex="-1" style="background-color: rgba(0,0,0,0.5);">
-        <div class="modal-dialog modal-lg">
-            <div class="modal-content" style="background: var(--mi-light); border: 1px solid var(--mi-primary);">
-                <div class="modal-header">
-                    <h5 class="modal-title glow-text">
-                        <i class="bi bi-building"></i> @(isEditMode ? "Service Bewerken" : "Service Toevoegen")
-                    </h5>
-                    <button type="button" class="btn-close btn-close-white"
-                            @onclick="() => showServiceModal = false"></button>
+<Modal @bind-IsOpen="showServiceModal"
+       Title="@(isEditMode ? "Service Bewerken" : "Service Toevoegen")"
+       Icon="bi bi-building"
+       ConfirmText="Opslaan"
+       ConfirmIcon="bi bi-check-circle"
+       OnConfirm="SaveService"
+       IsLarge="true">
+    <div class="row">
+        <div class="col-md-6">
+            <div class="mb-3">
+                <label class="form-label text-primary">Service Naam</label>
+                <input type="text" class="form-control" @bind="editService.Name"
+                       style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+            </div>
+            <div class="mb-3">
+                <label class="form-label text-primary">Straat</label>
+                <input type="text" class="form-control" @bind="editService.Street"
+                       style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+            </div>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label text-primary">Nummer</label>
+                    <input type="text" class="form-control" @bind="editService.Number"
+                           style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
                 </div>
-                <div class="modal-body">
-                    <div class="row">
-                        <div class="col-md-6">
-                            <div class="mb-3">
-                                <label class="form-label text-primary">Service Naam</label>
-                                <input type="text" class="form-control" @bind="editService.Name"
-                                       style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
-                            </div>
-                            <div class="mb-3">
-                                <label class="form-label text-primary">Straat</label>
-                                <input type="text" class="form-control" @bind="editService.Street"
-                                       style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
-                            </div>
-                            <div class="row">
-                                <div class="col-md-6 mb-3">
-                                    <label class="form-label text-primary">Nummer</label>
-                                    <input type="text" class="form-control" @bind="editService.Number"
-                                           style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
-                                </div>
-                                <div class="col-md-6 mb-3">
-                                    <label class="form-label text-primary">Postcode</label>
-                                    <input type="text" class="form-control" @bind="editService.PostalCode"
-                                           style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
-                                </div>
-                            </div>
-                            <div class="mb-3">
-                                <label class="form-label text-primary">Stad</label>
-                                <input type="text" class="form-control" @bind="editService.City"
-                                       style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
-                            </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label text-primary">Postcode</label>
+                    <input type="text" class="form-control" @bind="editService.PostalCode"
+                           style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+                </div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label text-primary">Stad</label>
+                <input type="text" class="form-control" @bind="editService.City"
+                       style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="mb-3">
+                <label class="form-label text-primary">Land</label>
+                @if (loadingCountries)
+                {
+                    <div class="text-center">
+                        <div class="spinner-border spinner-border-sm text-primary" role="status">
+                            <span class="visually-hidden">Landen laden...</span>
                         </div>
-                        <div class="col-md-6">
-                            <div class="mb-3">
-                                <label class="form-label text-primary">Land</label>
-                                @if (loadingCountries)
-                                {
-                                    <div class="text-center">
-                                        <div class="spinner-border spinner-border-sm text-primary" role="status">
-                                            <span class="visually-hidden">Landen laden...</span>
-                                        </div>
-                                    </div>
-                                }
-                                else if (countries?.Any() == true)
-                                {
-                                    <select class="form-control" @bind="editService.CountryId"
-                                            style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);">
-                                        <option value="">Selecteer land</option>
-                                        @foreach (var country in countries.OrderBy(c => c.Name))
-                                        {
-                                            <option value="@country.Id">@country.Name</option>
-                                        }
-                                    </select>
-                                }
-                                else
-                                {
-                                    <div class="alert alert-warning">
-                                        <i class="bi bi-exclamation-triangle"></i> Geen landen beschikbaar
-                                    </div>
-                                }
-                            </div>
-                            <div class="mb-3">
-                                <label class="form-label text-primary">Amenities</label>
-                                @if (loadingAmenities)
-                                {
-                                    <div class="text-center">
-                                        <div class="spinner-border spinner-border-sm text-primary" role="status">
-                                            <span class="visually-hidden">Amenities laden...</span>
-                                        </div>
-                                    </div>
-                                }
-                                else if (amenities?.Any() == true)
-                                {
-                                    <div class="space-y-2" style="max-height: 200px; overflow-y: auto;">
-                                        @foreach (var amenity in amenities.OrderBy(a => a.Name))
-                                        {
-                                            <div class="form-check">
-                                                <input class="form-check-input" type="checkbox"
-                                                       id="service-amenity-@amenity.Id"
-                                                       @bind="selectedServiceAmenities[amenity.Id]"
-                                                       style="background: var(--mi-darker); border-color: var(--mi-primary);"/>
-                                                <label class="form-check-label text-primary"
-                                                       for="service-amenity-@amenity.Id">
-                                                    @amenity.Name
-                                                </label>
-                                            </div>
-                                        }
-                                    </div>
-                                }
-                                else
-                                {
-                                    <div class="alert alert-warning">
-                                        <i class="bi bi-exclamation-triangle"></i> Geen amenities beschikbaar
-                                    </div>
-                                }
-
-                                <!-- Add New Amenity -->
-                                <div class="space-y-2" style="max-height: 200px; overflow-y: auto;">
-                                    <div class="mb-3">
-                                        <label class="form-label text-primary">Nieuwe Amenity</label>
-                                        <div class="input-group">
-                                            <input type="text" class="form-control" @bind="newAmenityText"
-                                                   placeholder="Nieuwe amenity naam"
-                                                   style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
-                                            <button class="btn btn-primary" @onclick="CreateNewAmenity">
-                                                <i class="bi bi-plus"></i>
-                                            </button>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
                     </div>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" @onclick="() => showServiceModal = false">
-                        Annuleren
-                    </button>
-                    <button type="button" class="btn btn-primary" @onclick="SaveService">
-                        <i class="bi bi-check-circle"></i> Opslaan
-                    </button>
+                }
+                else if (countries?.Any() == true)
+                {
+                    <select class="form-control" @bind="editService.CountryId"
+                            style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);">
+                        <option value="">Selecteer land</option>
+                        @foreach (var country in countries.OrderBy(c => c.Name))
+                        {
+                            <option value="@country.Id">@country.Name</option>
+                        }
+                    </select>
+                }
+                else
+                {
+                    <div class="alert alert-warning">
+                        <i class="bi bi-exclamation-triangle"></i> Geen landen beschikbaar
+                    </div>
+                }
+            </div>
+            <div class="mb-3">
+                <label class="form-label text-primary">Amenities</label>
+                @if (loadingAmenities)
+                {
+                    <div class="text-center">
+                        <div class="spinner-border spinner-border-sm text-primary" role="status">
+                            <span class="visually-hidden">Amenities laden...</span>
+                        </div>
+                    </div>
+                }
+                else if (amenities?.Any() == true)
+                {
+                    <div class="space-y-2" style="max-height: 200px; overflow-y: auto;">
+                        @foreach (var amenity in amenities.OrderBy(a => a.Name))
+                        {
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox"
+                                       id="service-amenity-@amenity.Id"
+                                       @bind="selectedServiceAmenities[amenity.Id]"
+                                       style="background: var(--mi-darker); border-color: var(--mi-primary);"/>
+                                <label class="form-check-label text-primary"
+                                       for="service-amenity-@amenity.Id">
+                                    @amenity.Name
+                                </label>
+                            </div>
+                        }
+                    </div>
+                }
+                else
+                {
+                    <div class="alert alert-warning">
+                        <i class="bi bi-exclamation-triangle"></i> Geen amenities beschikbaar
+                    </div>
+                }
+
+                <!-- Add New Amenity -->
+                <div class="space-y-2" style="max-height: 200px; overflow-y: auto;">
+                    <div class="mb-3">
+                        <label class="form-label text-primary">Nieuwe Amenity</label>
+                        <div class="input-group">
+                            <input type="text" class="form-control" @bind="newAmenityText"
+                                   placeholder="Nieuwe amenity naam"
+                                   style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+                            <button class="btn btn-primary" @onclick="CreateNewAmenity">
+                                <i class="bi bi-plus"></i>
+                            </button>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
-}
+</Modal>
 
 @code {
     private bool loading = true;

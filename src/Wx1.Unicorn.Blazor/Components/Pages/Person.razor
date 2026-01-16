@@ -386,555 +386,389 @@ else
 }
 
 <!-- Edit Person Modal -->
-@if (showEditPersonModal)
-{
-    <div class="modal fade show d-block" tabindex="-1" style="background-color: rgba(0,0,0,0.5);">
-        <div class="modal-dialog">
-            <div class="modal-content" style="background: var(--mi-light); border: 1px solid var(--mi-primary);">
-                <div class="modal-header">
-                    <h5 class="modal-title glow-text"><i class="bi bi-pencil"></i> Persoon Bewerken</h5>
-                    <button type="button" class="btn-close btn-close-white"
-                            @onclick="() => showEditPersonModal = false"></button>
-                </div>
-                <div class="modal-body">
-                    <div class="mb-3">
-                        <label class="form-label text-primary">Voornaam</label>
-                        <input type="text" class="form-control" @bind="editPerson.FirstName"
-                               style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label text-primary">Achternaam</label>
-                        <input type="text" class="form-control" @bind="editPerson.LastName"
-                               style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label text-primary">Email</label>
-                        <input type="email" class="form-control" @bind="editPerson.Email"
-                               style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label text-primary">Website</label>
-                        <input type="url" class="form-control" @bind="editPerson.Website"
-                               style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label text-primary">Telefoon</label>
-                        <input type="tel" class="form-control" @bind="editPerson.Phone"
-                               style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label text-primary">Mobiel</label>
-                        <input type="tel" class="form-control" @bind="editPerson.Mobile"
-                               style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label text-primary">Straat</label>
-                        <input type="text" class="form-control" @bind="editPerson.Street"
-                               style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
-                    </div>
-                    <div class="row">
-                        <div class="col-md-6 mb-3">
-                            <label class="form-label text-primary">Nummer</label>
-                            <input type="text" class="form-control" @bind="editPerson.Number"
-                                   style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
-                        </div>
-                        <div class="col-md-6 mb-3">
-                            <label class="form-label text-primary">Postcode</label>
-                            <input type="text" class="form-control" @bind="editPerson.PostalCode"
-                                   style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
-                        </div>
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label text-primary">Stad</label>
-                        <input type="text" class="form-control" @bind="editPerson.City"
-                               style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
-                    </div>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" @onclick="() => showEditPersonModal = false">
-                        Annuleren
-                    </button>
-                    <button type="button" class="btn btn-primary" @onclick="() => UpdatePerson()">
-                        <i class="bi bi-check-circle"></i> Opslaan
-                    </button>
-                </div>
-            </div>
+<Modal @bind-IsOpen="showEditPersonModal"
+       Title="Persoon Bewerken"
+       Icon="bi bi-pencil"
+       ConfirmText="Opslaan"
+       ConfirmIcon="bi bi-check-circle"
+       OnConfirm="UpdatePerson">
+    <div class="mb-3">
+        <label class="form-label text-primary">Voornaam</label>
+        <input type="text" class="form-control" @bind="editPerson.FirstName"
+               style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+    </div>
+    <div class="mb-3">
+        <label class="form-label text-primary">Achternaam</label>
+        <input type="text" class="form-control" @bind="editPerson.LastName"
+               style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+    </div>
+    <div class="mb-3">
+        <label class="form-label text-primary">Email</label>
+        <input type="email" class="form-control" @bind="editPerson.Email"
+               style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+    </div>
+    <div class="mb-3">
+        <label class="form-label text-primary">Website</label>
+        <input type="url" class="form-control" @bind="editPerson.Website"
+               style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+    </div>
+    <div class="mb-3">
+        <label class="form-label text-primary">Telefoon</label>
+        <input type="tel" class="form-control" @bind="editPerson.Phone"
+               style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+    </div>
+    <div class="mb-3">
+        <label class="form-label text-primary">Mobiel</label>
+        <input type="tel" class="form-control" @bind="editPerson.Mobile"
+               style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+    </div>
+    <div class="mb-3">
+        <label class="form-label text-primary">Straat</label>
+        <input type="text" class="form-control" @bind="editPerson.Street"
+               style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+    </div>
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label class="form-label text-primary">Nummer</label>
+            <input type="text" class="form-control" @bind="editPerson.Number"
+                   style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+        </div>
+        <div class="col-md-6 mb-3">
+            <label class="form-label text-primary">Postcode</label>
+            <input type="text" class="form-control" @bind="editPerson.PostalCode"
+                   style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
         </div>
     </div>
-}
+    <div class="mb-3">
+        <label class="form-label text-primary">Stad</label>
+        <input type="text" class="form-control" @bind="editPerson.City"
+               style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+    </div>
+</Modal>
 
 <!-- Add Insight Modal -->
-@if (showAddInsightModal)
-{
-    <div class="modal fade show d-block" tabindex="-1" style="background-color: rgba(0,0,0,0.5);">
-        <div class="modal-dialog">
-            <div class="modal-content" style="background: var(--mi-light); border: 1px solid var(--mi-primary);">
-                <div class="modal-header">
-                    <h5 class="modal-title glow-text"><i class="bi bi-lightbulb"></i> Toevoegen</h5>
-                    <button type="button" class="btn-close btn-close-white"
-                            @onclick="() => showAddInsightModal = false"></button>
-                </div>
-                <div class="modal-body">
-                    <LookupSelector TItem="InsightTypeModel"
-                                    Items="insightTypes"
-                                    Title="Type"
-                                    IsLoading="loadingLookupData"
-                                    LoadingText="Types laden..."
-                                    EmptyText="Geen inzicht types beschikbaar"
-                                    NewItemPlaceholder="Nieuw inzicht type"
-                                    @bind-SelectedItem="selectedInsightType"
-                                    OnCreate="HandleCreateInsightType"
-                                    OnDelete="HandleDeleteInsightType"/>
-                    <!-- Add New Insight Type -->
-                    <div class="mb-3">
-                        <label class="form-label text-primary">Inzicht</label>
-                        <textarea class="form-control" @bind="newInsight.Content" rows="3"
-                                  style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"></textarea>
-                    </div>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" @onclick="() => showAddInsightModal = false">
-                        Annuleren
-                    </button>
-                    <button type="button" class="btn btn-primary" @onclick="AddInsight">
-                        <i class="bi bi-plus-circle"></i> Toevoegen
-                    </button>
-                </div>
-            </div>
-        </div>
+<Modal @bind-IsOpen="showAddInsightModal"
+       Title="Toevoegen"
+       Icon="bi bi-lightbulb"
+       ConfirmText="Toevoegen"
+       ConfirmIcon="bi bi-plus-circle"
+       OnConfirm="AddInsight">
+    <LookupSelector TItem="InsightTypeModel"
+                    Items="insightTypes"
+                    Title="Type"
+                    IsLoading="loadingLookupData"
+                    LoadingText="Types laden..."
+                    EmptyText="Geen inzicht types beschikbaar"
+                    NewItemPlaceholder="Nieuw inzicht type"
+                    @bind-SelectedItem="selectedInsightType"
+                    OnCreate="HandleCreateInsightType"
+                    OnDelete="HandleDeleteInsightType"/>
+    <!-- Add New Insight Type -->
+    <div class="mb-3">
+        <label class="form-label text-primary">Inzicht</label>
+        <textarea class="form-control" @bind="newInsight.Content" rows="3"
+                  style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"></textarea>
     </div>
-}
+</Modal>
 
 <!-- Add History Modal -->
-@if (showAddHistoryModal)
-{
-    <div class="modal fade show d-block" tabindex="-1" style="background-color: rgba(0,0,0,0.5);">
-        <div class="modal-dialog">
-            <div class="modal-content" style="background: var(--mi-light); border: 1px solid var(--mi-primary);">
-                <div class="modal-header">
-                    <h5 class="modal-title glow-text"><i class="bi bi-clock-history"></i> Geschiedenis Toevoegen</h5>
-                    <button type="button" class="btn-close btn-close-white"
-                            @onclick="() => showAddHistoryModal = false"></button>
-                </div>
-                <div class="modal-body">
-                    <LookupSelector TItem="HistoryTypeModel"
-                                    Items="historyTypes"
-                                    Title="Geschiedenis Type"
-                                    IsLoading="loadingLookupData"
-                                    LoadingText="Types laden..."
-                                    EmptyText="Geen geschiedenis types beschikbaar"
-                                    NewItemPlaceholder="Nieuw geschiedenis type"
-                                    @bind-SelectedItem="selectedHistoryType"
-                                    OnCreate="HandleCreateHistoryType"
-                                    OnDelete="HandleDeleteHistoryType"/>
-                    <!-- Add New History Type -->
-                    <div class="mb-3">
-                        <label class="form-label text-primary">Titel</label>
-                        <textarea class="form-control" @bind="newHistory.Title" rows="1"
-                                  style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"></textarea>
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label text-primary">Beschrijving</label>
-                        <textarea class="form-control" @bind="newHistory.Description" rows="3"
-                                  style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"></textarea>
-                    </div>
-                    <div class="row">
-                        <div class="col-md-6 mb-3">
-                            <label class="form-label text-primary">Start Datum</label>
-                            <input type="date" class="form-control" @bind="newHistory.StartDate"
-                                   style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
-                        </div>
-                        <div class="col-md-6 mb-3">
-                            <label class="form-label text-primary">Eind Datum</label>
-                            <input type="date" class="form-control" @bind="newHistory.EndDate"
-                                   style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
-                        </div>
-                    </div>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" @onclick="() => showAddHistoryModal = false">
-                        Annuleren
-                    </button>
-                    <button type="button" class="btn btn-primary" @onclick="AddHistory">
-                        <i class="bi bi-plus-circle"></i> Toevoegen
-                    </button>
-                </div>
-            </div>
+<Modal @bind-IsOpen="showAddHistoryModal"
+       Title="Geschiedenis Toevoegen"
+       Icon="bi bi-clock-history"
+       ConfirmText="Toevoegen"
+       ConfirmIcon="bi bi-plus-circle"
+       OnConfirm="AddHistory">
+    <LookupSelector TItem="HistoryTypeModel"
+                    Items="historyTypes"
+                    Title="Geschiedenis Type"
+                    IsLoading="loadingLookupData"
+                    LoadingText="Types laden..."
+                    EmptyText="Geen geschiedenis types beschikbaar"
+                    NewItemPlaceholder="Nieuw geschiedenis type"
+                    @bind-SelectedItem="selectedHistoryType"
+                    OnCreate="HandleCreateHistoryType"
+                    OnDelete="HandleDeleteHistoryType"/>
+    <!-- Add New History Type -->
+    <div class="mb-3">
+        <label class="form-label text-primary">Titel</label>
+        <textarea class="form-control" @bind="newHistory.Title" rows="1"
+                  style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"></textarea>
+    </div>
+    <div class="mb-3">
+        <label class="form-label text-primary">Beschrijving</label>
+        <textarea class="form-control" @bind="newHistory.Description" rows="3"
+                  style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"></textarea>
+    </div>
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label class="form-label text-primary">Start Datum</label>
+            <input type="date" class="form-control" @bind="newHistory.StartDate"
+                   style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+        </div>
+        <div class="col-md-6 mb-3">
+            <label class="form-label text-primary">Eind Datum</label>
+            <input type="date" class="form-control" @bind="newHistory.EndDate"
+                   style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
         </div>
     </div>
-}
+</Modal>
 
 <!-- Edit Insight Modal -->
-@if (showEditInsightModal)
-{
-    <div class="modal fade show d-block" tabindex="-1" style="background-color: rgba(0,0,0,0.5);">
-        <div class="modal-dialog">
-            <div class="modal-content" style="background: var(--mi-light); border: 1px solid var(--mi-primary);">
-                <div class="modal-header">
-                    <h5 class="modal-title glow-text"><i class="bi bi-pencil"></i> Inzicht Bewerken</h5>
-                    <button type="button" class="btn-close btn-close-white"
-                            @onclick="() => showEditInsightModal = false"></button>
-                </div>
-                <div class="modal-body">
-                    <LookupSelector TItem="InsightTypeModel"
-                                    Items="insightTypes"
-                                    Title="Type"
-                                    EmptyText="Geen inzicht types beschikbaar"
-                                    NewItemPlaceholder="Nieuw inzicht type"
-                                    @bind-SelectedItem="selectedEditInsightType"
-                                    OnCreate="HandleCreateInsightType"
-                                    OnDelete="HandleDeleteInsightType"/>
-                    <div class="mb-3">
-                        <label class="form-label text-primary">Inzicht</label>
-                        <textarea class="form-control" @bind="editInsight.Content" rows="3"
-                                  style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"></textarea>
-                    </div>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" @onclick="() => showEditInsightModal = false">
-                        Annuleren
-                    </button>
-                    <button type="button" class="btn btn-primary" @onclick="SaveEditInsight">
-                        <i class="bi bi-check-circle"></i> Opslaan
-                    </button>
-                </div>
-            </div>
-        </div>
+<Modal @bind-IsOpen="showEditInsightModal"
+       Title="Inzicht Bewerken"
+       Icon="bi bi-pencil"
+       ConfirmText="Opslaan"
+       ConfirmIcon="bi bi-check-circle"
+       OnConfirm="SaveEditInsight">
+    <LookupSelector TItem="InsightTypeModel"
+                    Items="insightTypes"
+                    Title="Type"
+                    EmptyText="Geen inzicht types beschikbaar"
+                    NewItemPlaceholder="Nieuw inzicht type"
+                    @bind-SelectedItem="selectedEditInsightType"
+                    OnCreate="HandleCreateInsightType"
+                    OnDelete="HandleDeleteInsightType"/>
+    <div class="mb-3">
+        <label class="form-label text-primary">Inzicht</label>
+        <textarea class="form-control" @bind="editInsight.Content" rows="3"
+                  style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"></textarea>
     </div>
-}
+</Modal>
 
 <!-- Edit History Modal -->
-@if (showEditHistoryModal)
-{
-    <div class="modal fade show d-block" tabindex="-1" style="background-color: rgba(0,0,0,0.5);">
-        <div class="modal-dialog">
-            <div class="modal-content" style="background: var(--mi-light); border: 1px solid var(--mi-primary);">
-                <div class="modal-header">
-                    <h5 class="modal-title glow-text"><i class="bi bi-pencil"></i> Geschiedenis Bewerken</h5>
-                    <button type="button" class="btn-close btn-close-white"
-                            @onclick="() => showEditHistoryModal = false"></button>
-                </div>
-                <div class="modal-body">
-                    <LookupSelector TItem="HistoryTypeModel"
-                                    Items="historyTypes"
-                                    Title="Geschiedenis Type"
-                                    EmptyText="Geen geschiedenis types beschikbaar"
-                                    NewItemPlaceholder="Nieuw geschiedenis type"
-                                    @bind-SelectedItem="selectedEditHistoryType"
-                                    OnCreate="HandleCreateHistoryType"
-                                    OnDelete="HandleDeleteHistoryType"/>
-                    <div class="mb-3">
-                        <label class="form-label text-primary">Titel</label>
-                        <textarea class="form-control" @bind="editHistory.Title" rows="1"
-                                  style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"></textarea>
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label text-primary">Beschrijving</label>
-                        <textarea class="form-control" @bind="editHistory.Description" rows="3"
-                                  style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"></textarea>
-                    </div>
-                    <div class="row">
-                        <div class="col-md-6 mb-3">
-                            <label class="form-label text-primary">Start Datum</label>
-                            <input type="date" class="form-control" @bind="editHistory.StartDate"
-                                   style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
-                        </div>
-                        <div class="col-md-6 mb-3">
-                            <label class="form-label text-primary">Eind Datum</label>
-                            <input type="date" class="form-control" @bind="editHistory.EndDate"
-                                   style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
-                        </div>
-                    </div>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" @onclick="() => showEditHistoryModal = false">
-                        Annuleren
-                    </button>
-                    <button type="button" class="btn btn-primary" @onclick="SaveEditHistory">
-                        <i class="bi bi-check-circle"></i> Opslaan
-                    </button>
-                </div>
-            </div>
+<Modal @bind-IsOpen="showEditHistoryModal"
+       Title="Geschiedenis Bewerken"
+       Icon="bi bi-pencil"
+       ConfirmText="Opslaan"
+       ConfirmIcon="bi bi-check-circle"
+       OnConfirm="SaveEditHistory">
+    <LookupSelector TItem="HistoryTypeModel"
+                    Items="historyTypes"
+                    Title="Geschiedenis Type"
+                    EmptyText="Geen geschiedenis types beschikbaar"
+                    NewItemPlaceholder="Nieuw geschiedenis type"
+                    @bind-SelectedItem="selectedEditHistoryType"
+                    OnCreate="HandleCreateHistoryType"
+                    OnDelete="HandleDeleteHistoryType"/>
+    <div class="mb-3">
+        <label class="form-label text-primary">Titel</label>
+        <textarea class="form-control" @bind="editHistory.Title" rows="1"
+                  style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"></textarea>
+    </div>
+    <div class="mb-3">
+        <label class="form-label text-primary">Beschrijving</label>
+        <textarea class="form-control" @bind="editHistory.Description" rows="3"
+                  style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"></textarea>
+    </div>
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label class="form-label text-primary">Start Datum</label>
+            <input type="date" class="form-control" @bind="editHistory.StartDate"
+                   style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+        </div>
+        <div class="col-md-6 mb-3">
+            <label class="form-label text-primary">Eind Datum</label>
+            <input type="date" class="form-control" @bind="editHistory.EndDate"
+                   style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
         </div>
     </div>
-}
+</Modal>
 
 <!-- Edit Info Modal -->
-@if (showEditInfoModal)
-{
-    <div class="modal fade show d-block" tabindex="-1" style="background-color: rgba(0,0,0,0.5);">
-        <div class="modal-dialog modal-lg">
-            <div class="modal-content" style="background: var(--mi-light); border: 1px solid var(--mi-primary);">
-                <div class="modal-header">
-                    <h5 class="modal-title glow-text"><i class="bi bi-info-circle-fill"></i> Info Bewerken</h5>
-                    <button type="button" class="btn-close btn-close-white"
-                            @onclick="() => showEditInfoModal = false"></button>
+<Modal @bind-IsOpen="showEditInfoModal"
+       Title="Info Bewerken"
+       Icon="bi bi-info-circle-fill"
+       ConfirmText="Opslaan"
+       ConfirmIcon="bi bi-save"
+       OnConfirm="SaveEditInfo"
+       IsLarge="true">
+    <!-- Positions Section -->
+    <div class="mb-4">
+        <h6 class="glow-text mb-3"><i class="bi bi-briefcase"></i> POSITIES</h6>
+        @if (loadingLookupData)
+        {
+            <div class="text-center">
+                <div class="spinner-border spinner-border-sm text-primary" role="status">
+                    <span class="visually-hidden">Posities laden...</span>
                 </div>
-                <div class="modal-body">
-                    <!-- Positions Section -->
-                    <div class="mb-4">
-                        <h6 class="glow-text mb-3"><i class="bi bi-briefcase"></i> POSITIES</h6>
-                        @if (loadingLookupData)
-                        {
-                            <div class="text-center">
-                                <div class="spinner-border spinner-border-sm text-primary" role="status">
-                                    <span class="visually-hidden">Posities laden...</span>
-                                </div>
-                                <p class="text-muted mt-2">Posities laden...</p>
-                            </div>
-                        }
-                        else if (allPositions?.Any() == true)
-                        {
-                            <div class="row">
-                                @foreach (var position in allPositions)
-                                {
-                                    <div class="col-md-6 mb-2">
-                                        <div class="form-check">
-                                            <input class="form-check-input" type="checkbox" id="position-@position.Id"
-                                                   @bind="selectedPositions[position.Id]"
-                                                   style="background: var(--mi-darker); border-color: var(--mi-primary);"/>
-                                            <label class="form-check-label text-primary" for="position-@position.Id">
-                                                <i class="bi bi-briefcase"></i> @position.Title
-                                            </label>
-                                        </div>
-                                    </div>
-                                }
-                                <!-- Add New Position -->
-                                <div class="col-md-12 mb-3">
-                                    <div class="input-group">
-                                        <input type="text" class="form-control w-50" @bind="newPositionText"
-                                               placeholder="Nieuwe positie"
-                                               style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
-                                        <button class="btn btn-primary" @onclick="CreateNewPosition">
-                                            <i class="bi bi-plus-circle"></i>
-                                        </button>
-                                    </div>
-                                </div>
-                            </div>
-                        }
-                        else
-                        {
-                            <div class="alert alert-warning">
-                                <i class="bi bi-exclamation-triangle"></i> Geen posities beschikbaar
-                            </div>
-                        }
-                    </div>
-
-                    <!-- License Plates Section -->
-                    <div class="mb-4">
-                        <h6 class="glow-text mb-3"><i class="bi bi-car-front"></i> NUMMERPLATEN</h6>
-                        <div class="mb-3">
-                            <div class="input-group">
-                                <input type="text" class="form-control" @bind="newLicensePlateText"
-                                       placeholder="Nieuwe nummerplaat"
-                                       style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
-                                <button class="btn btn-primary" @onclick="AddLicensePlate">
-                                    <i class="bi bi-plus-circle"></i> Toevoegen
-                                </button>
-                            </div>
+                <p class="text-muted mt-2">Posities laden...</p>
+            </div>
+        }
+        else if (allPositions?.Any() == true)
+        {
+            <div class="row">
+                @foreach (var position in allPositions)
+                {
+                    <div class="col-md-6 mb-2">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="position-@position.Id"
+                                   @bind="selectedPositions[position.Id]"
+                                   style="background: var(--mi-darker); border-color: var(--mi-primary);"/>
+                            <label class="form-check-label text-primary" for="position-@position.Id">
+                                <i class="bi bi-briefcase"></i> @position.Title
+                            </label>
                         </div>
-                        @if (licensePlates?.Any() == true)
-                        {
-                            <div class="d-flex flex-wrap gap-2">
-                                @foreach (var plate in licensePlates)
-                                {
-                                    <div class="badge bg-primary d-flex align-items-center">
-                                        <span>@plate.Plate</span>
-                                        <button class="btn btn-sm btn-outline-light ms-2 p-0"
-                                                @onclick="() => RemoveLicensePlate(plate)" style="line-height: 1;">
-                                            <i class="bi bi-x"></i>
-                                        </button>
-                                    </div>
-                                }
-                            </div>
-                        }
-                        else
-                        {
-                            <p class="text-muted">Geen nummerplaten toegevoegd</p>
-                        }
                     </div>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" @onclick="() => showEditInfoModal = false">
-                        Annuleren
-                    </button>
-                    <button type="button" class="btn btn-primary" @onclick="SaveEditInfo">
-                        <i class="bi bi-save"></i> Opslaan
-                    </button>
+                }
+                <!-- Add New Position -->
+                <div class="col-md-12 mb-3">
+                    <div class="input-group">
+                        <input type="text" class="form-control w-50" @bind="newPositionText"
+                               placeholder="Nieuwe positie"
+                               style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+                        <button class="btn btn-primary" @onclick="CreateNewPosition">
+                            <i class="bi bi-plus-circle"></i>
+                        </button>
+                    </div>
                 </div>
             </div>
-        </div>
+        }
+        else
+        {
+            <div class="alert alert-warning">
+                <i class="bi bi-exclamation-triangle"></i> Geen posities beschikbaar
+            </div>
+        }
     </div>
-}
+
+    <!-- License Plates Section -->
+    <div class="mb-4">
+        <h6 class="glow-text mb-3"><i class="bi bi-car-front"></i> NUMMERPLATEN</h6>
+        <div class="mb-3">
+            <div class="input-group">
+                <input type="text" class="form-control" @bind="newLicensePlateText"
+                       placeholder="Nieuwe nummerplaat"
+                       style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+                <button class="btn btn-primary" @onclick="AddLicensePlate">
+                    <i class="bi bi-plus-circle"></i> Toevoegen
+                </button>
+            </div>
+        </div>
+        @if (licensePlates?.Any() == true)
+        {
+            <div class="d-flex flex-wrap gap-2">
+                @foreach (var plate in licensePlates)
+                {
+                    <div class="badge bg-primary d-flex align-items-center">
+                        <span>@plate.Plate</span>
+                        <button class="btn btn-sm btn-outline-light ms-2 p-0"
+                                @onclick="() => RemoveLicensePlate(plate)" style="line-height: 1;">
+                            <i class="bi bi-x"></i>
+                        </button>
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <p class="text-muted">Geen nummerplaten toegevoegd</p>
+        }
+    </div>
+</Modal>
 
 <!-- Upload Document Modal -->
-@if (showUploadDocumentModal)
-{
-    <div class="modal fade show d-block" tabindex="-1" style="background-color: rgba(0,0,0,0.5);">
-        <div class="modal-dialog">
-            <div class="modal-content" style="background: var(--mi-light); border: 1px solid var(--mi-primary);">
-                <div class="modal-header">
-                    <h5 class="modal-title glow-text"><i class="bi bi-upload"></i> Document Uploaden</h5>
-                    <button type="button" class="btn-close btn-close-white"
-                            @onclick="() => showUploadDocumentModal = false"></button>
-                </div>
-                <div class="modal-body">
-                    <div class="mb-3">
-                        <label class="form-label text-primary">Document Type</label>
-                        @if (loadingLookupData)
-                        {
-                            <div class="text-center">
-                                <div class="spinner-border spinner-border-sm text-primary" role="status">
-                                    <span class="visually-hidden">Types laden...</span>
-                                </div>
-                                <p class="text-muted mt-2">Document types laden...</p>
-                            </div>
-                        }
-                        else if (documentTypes?.Any() == true)
-                        {
-                            <div class="d-flex flex-wrap gap-2">
-                                @foreach (var documentType in documentTypes)
-                                {
-                                    <button
-                                        class="btn @(selectedDocumentType?.Id == documentType.Id ? "btn-primary" : "btn-outline-primary")"
-                                        @onclick="() => selectedDocumentType = documentType"
-                                        style="@(selectedDocumentType?.Id == documentType.Id ? "border: 2px solid var(--mi-primary) !important;" : "")">
-                                        <i class="bi bi-file-earmark"></i> @documentType.Name
-                                    </button>
-                                }
-                            </div>
-                        }
-                        else
-                        {
-                            <div class="alert alert-warning">
-                                <i class="bi bi-exclamation-triangle"></i> Geen document types beschikbaar
-                            </div>
-                        }
-                        <div class="d-flex flex-wrap gap-2 mt-3">
-                            <div class="mb-3">
-                                <div class="input-group">
-                                    <input type="text" class="form-control" @bind="newDocumentTypeText"
-                                           placeholder="Nieuw document type"
-                                           style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
-                                    <button class="btn btn-primary" @onclick="CreateNewDocumentType">
-                                        <i class="bi bi-plus-circle"></i>
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label text-primary">Document</label>
-                        <InputFile class="form-control" OnChange="HandleFileSelected"
-                                   style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label text-primary">Document Naam</label>
-                        <input type="text" class="form-control" @bind="documentName"
-                               placeholder="Document naam"
-                               style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label text-primary">Beschrijving</label>
-                        <textarea class="form-control" @bind="documentDescription" rows="3"
-                                  placeholder="Document beschrijving"
-                                  style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"></textarea>
-                    </div>
-                    @if (selectedFile != null)
-                    {
-                        <div class="alert alert-info">
-                            <i class="bi bi-info-circle"></i> Geselecteerd
-                            bestand: @selectedFile.Name (@selectedFile.Size bytes)
-                        </div>
-                    }
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" @onclick="() => showUploadDocumentModal = false">
-                        Annuleren
-                    </button>
-                    <button type="button" class="btn btn-primary" @onclick="UploadDocument"
-                            disabled="@(selectedFile == null)">
-                        <i class="bi bi-upload"></i> Uploaden
-                    </button>
-                </div>
-            </div>
-        </div>
+<Modal @bind-IsOpen="showUploadDocumentModal"
+       Title="Document Uploaden"
+       Icon="bi bi-upload"
+       ConfirmText="Uploaden"
+       ConfirmIcon="bi bi-upload"
+       ConfirmDisabled="@(selectedFile == null)"
+       OnConfirm="UploadDocument">
+    <LookupSelector TItem="DocumentTypeModel"
+                    Title="Document Type"
+                    Items="documentTypes"
+                    @bind-SelectedItem="selectedDocumentType"
+                    OnCreate="HandleCreateDocumentType"
+                    OnDelete="HandleDeleteDocumentType"
+                    IsLoading="loadingLookupData"
+                    Icon="bi bi-file-earmark"
+                    EmptyText="Geen document types beschikbaar"
+                    LoadingText="Document types laden..."
+                    NewItemPlaceholder="Nieuw document type naam..." />
+    <div class="mb-3">
+        <label class="form-label text-primary">Document</label>
+        <InputFile class="form-control" OnChange="HandleFileSelected"
+                   style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
     </div>
-}
+    <div class="mb-3">
+        <label class="form-label text-primary">Document Naam</label>
+        <input type="text" class="form-control" @bind="documentName"
+               placeholder="Document naam"
+               style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+    </div>
+    <div class="mb-3">
+        <label class="form-label text-primary">Beschrijving</label>
+        <textarea class="form-control" @bind="documentDescription" rows="3"
+                  placeholder="Document beschrijving"
+                  style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"></textarea>
+    </div>
+    @if (selectedFile != null)
+    {
+        <div class="alert alert-info">
+            <i class="bi bi-info-circle"></i> Geselecteerd
+            bestand: @selectedFile.Name (@selectedFile.Size bytes)
+        </div>
+    }
+</Modal>
 
 <!-- Add Connection Modal -->
-@if (showAddConnectionModal)
-{
-    <div class="modal fade show d-block" tabindex="-1" style="background-color: rgba(0,0,0,0.5);">
-        <div class="modal-dialog modal-lg">
-            <div class="modal-content" style="background: var(--mi-light); border: 1px solid var(--mi-primary);">
-                <div class="modal-header">
-                    <h5 class="modal-title glow-text"><i class="bi bi-people-fill"></i> Connectie Toevoegen</h5>
-                    <button type="button" class="btn-close btn-close-white"
-                            @onclick="() => showAddConnectionModal = false"></button>
-                </div>
-                <div class="modal-body">
-                    <div class="mb-3">
-                        <label class="form-label text-primary">Zoek persoon</label>
-                        <input type="text" class="form-control" @bind="connectionSearchText" @bind:event="oninput"
-                               placeholder="Zoek op naam..."
-                               style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
-                    </div>
+<Modal @bind-IsOpen="showAddConnectionModal"
+       Title="Connectie Toevoegen"
+       Icon="bi bi-people-fill"
+       ShowButtons="false"
+       IsLarge="true">
+    <div class="mb-3">
+        <label class="form-label text-primary">Zoek persoon</label>
+        <input type="text" class="form-control" @bind="connectionSearchText" @bind:event="oninput"
+               placeholder="Zoek op naam..."
+               style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+    </div>
 
-                    @if (loadingAllPeople)
-                    {
-                        <div class="text-center py-4">
-                            <div class="spinner-border text-primary" role="status">
-                                <span class="visually-hidden">Personen laden...</span>
-                            </div>
-                            <p class="mt-2"><em>Personen laden...</em></p>
+    @if (loadingAllPeople)
+    {
+        <div class="text-center py-4">
+            <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Personen laden...</span>
+            </div>
+            <p class="mt-2"><em>Personen laden...</em></p>
+        </div>
+    }
+    else if (filteredPeopleForConnection?.Any() == true)
+    {
+        <div class="list-group" style="max-height: 400px; overflow-y: auto;">
+            @foreach (var availablePerson in filteredPeopleForConnection)
+            {
+                <button type="button"
+                        class="list-group-item list-group-item-action d-flex justify-content-between align-items-center"
+                        style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"
+                        @onclick="() => AddConnection(availablePerson.Id)">
+                    <div class="d-flex align-items-center">
+                        <div
+                            class="bg-dark rounded-circle d-inline-flex align-items-center justify-content-center me-3"
+                            style="width: 40px; height: 40px; border: 1px solid var(--mi-primary);">
+                            <i class="bi bi-person-fill text-primary"></i>
                         </div>
-                    }
-                    else if (filteredPeopleForConnection?.Any() == true)
-                    {
-                        <div class="list-group" style="max-height: 400px; overflow-y: auto;">
-                            @foreach (var availablePerson in filteredPeopleForConnection)
+                        <div>
+                            <h6 class="mb-0">@availablePerson.FirstName @availablePerson.LastName</h6>
+                            @if (!string.IsNullOrEmpty(availablePerson.Email))
                             {
-                                <button type="button"
-                                        class="list-group-item list-group-item-action d-flex justify-content-between align-items-center"
-                                        style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"
-                                        @onclick="() => AddConnection(availablePerson.Id)">
-                                    <div class="d-flex align-items-center">
-                                        <div
-                                            class="bg-dark rounded-circle d-inline-flex align-items-center justify-content-center me-3"
-                                            style="width: 40px; height: 40px; border: 1px solid var(--mi-primary);">
-                                            <i class="bi bi-person-fill text-primary"></i>
-                                        </div>
-                                        <div>
-                                            <h6 class="mb-0">@availablePerson.FirstName @availablePerson.LastName</h6>
-                                            @if (!string.IsNullOrEmpty(availablePerson.Email))
-                                            {
-                                                <small class="text-muted">@availablePerson.Email</small>
-                                            }
-                                        </div>
-                                    </div>
-                                    <i class="bi bi-plus-circle text-primary fs-5"></i>
-                                </button>
+                                <small class="text-muted">@availablePerson.Email</small>
                             }
                         </div>
-                    }
-                    else
-                    {
-                        <div class="text-center py-4">
-                            <i class="bi bi-search display-4 text-muted"></i>
-                            <p class="text-muted mt-2">Geen personen gevonden</p>
-                        </div>
-                    }
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" @onclick="() => showAddConnectionModal = false">
-                        Sluiten
-                    </button>
-                </div>
-            </div>
+                    </div>
+                    <i class="bi bi-plus-circle text-primary fs-5"></i>
+                </button>
+            }
         </div>
-    </div>
-}
+    }
+    else
+    {
+        <div class="text-center py-4">
+            <i class="bi bi-search display-4 text-muted"></i>
+            <p class="text-muted mt-2">Geen personen gevonden</p>
+        </div>
+    }
+</Modal>
 
 @code {
     [Parameter] public string personId { get; set; }
@@ -1038,6 +872,18 @@ else
         finally
         {
             loadingLookupData = false;
+        }
+    }
+
+    private async Task LoadDocumentTypes()
+    {
+        try
+        {
+            documentTypes = await CrmApiService.GetAllDocumentTypesAsync() ?? [];
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Document types laden fout: {ex.Message}");
         }
     }
 
@@ -1682,29 +1528,29 @@ else
         }
     }
 
-    private async Task CreateNewDocumentType()
+    private async Task HandleCreateDocumentType(string name)
     {
-        if (string.IsNullOrWhiteSpace(newDocumentTypeText)) return;
+        var newDocumentType = new DocumentTypeModel { Name = name };
+        var result = await CrmApiService.CreateDocumentTypeAsync(newDocumentType);
 
-        try
+        if (result != null)
         {
-            var newDocumentType = new DocumentTypeModel { Name = newDocumentTypeText.Trim() };
-            var result = await CrmApiService.CreateDocumentTypeAsync(newDocumentType);
-
-            if (result != null)
-            {
-                documentTypes.Add(result);
-                selectedDocumentType = result;
-                newDocumentTypeText = "";
-            }
-            else
-            {
-                Console.WriteLine("Document type aanmaken mislukt");
-            }
+            await LoadDocumentTypes();
+            selectedDocumentType = result;
         }
-        catch (Exception ex)
+    }
+
+    private async Task HandleDeleteDocumentType(DocumentTypeModel documentType)
+    {
+        var success = await CrmApiService.DeleteDocumentTypeAsync(documentType.Id);
+
+        if (success)
         {
-            Console.WriteLine($"Document type aanmaken fout: {ex.Message}");
+            await LoadDocumentTypes();
+            if (selectedDocumentType?.Id == documentType.Id)
+            {
+                selectedDocumentType = null;
+            }
         }
     }
 

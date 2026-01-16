@@ -141,104 +141,85 @@ else
 }
 
 <!-- Add/Edit Organisation Modal -->
-@if (showOrganisationModal)
-{
-    <div class="modal fade show d-block" tabindex="-1" style="background-color: rgba(0,0,0,0.5);">
-        <div class="modal-dialog">
-            <div class="modal-content" style="background: var(--mi-light); border: 1px solid var(--mi-primary);">
-                <div class="modal-header">
-                    <h5 class="modal-title glow-text">
-                        <i class="bi bi-building"></i> @(isEditMode ? "Organisatie Bewerken" : "Organisatie Toevoegen")
-                    </h5>
-                    <button type="button" class="btn-close btn-close-white"
-                            @onclick="() => showOrganisationModal = false"></button>
-                </div>
-                <div class="modal-body">
-                    <div class="row">
-                        <div class="col-md-6">
-                            <div class="mb-3">
-                                <label class="form-label text-primary">Organisatie Naam</label>
-                                <input type="text" class="form-control" @bind="editOrganisation.Name"
-                                       style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
-                            </div>
-                            <div class="mb-3">
-                                <label class="form-label text-primary">Beschrijving</label>
-                                <textarea class="form-control" @bind="editOrganisation.Description" rows="3"
-                                          style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"></textarea>
-                            </div>
-                        </div>
-                        <div class="col-md-6">
-                            <div class="mb-3">
-                                <label class="form-label text-primary">Type</label>
-                                @if (loadingTypes)
-                                {
-                                    <div class="text-center">
-                                        <div class="spinner-border spinner-border-sm text-primary" role="status">
-                                            <span class="visually-hidden">Types laden...</span>
-                                        </div>
-                                    </div>
-                                }
-                                else if (organisationTypes?.Any() == true)
-                                {
-                                    <select class="form-control" @bind="editOrganisation.TypeId"
-                                            style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);">
-                                        <option value="">Selecteer type</option>
-                                        @foreach (var type in organisationTypes.OrderBy(t => t.Name))
-                                        {
-                                            <option value="@type.Id">@type.Name</option>
-                                        }
-                                    </select>
-                                }
-                                else
-                                {
-                                    <div class="alert alert-warning">
-                                        <i class="bi bi-exclamation-triangle"></i> Geen types beschikbaar
-                                    </div>
-                                }
-                            </div>
-                            <div class="mb-3">
-                                <label class="form-label text-primary">Land</label>
-                                @if (loadingCountries)
-                                {
-                                    <div class="text-center">
-                                        <div class="spinner-border spinner-border-sm text-primary" role="status">
-                                            <span class="visually-hidden">Landen laden...</span>
-                                        </div>
-                                    </div>
-                                }
-                                else if (countries?.Any() == true)
-                                {
-                                    <select class="form-control" @bind="editOrganisation.CountryId"
-                                            style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);">
-                                        <option value="">Selecteer land</option>
-                                        @foreach (var country in countries.OrderBy(c => c.Name))
-                                        {
-                                            <option value="@country.Id">@country.Name</option>
-                                        }
-                                    </select>
-                                }
-                                else
-                                {
-                                    <div class="alert alert-warning">
-                                        <i class="bi bi-exclamation-triangle"></i> Geen landen beschikbaar
-                                    </div>
-                                }
-                            </div>
+<Modal @bind-IsOpen="showOrganisationModal"
+       Title="@(isEditMode ? "Organisatie Bewerken" : "Organisatie Toevoegen")"
+       Icon="bi bi-building"
+       ConfirmText="Opslaan"
+       ConfirmIcon="bi bi-check-circle"
+       OnConfirm="SaveOrganisation">
+    <div class="row">
+        <div class="col-md-6">
+            <div class="mb-3">
+                <label class="form-label text-primary">Organisatie Naam</label>
+                <input type="text" class="form-control" @bind="editOrganisation.Name"
+                       style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+            </div>
+            <div class="mb-3">
+                <label class="form-label text-primary">Beschrijving</label>
+                <textarea class="form-control" @bind="editOrganisation.Description" rows="3"
+                          style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"></textarea>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="mb-3">
+                <label class="form-label text-primary">Type</label>
+                @if (loadingTypes)
+                {
+                    <div class="text-center">
+                        <div class="spinner-border spinner-border-sm text-primary" role="status">
+                            <span class="visually-hidden">Types laden...</span>
                         </div>
                     </div>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" @onclick="() => showOrganisationModal = false">
-                        Annuleren
-                    </button>
-                    <button type="button" class="btn btn-primary" @onclick="SaveOrganisation">
-                        <i class="bi bi-check-circle"></i> Opslaan
-                    </button>
-                </div>
+                }
+                else if (organisationTypes?.Any() == true)
+                {
+                    <select class="form-control" @bind="editOrganisation.TypeId"
+                            style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);">
+                        <option value="">Selecteer type</option>
+                        @foreach (var type in organisationTypes.OrderBy(t => t.Name))
+                        {
+                            <option value="@type.Id">@type.Name</option>
+                        }
+                    </select>
+                }
+                else
+                {
+                    <div class="alert alert-warning">
+                        <i class="bi bi-exclamation-triangle"></i> Geen types beschikbaar
+                    </div>
+                }
+            </div>
+            <div class="mb-3">
+                <label class="form-label text-primary">Land</label>
+                @if (loadingCountries)
+                {
+                    <div class="text-center">
+                        <div class="spinner-border spinner-border-sm text-primary" role="status">
+                            <span class="visually-hidden">Landen laden...</span>
+                        </div>
+                    </div>
+                }
+                else if (countries?.Any() == true)
+                {
+                    <select class="form-control" @bind="editOrganisation.CountryId"
+                            style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);">
+                        <option value="">Selecteer land</option>
+                        @foreach (var country in countries.OrderBy(c => c.Name))
+                        {
+                            <option value="@country.Id">@country.Name</option>
+                        }
+                    </select>
+                }
+                else
+                {
+                    <div class="alert alert-warning">
+                        <i class="bi bi-exclamation-triangle"></i> Geen landen beschikbaar
+                    </div>
+                }
             </div>
         </div>
     </div>
-}
+</Modal>
 
 @code {
     

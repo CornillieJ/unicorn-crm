@@ -36,42 +36,23 @@
 </div>
 
 <!-- Add/Edit Country Modal -->
-@if (showCountryModal)
-{
-    <div class="modal fade show d-block" tabindex="-1" style="background-color: rgba(0,0,0,0.5);">
-        <div class="modal-dialog">
-            <div class="modal-content" style="background: var(--mi-light); border: 1px solid var(--mi-primary);">
-                <div class="modal-header">
-                    <h5 class="modal-title glow-text">
-                        <i class="bi bi-globe2"></i> @(isEditMode ? "Land Bewerken" : "Land Toevoegen")
-                    </h5>
-                    <button type="button" class="btn-close btn-close-white"
-                            @onclick="() => showCountryModal = false"></button>
-                </div>
-                <div class="modal-body">
-                    <div class="mb-3">
-                        <label class="form-label text-primary">Land Naam</label>
-                        <input type="text" class="form-control" @bind="editCountry.Name"
-                               style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label text-primary">Afkorting</label>
-                        <input type="text" class="form-control" @bind="editCountry.Abbreviation" maxlength="3"
-                               style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
-                    </div>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" @onclick="() => showCountryModal = false">
-                        Annuleren
-                    </button>
-                    <button type="button" class="btn btn-primary" @onclick="SaveCountry">
-                        <i class="bi bi-check-circle"></i> Opslaan
-                    </button>
-                </div>
-            </div>
-        </div>
+<Modal @bind-IsOpen="showCountryModal"
+       Title="@(isEditMode ? "Land Bewerken" : "Land Toevoegen")"
+       Icon="bi bi-globe2"
+       ConfirmText="Opslaan"
+       ConfirmIcon="bi bi-check-circle"
+       OnConfirm="SaveCountry">
+    <div class="mb-3">
+        <label class="form-label text-primary">Land Naam</label>
+        <input type="text" class="form-control" @bind="editCountry.Name"
+               style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
     </div>
-}
+    <div class="mb-3">
+        <label class="form-label text-primary">Afkorting</label>
+        <input type="text" class="form-control" @bind="editCountry.Abbreviation" maxlength="3"
+               style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+    </div>
+</Modal>
 
 @if (loading)
 {

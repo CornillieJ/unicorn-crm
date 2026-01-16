@@ -218,146 +218,128 @@ else
 }
 
 <!-- Add/Edit Person Modal -->
-@if (showPersonModal)
-{
-    <div class="modal fade show d-block" tabindex="-1" style="background-color: rgba(0,0,0,0.5);">
-        <div class="modal-dialog modal-lg">
-            <div class="modal-content" style="background: var(--mi-light); border: 1px solid var(--mi-primary);">
-                <div class="modal-header">
-                    <h5 class="modal-title glow-text">
-                        <i class="bi bi-person"></i> @("Persoon Toevoegen")
-                    </h5>
-                    <button type="button" class="btn-close btn-close-white"
-                            @onclick="() => showPersonModal = false"></button>
+<Modal @bind-IsOpen="showPersonModal"
+       Title="Persoon Toevoegen"
+       Icon="bi bi-person"
+       ConfirmText="Opslaan"
+       ConfirmIcon="bi bi-check-circle"
+       OnConfirm="SavePerson"
+       IsLarge="true">
+    <div class="row">
+        <div class="col-md-6">
+            <div class="mb-3">
+                <label class="form-label text-primary">Voornaam</label>
+                <input type="text" class="form-control" @bind="editPerson.FirstName"
+                       style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+            </div>
+            <div class="mb-3">
+                <label class="form-label text-primary">Achternaam</label>
+                <input type="text" class="form-control" @bind="editPerson.LastName"
+                       style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+            </div>
+            <div class="mb-3">
+                <label class="form-label text-primary">Email</label>
+                <input type="email" class="form-control" @bind="editPerson.Email"
+                       style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+            </div>
+            <div class="mb-3">
+                <label class="form-label text-primary">Telefoon</label>
+                <input type="text" class="form-control" @bind="editPerson.Phone"
+                       style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+            </div>
+            <div class="mb-3">
+                <label class="form-label text-primary">Mobiel</label>
+                <input type="text" class="form-control" @bind="editPerson.Mobile"
+                       style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+            </div>
+            <div class="mb-3">
+                <label class="form-label text-primary">Website</label>
+                <input type="text" class="form-control" @bind="editPerson.Website"
+                       style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="mb-3">
+                <label class="form-label text-primary">Straat</label>
+                <input type="text" class="form-control" @bind="editPerson.Street"
+                       style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+            </div>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label text-primary">Nummer</label>
+                    <input type="text" class="form-control" @bind="editPerson.Number"
+                           style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
                 </div>
-                <div class="modal-body">
-                    <div class="row">
-                        <div class="col-md-6">
-                            <div class="mb-3">
-                                <label class="form-label text-primary">Voornaam</label>
-                                <input type="text" class="form-control" @bind="editPerson.FirstName"
-                                       style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
-                            </div>
-                            <div class="mb-3">
-                                <label class="form-label text-primary">Achternaam</label>
-                                <input type="text" class="form-control" @bind="editPerson.LastName"
-                                       style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
-                            </div>
-                            <div class="mb-3">
-                                <label class="form-label text-primary">Email</label>
-                                <input type="email" class="form-control" @bind="editPerson.Email"
-                                       style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
-                            </div>
-                            <div class="mb-3">
-                                <label class="form-label text-primary">Telefoon</label>
-                                <input type="text" class="form-control" @bind="editPerson.Phone"
-                                       style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
-                            </div>
-                            <div class="mb-3">
-                                <label class="form-label text-primary">Mobiel</label>
-                                <input type="text" class="form-control" @bind="editPerson.Mobile"
-                                       style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
-                            </div>
-                            <div class="mb-3">
-                                <label class="form-label text-primary">Website</label>
-                                <input type="text" class="form-control" @bind="editPerson.Website"
-                                       style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
-                            </div>
-                        </div>
-                        <div class="col-md-6">
-                            <div class="mb-3">
-                                <label class="form-label text-primary">Straat</label>
-                                <input type="text" class="form-control" @bind="editPerson.Street"
-                                       style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
-                            </div>
-                            <div class="row">
-                                <div class="col-md-6 mb-3">
-                                    <label class="form-label text-primary">Nummer</label>
-                                    <input type="text" class="form-control" @bind="editPerson.Number"
-                                           style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
-                                </div>
-                                <div class="col-md-6 mb-3">
-                                    <label class="form-label text-primary">Postcode</label>
-                                    <input type="text" class="form-control" @bind="editPerson.PostalCode"
-                                           style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
-                                </div>
-                            </div>
-                            <div class="mb-3">
-                                <label class="form-label text-primary">Stad</label>
-                                <input type="text" class="form-control" @bind="editPerson.City"
-                                       style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
-                            </div>
-                            <div class="mb-3">
-                                <label class="form-label text-primary">Land</label>
-                                @if (loadingCountries)
-                                {
-                                    <div class="text-center">
-                                        <div class="spinner-border spinner-border-sm text-primary" role="status">
-                                            <span class="visually-hidden">Landen laden...</span>
-                                        </div>
-                                    </div>
-                                }
-                                else if (countries?.Any() == true)
-                                {
-                                    <select class="form-control" @bind="editPerson.CountryId"
-                                            style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);">
-                                        <option value="">Selecteer land</option>
-                                        @foreach (var country in countries.OrderBy(c => c.Name))
-                                        {
-                                            <option value="@country.Id">@country.Name</option>
-                                        }
-                                    </select>
-                                }
-                                else
-                                {
-                                    <div class="alert alert-warning">
-                                        <i class="bi bi-exclamation-triangle"></i> Geen landen beschikbaar
-                                    </div>
-                                }
-                            </div>
-                            <div class="mb-3">
-                                <label class="form-label text-primary">Departement</label>
-                                @if (loadingDepartments)
-                                {
-                                    <div class="text-center">
-                                        <div class="spinner-border spinner-border-sm text-primary" role="status">
-                                            <span class="visually-hidden">Departementen laden...</span>
-                                        </div>
-                                    </div>
-                                }
-                                else if (departments?.Any() == true)
-                                {
-                                    <select class="form-control" @bind="editPerson.DepartmentId"
-                                            style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);">
-                                        <option value="">Selecteer departement</option>
-                                        @foreach (var department in departments.OrderBy(d => d.Name))
-                                        {
-                                            <option value="@department.Id">@department.Name</option>
-                                        }
-                                    </select>
-                                }
-                                else
-                                {
-                                    <div class="alert alert-warning">
-                                        <i class="bi bi-exclamation-triangle"></i> Geen departementen beschikbaar
-                                    </div>
-                                }
-                            </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label text-primary">Postcode</label>
+                    <input type="text" class="form-control" @bind="editPerson.PostalCode"
+                           style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+                </div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label text-primary">Stad</label>
+                <input type="text" class="form-control" @bind="editPerson.City"
+                       style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+            </div>
+            <div class="mb-3">
+                <label class="form-label text-primary">Land</label>
+                @if (loadingCountries)
+                {
+                    <div class="text-center">
+                        <div class="spinner-border spinner-border-sm text-primary" role="status">
+                            <span class="visually-hidden">Landen laden...</span>
                         </div>
                     </div>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" @onclick="() => showPersonModal = false">
-                        Annuleren
-                    </button>
-                    <button type="button" class="btn btn-primary" @onclick="SavePerson">
-                        <i class="bi bi-check-circle"></i> Opslaan
-                    </button>
-                </div>
+                }
+                else if (countries?.Any() == true)
+                {
+                    <select class="form-control" @bind="editPerson.CountryId"
+                            style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);">
+                        <option value="">Selecteer land</option>
+                        @foreach (var country in countries.OrderBy(c => c.Name))
+                        {
+                            <option value="@country.Id">@country.Name</option>
+                        }
+                    </select>
+                }
+                else
+                {
+                    <div class="alert alert-warning">
+                        <i class="bi bi-exclamation-triangle"></i> Geen landen beschikbaar
+                    </div>
+                }
+            </div>
+            <div class="mb-3">
+                <label class="form-label text-primary">Departement</label>
+                @if (loadingDepartments)
+                {
+                    <div class="text-center">
+                        <div class="spinner-border spinner-border-sm text-primary" role="status">
+                            <span class="visually-hidden">Departementen laden...</span>
+                        </div>
+                    </div>
+                }
+                else if (departments?.Any() == true)
+                {
+                    <select class="form-control" @bind="editPerson.DepartmentId"
+                            style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);">
+                        <option value="">Selecteer departement</option>
+                        @foreach (var department in departments.OrderBy(d => d.Name))
+                        {
+                            <option value="@department.Id">@department.Name</option>
+                        }
+                    </select>
+                }
+                else
+                {
+                    <div class="alert alert-warning">
+                        <i class="bi bi-exclamation-triangle"></i> Geen departementen beschikbaar
+                    </div>
+                }
             </div>
         </div>
     </div>
-}
+</Modal>
 
 @code {
     private bool loading = true;
