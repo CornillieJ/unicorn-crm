@@ -1,7 +1,9 @@
 ﻿using Mapster;
 using Microsoft.AspNetCore.Authentication;
+using Wx1.Unicorn.Api.Gateway.Core.Services;
 using Wx1.Unicorn.Api.Gateway.Core.Services.Api;
 using Wx1.Unicorn.Api.Gateway.Core.Services.Api.Interfaces;
+using Wx1.Unicorn.Api.Gateway.Core.Services.Interfaces;
 using Wx1.Unicorn.Api.Gateway.Mapper;
 
 namespace Wx1.Unicorn.Api.Gateway.Helpers;
@@ -23,6 +25,7 @@ internal static class ServiceRegistration
         services.AddHttpClient<IApiService, ApiService>();
         services.AddScoped<ITokenService, TokenService>();
         services.AddScoped<ILogisticProgressStatusService, LogisticProgressStatusService>();
+        services.AddScoped<ILocationsService, LocationsService>();
         services.AddMapster();
     }
 }
