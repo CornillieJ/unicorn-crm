@@ -265,9 +265,16 @@ h1, h2, h3, h4, h5, h6 {
     box-shadow: var(--mi-glow);
 }
 
-.btn-primary:hover {
-    background: linear-gradient(45deg, var(--mi-secondary), var(--mi-primary));
+.btn-red-primary {
+    background: var(--mi-accent);
+    border-color: var(--mi-primary);
+    color: var(--mi-dark);
+    box-shadow: var(--mi-glow);
+}
+.btn-red-primary:hover {
     box-shadow: var(--mi-glow-blue);
+    color: var(--mi-white);
+    background: var(--mi-accent);
     transform: translateY(-2px);
 }
 
@@ -294,6 +301,7 @@ h1, h2, h3, h4, h5, h6 {
 .btn-danger:hover {
     background: linear-gradient(45deg, var(--mi-accent), var(--mi-danger));
     box-shadow: var(--mi-danger-hover);
+    color: var(--mi-white);
     transform: translateY(-2px);
 }
 
@@ -304,6 +312,11 @@ h1, h2, h3, h4, h5, h6 {
     box-shadow: var(--mi-glow);
 }
 
+.btn-success:hover {
+    box-shadow: var(--mi-success-alt);
+    transform: translateY(-2px);
+    color: var(--mi-white);
+}
 .btn-info {
     background: linear-gradient(45deg, var(--mi-secondary), var(--mi-info-alt));
     border-color: var(--mi-secondary);
@@ -311,6 +324,11 @@ h1, h2, h3, h4, h5, h6 {
     box-shadow: var(--mi-glow-blue);
 }
 
+.btn-info:hover {
+    box-shadow: var(--mi-info-alt);
+    transform: translateY(-2px);
+    color: var(--mi-white);
+}
 .btn-warning {
     background: linear-gradient(45deg, var(--mi-warning), var(--mi-warning-alt));
     border-color: var(--mi-warning);
@@ -318,6 +336,11 @@ h1, h2, h3, h4, h5, h6 {
     box-shadow: var(--mi-warning-glow);
 }
 
+.btn-warning:hover {
+    box-shadow: var(--mi-warning-alt);
+    transform: translateY(-2px);
+    color: var(--mi-white);
+}
 .btn-accent {
     background: linear-gradient(45deg, var(--mi-accent), var(--mi-accent-alt));
     border-color: var(--mi-accent);
