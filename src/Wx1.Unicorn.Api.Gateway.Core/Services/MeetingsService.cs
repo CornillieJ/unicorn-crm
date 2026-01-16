@@ -11,13 +11,12 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Services
 {
     public class MeetingsService : IMeetingService
     {
-        private readonly ICrmApiService _crmApiService;
         private readonly IPmApiService _pmApiService;
         private readonly ApplicationDbContext _dbContext;
 
-        public MeetingsService(ICrmApiService crmApiService, ApplicationDbContext dbContext)
+        public MeetingsService(IPmApiService pmApiService, ApplicationDbContext dbContext)
         {
-            _crmApiService = crmApiService;
+            _pmApiService = pmApiService;
             _dbContext = dbContext;
         }
 
@@ -25,18 +24,14 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Services
             DepartmentRequestModel department
         )
         {
-            //haal alle people ids uit department
             var peopleIds = department.People?.Select(p => p.Id) ?? [];
 
-            // haal uit de db alle attendees met peopleId in people
             var meetingAttendees = await _dbContext
                 .MeetingAttendees.Where(a => peopleIds.Contains(a.PersonId))
                 .ToListAsync();
 
-            // haal alle meeting ids uit de attendees
             var meetingIds = meetingAttendees.Select(a => a.MeetingId);
 
-            // spreek PmApiService aan met de meetingIds
             return await _pmApiService.GetAsync<IEnumerable<MeetingDto>>(
                 $"meetings/{meetingIds.ToIdsQueryString()}"
             );

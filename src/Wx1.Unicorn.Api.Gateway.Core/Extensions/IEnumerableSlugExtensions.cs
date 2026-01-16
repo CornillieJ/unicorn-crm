@@ -13,7 +13,8 @@
                 return string.Empty;
 
             var queryParts = guids.Select(g => $"{parameterName}={g}");
-            return string.Join("&", queryParts);
+            var queryString = string.Join("&", queryParts);
+            return $"?{queryString}";
         }
     }
 }
