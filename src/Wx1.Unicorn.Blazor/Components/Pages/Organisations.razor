@@ -29,10 +29,28 @@
         </a>
     </div>
 </div>
-<div class="w-25">
+<div class="d-flex justify-content-between align-items-center mb-3">
     <button class="btn btn-primary btn-sm" @onclick="ShowAddOrganisationModal">
         <i class="bi bi-plus-circle"></i> Organisatie Toevoegen
     </button>
+    
+    <div class="btn-group" role="group" aria-label="Filter organisaties">
+        <button type="button" 
+                class="btn @(countryFilter == CountryFilterType.All ? "btn-primary" : "btn-outline-primary")"
+                @onclick="() => countryFilter = CountryFilterType.All">
+            <i class="bi bi-list"></i> Alle
+        </button>
+        <button type="button" 
+                class="btn @(countryFilter == CountryFilterType.WithCountry ? "btn-primary" : "btn-outline-primary")"
+                @onclick="() => countryFilter = CountryFilterType.WithCountry">
+            <i class="bi bi-globe"></i> UniLateraal
+        </button>
+        <button type="button" 
+                class="btn @(countryFilter == CountryFilterType.Multilateral ? "btn-primary" : "btn-outline-primary")"
+                @onclick="() => countryFilter = CountryFilterType.Multilateral">
+            <i class="bi bi-globe2"></i> Multilateraal
+        </button>
+    </div>
 </div>
 @if (loading)
 {
@@ -46,7 +64,7 @@
 else if (organisations != null)
 {
     <div class="row g-4">
-        @foreach (var organisation in organisations)
+        @foreach (var organisation in filteredOrganisations)
         {
             if (selectedOrganisationId is null || organisation.Id == selectedOrganisationId)
             {
@@ -224,6 +242,8 @@ else
 
 @code {
     
+    private enum CountryFilterType { All, WithCountry, Multilateral }
+    
     [SupplyParameterFromQuery] 
     private Guid? OrganisationId { get; set; }
 
@@ -234,6 +254,13 @@ else
     private List<OrganisationTypeModel> organisationTypes = new List<OrganisationTypeModel>();
     private List<CountryModel> countries = new List<CountryModel>();
     private Guid? selectedOrganisationId;
+    private CountryFilterType countryFilter = CountryFilterType.All;
+
+    private IEnumerable<OrganisationModel> filteredOrganisations => organisations?.Where(o =>
+        countryFilter == CountryFilterType.All ||
+        (countryFilter == CountryFilterType.WithCountry && o.CountryId.HasValue) ||
+        (countryFilter == CountryFilterType.Multilateral && !o.CountryId.HasValue)
+    ) ?? Enumerable.Empty<OrganisationModel>();
 
     // Modal state
     private bool showOrganisationModal = false;
