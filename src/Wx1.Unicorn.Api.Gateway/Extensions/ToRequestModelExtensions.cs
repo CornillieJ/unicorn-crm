@@ -1,7 +1,6 @@
 ﻿using Wx1.Unicorn.Api.Contracts.Dtos;
 using Wx1.Unicorn.Api.Contracts.Dtos.Crm;
 using Wx1.Unicorn.Api.Contracts.Dtos.Gateway;
-using Wx1.Unicorn.Api.Gateway.Core.Services.Api.Models.RequestModels;
 using Wx1.Unicorn.Api.Gateway.Core.Services.Models.RequestModels;
 using Wx1.Unicorn.Api.Shared.Services.Models.Interfaces;
 
