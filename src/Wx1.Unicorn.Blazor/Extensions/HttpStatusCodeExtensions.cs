@@ -1,5 +1,6 @@
 ﻿using System.Net;
 using Wx1.Unicorn.Api.Shared;
+
 namespace Wx1.Unicorn.Blazor.Extensions;
 
 public static class HttpStatusCodeExtensions

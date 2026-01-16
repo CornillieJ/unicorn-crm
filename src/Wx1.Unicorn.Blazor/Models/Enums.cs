@@ -8,5 +8,5 @@ public enum DutchWeekDay
     Do,
     Vr,
     Za,
-    Zo
+    Zo,
 }

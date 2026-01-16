@@ -14,28 +14,22 @@ namespace Wx1.Unicorn.Api.Pm.Core.Services;
 public class RequestStatusService : BaseService<RequestStatus>, IRequestStatusService
 {
     private readonly ApplicationDbContext _dbContext;
+
     public RequestStatusService(ApplicationDbContext dbContext)
         : base(dbContext, dbContext.RequestStatuses)
     {
         _dbContext = dbContext;
     }
 
-    protected override IQueryable<RequestStatus> IncludeProperties(
-        IQueryable<RequestStatus> dbSet
-    )
+    protected override IQueryable<RequestStatus> IncludeProperties(IQueryable<RequestStatus> dbSet)
     {
-        return dbSet
-            .Include(rs => rs.Sessions)
-            .AsSplitQuery();
+        return dbSet.Include(rs => rs.Sessions).AsSplitQuery();
     }
 
     public async Task<ResultModel<RequestStatus>> CreateNewAsync(ICreateRequestModel requestModel)
     {
         if (requestModel is not RequestStatusCreateRequestModel createRequestModel)
-            return ResultModel<RequestStatus>.Failure(
-                ErrorType.Forbidden,
-                "Invalid request model"
-            );
+            return ResultModel<RequestStatus>.Failure(ErrorType.Forbidden, "Invalid request model");
 
         if (await DoesEntityAlreadyExist(createRequestModel))
             return ResultModel<RequestStatus>.Failure(
@@ -67,10 +61,7 @@ public class RequestStatusService : BaseService<RequestStatus>, IRequestStatusSe
     public async Task<ResultModel<RequestStatus>> UpdateAsync(IUpdateRequestModel requestModel)
     {
         if (requestModel is not RequestStatusUpdateRequestModel updateRequestModel)
-            return ResultModel<RequestStatus>.Failure(
-                ErrorType.Forbidden,
-                "Invalid request model"
-            );
+            return ResultModel<RequestStatus>.Failure(ErrorType.Forbidden, "Invalid request model");
 
         if (await DoesEntityAlreadyExist(updateRequestModel))
             return ResultModel<RequestStatus>.Failure(
@@ -116,5 +107,4 @@ public class RequestStatusService : BaseService<RequestStatus>, IRequestStatusSe
 
         return await _dbContext.RequestStatuses.AnyAsync(ps => ps.Name == name);
     }
-
 }

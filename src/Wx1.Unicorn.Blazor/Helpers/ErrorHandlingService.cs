@@ -1,6 +1,7 @@
 ﻿using Wx1.Unicorn.Api.Shared;
 using Wx1.Unicorn.Api.Shared.Services.Models.ResultModels;
 using Wx1.Unicorn.Blazor.Exceptions;
+
 namespace Wx1.Unicorn.Blazor.Helpers;
 
 public static class ErrorHandlingService

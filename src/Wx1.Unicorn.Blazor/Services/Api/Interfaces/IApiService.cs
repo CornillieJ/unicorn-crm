@@ -1,4 +1,5 @@
 using Wx1.Unicorn.Api.Shared.Services.Models.ResultModels;
+
 namespace Wx1.Unicorn.Blazor.Services.Api.Interfaces;
 
 public interface IApiService

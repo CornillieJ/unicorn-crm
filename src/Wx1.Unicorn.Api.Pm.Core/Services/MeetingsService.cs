@@ -42,7 +42,7 @@ public class MeetingsService : BaseService<Meeting>, IMeetingsService
             .Include(m => m.SecurityLevel)
             .Include(m => m.Topics)
             .Include(m => m.Sessions)
-            .ThenInclude(s=>s.SessionType)
+            .ThenInclude(s => s.SessionType)
             .AsSplitQuery();
     }
 

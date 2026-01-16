@@ -1,4 +1,5 @@
 ﻿using Wx1.Unicorn.Api.Shared;
+
 namespace Wx1.Unicorn.Blazor.Exceptions;
 
 public class ApiException : Exception

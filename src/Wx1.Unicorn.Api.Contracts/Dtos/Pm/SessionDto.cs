@@ -9,7 +9,7 @@ public class SessionDto : IDto
     public string Description { get; set; }
     public DateTime StartDateTime { get; set; }
     public DateTime EndDateTime { get; set; }
-    
+
     [SwaggerIgnore]
     public SessionTypeDto SessionType { get; set; }
 
