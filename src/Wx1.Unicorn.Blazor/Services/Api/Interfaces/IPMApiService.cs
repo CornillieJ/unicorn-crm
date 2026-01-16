@@ -80,4 +80,3 @@ public interface IPMApiService
     Task<DocumentTypeModel> CreateDocumentTypeAsync(DocumentTypeModel documentTypeModel);
     Task<bool> DeleteDocumentTypeAsync(Guid documentTypeId);
 }
-

@@ -1,5 +1,3 @@
 namespace Wx1.Unicorn.Blazor.Models.Pm;
 
-public class MeetingTypeModel : LookupModel
-{
-}
+public class MeetingTypeModel : LookupModel { }

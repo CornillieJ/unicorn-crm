@@ -3,6 +3,7 @@ using Wx1.Unicorn.Api.Contracts.Dtos.Crm;
 using Wx1.Unicorn.Api.Contracts.Dtos.Pm;
 using Wx1.Unicorn.Blazor.Models.Crm;
 using Wx1.Unicorn.Blazor.Models.Pm;
+
 namespace Wx1.Unicorn.Blazor.Mappers;
 
 public static class MappingConfig
@@ -12,10 +13,14 @@ public static class MappingConfig
         RegisterCrmMappings();
         RegisterPmMappings();
     }
+
     public static void RegisterCrmMappings()
     {
         //Entity to Dto
-        TypeAdapterConfig<CountryModel, CountryDto>.NewConfig().PreserveReference(true).MaxDepth(2);
+        TypeAdapterConfig<CountryModel, CountryDto>
+            .NewConfig()
+            .PreserveReference(true)
+            .MaxDepth(2);
         TypeAdapterConfig<DepartmentModel, DepartmentDto>
             .NewConfig()
             .PreserveReference(true)
@@ -24,7 +29,10 @@ public static class MappingConfig
             .NewConfig()
             .PreserveReference(true)
             .MaxDepth(2);
-        TypeAdapterConfig<Wx1.Unicorn.Blazor.Models.Crm.DocumentTypeModel, Wx1.Unicorn.Api.Contracts.Dtos.Crm.DocumentTypeDto>
+        TypeAdapterConfig<
+            Wx1.Unicorn.Blazor.Models.Crm.DocumentTypeModel,
+            Wx1.Unicorn.Api.Contracts.Dtos.Crm.DocumentTypeDto
+        >
             .NewConfig()
             .PreserveReference(true)
             .MaxDepth(2);
@@ -44,7 +52,13 @@ public static class MappingConfig
             .NewConfig()
             .PreserveReference(true)
             .MaxDepth(2);
-        TypeAdapterConfig<Wx1.Unicorn.Blazor.Models.Crm.DocumentModel,Wx1.Unicorn.Api.Contracts.Dtos.Crm.DocumentDto>.NewConfig().PreserveReference(true).MaxDepth(2);
+        TypeAdapterConfig<
+            Wx1.Unicorn.Blazor.Models.Crm.DocumentModel,
+            Wx1.Unicorn.Api.Contracts.Dtos.Crm.DocumentDto
+        >
+            .NewConfig()
+            .PreserveReference(true)
+            .MaxDepth(2);
         TypeAdapterConfig<HistoryModel, HistoryDto>.NewConfig().PreserveReference(true).MaxDepth(2);
         TypeAdapterConfig<InsightModel, InsightDto>.NewConfig().PreserveReference(true).MaxDepth(2);
         TypeAdapterConfig<LicensePlateModel, LicensePlateDto>
@@ -56,23 +70,34 @@ public static class MappingConfig
             .NewConfig()
             .PreserveReference(true)
             .MaxDepth(2);
-        TypeAdapterConfig<PositionModel, PositionDto>.NewConfig().PreserveReference(true).MaxDepth(2);
-        TypeAdapterConfig<RelationModel, RelationDto>.NewConfig().PreserveReference(true).MaxDepth(2);
+        TypeAdapterConfig<PositionModel, PositionDto>
+            .NewConfig()
+            .PreserveReference(true)
+            .MaxDepth(2);
+        TypeAdapterConfig<RelationModel, RelationDto>
+            .NewConfig()
+            .PreserveReference(true)
+            .MaxDepth(2);
         TypeAdapterConfig<ServiceModel, ServiceDto>.NewConfig().PreserveReference(true).MaxDepth(2);
         TypeAdapterConfig<PersonModel, PersonDto>.NewConfig().PreserveReference(true).MaxDepth(3);
-
 
         //Dto to Entity
         TypeAdapterConfig<CountryDto, CountryModel>.NewConfig();
         TypeAdapterConfig<DepartmentDto, DepartmentModel>.NewConfig();
         TypeAdapterConfig<ClearanceLevelDto, ClearanceLevelModel>.NewConfig();
-        TypeAdapterConfig<Wx1.Unicorn.Api.Contracts.Dtos.Crm.DocumentTypeDto, Wx1.Unicorn.Blazor.Models.Crm.DocumentTypeModel>.NewConfig();
+        TypeAdapterConfig<
+            Wx1.Unicorn.Api.Contracts.Dtos.Crm.DocumentTypeDto,
+            Wx1.Unicorn.Blazor.Models.Crm.DocumentTypeModel
+        >.NewConfig();
         TypeAdapterConfig<HistoryTypeDto, HistoryTypeModel>.NewConfig();
         TypeAdapterConfig<InsightTypeDto, InsightTypeModel>.NewConfig();
         TypeAdapterConfig<OrganisationTypeDto, OrganisationTypeModel>.NewConfig();
         TypeAdapterConfig<PersonDto, PersonModel>.NewConfig();
         TypeAdapterConfig<OrganisationDto, OrganisationModel>.NewConfig();
-        TypeAdapterConfig<Wx1.Unicorn.Api.Contracts.Dtos.Crm.DocumentDto, Wx1.Unicorn.Blazor.Models.Crm.DocumentModel>.NewConfig();
+        TypeAdapterConfig<
+            Wx1.Unicorn.Api.Contracts.Dtos.Crm.DocumentDto,
+            Wx1.Unicorn.Blazor.Models.Crm.DocumentModel
+        >.NewConfig();
         TypeAdapterConfig<HistoryDto, HistoryModel>.NewConfig();
         TypeAdapterConfig<InsightDto, InsightModel>.NewConfig();
         TypeAdapterConfig<LicensePlateDto, LicensePlateModel>.NewConfig();
@@ -81,6 +106,7 @@ public static class MappingConfig
         TypeAdapterConfig<RelationDto, RelationModel>.NewConfig();
         TypeAdapterConfig<ServiceDto, ServiceModel>.NewConfig();
     }
+
     public static void RegisterPmMappings()
     {
         // Entity to Dto
@@ -88,8 +114,17 @@ public static class MappingConfig
             .NewConfig()
             .PreserveReference(true)
             .MaxDepth(2);
-        TypeAdapterConfig<Wx1.Unicorn.Blazor.Models.Pm.DocumentModel, Wx1.Unicorn.Api.Contracts.Dtos.Pm.DocumentDto>.NewConfig().PreserveReference(true).MaxDepth(2);
-        TypeAdapterConfig<Wx1.Unicorn.Blazor.Models.Pm.DocumentTypeModel, Wx1.Unicorn.Api.Contracts.Dtos.Pm.DocumentTypeDto>
+        TypeAdapterConfig<
+            Wx1.Unicorn.Blazor.Models.Pm.DocumentModel,
+            Wx1.Unicorn.Api.Contracts.Dtos.Pm.DocumentDto
+        >
+            .NewConfig()
+            .PreserveReference(true)
+            .MaxDepth(2);
+        TypeAdapterConfig<
+            Wx1.Unicorn.Blazor.Models.Pm.DocumentTypeModel,
+            Wx1.Unicorn.Api.Contracts.Dtos.Pm.DocumentTypeDto
+        >
             .NewConfig()
             .PreserveReference(true)
             .MaxDepth(2);
@@ -132,8 +167,17 @@ public static class MappingConfig
             .NewConfig()
             .PreserveReference(true)
             .MaxDepth(2);
-        TypeAdapterConfig<Wx1.Unicorn.Api.Contracts.Dtos.Pm.DocumentDto, Wx1.Unicorn.Blazor.Models.Pm.DocumentModel>.NewConfig().PreserveReference(true).MaxDepth(2);
-        TypeAdapterConfig<Wx1.Unicorn.Api.Contracts.Dtos.Pm.DocumentTypeDto, Wx1.Unicorn.Blazor.Models.Pm.DocumentTypeModel>
+        TypeAdapterConfig<
+            Wx1.Unicorn.Api.Contracts.Dtos.Pm.DocumentDto,
+            Wx1.Unicorn.Blazor.Models.Pm.DocumentModel
+        >
+            .NewConfig()
+            .PreserveReference(true)
+            .MaxDepth(2);
+        TypeAdapterConfig<
+            Wx1.Unicorn.Api.Contracts.Dtos.Pm.DocumentTypeDto,
+            Wx1.Unicorn.Blazor.Models.Pm.DocumentTypeModel
+        >
             .NewConfig()
             .PreserveReference(true)
             .MaxDepth(2);
@@ -170,8 +214,14 @@ public static class MappingConfig
             .PreserveReference(true)
             .MaxDepth(2);
         TypeAdapterConfig<TopicDto, TopicModel>.NewConfig().PreserveReference(true).MaxDepth(2);
-        TypeAdapterConfig<Wx1.Unicorn.Api.Contracts.Dtos.Pm.DocumentTypeDto, Wx1.Unicorn.Blazor.Models.Pm.DocumentTypeModel>.NewConfig();
-        TypeAdapterConfig<Wx1.Unicorn.Api.Contracts.Dtos.Pm.DocumentDto, Wx1.Unicorn.Blazor.Models.Pm.DocumentModel>.NewConfig();
+        TypeAdapterConfig<
+            Wx1.Unicorn.Api.Contracts.Dtos.Pm.DocumentTypeDto,
+            Wx1.Unicorn.Blazor.Models.Pm.DocumentTypeModel
+        >.NewConfig();
+        TypeAdapterConfig<
+            Wx1.Unicorn.Api.Contracts.Dtos.Pm.DocumentDto,
+            Wx1.Unicorn.Blazor.Models.Pm.DocumentModel
+        >.NewConfig();
         TypeAdapterConfig<ProjectDto, ProjectModel>.NewConfig();
         TypeAdapterConfig<SessionDto, SessionModel>.NewConfig();
         TypeAdapterConfig<MeetingDto, MeetingModel>.NewConfig();

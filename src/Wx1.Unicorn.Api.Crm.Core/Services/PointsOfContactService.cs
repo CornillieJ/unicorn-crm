@@ -142,7 +142,8 @@ public class PointsOfContactService : BaseService<PointOfContact>, IPointsOfCont
                 throw new KeyNotFoundException("PointOfContact not found");
 
             // Check related entities
-            bool isPersonIdEmpty = updateRequestModel.PersonId is null || updateRequestModel.PersonId == Guid.Empty;
+            bool isPersonIdEmpty =
+                updateRequestModel.PersonId is null || updateRequestModel.PersonId == Guid.Empty;
             Person person = null;
             if (!isPersonIdEmpty) //Check person only if provided
             {

@@ -16,7 +16,10 @@ public interface ICrmApiService
     Task<List<OrganisationModel>> GetOrganisationsByCountryAsync(Guid countryId);
     Task<OrganisationModel> GetOrganisationByIdAsync(Guid organisationId);
     Task<OrganisationModel> CreateOrganisationAsync(OrganisationModel organisation);
-    Task<OrganisationModel> UpdateOrganisationAsync(Guid organisationId, OrganisationModel organisation);
+    Task<OrganisationModel> UpdateOrganisationAsync(
+        Guid organisationId,
+        OrganisationModel organisation
+    );
     Task<bool> DeleteOrganisationAsync(Guid organisationId);
 
     // OrganisationType
@@ -90,9 +93,14 @@ public interface ICrmApiService
     Task<AmenityModel> CreateAmenityAsync(AmenityModel amenity);
 
     // LicensePlate
-    Task<List<LicensePlateModel>> CreateNewLicensePlates(Guid personId, List<LicensePlateModel> plates);
+    Task<List<LicensePlateModel>> CreateNewLicensePlates(
+        Guid personId,
+        List<LicensePlateModel> plates
+    );
 
     // PointOfContact
-    Task<PointOfContactModel> UpdatePointOfContactAsync(Guid pointOfContactId, PointOfContactModel pointOfContact);
+    Task<PointOfContactModel> UpdatePointOfContactAsync(
+        Guid pointOfContactId,
+        PointOfContactModel pointOfContact
+    );
 }
-

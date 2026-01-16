@@ -1,18 +1,19 @@
 using MapsterMapper;
 using Wx1.Unicorn.Api.Contracts.Dtos.Crm;
-using Wx1.Unicorn.Blazor.Services.Api.Interfaces;
 using Wx1.Unicorn.Blazor.Exceptions;
 using Wx1.Unicorn.Blazor.Extensions;
 using Wx1.Unicorn.Blazor.Helpers;
 using Wx1.Unicorn.Blazor.Models.Crm;
+using Wx1.Unicorn.Blazor.Services.Api.Interfaces;
 
 namespace Wx1.Unicorn.Blazor.Services.Api;
 
 public class CrmApiService : ApiService, ICrmApiService
 {
     private readonly IMapper _mapper;
-    
-    public CrmApiService(HttpClient httpClient, ITokenService tokenService, IMapper mapper) : base(httpClient, tokenService)
+
+    public CrmApiService(HttpClient httpClient, ITokenService tokenService, IMapper mapper)
+        : base(httpClient, tokenService)
     {
         _mapper = mapper;
     }
@@ -58,7 +59,9 @@ public class CrmApiService : ApiService, ICrmApiService
 
     public async Task<List<OrganisationModel>> GetOrganisationsByCountryAsync(Guid countryId)
     {
-        var result = await GetAsync<List<OrganisationDto>>($"api/countries/{countryId}/organisations");
+        var result = await GetAsync<List<OrganisationDto>>(
+            $"api/countries/{countryId}/organisations"
+        );
         return _mapper.Map<List<OrganisationDto>, List<OrganisationModel>>(result.Data);
     }
 
@@ -75,7 +78,10 @@ public class CrmApiService : ApiService, ICrmApiService
         return _mapper.Map<OrganisationDto, OrganisationModel>(result.Data);
     }
 
-    public async Task<OrganisationModel> UpdateOrganisationAsync(Guid organisationId, OrganisationModel organisation)
+    public async Task<OrganisationModel> UpdateOrganisationAsync(
+        Guid organisationId,
+        OrganisationModel organisation
+    )
     {
         organisation.Id = organisationId;
         var organisationDto = _mapper.Map<OrganisationModel, OrganisationDto>(organisation);
@@ -111,7 +117,9 @@ public class CrmApiService : ApiService, ICrmApiService
 
     public async Task<List<DepartmentModel>> GetDepartmentsByOrganisationAsync(Guid organisationId)
     {
-        var result = await GetAsync<List<DepartmentDto>>($"api/organisations/{organisationId}/departments");
+        var result = await GetAsync<List<DepartmentDto>>(
+            $"api/organisations/{organisationId}/departments"
+        );
         return _mapper.Map<List<DepartmentDto>, List<DepartmentModel>>(result.Data);
     }
 
@@ -128,7 +136,10 @@ public class CrmApiService : ApiService, ICrmApiService
         return _mapper.Map<DepartmentDto, DepartmentModel>(result.Data);
     }
 
-    public async Task<DepartmentModel> UpdateDepartmentAsync(Guid departmentId, DepartmentModel department)
+    public async Task<DepartmentModel> UpdateDepartmentAsync(
+        Guid departmentId,
+        DepartmentModel department
+    )
     {
         department.Id = departmentId;
         var departmentDto = _mapper.Map<DepartmentModel, DepartmentDto>(department);
@@ -216,7 +227,7 @@ public class CrmApiService : ApiService, ICrmApiService
     {
         if (ids == null || !ids.Any())
             return new List<InsightModel>();
-        
+
         var result = await GetAsync<List<InsightDto>>($"api/insights?{ids.ToQueryListString()}");
         return _mapper.Map<List<InsightDto>, List<InsightModel>>(result.Data);
     }
@@ -239,7 +250,7 @@ public class CrmApiService : ApiService, ICrmApiService
 
     public async Task<bool> DeleteInsightAsync(Guid insightId)
     {
-        var result = await DeleteAsync($"api/insights",insightId);
+        var result = await DeleteAsync($"api/insights", insightId);
         return result.IsSuccess;
     }
 
@@ -262,7 +273,7 @@ public class CrmApiService : ApiService, ICrmApiService
 
     public async Task<bool> DeleteInsightTypeAsync(Guid insightTypeId)
     {
-        var result = await DeleteAsync($"api/insighttypes",insightTypeId);
+        var result = await DeleteAsync($"api/insighttypes", insightTypeId);
         return result.IsSuccess;
     }
 
@@ -274,7 +285,7 @@ public class CrmApiService : ApiService, ICrmApiService
     {
         if (ids == null || !ids.Any())
             return new List<HistoryModel>();
-        
+
         var result = await GetAsync<List<HistoryDto>>($"api/histories?{ids.ToQueryListString()}");
         return _mapper.Map<List<HistoryDto>, List<HistoryModel>>(result.Data);
     }
@@ -297,7 +308,7 @@ public class CrmApiService : ApiService, ICrmApiService
 
     public async Task<bool> DeleteHistoryAsync(Guid historyId)
     {
-        var result = await DeleteAsync($"api/histories",historyId);
+        var result = await DeleteAsync($"api/histories", historyId);
         return result.IsSuccess;
     }
 
@@ -320,7 +331,7 @@ public class CrmApiService : ApiService, ICrmApiService
 
     public async Task<bool> DeleteHistoryTypeAsync(Guid historyTypeId)
     {
-        var result = await DeleteAsync($"api/historytypes",historyTypeId);
+        var result = await DeleteAsync($"api/historytypes", historyTypeId);
         return result.IsSuccess;
     }
 
@@ -349,7 +360,7 @@ public class CrmApiService : ApiService, ICrmApiService
     {
         if (ids == null || !ids.Any())
             return new List<DocumentModel>();
-        
+
         var result = await GetAsync<List<DocumentDto>>($"api/documents?{ids.ToQueryListString()}");
         return _mapper.Map<List<DocumentDto>, List<DocumentModel>>(result.Data);
     }
@@ -359,7 +370,7 @@ public class CrmApiService : ApiService, ICrmApiService
         var result = await ErrorHandlingService.TryAsync(async () =>
         {
             TokenService.ApplyTokenToHttpClient(HttpClient);
-            
+
             var response = await HttpClient.PostAsync("api/documents/upload", content);
             if (!response.IsSuccessStatusCode)
                 await HandleErrorResponse(response);
@@ -367,7 +378,7 @@ public class CrmApiService : ApiService, ICrmApiService
         });
         if (result.IsSuccess)
             return _mapper.Map<DocumentDto, DocumentModel>(result.Data);
-        
+
         return null;
     }
 
@@ -452,18 +463,25 @@ public class CrmApiService : ApiService, ICrmApiService
 
     #region LicensePlate
 
-    public async Task<List<LicensePlateModel>> CreateNewLicensePlates(Guid personId, List<LicensePlateModel> plates)
+    public async Task<List<LicensePlateModel>> CreateNewLicensePlates(
+        Guid personId,
+        List<LicensePlateModel> plates
+    )
     {
         var plateDtos = _mapper.Map<List<LicensePlateModel>, List<LicensePlateDto>>(plates);
-        
+
         var allPlatesResult = await GetAsync<List<LicensePlateDto>>("api/licenseplates");
-        if (!allPlatesResult.IsSuccess) return [];
+        if (!allPlatesResult.IsSuccess)
+            return [];
         var personResult = await GetAsync<PersonDto>("api/people", personId);
-        if (!personResult.IsSuccess) return [];
-        
+        if (!personResult.IsSuccess)
+            return [];
+
         var newPlates = plateDtos.Where(p => allPlatesResult.Data.All(lp => lp.Plate != p.Plate));
-        var existingPlates = plateDtos.Where(p => allPlatesResult.Data.Any(lp => lp.Plate == p.Plate));
-        
+        var existingPlates = plateDtos.Where(p =>
+            allPlatesResult.Data.Any(lp => lp.Plate == p.Plate)
+        );
+
         var output = new List<LicensePlateModel>();
 
         foreach (LicensePlateDto plate in newPlates)
@@ -478,10 +496,11 @@ public class CrmApiService : ApiService, ICrmApiService
         foreach (var plate in existingPlates)
         {
             var plateToUpdate = allPlatesResult.Data.FirstOrDefault(p => p.Plate == plate.Plate);
-            if (plateToUpdate is null) continue;
-            
+            if (plateToUpdate is null)
+                continue;
+
             plateToUpdate.People.ToList().Add(personResult.Data);
-            
+
             var putResult = await PutAsync<LicensePlateDto>("api/licenseplates", plateToUpdate);
             if (putResult.IsSuccess)
             {
@@ -496,7 +515,10 @@ public class CrmApiService : ApiService, ICrmApiService
 
     #region PointOfContact
 
-    public async Task<PointOfContactModel> UpdatePointOfContactAsync(Guid pointOfContactId, PointOfContactModel pointOfContact)
+    public async Task<PointOfContactModel> UpdatePointOfContactAsync(
+        Guid pointOfContactId,
+        PointOfContactModel pointOfContact
+    )
     {
         pointOfContact.Id = pointOfContactId;
         var pointOfContactDto = _mapper.Map<PointOfContactModel, PointOfContactDto>(pointOfContact);

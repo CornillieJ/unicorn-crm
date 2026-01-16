@@ -91,11 +91,10 @@ namespace Wx1.Unicorn.Api.Pm.Core.Services
 
             return await ServiceHelper.TryAsync<Event>(async () =>
             {
-                var meetings =
-                    await GetRelatedEntityByIdsAsync(
-                        _dbContext.Meetings,
-                        updateRequestModel.MeetingIds
-                    );
+                var meetings = await GetRelatedEntityByIdsAsync(
+                    _dbContext.Meetings,
+                    updateRequestModel.MeetingIds
+                );
 
                 var project = await GetRelatedEntityByIdAsync(
                     _dbContext.Projects,
@@ -103,8 +102,8 @@ namespace Wx1.Unicorn.Api.Pm.Core.Services
                 );
 
                 //get the entity
-                var eventToUpdate = await _dbContext.Events
-                    .Include(x => x.Meetings)
+                var eventToUpdate = await _dbContext
+                    .Events.Include(x => x.Meetings)
                     .Include(x => x.Project)
                     .FirstOrDefaultAsync(x => x.Id == updateRequestModel.Id);
 

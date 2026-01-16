@@ -1,5 +1,6 @@
 using System.Net.Http.Headers;
 using Wx1.Unicorn.Blazor.Services.Api.Interfaces;
+
 namespace Wx1.Unicorn.Blazor.Services.Api;
 
 public class TokenService : ITokenService

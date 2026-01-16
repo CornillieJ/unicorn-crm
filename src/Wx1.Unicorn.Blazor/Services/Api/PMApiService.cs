@@ -1,18 +1,19 @@
 using MapsterMapper;
 using Wx1.Unicorn.Api.Contracts.Dtos.Pm;
-using Wx1.Unicorn.Blazor.Services.Api.Interfaces;
 using Wx1.Unicorn.Blazor.Exceptions;
 using Wx1.Unicorn.Blazor.Extensions;
 using Wx1.Unicorn.Blazor.Helpers;
 using Wx1.Unicorn.Blazor.Models.Pm;
+using Wx1.Unicorn.Blazor.Services.Api.Interfaces;
 
 namespace Wx1.Unicorn.Blazor.Services.Api;
 
 public class PMApiService : ApiService, IPMApiService
 {
     private readonly IMapper _mapper;
-    
-    public PMApiService(HttpClient httpClient, ITokenService tokenService, IMapper mapper) : base(httpClient, tokenService)
+
+    public PMApiService(HttpClient httpClient, ITokenService tokenService, IMapper mapper)
+        : base(httpClient, tokenService)
     {
         _mapper = mapper;
     }
@@ -208,7 +209,7 @@ public class PMApiService : ApiService, IPMApiService
 
     public async Task<List<SessionModel>> GetSessionsByIdsAsync(List<Guid> sessionIds)
     {
-        if (sessionIds == null || !sessionIds.Any())
+        if (sessionIds == null || sessionIds.Count == 0)
             return new List<SessionModel>();
 
         var queryString = string.Join("&", sessionIds.Select(id => $"ids={id}"));
@@ -276,9 +277,13 @@ public class PMApiService : ApiService, IPMApiService
         return _mapper.Map<List<ProgressStatusDto>, List<ProgressStatusModel>>(result.Data);
     }
 
-    public async Task<ProgressStatusModel> CreateProgressStatusAsync(ProgressStatusModel progressStatusModel)
+    public async Task<ProgressStatusModel> CreateProgressStatusAsync(
+        ProgressStatusModel progressStatusModel
+    )
     {
-        var progressStatusDto = _mapper.Map<ProgressStatusModel, ProgressStatusDto>(progressStatusModel);
+        var progressStatusDto = _mapper.Map<ProgressStatusModel, ProgressStatusDto>(
+            progressStatusModel
+        );
         var result = await PostAsync<ProgressStatusDto>("api/progressstatuses", progressStatusDto);
         return _mapper.Map<ProgressStatusDto, ProgressStatusModel>(result.Data);
     }
@@ -293,9 +298,13 @@ public class PMApiService : ApiService, IPMApiService
         return _mapper.Map<List<RequestStatusDto>, List<RequestStatusModel>>(result.Data);
     }
 
-    public async Task<RequestStatusModel> CreateRequestStatusAsync(RequestStatusModel requestStatusModel)
+    public async Task<RequestStatusModel> CreateRequestStatusAsync(
+        RequestStatusModel requestStatusModel
+    )
     {
-        var requestStatusDto = _mapper.Map<RequestStatusModel, RequestStatusDto>(requestStatusModel);
+        var requestStatusDto = _mapper.Map<RequestStatusModel, RequestStatusDto>(
+            requestStatusModel
+        );
         var result = await PostAsync<RequestStatusDto>("api/requeststatuses", requestStatusDto);
         return _mapper.Map<RequestStatusDto, RequestStatusModel>(result.Data);
     }
@@ -324,7 +333,9 @@ public class PMApiService : ApiService, IPMApiService
     public async Task<List<ClassificationLevelModel>> GetAllClassificationLevelsAsync()
     {
         var result = await GetAsync<List<ClassificationLevelDto>>("api/classificationlevels");
-        return _mapper.Map<List<ClassificationLevelDto>, List<ClassificationLevelModel>>(result.Data);
+        return _mapper.Map<List<ClassificationLevelDto>, List<ClassificationLevelModel>>(
+            result.Data
+        );
     }
 
     #endregion
@@ -346,7 +357,7 @@ public class PMApiService : ApiService, IPMApiService
         var result = await ErrorHandlingService.TryAsync(async () =>
         {
             TokenService.ApplyTokenToHttpClient(HttpClient);
-            
+
             var response = await HttpClient.PostAsync("api/documents/upload", content);
             if (!response.IsSuccessStatusCode)
                 await HandleErrorResponse(response);
@@ -354,7 +365,7 @@ public class PMApiService : ApiService, IPMApiService
         });
         if (result.IsSuccess)
             return _mapper.Map<DocumentDto, DocumentModel>(result.Data);
-        
+
         return null;
     }
 
@@ -374,7 +385,9 @@ public class PMApiService : ApiService, IPMApiService
         return _mapper.Map<List<DocumentTypeDto>, List<DocumentTypeModel>>(result.Data);
     }
 
-    public async Task<DocumentTypeModel> CreateDocumentTypeAsync(DocumentTypeModel documentTypeModel)
+    public async Task<DocumentTypeModel> CreateDocumentTypeAsync(
+        DocumentTypeModel documentTypeModel
+    )
     {
         var documentTypeDto = _mapper.Map<DocumentTypeModel, DocumentTypeDto>(documentTypeModel);
         var result = await PostAsync<DocumentTypeDto>("api/documenttypes", documentTypeDto);
@@ -389,4 +402,3 @@ public class PMApiService : ApiService, IPMApiService
 
     #endregion
 }
-

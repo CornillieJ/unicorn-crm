@@ -195,7 +195,8 @@ public class PeopleService : BaseService<Person>, IPeopleService
 
     private async Task<bool> DoesDepartmentExist(Guid? id)
     {
-        if (id == null || id == Guid.Empty) return true;
+        if (id == null || id == Guid.Empty)
+            return true;
         return await DbContext.Departments.AnyAsync(d => d.Id == id);
     }
 

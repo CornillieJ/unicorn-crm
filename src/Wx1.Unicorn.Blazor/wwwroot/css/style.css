@@ -271,6 +271,7 @@ h1, h2, h3, h4, h5, h6 {
     color: var(--mi-dark);
     box-shadow: var(--mi-glow);
 }
+
 .btn-red-primary:hover {
     box-shadow: var(--mi-glow-blue);
     color: var(--mi-white);
@@ -317,6 +318,7 @@ h1, h2, h3, h4, h5, h6 {
     transform: translateY(-2px);
     color: var(--mi-white);
 }
+
 .btn-info {
     background: linear-gradient(45deg, var(--mi-secondary), var(--mi-info-alt));
     border-color: var(--mi-secondary);
@@ -329,6 +331,7 @@ h1, h2, h3, h4, h5, h6 {
     transform: translateY(-2px);
     color: var(--mi-white);
 }
+
 .btn-warning {
     background: linear-gradient(45deg, var(--mi-warning), var(--mi-warning-alt));
     border-color: var(--mi-warning);
@@ -341,6 +344,7 @@ h1, h2, h3, h4, h5, h6 {
     transform: translateY(-2px);
     color: var(--mi-white);
 }
+
 .btn-accent {
     background: linear-gradient(45deg, var(--mi-accent), var(--mi-accent-alt));
     border-color: var(--mi-accent);
