@@ -55,7 +55,7 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Services.Api
                 return ResultModel<LogisticProgressStatus>.Failure(ErrorType.Forbidden, "Invalid request model");
 
             if (await DoesEntityAlreadyExist(updateRequestModel))
-                return ResultModel<LogisticProgressStatus>.Failure(ErrorType.Conflict, "A logistic progressstatus with this name already exists");
+                return ResultModel<LogisticProgressStatus>.Failure(ErrorType.Conflict, "A logistic progress status with this name already exists");
 
             return await ServiceHelper.TryAsync<LogisticProgressStatus>(async () =>
             {
@@ -64,7 +64,7 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Services.Api
                 );
 
                 if (logisticProgressStatus == null)
-                    throw new KeyNotFoundException("Security level not found");
+                    throw new KeyNotFoundException("Logistic progress status not found");
 
                 logisticProgressStatus.Name = updateRequestModel.Name?.Trim() ?? logisticProgressStatus.Name;
                 logisticProgressStatus.Description = updateRequestModel.Description?.Trim() ?? logisticProgressStatus.Description;
