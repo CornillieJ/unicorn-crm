@@ -260,6 +260,12 @@ public class CrmApiService : ApiService, ICrmApiService
         return _mapper.Map<InsightTypeDto, InsightTypeModel>(result.Data);
     }
 
+    public async Task<bool> DeleteInsightTypeAsync(Guid insightTypeId)
+    {
+        var result = await DeleteAsync($"api/insighttypes",insightTypeId);
+        return result.IsSuccess;
+    }
+
     #endregion
 
     #region History
@@ -310,6 +316,12 @@ public class CrmApiService : ApiService, ICrmApiService
         var historyTypeDto = _mapper.Map<HistoryTypeModel, HistoryTypeDto>(historyType);
         var result = await PostAsync<HistoryTypeDto>("api/historytypes", historyTypeDto);
         return _mapper.Map<HistoryTypeDto, HistoryTypeModel>(result.Data);
+    }
+
+    public async Task<bool> DeleteHistoryTypeAsync(Guid historyTypeId)
+    {
+        var result = await DeleteAsync($"api/historytypes",historyTypeId);
+        return result.IsSuccess;
     }
 
     #endregion

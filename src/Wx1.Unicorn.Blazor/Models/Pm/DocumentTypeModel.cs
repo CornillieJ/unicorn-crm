@@ -1,8 +1,5 @@
 namespace Wx1.Unicorn.Blazor.Models.Pm;
 
-public class DocumentTypeModel : IModel
+public class DocumentTypeModel : LookupModel
 {
-    public Guid Id { get; set; }
-    public string Name { get; set; }
-    public string Description { get; set; }
 }

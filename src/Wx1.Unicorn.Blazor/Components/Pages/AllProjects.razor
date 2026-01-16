@@ -175,59 +175,15 @@ else if (projects != null)
                     </div>
                     <div class="row">
                         <div class="col-md-12">
-                            <div class="mb-3">
-                                <label class="form-label text-primary">Project Type</label>
-                                @if (loadingLookupData)
-                                {
-                                    <div class="text-center">
-                                        <div class="spinner-border spinner-border-sm text-primary" role="status">
-                                            <span class="visually-hidden">Types laden...</span>
-                                        </div>
-                                        <p class="text-muted mt-2">Types laden...</p>
-                                    </div>
-                                }
-                                else if (projectTypes?.Any() == true)
-                                {
-                                    <div class="d-flex flex-wrap gap-2">
-                                        @foreach (var projectType in projectTypes)
-                                        {
-                                            <button type="button"
-                                                    class="btn @(selectedProjectType?.Id == projectType.Id ? "btn-primary" : "btn-outline-primary") btn-sm"
-                                                    @onclick="() => selectedProjectType = projectType">
-                                                <i class="bi bi-tag"></i> @projectType.Name
-                                            </button>
-                                        }
-                                    </div>
-                                }
-                                else
-                                {
-                                    <div class="alert alert-warning">
-                                        <i class="bi bi-exclamation-triangle"></i> Geen project types beschikbaar
-                                    </div>
-                                }
-                                <button type="button"
-                                        class="btn btn-outline-success btn-sm"
-                                        @onclick="() => { showNewProjectTypeInput = !showNewProjectTypeInput; }">
-                                    <i class="bi bi-plus-circle"></i> Nieuw
-                                </button>
-                                @if (showNewProjectTypeInput)
-                                {
-                                    <div class="d-flex gap-2 mt-2">
-                                        <input type="text" class="form-control form-control-sm"
-                                               placeholder="Nieuwe project type naam..."
-                                               @bind="newProjectTypeName"
-                                               style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
-                                        <button type="button" class="btn btn-success btn-sm"
-                                                @onclick="CreateNewProjectType">
-                                            <i class="bi bi-check"></i>
-                                        </button>
-                                        <button type="button" class="btn btn-secondary btn-sm"
-                                                @onclick="CancelNewProjectType">
-                                            <i class="bi bi-x"></i>
-                                        </button>
-                                    </div>
-                                }
-                            </div>
+                            <LookupSelector TItem="ProjectTypeModel"
+                                            Items="projectTypes"
+                                            Title="Project Type"
+                                            IsLoading="loadingLookupData"
+                                            LoadingText="Types laden..."
+                                            EmptyText="Geen project types beschikbaar"
+                                            NewItemPlaceholder="Nieuwe project type naam..."
+                                            @bind-SelectedItem="selectedProjectType"
+                                            OnCreate="HandleCreateProjectType"/>
                             <div class="mb-3">
                                 <label class="form-label text-primary">Voortgang</label>
                                 @if (loadingLookupData)
@@ -402,10 +358,8 @@ else if (projects != null)
     private ClassificationLevelModel? selectedClassificationLevel;
 
     // New item creation state
-    private bool showNewProjectTypeInput = false;
     private bool showNewProgressStatusInput = false;
     private bool showNewRequestStatusInput = false;
-    private string newProjectTypeName = "";
     private string newProgressStatusName = "";
     private string newRequestStatusName = "";
 
@@ -449,10 +403,8 @@ else if (projects != null)
         selectedProgressStatus = null;
         selectedRequestStatus = null;
         selectedClassificationLevel = null;
-        showNewProjectTypeInput = false;
         showNewProgressStatusInput = false;
         showNewRequestStatusInput = false;
-        newProjectTypeName = "";
         newProgressStatusName = "";
         newRequestStatusName = "";
         showAddProjectModal = true;
@@ -510,31 +462,20 @@ else if (projects != null)
         }
     }
 
-    private async Task CreateNewProjectType()
+    private async Task HandleCreateProjectType(string name)
     {
-        if (!string.IsNullOrWhiteSpace(newProjectTypeName))
+        var newProjectType = new ProjectTypeModel { Name = name };
+        var result = await PMApiService.CreateProjectTypeAsync(newProjectType);
+        
+        if (result != null)
         {
-            var newProjectType = new ProjectTypeModel { Name = newProjectTypeName.Trim() };
-            var result = await PMApiService.CreateProjectTypeAsync(newProjectType);
-            
-            if (result != null)
-            {
-                await LoadProjectTypes();
-                selectedProjectType = result;
-                newProjectTypeName = "";
-                showNewProjectTypeInput = false;
-            }
-            else
-            {
-                Console.WriteLine("Project type aanmaken mislukt");
-            }
+            await LoadProjectTypes();
+            selectedProjectType = result;
         }
-    }
-
-    private void CancelNewProjectType()
-    {
-        showNewProjectTypeInput = false;
-        newProjectTypeName = "";
+        else
+        {
+            Console.WriteLine("Project type aanmaken mislukt");
+        }
     }
 
     private async Task CreateNewProgressStatus()

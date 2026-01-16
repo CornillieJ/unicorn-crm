@@ -475,50 +475,16 @@ else
                             @onclick="() => showAddInsightModal = false"></button>
                 </div>
                 <div class="modal-body">
-                    <div class="mb-3">
-                        <label class="form-label text-primary">Type</label>
-                        @if (loadingLookupData)
-                        {
-                            <div class="text-center">
-                                <div class="spinner-border spinner-border-sm text-primary" role="status">
-                                    <span class="visually-hidden">Types laden...</span>
-                                </div>
-                                <p class="text-muted mt-2">Types laden...</p>
-                            </div>
-                        }
-                        else if (insightTypes?.Any() == true)
-                        {
-                            <div class="d-flex flex-wrap gap-2">
-                                @foreach (var insightType in insightTypes)
-                                {
-                                    <button
-                                        class="btn @(selectedInsightType?.Id == insightType.Id ? "btn-primary" : "btn-outline-primary")"
-                                        @onclick="() => selectedInsightType = insightType"
-                                        style="@(selectedInsightType?.Id == insightType.Id ? "border: 2px solid var(--mi-primary) !important;" : "")">
-                                        <i class="bi bi-tag"></i> @insightType.Name
-                                    </button>
-                                }
-                            </div>
-                        }
-                        else
-                        {
-                            <div class="alert alert-warning">
-                                <i class="bi bi-exclamation-triangle"></i> Geen inzicht types beschikbaar
-                            </div>
-                        }
-                        <div class="d-flex flex-wrap gap-2 mt-3">
-                            <div class="mb-3">
-                                <div class="input-group">
-                                    <input type="text" class="form-control" @bind="newInsightTypeText"
-                                           placeholder="Nieuw inzicht type"
-                                           style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
-                                    <button class="btn btn-primary" @onclick="CreateNewInsightType">
-                                        <i class="bi bi-plus-circle"></i>
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                    <LookupSelector TItem="InsightTypeModel"
+                                    Items="insightTypes"
+                                    Title="Type"
+                                    IsLoading="loadingLookupData"
+                                    LoadingText="Types laden..."
+                                    EmptyText="Geen inzicht types beschikbaar"
+                                    NewItemPlaceholder="Nieuw inzicht type"
+                                    @bind-SelectedItem="selectedInsightType"
+                                    OnCreate="HandleCreateInsightType"
+                                    OnDelete="HandleDeleteInsightType"/>
                     <!-- Add New Insight Type -->
                     <div class="mb-3">
                         <label class="form-label text-primary">Inzicht</label>
@@ -551,50 +517,16 @@ else
                             @onclick="() => showAddHistoryModal = false"></button>
                 </div>
                 <div class="modal-body">
-                    <div class="mb-3">
-                        <label class="form-label text-primary">Geschiedenis Type</label>
-                        @if (loadingLookupData)
-                        {
-                            <div class="text-center">
-                                <div class="spinner-border spinner-border-sm text-primary" role="status">
-                                    <span class="visually-hidden">Types laden...</span>
-                                </div>
-                                <p class="text-muted mt-2">Types laden...</p>
-                            </div>
-                        }
-                        else if (historyTypes?.Any() == true)
-                        {
-                            <div class="d-flex flex-wrap gap-2">
-                                @foreach (var historyType in historyTypes)
-                                {
-                                    <button
-                                        class="btn @(selectedHistoryType?.Id == historyType.Id ? "btn-primary" : "btn-outline-primary")"
-                                        @onclick="() => selectedHistoryType = historyType"
-                                        style="@(selectedHistoryType?.Id == historyType.Id ? "border: 2px solid var(--mi-primary) !important;" : "")">
-                                        <i class="bi bi-tag"></i> @historyType.Name
-                                    </button>
-                                }
-                            </div>
-                        }
-                        else
-                        {
-                            <div class="alert alert-warning">
-                                <i class="bi bi-exclamation-triangle"></i> Geen geschiedenis types beschikbaar
-                            </div>
-                        }
-                        <div class="d-flex flex-wrap gap-2 mt-3">
-                            <div class="mb-3">
-                                <div class="input-group">
-                                    <input type="text" class="form-control w-50" @bind="newHistoryTypeText"
-                                           placeholder="Nieuw geschiedenis type"
-                                           style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
-                                    <button class="btn btn-primary" @onclick="CreateNewHistoryType">
-                                        <i class="bi bi-plus-circle"></i>
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                    <LookupSelector TItem="HistoryTypeModel"
+                                    Items="historyTypes"
+                                    Title="Geschiedenis Type"
+                                    IsLoading="loadingLookupData"
+                                    LoadingText="Types laden..."
+                                    EmptyText="Geen geschiedenis types beschikbaar"
+                                    NewItemPlaceholder="Nieuw geschiedenis type"
+                                    @bind-SelectedItem="selectedHistoryType"
+                                    OnCreate="HandleCreateHistoryType"
+                                    OnDelete="HandleDeleteHistoryType"/>
                     <!-- Add New History Type -->
                     <div class="mb-3">
                         <label class="form-label text-primary">Titel</label>
@@ -644,41 +576,14 @@ else
                             @onclick="() => showEditInsightModal = false"></button>
                 </div>
                 <div class="modal-body">
-                    <div class="mb-3">
-                        <label class="form-label text-primary">Type</label>
-                        @if (insightTypes?.Any() == true)
-                        {
-                            <div class="d-flex flex-wrap gap-2">
-                                @foreach (var insightType in insightTypes)
-                                {
-                                    <button
-                                        class="btn @(selectedEditInsightType?.Id == insightType.Id ? "btn-primary" : "btn-outline-primary")"
-                                        @onclick="() => selectedEditInsightType = insightType"
-                                        style="@(selectedEditInsightType?.Id == insightType.Id ? "border: 2px solid var(--mi-primary) !important;" : "")">
-                                        <i class="bi bi-tag"></i> @insightType.Name
-                                    </button>
-                                }
-                            </div>
-                        }
-                        else
-                        {
-                            <div class="alert alert-warning">
-                                <i class="bi bi-exclamation-triangle"></i> Geen inzicht types beschikbaar
-                            </div>
-                        }
-                        <div class="d-flex flex-wrap gap-2 mt-3">
-                            <div class="mb-3">
-                                <div class="input-group">
-                                    <input type="text" class="form-control" @bind="newInsightTypeText"
-                                           placeholder="Nieuw inzicht type"
-                                           style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
-                                    <button class="btn btn-primary" @onclick="CreateNewInsightType">
-                                        <i class="bi bi-plus-circle"></i>
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                    <LookupSelector TItem="InsightTypeModel"
+                                    Items="insightTypes"
+                                    Title="Type"
+                                    EmptyText="Geen inzicht types beschikbaar"
+                                    NewItemPlaceholder="Nieuw inzicht type"
+                                    @bind-SelectedItem="selectedEditInsightType"
+                                    OnCreate="HandleCreateInsightType"
+                                    OnDelete="HandleDeleteInsightType"/>
                     <div class="mb-3">
                         <label class="form-label text-primary">Inzicht</label>
                         <textarea class="form-control" @bind="editInsight.Content" rows="3"
@@ -710,41 +615,14 @@ else
                             @onclick="() => showEditHistoryModal = false"></button>
                 </div>
                 <div class="modal-body">
-                    <div class="mb-3">
-                        <label class="form-label text-primary">Geschiedenis Type</label>
-                        @if (historyTypes?.Any() == true)
-                        {
-                            <div class="d-flex flex-wrap gap-2">
-                                @foreach (var historyType in historyTypes)
-                                {
-                                    <button
-                                        class="btn @(selectedEditHistoryType?.Id == historyType.Id ? "btn-primary" : "btn-outline-primary")"
-                                        @onclick="() => selectedEditHistoryType = historyType"
-                                        style="@(selectedEditHistoryType?.Id == historyType.Id ? "border: 2px solid var(--mi-primary) !important;" : "")">
-                                        <i class="bi bi-tag"></i> @historyType.Name
-                                    </button>
-                                }
-                            </div>
-                        }
-                        else
-                        {
-                            <div class="alert alert-warning">
-                                <i class="bi bi-exclamation-triangle"></i> Geen geschiedenis types beschikbaar
-                            </div>
-                        }
-                        <div class="d-flex flex-wrap gap-2 mt-3">
-                            <div class="mb-3">
-                                <div class="input-group">
-                                    <input type="text" class="form-control" @bind="newHistoryTypeText"
-                                           placeholder="Nieuw geschiedenis type"
-                                           style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
-                                    <button class="btn btn-primary" @onclick="CreateNewHistoryType">
-                                        <i class="bi bi-plus-circle"></i>
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                    <LookupSelector TItem="HistoryTypeModel"
+                                    Items="historyTypes"
+                                    Title="Geschiedenis Type"
+                                    EmptyText="Geen geschiedenis types beschikbaar"
+                                    NewItemPlaceholder="Nieuw geschiedenis type"
+                                    @bind-SelectedItem="selectedEditHistoryType"
+                                    OnCreate="HandleCreateHistoryType"
+                                    OnDelete="HandleDeleteHistoryType"/>
                     <div class="mb-3">
                         <label class="form-label text-primary">Titel</label>
                         <textarea class="form-control" @bind="editHistory.Title" rows="1"
@@ -1078,7 +956,6 @@ else
 
     // New insight
     private InsightModel newInsight = new InsightModel();
-    private string newInsightTypeName = "";
     private InsightTypeModel selectedInsightType = null;
 
     // Edit insight
@@ -1087,7 +964,6 @@ else
 
     // New history
     private HistoryModel newHistory = new HistoryModel();
-    private string newHistoryTypeName = "";
     private HistoryTypeModel selectedHistoryType = null;
 
     // Edit history
@@ -1112,8 +988,6 @@ else
     private List<LicensePlateModel> licensePlates = new List<LicensePlateModel>();
     private string newLicensePlateText = "";
     private string newPositionText = "";
-    private string newInsightTypeText = "";
-    private string newHistoryTypeText = "";
     private string newDocumentTypeText = "";
     private DocumentTypeModel selectedDocumentType = null;
 
@@ -1370,7 +1244,7 @@ else
     private void ShowAddInsightModal()
     {
         newInsight = new InsightModel();
-        newInsightTypeName = "";
+        selectedInsightType = null;
         showAddInsightModal = true;
     }
 
@@ -1715,19 +1589,17 @@ else
             Console.WriteLine($"Verwijderen fout: {ex.Message}");
         }
     }
-    private async Task CreateNewInsightType()
-    {
-        if (string.IsNullOrWhiteSpace(newInsightTypeText)) return;
 
+    private async Task HandleCreateInsightType(string name)
+    {
         try
         {
-            var newInsightType = new InsightTypeModel { Name = newInsightTypeText.Trim() };
+            var newInsightType = new InsightTypeModel { Name = name };
             var result = await CrmApiService.CreateInsightTypeAsync(newInsightType);
 
             if (result != null)
             {
                 insightTypes.Add(result);
-                newInsightTypeText = "";
             }
             else
             {
@@ -1739,19 +1611,17 @@ else
             Console.WriteLine($"Inzicht type aanmaken fout: {ex.Message}");
         }
     }
-    private async Task CreateNewHistoryType()
-    {
-        if (string.IsNullOrWhiteSpace(newHistoryTypeText)) return;
 
+    private async Task HandleCreateHistoryType(string name)
+    {
         try
         {
-            var newHistoryType = new HistoryTypeModel { Name = newHistoryTypeText.Trim() };
+            var newHistoryType = new HistoryTypeModel { Name = name };
             var result = await CrmApiService.CreateHistoryTypeAsync(newHistoryType);
 
             if (result != null)
             {
                 historyTypes.Add(result);
-                newHistoryTypeText = "";
             }
             else
             {
@@ -1761,6 +1631,54 @@ else
         catch (Exception ex)
         {
             Console.WriteLine($"Geschiedenis type aanmaken fout: {ex.Message}");
+        }
+    }
+
+    private async Task HandleDeleteInsightType(InsightTypeModel insightType)
+    {
+        try
+        {
+            var success = await CrmApiService.DeleteInsightTypeAsync(insightType.Id);
+            if (success)
+            {
+                insightTypes.Remove(insightType);
+                if (selectedInsightType?.Id == insightType.Id)
+                    selectedInsightType = null;
+                if (selectedEditInsightType?.Id == insightType.Id)
+                    selectedEditInsightType = null;
+            }
+            else
+            {
+                Console.WriteLine("Inzicht type verwijderen mislukt");
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Inzicht type verwijderen fout: {ex.Message}");
+        }
+    }
+
+    private async Task HandleDeleteHistoryType(HistoryTypeModel historyType)
+    {
+        try
+        {
+            var success = await CrmApiService.DeleteHistoryTypeAsync(historyType.Id);
+            if (success)
+            {
+                historyTypes.Remove(historyType);
+                if (selectedHistoryType?.Id == historyType.Id)
+                    selectedHistoryType = null;
+                if (selectedEditHistoryType?.Id == historyType.Id)
+                    selectedEditHistoryType = null;
+            }
+            else
+            {
+                Console.WriteLine("Geschiedenis type verwijderen mislukt");
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Geschiedenis type verwijderen fout: {ex.Message}");
         }
     }
 

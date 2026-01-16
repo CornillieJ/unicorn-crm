@@ -52,6 +52,7 @@ public interface ICrmApiService
     // InsightType
     Task<List<InsightTypeModel>> GetAllInsightTypesAsync();
     Task<InsightTypeModel> CreateInsightTypeAsync(InsightTypeModel insightType);
+    Task<bool> DeleteInsightTypeAsync(Guid insightTypeId);
 
     // History
     Task<List<HistoryModel>> GetHistoriesByIdsAsync(IEnumerable<Guid> ids);
@@ -62,6 +63,7 @@ public interface ICrmApiService
     // HistoryType
     Task<List<HistoryTypeModel>> GetAllHistoryTypesAsync();
     Task<HistoryTypeModel> CreateHistoryTypeAsync(HistoryTypeModel historyType);
+    Task<bool> DeleteHistoryTypeAsync(Guid historyTypeId);
 
     // Position
     Task<List<PositionModel>> GetAllPositionsAsync();
