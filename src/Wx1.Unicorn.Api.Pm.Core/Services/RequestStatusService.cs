@@ -23,7 +23,12 @@ public class RequestStatusService : BaseService<RequestStatus>, IRequestStatusSe
 
     protected override IQueryable<RequestStatus> IncludeProperties(IQueryable<RequestStatus> dbSet)
     {
-        return dbSet.Include(rs => rs.Sessions).AsSplitQuery();
+        return dbSet
+            .Include(rs => rs.Projects)
+            .Include(rs => rs.Meetings)
+            .Include(rs => rs.Sessions)
+            .Include(rs => rs.Events)
+            .AsSplitQuery();
     }
 
     public async Task<ResultModel<RequestStatus>> CreateNewAsync(ICreateRequestModel requestModel)
@@ -39,9 +44,21 @@ public class RequestStatusService : BaseService<RequestStatus>, IRequestStatusSe
 
         return await ServiceHelper.TryAsync<RequestStatus>(async () =>
         {
+            var projects = await GetRelatedEntityByIdsAsync(
+                _dbContext.Projects,
+                createRequestModel.ProjectIds
+            );
+            var meetings = await GetRelatedEntityByIdsAsync(
+                _dbContext.Meetings,
+                createRequestModel.MeetingIds
+            );
             var sessions = await GetRelatedEntityByIdsAsync(
                 _dbContext.Sessions,
                 createRequestModel.SessionIds
+            );
+            var events = await GetRelatedEntityByIdsAsync(
+                _dbContext.Events,
+                createRequestModel.EventIds
             );
             var requestStatus = new RequestStatus()
             {
@@ -49,7 +66,10 @@ public class RequestStatusService : BaseService<RequestStatus>, IRequestStatusSe
                 Description = createRequestModel.Description?.Trim(),
                 CreatedAt = DateTime.UtcNow,
                 UpdatedAt = DateTime.UtcNow,
+                Projects = projects ?? [],
+                Meetings = meetings ?? [],
                 Sessions = sessions ?? [],
+                Events = events ?? [],
             };
 
             var entry = await _dbContext.RequestStatuses.AddAsync(requestStatus);
@@ -76,19 +96,34 @@ public class RequestStatusService : BaseService<RequestStatus>, IRequestStatusSe
                 .Include(requestStatus => requestStatus.Meetings)
                 .Include(requestStatus => requestStatus.Sessions)
                 .Include(requestStatus => requestStatus.Events)
-                .FirstOrDefaultAsync(ps => ps.Id == updateRequestModel.Id);
+                .FirstOrDefaultAsync(rs => rs.Id == updateRequestModel.Id);
 
             if (requestStatus == null)
                 throw new KeyNotFoundException("Request status not found");
 
+            var projects = await GetRelatedEntityByIdsAsync(
+                _dbContext.Projects,
+                updateRequestModel.ProjectIds
+            );
+            var meetings = await GetRelatedEntityByIdsAsync(
+                _dbContext.Meetings,
+                updateRequestModel.MeetingIds
+            );
             var sessions = await GetRelatedEntityByIdsAsync(
                 _dbContext.Sessions,
                 updateRequestModel.SessionIds
             );
+            var events = await GetRelatedEntityByIdsAsync(
+                _dbContext.Events,
+                updateRequestModel.EventIds
+            );
 
             requestStatus.Name = updateRequestModel.Name?.Trim();
             requestStatus.Description = updateRequestModel.Description?.Trim();
+            requestStatus.Projects = projects ?? requestStatus.Projects;
+            requestStatus.Meetings = meetings ?? requestStatus.Meetings;
             requestStatus.Sessions = sessions ?? requestStatus.Sessions;
+            requestStatus.Events = events ?? requestStatus.Events;
             requestStatus.UpdatedAt = DateTime.UtcNow;
 
             var entry = _dbContext.RequestStatuses.Update(requestStatus);
@@ -101,10 +136,10 @@ public class RequestStatusService : BaseService<RequestStatus>, IRequestStatusSe
     {
         string name = requestModel.Name?.Trim();
         if (requestModel is RequestStatusUpdateRequestModel updateRequestModel)
-            return await _dbContext.RequestStatuses.AnyAsync(ps =>
-                ps.Name == name && ps.Id != updateRequestModel.Id
+            return await _dbContext.RequestStatuses.AnyAsync(rs =>
+                rs.Name == name && rs.Id != updateRequestModel.Id
             );
 
-        return await _dbContext.RequestStatuses.AnyAsync(ps => ps.Name == name);
+        return await _dbContext.RequestStatuses.AnyAsync(rs => rs.Name == name);
     }
 }

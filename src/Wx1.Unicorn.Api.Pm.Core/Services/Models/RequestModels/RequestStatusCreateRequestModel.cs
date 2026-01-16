@@ -6,5 +6,8 @@ public class RequestStatusCreateRequestModel : ICreateRequestModel
 {
     public string Name { get; set; }
     public string Description { get; set; }
+    public IEnumerable<Guid> ProjectIds { get; set; }
+    public IEnumerable<Guid> EventIds { get; set; }
+    public IEnumerable<Guid> MeetingIds { get; set; }
     public IEnumerable<Guid> SessionIds { get; set; }
 }
