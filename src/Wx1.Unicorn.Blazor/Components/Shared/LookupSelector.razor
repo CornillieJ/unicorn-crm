@@ -25,18 +25,17 @@
                      @onmouseenter="() => hoveredItemId = item.Id"
                      @onmouseleave="() => hoveredItemId = null">
                     <button type="button"
-                            class="btn @(SelectedItem?.Id == item.Id ? "btn-primary" : "btn-outline-primary") btn-sm"
+                            class="btn-lookup btn @(SelectedItem?.Id == item.Id ? "btn-primary" : "btn-outline-primary") btn-sm"
                             @onclick="() => SelectItem(item)">
                         <i class="@Icon"></i> @item.Name
                     </button>
                     @if (OnDelete.HasDelegate && hoveredItemId == item.Id)
                     {
                         <button type="button"
-                                class="btn btn-danger btn-sm position-absolute delete-btn"
-                                style="top: -8px; right: -8px; padding: 0 4px; font-size: 0.65rem; line-height: 1.2; border-radius: 50%;"
+                                class="btn btn-dark text-white btn-sm position-absolute delete-btn"
                                 @onclick="() => DeleteItem(item)"
                                 @onclick:stopPropagation="true">
-                            <i class="bi bi-x"></i>
+                            <i class="bi bi-trash"></i>
                         </button>
                     }
                 </div>

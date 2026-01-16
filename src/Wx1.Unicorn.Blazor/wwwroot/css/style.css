@@ -355,6 +355,19 @@ h1, h2, h3, h4, h5, h6 {
     box-shadow: var(--mi-secondary-glow);
 }
 
+.btn-lookup{
+    padding-right: 2.5rem !important;
+}
+
+.delete-btn{
+    right: 0;
+    border: var(--mi-dark);
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--mi-white) !important;
+    background: var(--mi-danger) !important;
+}
+
 /* Cards and panels */
 .card, .bg-light, .bg-white {
     background: linear-gradient(135deg, var(--mi-light) 0%, var(--mi-lighter) 100%) !important;
