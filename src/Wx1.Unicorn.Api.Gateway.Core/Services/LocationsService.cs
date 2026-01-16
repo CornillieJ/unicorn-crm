@@ -1,9 +1,9 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Wx1.Unicorn.Api.Gateway.Core.Data;
 using Wx1.Unicorn.Api.Gateway.Core.Entities;
-using Wx1.Unicorn.Api.Gateway.Core.Services.Api.Base;
-using Wx1.Unicorn.Api.Gateway.Core.Services.Api.Models.RequestModels;
+using Wx1.Unicorn.Api.Gateway.Core.Services.Base;
 using Wx1.Unicorn.Api.Gateway.Core.Services.Interfaces;
+using Wx1.Unicorn.Api.Gateway.Core.Services.Models.RequestModels;
 using Wx1.Unicorn.Api.Shared;
 using Wx1.Unicorn.Api.Shared.Helpers;
 using Wx1.Unicorn.Api.Shared.Services.Models.Interfaces;

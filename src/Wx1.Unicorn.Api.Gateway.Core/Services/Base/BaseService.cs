@@ -5,7 +5,7 @@ using Wx1.Unicorn.Api.Shared.Entities.Base;
 using Wx1.Unicorn.Api.Shared.Helpers;
 using Wx1.Unicorn.Api.Shared.Services.Models.ResultModels;
 
-namespace Wx1.Unicorn.Api.Gateway.Core.Services.Api.Base
+namespace Wx1.Unicorn.Api.Gateway.Core.Services.Base
 {
     public class BaseService<T> : BaseServiceBareBones<T>
         where T : BaseEntity
@@ -31,7 +31,7 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Services.Api.Base
         /// <returns>ResultModel containing the entity if found</returns>
         public async Task<ResultModel<T>> GetByIdAsync(Guid id)
         {
-            return await ServiceHelper.TryAsync<T>(async () =>
+            return await ServiceHelper.TryAsync(async () =>
             {
                 return await IncludePropertiesForSome(DbSet).FirstOrDefaultAsync(x => x.Id == id);
             });
