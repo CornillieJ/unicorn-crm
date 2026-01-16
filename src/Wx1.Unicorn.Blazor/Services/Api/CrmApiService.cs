@@ -158,7 +158,7 @@ public class CrmApiService : ApiService, ICrmApiService
         return _mapper.Map<List<PersonDto>, List<PersonModel>>(result.Data);
     }
 
-    public async Task<List<PersonModel>> GetPeopleByIdAsync(IEnumerable<Guid> ids)
+    public async Task<List<PersonModel>> GetPeopleByIdsAsync(IEnumerable<Guid> ids)
     {
         var result = await GetAsync<List<PersonDto>>($"api/people?{ids.ToQueryListString()}");
         return _mapper.Map<List<PersonDto>, List<PersonModel>>(result.Data);
@@ -212,6 +212,15 @@ public class CrmApiService : ApiService, ICrmApiService
 
     #region Insight
 
+    public async Task<List<InsightModel>> GetInsightsByIdsAsync(IEnumerable<Guid> ids)
+    {
+        if (ids == null || !ids.Any())
+            return new List<InsightModel>();
+        
+        var result = await GetAsync<List<InsightDto>>($"api/insights?{ids.ToQueryListString()}");
+        return _mapper.Map<List<InsightDto>, List<InsightModel>>(result.Data);
+    }
+
     public async Task<InsightModel> AddInsightAsync(Guid personId, InsightModel insight)
     {
         insight.PersonId = personId;
@@ -254,6 +263,15 @@ public class CrmApiService : ApiService, ICrmApiService
     #endregion
 
     #region History
+
+    public async Task<List<HistoryModel>> GetHistoriesByIdsAsync(IEnumerable<Guid> ids)
+    {
+        if (ids == null || !ids.Any())
+            return new List<HistoryModel>();
+        
+        var result = await GetAsync<List<HistoryDto>>($"api/histories?{ids.ToQueryListString()}");
+        return _mapper.Map<List<HistoryDto>, List<HistoryModel>>(result.Data);
+    }
 
     public async Task<HistoryModel> AddHistoryAsync(Guid personId, HistoryModel history)
     {
@@ -314,6 +332,15 @@ public class CrmApiService : ApiService, ICrmApiService
     #endregion
 
     #region Document
+
+    public async Task<List<DocumentModel>> GetDocumentsByIdsAsync(IEnumerable<Guid> ids)
+    {
+        if (ids == null || !ids.Any())
+            return new List<DocumentModel>();
+        
+        var result = await GetAsync<List<DocumentDto>>($"api/documents?{ids.ToQueryListString()}");
+        return _mapper.Map<List<DocumentDto>, List<DocumentModel>>(result.Data);
+    }
 
     public async Task<DocumentModel> UploadDocumentAsync(MultipartFormDataContent content)
     {

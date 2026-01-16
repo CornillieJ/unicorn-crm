@@ -1,12 +1,12 @@
 @page "/Person/{personId}"
 @using Wx1.Unicorn.Blazor.Models.Crm
-@using Wx1.Unicorn.Api.Shared
 @using Wx1.Unicorn.Blazor.Services.Api.Interfaces
 @inject ICrmApiService CrmApiService
 @inject NavigationManager NavigationManager
 @inject IConfiguration Configuration
 
 <PageTitle>Persoon Details</PageTitle>
+
 
 <div class="intelligence-header d-flex justify-content-between align-items-center">
     <h3 class="glow-text mb-0"><i class="bi bi-person-badge"></i> PERSOONLIJKE INFO</h3>
@@ -26,6 +26,7 @@
         <a class="btn btn-outline-warning" href="/People">
             <i class="bi bi-people"></i> Personen
         </a>
+       
         <a class="btn btn-outline-secondary" href="/">
             <i class="bi bi-house"></i> Home
         </a>
@@ -162,12 +163,25 @@ else if (person != null)
                                 {
                                     <div class="border rounded p-2 mb-2"
                                          style="border-color: var(--mi-primary) !important;">
-                                        @if (insight.Type != null)
-                                        {
-                                            <div class="d-flex justify-content-between align-items-start">
-                                                <strong class="text-primary">@insight.Type?.Name</strong>
+                                        <div class="d-flex justify-content-between align-items-start">
+
+                                            <strong class="text-primary">
+                                                @if (!string.IsNullOrWhiteSpace(insight.Type?.Name))
+                                                {
+                                                    @insight.Type.Name
+                                                }
+                                            </strong>
+                                            <div class="d-flex gap-1">
+                                                <button class="btn btn-sm btn-link text-primary p-0"
+                                                        @onclick="() => ShowEditInsightModal(insight)" title="Bewerken">
+                                                    <i class="bi bi-pencil"></i>
+                                                </button>
+                                                <button class="btn btn-sm btn-link text-danger p-0"
+                                                        @onclick="() => DeleteInsight(insight.Id)" title="Verwijderen">
+                                                    <i class="bi bi-trash"></i>
+                                                </button>
                                             </div>
-                                        }
+                                        </div>
                                         <p class="mb-0 mt-2">@insight.Content</p>
                                     </div>
                                 }
@@ -202,7 +216,26 @@ else if (person != null)
                                          style="border-color: var(--mi-primary) !important;">
                                         <div class="border rounded p-2 mb-2"
                                              style="border-color: var(--mi-primary) !important;">
-                                            <h6 class="text-primary mb-2">@history.HistoryType</h6>
+                                            <div class="d-flex justify-content-between align-items-start">
+                                                <strong class="text-primary">
+                                                    @if (!string.IsNullOrWhiteSpace(history.HistoryType?.Name))
+                                                    {
+                                                        @history.HistoryType.Name
+                                                    }
+                                                </strong>
+                                                <div class="d-flex gap-1">
+                                                    <button class="btn btn-sm btn-link text-primary p-0"
+                                                            @onclick="() => ShowEditHistoryModal(history)"
+                                                            title="Bewerken">
+                                                        <i class="bi bi-pencil"></i>
+                                                    </button>
+                                                    <button class="btn btn-sm btn-link text-danger p-0"
+                                                            @onclick="() => DeleteHistory(history.Id)"
+                                                            title="Verwijderen">
+                                                        <i class="bi bi-trash"></i>
+                                                    </button>
+                                                </div>
+                                            </div>
                                             <p class="mb-0">@history.Description</p>
                                             <small class="text-muted">@history.StartDate.ToString("dd-MM-yyyy")</small>
                                             <small class="text-muted">-</small>
@@ -301,23 +334,26 @@ else if (person != null)
                                 @foreach (var connectedPerson in connectedPeople)
                                 {
                                     <div class="col-md-4 col-lg-3 mb-3">
-                                        <div class="card h-100" style="background: var(--mi-darker); border: 1px solid var(--mi-primary);">
+                                        <div class="card h-100"
+                                             style="background: var(--mi-darker); border: 1px solid var(--mi-primary);">
                                             <div class="card-body text-center">
-                                                <div class="bg-dark rounded-circle d-inline-flex align-items-center justify-content-center mb-2"
-                                                     style="width: 60px; height: 60px; border: 2px solid var(--mi-primary);">
+                                                <div
+                                                    class="bg-dark rounded-circle d-inline-flex align-items-center justify-content-center mb-2"
+                                                    style="width: 60px; height: 60px; border: 2px solid var(--mi-primary);">
                                                     <i class="bi bi-person-fill fs-4 text-primary"></i>
                                                 </div>
                                                 <h6 class="card-title glow-text mb-1">@connectedPerson.FirstName @connectedPerson.LastName</h6>
                                                 @if (!string.IsNullOrEmpty(connectedPerson.Email))
                                                 {
-                                                    <small class="text-muted d-block text-truncate">@connectedPerson.Email</small>
+                                                    <small
+                                                        class="text-muted d-block text-truncate">@connectedPerson.Email</small>
                                                 }
                                                 <div class="mt-2">
-                                                    <button class="btn btn-outline-primary btn-sm me-1" 
+                                                    <button class="btn btn-outline-primary btn-sm me-1"
                                                             @onclick="() => NavigateToPerson(connectedPerson.Id)">
                                                         <i class="bi bi-eye"></i>
                                                     </button>
-                                                    <button class="btn btn-outline-danger btn-sm" 
+                                                    <button class="btn btn-outline-danger btn-sm"
                                                             @onclick="() => RemoveConnection(connectedPerson.Id)">
                                                         <i class="bi bi-trash"></i>
                                                     </button>
@@ -596,6 +632,155 @@ else
     </div>
 }
 
+<!-- Edit Insight Modal -->
+@if (showEditInsightModal)
+{
+    <div class="modal fade show d-block" tabindex="-1" style="background-color: rgba(0,0,0,0.5);">
+        <div class="modal-dialog">
+            <div class="modal-content" style="background: var(--mi-light); border: 1px solid var(--mi-primary);">
+                <div class="modal-header">
+                    <h5 class="modal-title glow-text"><i class="bi bi-pencil"></i> Inzicht Bewerken</h5>
+                    <button type="button" class="btn-close btn-close-white"
+                            @onclick="() => showEditInsightModal = false"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label text-primary">Type</label>
+                        @if (insightTypes?.Any() == true)
+                        {
+                            <div class="d-flex flex-wrap gap-2">
+                                @foreach (var insightType in insightTypes)
+                                {
+                                    <button
+                                        class="btn @(selectedEditInsightType?.Id == insightType.Id ? "btn-primary" : "btn-outline-primary")"
+                                        @onclick="() => selectedEditInsightType = insightType"
+                                        style="@(selectedEditInsightType?.Id == insightType.Id ? "border: 2px solid var(--mi-primary) !important;" : "")">
+                                        <i class="bi bi-tag"></i> @insightType.Name
+                                    </button>
+                                }
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="alert alert-warning">
+                                <i class="bi bi-exclamation-triangle"></i> Geen inzicht types beschikbaar
+                            </div>
+                        }
+                        <div class="d-flex flex-wrap gap-2 mt-3">
+                            <div class="mb-3">
+                                <div class="input-group">
+                                    <input type="text" class="form-control" @bind="newInsightTypeText"
+                                           placeholder="Nieuw inzicht type"
+                                           style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+                                    <button class="btn btn-primary" @onclick="CreateNewInsightType">
+                                        <i class="bi bi-plus-circle"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label text-primary">Inzicht</label>
+                        <textarea class="form-control" @bind="editInsight.Content" rows="3"
+                                  style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" @onclick="() => showEditInsightModal = false">
+                        Annuleren
+                    </button>
+                    <button type="button" class="btn btn-primary" @onclick="SaveEditInsight">
+                        <i class="bi bi-check-circle"></i> Opslaan
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+<!-- Edit History Modal -->
+@if (showEditHistoryModal)
+{
+    <div class="modal fade show d-block" tabindex="-1" style="background-color: rgba(0,0,0,0.5);">
+        <div class="modal-dialog">
+            <div class="modal-content" style="background: var(--mi-light); border: 1px solid var(--mi-primary);">
+                <div class="modal-header">
+                    <h5 class="modal-title glow-text"><i class="bi bi-pencil"></i> Geschiedenis Bewerken</h5>
+                    <button type="button" class="btn-close btn-close-white"
+                            @onclick="() => showEditHistoryModal = false"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label text-primary">Geschiedenis Type</label>
+                        @if (historyTypes?.Any() == true)
+                        {
+                            <div class="d-flex flex-wrap gap-2">
+                                @foreach (var historyType in historyTypes)
+                                {
+                                    <button
+                                        class="btn @(selectedEditHistoryType?.Id == historyType.Id ? "btn-primary" : "btn-outline-primary")"
+                                        @onclick="() => selectedEditHistoryType = historyType"
+                                        style="@(selectedEditHistoryType?.Id == historyType.Id ? "border: 2px solid var(--mi-primary) !important;" : "")">
+                                        <i class="bi bi-tag"></i> @historyType.Name
+                                    </button>
+                                }
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="alert alert-warning">
+                                <i class="bi bi-exclamation-triangle"></i> Geen geschiedenis types beschikbaar
+                            </div>
+                        }
+                        <div class="d-flex flex-wrap gap-2 mt-3">
+                            <div class="mb-3">
+                                <div class="input-group">
+                                    <input type="text" class="form-control" @bind="newHistoryTypeText"
+                                           placeholder="Nieuw geschiedenis type"
+                                           style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+                                    <button class="btn btn-primary" @onclick="CreateNewHistoryType">
+                                        <i class="bi bi-plus-circle"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label text-primary">Titel</label>
+                        <textarea class="form-control" @bind="editHistory.Title" rows="1"
+                                  style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label text-primary">Beschrijving</label>
+                        <textarea class="form-control" @bind="editHistory.Description" rows="3"
+                                  style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"></textarea>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label text-primary">Start Datum</label>
+                            <input type="date" class="form-control" @bind="editHistory.StartDate"
+                                   style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label text-primary">Eind Datum</label>
+                            <input type="date" class="form-control" @bind="editHistory.EndDate"
+                                   style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" @onclick="() => showEditHistoryModal = false">
+                        Annuleren
+                    </button>
+                    <button type="button" class="btn btn-primary" @onclick="SaveEditHistory">
+                        <i class="bi bi-check-circle"></i> Opslaan
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
 <!-- Edit Info Modal -->
 @if (showEditInfoModal)
 {
@@ -762,8 +947,8 @@ else
                     </div>
                     <div class="mb-3">
                         <label class="form-label text-primary">Document</label>
-                        <InputFile class="form-control" OnChange="HandleFileSelected" 
-                                  style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);" />
+                        <InputFile class="form-control" OnChange="HandleFileSelected"
+                                   style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
                     </div>
                     <div class="mb-3">
                         <label class="form-label text-primary">Document Naam</label>
@@ -780,7 +965,8 @@ else
                     @if (selectedFile != null)
                     {
                         <div class="alert alert-info">
-                            <i class="bi bi-info-circle"></i> Geselecteerd bestand: @selectedFile.Name (@selectedFile.Size bytes)
+                            <i class="bi bi-info-circle"></i> Geselecteerd
+                            bestand: @selectedFile.Name (@selectedFile.Size bytes)
                         </div>
                     }
                 </div>
@@ -788,7 +974,8 @@ else
                     <button type="button" class="btn btn-secondary" @onclick="() => showUploadDocumentModal = false">
                         Annuleren
                     </button>
-                    <button type="button" class="btn btn-primary" @onclick="UploadDocument" disabled="@(selectedFile == null)">
+                    <button type="button" class="btn btn-primary" @onclick="UploadDocument"
+                            disabled="@(selectedFile == null)">
                         <i class="bi bi-upload"></i> Uploaden
                     </button>
                 </div>
@@ -815,7 +1002,7 @@ else
                                placeholder="Zoek op naam..."
                                style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
                     </div>
-                    
+
                     @if (loadingAllPeople)
                     {
                         <div class="text-center py-4">
@@ -830,12 +1017,14 @@ else
                         <div class="list-group" style="max-height: 400px; overflow-y: auto;">
                             @foreach (var availablePerson in filteredPeopleForConnection)
                             {
-                                <button type="button" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center"
+                                <button type="button"
+                                        class="list-group-item list-group-item-action d-flex justify-content-between align-items-center"
                                         style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"
                                         @onclick="() => AddConnection(availablePerson.Id)">
                                     <div class="d-flex align-items-center">
-                                        <div class="bg-dark rounded-circle d-inline-flex align-items-center justify-content-center me-3"
-                                             style="width: 40px; height: 40px; border: 1px solid var(--mi-primary);">
+                                        <div
+                                            class="bg-dark rounded-circle d-inline-flex align-items-center justify-content-center me-3"
+                                            style="width: 40px; height: 40px; border: 1px solid var(--mi-primary);">
                                             <i class="bi bi-person-fill text-primary"></i>
                                         </div>
                                         <div>
@@ -879,6 +1068,8 @@ else
     private bool showEditPersonModal = false;
     private bool showAddInsightModal = false;
     private bool showAddHistoryModal = false;
+    private bool showEditInsightModal = false;
+    private bool showEditHistoryModal = false;
     private bool showEditInfoModal = false;
     private bool showUploadDocumentModal = false;
 
@@ -890,10 +1081,18 @@ else
     private string newInsightTypeName = "";
     private InsightTypeModel selectedInsightType = null;
 
+    // Edit insight
+    private InsightModel editInsight = new InsightModel();
+    private InsightTypeModel selectedEditInsightType = null;
+
     // New history
     private HistoryModel newHistory = new HistoryModel();
     private string newHistoryTypeName = "";
     private HistoryTypeModel selectedHistoryType = null;
+
+    // Edit history
+    private HistoryModel editHistory = new HistoryModel();
+    private HistoryTypeModel selectedEditHistoryType = null;
 
     // Upload document
     private IBrowserFile? selectedFile;
@@ -926,11 +1125,11 @@ else
     private List<PersonModel> allPeople = new List<PersonModel>();
     private string connectionSearchText = "";
 
-    private IEnumerable<PersonModel> filteredPeopleForConnection => 
-        allPeople?.Where(p => 
-            p.Id != person?.Id && 
+    private IEnumerable<PersonModel> filteredPeopleForConnection =>
+        allPeople?.Where(p =>
+            p.Id != person?.Id &&
             !connectedPeople.Any(cp => cp.Id == p.Id) &&
-            (string.IsNullOrWhiteSpace(connectionSearchText) || 
+            (string.IsNullOrWhiteSpace(connectionSearchText) ||
              $"{p.FirstName} {p.LastName}".Contains(connectionSearchText, StringComparison.OrdinalIgnoreCase)))
         ?? Enumerable.Empty<PersonModel>();
 
@@ -944,7 +1143,6 @@ else
         }
         else
         {
-            // Handle invalid GUID
             person = null;
             loading = false;
         }
@@ -955,13 +1153,13 @@ else
         loadingLookupData = true;
         try
         {
-            historyTypes = await CrmApiService.GetAllHistoryTypesAsync() ?? new List<HistoryTypeModel>();
+            historyTypes = await CrmApiService.GetAllHistoryTypesAsync() ?? [];
 
-            insightTypes = await CrmApiService.GetAllInsightTypesAsync() ?? new List<InsightTypeModel>();
+            insightTypes = await CrmApiService.GetAllInsightTypesAsync() ?? [];
 
-            allPositions = await CrmApiService.GetAllPositionsAsync() ?? new List<PositionModel>();
+            allPositions = await CrmApiService.GetAllPositionsAsync() ?? [];
 
-            documentTypes = await CrmApiService.GetAllDocumentTypesAsync() ?? new List<DocumentTypeModel>();
+            documentTypes = await CrmApiService.GetAllDocumentTypesAsync() ?? [];
         }
         finally
         {
@@ -975,6 +1173,25 @@ else
         try
         {
             person = await CrmApiService.GetPersonAsync(id);
+            
+            // Load insights, histories, and documents with their types
+            if (person?.Insights?.Any() == true)
+            {
+                var insightIds = person.Insights.Select(i => i.Id);
+                person.Insights = await CrmApiService.GetInsightsByIdsAsync(insightIds);
+            }
+            
+            if (person?.Histories?.Any() == true)
+            {
+                var historyIds = person.Histories.Select(h => h.Id);
+                person.Histories = await CrmApiService.GetHistoriesByIdsAsync(historyIds);
+            }
+            
+            if (person?.Documents?.Any() == true)
+            {
+                var documentIds = person.Documents.Select(d => d.Id);
+                person.Documents = await CrmApiService.GetDocumentsByIdsAsync(documentIds);
+            }
         }
         finally
         {
@@ -1167,6 +1384,39 @@ else
         showAddHistoryModal = true;
     }
 
+    private void ShowEditInsightModal(InsightModel insight)
+    {
+        editInsight = new InsightModel
+        {
+            Id = insight.Id,
+            Content = insight.Content,
+            PersonId = insight.PersonId,
+            TypeId = insight.TypeId,
+            Type = insight.Type,
+            Person = insight.Person
+        };
+        selectedEditInsightType = insight.Type;
+        showEditInsightModal = true;
+    }
+
+    private void ShowEditHistoryModal(HistoryModel history)
+    {
+        editHistory = new HistoryModel
+        {
+            Id = history.Id,
+            Title = history.Title,
+            Description = history.Description,
+            StartDate = history.StartDate,
+            EndDate = history.EndDate,
+            PersonId = history.PersonId,
+            HistoryTypeId = history.HistoryTypeId,
+            HistoryType = history.HistoryType,
+            Person = history.Person
+        };
+        selectedEditHistoryType = history.HistoryType;
+        showEditHistoryModal = true;
+    }
+
     private void ShowUploadDocumentModal()
     {
         selectedFile = null;
@@ -1193,13 +1443,13 @@ else
         try
         {
             using var content = new MultipartFormDataContent();
-            
+
             // Add file content
-            using var fileStream = selectedFile.OpenReadStream(maxAllowedSize: 10 * 1024 * 1024); // 10MB limit
+            using var fileStream = selectedFile.OpenReadStream(maxAllowedSize: 10 * 1024 * 1024);// 10MB limit
             using var fileContent = new StreamContent(fileStream);
             fileContent.Headers.ContentType = new System.Net.Http.Headers.MediaTypeHeaderValue(selectedFile.ContentType);
             content.Add(fileContent, "File", selectedFile.Name);
-            
+
             // Create SimpleDocumentModel
             var fileName = string.IsNullOrEmpty(documentName) ? selectedFile.Name : documentName;
             var documentModel = new SimpleDocumentModel
@@ -1209,7 +1459,7 @@ else
                 PersonId = person.Id,
                 TypeId = selectedDocumentType?.Id ?? Guid.Empty
             };
-            
+
             // Add document Model as form data (not JSON)
             content.Add(new StringContent(documentModel.Name), "DocumentDto.Name");
             content.Add(new StringContent(documentModel.Description ?? ""), "DocumentDto.Description");
@@ -1217,7 +1467,7 @@ else
             content.Add(new StringContent(documentModel.TypeId.ToString()), "DocumentDto.TypeId");
 
             var result = await CrmApiService.UploadDocumentAsync(content);
-            
+
             if (result != null)
             {
                 showUploadDocumentModal = false;
@@ -1322,6 +1572,108 @@ else
         catch (Exception ex)
         {
             Console.WriteLine($"Geschiedenis toevoegen fout: {ex.Message}");
+        }
+    }
+
+    private async Task SaveEditInsight()
+    {
+        if (person == null || selectedEditInsightType == null) return;
+
+        try
+        {
+            editInsight.Type = selectedEditInsightType;
+            editInsight.TypeId = selectedEditInsightType.Id;
+            editInsight.Person = person;
+            editInsight.PersonId = person.Id;
+
+            var result = await CrmApiService.UpdateInsightAsync(editInsight.Id, editInsight);
+
+            if (result != null)
+            {
+                showEditInsightModal = false;
+                await LoadPerson(person.Id);
+            }
+            else
+            {
+                Console.WriteLine("Inzicht bewerken mislukt");
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Inzicht bewerken fout: {ex.Message}");
+        }
+    }
+
+    private async Task SaveEditHistory()
+    {
+        if (person == null || selectedEditHistoryType == null) return;
+
+        try
+        {
+            editHistory.HistoryType = selectedEditHistoryType;
+            editHistory.HistoryTypeId = selectedEditHistoryType.Id;
+            editHistory.Person = person;
+            editHistory.PersonId = person.Id;
+
+            var result = await CrmApiService.UpdateHistoryAsync(editHistory.Id, editHistory);
+
+            if (result != null)
+            {
+                showEditHistoryModal = false;
+                await LoadPerson(person.Id);
+            }
+            else
+            {
+                Console.WriteLine("Geschiedenis bewerken mislukt");
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Geschiedenis bewerken fout: {ex.Message}");
+        }
+    }
+
+    private async Task DeleteInsight(Guid insightId)
+    {
+        if (person == null) return;
+
+        try
+        {
+            var success = await CrmApiService.DeleteInsightAsync(insightId);
+            if (success)
+            {
+                await LoadPerson(person.Id);
+            }
+            else
+            {
+                Console.WriteLine("Inzicht verwijderen mislukt");
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Inzicht verwijderen fout: {ex.Message}");
+        }
+    }
+
+    private async Task DeleteHistory(Guid historyId)
+    {
+        if (person == null) return;
+
+        try
+        {
+            var success = await CrmApiService.DeleteHistoryAsync(historyId);
+            if (success)
+            {
+                await LoadPerson(person.Id);
+            }
+            else
+            {
+                Console.WriteLine("Geschiedenis verwijderen mislukt");
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Geschiedenis verwijderen fout: {ex.Message}");
         }
     }
 
@@ -1447,7 +1799,7 @@ else
         {
             // Get all related person IDs from relations
             var relatedPeopleIds = new HashSet<Guid>();
-            
+
             if (person.Relations?.Any() == true)
             {
                 foreach (var relation in person.Relations)
@@ -1460,7 +1812,7 @@ else
             }
 
             // Fetch the related people
-            connectedPeople = await CrmApiService.GetPeopleByIdAsync(relatedPeopleIds) ?? [];
+            connectedPeople = await CrmApiService.GetPeopleByIdsAsync(relatedPeopleIds) ?? [];
         }
         catch (Exception ex)
         {
@@ -1477,7 +1829,7 @@ else
     {
         showAddConnectionModal = true;
         connectionSearchText = "";
-        
+
         if (allPeople?.Any() != true)
         {
             loadingAllPeople = true;

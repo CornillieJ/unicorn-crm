@@ -33,7 +33,7 @@ public interface ICrmApiService
     // Person
     Task<List<PersonModel>> GetAllPeopleAsync();
     Task<List<PersonModel>> GetPeopleByDepartmentAsync(Guid departmentId);
-    Task<List<PersonModel>> GetPeopleByIdAsync(IEnumerable<Guid> ids);
+    Task<List<PersonModel>> GetPeopleByIdsAsync(IEnumerable<Guid> ids);
     Task<PersonModel> GetPersonAsync(Guid personId);
     Task<PersonModel> CreatePersonAsync(PersonModel person);
     Task<PersonModel> UpdatePersonAsync(Guid personId, PersonModel person);
@@ -44,6 +44,7 @@ public interface ICrmApiService
     Task<bool> DeleteRelationAsync(Guid relationId);
 
     // Insight
+    Task<List<InsightModel>> GetInsightsByIdsAsync(IEnumerable<Guid> ids);
     Task<InsightModel> AddInsightAsync(Guid personId, InsightModel insight);
     Task<InsightModel> UpdateInsightAsync(Guid insightId, InsightModel insight);
     Task<bool> DeleteInsightAsync(Guid insightId);
@@ -53,6 +54,7 @@ public interface ICrmApiService
     Task<InsightTypeModel> CreateInsightTypeAsync(InsightTypeModel insightType);
 
     // History
+    Task<List<HistoryModel>> GetHistoriesByIdsAsync(IEnumerable<Guid> ids);
     Task<HistoryModel> AddHistoryAsync(Guid personId, HistoryModel history);
     Task<HistoryModel> UpdateHistoryAsync(Guid historyId, HistoryModel history);
     Task<bool> DeleteHistoryAsync(Guid historyId);
@@ -66,6 +68,7 @@ public interface ICrmApiService
     Task<PositionModel> CreatePositionAsync(PositionModel position);
 
     // Document
+    Task<List<DocumentModel>> GetDocumentsByIdsAsync(IEnumerable<Guid> ids);
     Task<DocumentModel> UploadDocumentAsync(MultipartFormDataContent content);
     Task<bool> DeleteDocumentAsync(Guid documentId);
 
