@@ -94,35 +94,92 @@ else if (departments != null)
                     </div>
                     
                     <div class="col-md-6">
-                        <h5 class="text-primary"><i class="bi bi-person-lines-fill"></i> Contactpersonen</h5>
+                        <h5 class="text-primary"><i class="bi bi-person-lines-fill"></i> Contactgegevens</h5>
                         @if (department.PointsOfContact?.Any() == true)
                         {
                             <div class="space-y-2">
                                 @foreach (var poc in department.PointsOfContact)
                                 {
-                                    <div class="border rounded p-3 mb-2 bg-light">
-                                        <strong class="text-primary">@poc.Name</strong>
-                                        <div class="small text-muted mt-1">
-                                            @if (!string.IsNullOrEmpty(poc.EmailAddress))
-                                            {
-                                                <div><i class="bi bi-envelope"></i> @poc.EmailAddress</div>
-                                            }
-                                            @if (!string.IsNullOrEmpty(poc.Phone))
-                                            {
-                                                <div><i class="bi bi-telephone"></i> @poc.Phone</div>
-                                            }
-                                            @if (!string.IsNullOrEmpty(poc.Mobile))
-                                            {
-                                                <div><i class="bi bi-phone"></i> @poc.Mobile</div>
-                                            }
+                                    <div class="border rounded p-3 mb-2" style="background: var(--mi-darker);">
+                                        <!-- Contact Info Section -->
+                                        <div class="d-flex justify-content-between align-items-start mb-2">
+                                            <div>
+                                                <strong class="text-primary">@poc.Name</strong>
+                                                <div class="small text-muted mt-1">
+                                                    @if (!string.IsNullOrEmpty(poc.EmailAddress))
+                                                    {
+                                                        <div><i class="bi bi-envelope"></i> @poc.EmailAddress</div>
+                                                    }
+                                                    @if (!string.IsNullOrEmpty(poc.Phone))
+                                                    {
+                                                        <div><i class="bi bi-telephone"></i> @poc.Phone</div>
+                                                    }
+                                                    @if (!string.IsNullOrEmpty(poc.Mobile))
+                                                    {
+                                                        <div><i class="bi bi-phone"></i> @poc.Mobile</div>
+                                                    }
+                                                </div>
+                                            </div>
+                                            <button class="btn btn-outline-primary btn-sm" @onclick="() => ShowEditPointOfContactModal(poc)" title="Bewerk contactpersoon">
+                                                <i class="bi bi-pencil"></i>
+                                            </button>
                                         </div>
+                                        
+                                        <!-- Linked Person Section -->
+                                        @if (poc.PersonId.HasValue && poc.PersonId != Guid.Empty)
+                                        {
+                                            <div class="mt-3 pt-2 border-top">
+                                                <small class="text-muted d-block mb-2">Contactpersoon:</small>
+                                                @if (pointOfContactPersons.TryGetValue(poc.Id, out var linkedPerson))
+                                                {
+                                                    <div class="d-flex align-items-center gap-2">
+                                                        <div class="card flex-grow-1" style="background: var(--mi-light); cursor: pointer;" @onclick="() => NavigateToPerson(linkedPerson.Id)">
+                                                            <div class="card-body py-2 px-3 d-flex align-items-center">
+                                                                <div class="bg-dark rounded-circle d-inline-flex align-items-center justify-content-center me-2"
+                                                                     style="width: 32px; height: 32px; border: 1px solid var(--mi-primary);">
+                                                                    <i class="bi bi-person-fill text-primary small"></i>
+                                                                </div>
+                                                                <div>
+                                                                    <span class="text-primary">@linkedPerson.FirstName @linkedPerson.LastName</span>
+                                                                    @if (!string.IsNullOrEmpty(linkedPerson.Email))
+                                                                    {
+                                                                        <small class="text-muted d-block">@linkedPerson.Email</small>
+                                                                    }
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <button class="btn btn-outline-secondary btn-sm" @onclick="() => ShowChangePersonModal(poc)" title="Wijzig persoon">
+                                                            <i class="bi bi-arrow-repeat"></i>
+                                                        </button>
+                                                        <button class="btn btn-outline-danger btn-sm" @onclick="() => UnlinkPersonFromPointOfContact(poc)" title="Ontkoppel persoon">
+                                                            <i class="bi bi-person-x"></i>
+                                                        </button>
+                                                    </div>
+                                                }
+                                                else
+                                                {
+                                                    <div class="d-flex align-items-center gap-2">
+                                                        <span class="text-muted"><i class="bi bi-hourglass-split"></i> Laden...</span>
+                                                    </div>
+                                                }
+                                            </div>
+                                        }
+                                        else
+                                        {
+                                            <div class="mt-3 pt-2 border-top">
+                                                <small class="text-muted d-block mb-2">Geen persoon gekoppeld</small>
+                                                <button class="btn btn-outline-primary btn-sm" @onclick="() => ShowChangePersonModal(poc)">
+                                                    <i class="bi bi-person-plus"></i> Koppel contactpersoon
+                                                </button>
+                                            </div>
+                                        }
                                     </div>
                                 }
                             </div>
                         }
                         else
                         {
-                            <p class="text-muted"><i class="bi bi-x-circle"></i> Geen contactpersonen gevonden</p>
+                            <p class="text-muted"><i class="bi bi-x-circle"></i> Geen contactgegevens gevonden</p>
                         }
                     </div>
                 </div>
@@ -264,6 +321,45 @@ else if (departments != null)
                    IsLoading="loadingAllPeople"
                    OnPersonConfirmed="AddPersonToDepartment" />
 
+<!-- Change Person for PointOfContact Modal -->
+<PeopleSelectModal @bind-IsOpen="showChangePersonForPocModal"
+                   Title="Persoon Koppelen aan Contactpersoon"
+                   Icon="bi bi-person-check"
+                   ConfirmButtonText="Koppel persoon"
+                   People="allPeople"
+                   ExcludedPersonIds="Enumerable.Empty<Guid>()"
+                   IsLoading="loadingAllPeople"
+                   OnPersonConfirmed="ChangePersonForPointOfContact" />
+
+<!-- Edit PointOfContact Modal -->
+<Modal @bind-IsOpen="showEditPointOfContactModal"
+       Title="Contactpersoon Bewerken"
+       Icon="bi bi-person-lines-fill"
+       ConfirmText="Opslaan"
+       ConfirmIcon="bi bi-check-circle"
+       OnConfirm="SavePointOfContact">
+    <div class="mb-3">
+        <label class="form-label text-primary">Naam</label>
+        <input type="text" class="form-control" @bind="editPointOfContact.Name"
+               style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+    </div>
+    <div class="mb-3">
+        <label class="form-label text-primary">E-mailadres</label>
+        <input type="email" class="form-control" @bind="editPointOfContact.EmailAddress"
+               style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+    </div>
+    <div class="mb-3">
+        <label class="form-label text-primary">Telefoon</label>
+        <input type="tel" class="form-control" @bind="editPointOfContact.Phone"
+               style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+    </div>
+    <div class="mb-3">
+        <label class="form-label text-primary">Mobiel</label>
+        <input type="tel" class="form-control" @bind="editPointOfContact.Mobile"
+               style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+    </div>
+</Modal>
+
 @code {
     [SupplyParameterFromQuery]
     private Guid? OrganisationId { get; set; }
@@ -288,6 +384,13 @@ else if (departments != null)
     private List<PersonModel> allPeople = new List<PersonModel>();
     private DepartmentModel? selectedDepartmentForPerson;
     private IEnumerable<Guid> excludedPersonIdsForDepartment => selectedDepartmentForPerson?.People?.Select(p => p.Id) ?? Enumerable.Empty<Guid>();
+
+    // PointOfContact state
+    private bool showEditPointOfContactModal = false;
+    private bool showChangePersonForPocModal = false;
+    private PointOfContactModel editPointOfContact = new PointOfContactModel();
+    private PointOfContactModel? selectedPointOfContact;
+    private Dictionary<Guid, PersonModel> pointOfContactPersons = new Dictionary<Guid, PersonModel>();
 
     protected override async Task OnParametersSetAsync()
     {
@@ -315,6 +418,9 @@ else if (departments != null)
                         DepartmentsWithHiddenPeople.Add(dept.Id);
                     }
                 }
+                
+                // Load linked persons for all PointOfContacts
+                await LoadPointOfContactPersons();
             }
             finally
             {
@@ -341,10 +447,52 @@ else if (departments != null)
                     DepartmentsWithHiddenPeople.Add(dept.Id);
                 }
             }
+            
+            // Load linked persons for all PointOfContacts
+            await LoadPointOfContactPersons();
         }
         finally
         {
             loadingDepartments = false;
+        }
+    }
+
+    private async Task LoadPointOfContactPersons()
+    {
+        if (departments == null) return;
+        
+        var personIds = departments
+            .SelectMany(d => d.PointsOfContact ?? Enumerable.Empty<PointOfContactModel>())
+            .Where(poc => poc.PersonId.HasValue && poc.PersonId != Guid.Empty)
+            .Select(poc => poc.PersonId!.Value)
+            .Distinct()
+            .ToList();
+        
+        if (!personIds.Any()) return;
+        
+        try
+        {
+            var persons = await CrmApiService.GetPeopleByIdsAsync(personIds);
+            pointOfContactPersons.Clear();
+            
+            foreach (var dept in departments)
+            {
+                foreach (var poc in dept.PointsOfContact ?? Enumerable.Empty<PointOfContactModel>())
+                {
+                    if (poc.PersonId.HasValue && poc.PersonId != Guid.Empty)
+                    {
+                        var person = persons.FirstOrDefault(p => p.Id == poc.PersonId.Value);
+                        if (person != null)
+                        {
+                            pointOfContactPersons[poc.Id] = person;
+                        }
+                    }
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Fout bij laden van gekoppelde personen: {ex.Message}");
         }
     }
 
@@ -476,6 +624,9 @@ else if (departments != null)
                     DepartmentsWithHiddenPeople.Add(dept.Id);
                 }
             }
+            
+            // Load linked persons for all PointOfContacts
+            await LoadPointOfContactPersons();
         }
         finally
         {
@@ -523,7 +674,7 @@ else if (departments != null)
     {
         try
         {
-            person.DepartmentId = Guid.Empty;
+            person.DepartmentId = null;
             var result = await CrmApiService.UpdatePersonAsync(person.Id, person);
             
             if (result != null)
@@ -534,6 +685,106 @@ else if (departments != null)
         catch (Exception ex)
         {
             Console.WriteLine($"Persoon verwijderen uit departement fout: {ex.Message}");
+        }
+    }
+
+    private void ShowEditPointOfContactModal(PointOfContactModel poc)
+    {
+        editPointOfContact = new PointOfContactModel
+        {
+            Id = poc.Id,
+            Name = poc.Name,
+            EmailAddress = poc.EmailAddress,
+            Phone = poc.Phone,
+            Mobile = poc.Mobile,
+            DepartmentId = poc.DepartmentId,
+            PersonId = poc.PersonId
+        };
+        showEditPointOfContactModal = true;
+    }
+
+    private async Task SavePointOfContact()
+    {
+        try
+        {
+            var result = await CrmApiService.UpdatePointOfContactAsync(editPointOfContact.Id, editPointOfContact);
+            
+            if (result != null)
+            {
+                showEditPointOfContactModal = false;
+                await LoadDepartments();
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Contactpersoon opslaan fout: {ex.Message}");
+        }
+    }
+
+    private async Task ShowChangePersonModal(PointOfContactModel poc)
+    {
+        selectedPointOfContact = poc;
+        loadingAllPeople = true;
+        showChangePersonForPocModal = true;
+        
+        try
+        {
+            allPeople = await CrmApiService.GetAllPeopleAsync() ?? new List<PersonModel>();
+        }
+        finally
+        {
+            loadingAllPeople = false;
+        }
+    }
+
+    private async Task ChangePersonForPointOfContact(PersonModel person)
+    {
+        if (selectedPointOfContact == null) return;
+        
+        try
+        {
+            selectedPointOfContact.PersonId = person.Id;
+            var result = await CrmApiService.UpdatePointOfContactAsync(selectedPointOfContact.Id, selectedPointOfContact);
+            
+            if (result != null)
+            {
+                await LoadDepartments();
+                
+                // Open the edit modal after successful person change
+                editPointOfContact = new PointOfContactModel
+                {
+                    Id = result.Id,
+                    Name = result.Name,
+                    EmailAddress = result.EmailAddress,
+                    Phone = result.Phone,
+                    Mobile = result.Mobile,
+                    DepartmentId = result.DepartmentId,
+                    PersonId = result.PersonId
+                };
+                showEditPointOfContactModal = true;
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Persoon koppelen aan contactpersoon fout: {ex.Message}");
+        }
+    }
+
+    private async Task UnlinkPersonFromPointOfContact(PointOfContactModel poc)
+    {
+        try
+        {
+            poc.PersonId = null;
+            var result = await CrmApiService.UpdatePointOfContactAsync(poc.Id, poc);
+            
+            if (result != null)
+            {
+                await LoadDepartments();
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Persoon ontkoppelen van contactpersoon fout: {ex.Message}");
         }
     }
 }

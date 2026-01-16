@@ -493,4 +493,16 @@ public class CrmApiService : ApiService, ICrmApiService
     }
 
     #endregion
+
+    #region PointOfContact
+
+    public async Task<PointOfContactModel> UpdatePointOfContactAsync(Guid pointOfContactId, PointOfContactModel pointOfContact)
+    {
+        pointOfContact.Id = pointOfContactId;
+        var pointOfContactDto = _mapper.Map<PointOfContactModel, PointOfContactDto>(pointOfContact);
+        var result = await PutAsync<PointOfContactDto>("api/pointsofcontact", pointOfContactDto);
+        return _mapper.Map<PointOfContactDto, PointOfContactModel>(result.Data);
+    }
+
+    #endregion
 }

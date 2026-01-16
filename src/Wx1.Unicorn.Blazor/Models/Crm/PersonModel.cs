@@ -31,9 +31,9 @@ public class PersonModel : IModel
     public IEnumerable<PointOfContactModel> PointsOfContact { get; set; }
 
     // Ids
-    public Guid DepartmentId { get; set; }
-    public Guid CountryId { get; set; }
-    public Guid ClearanceLevelId { get; set; }
+    public Guid? DepartmentId { get; set; }
+    public Guid? CountryId { get; set; }
+    public Guid? ClearanceLevelId { get; set; }
     public IEnumerable<Guid> PositionIds { get; set; }
     public IEnumerable<Guid> LicensePlateIds { get; set; }
 }

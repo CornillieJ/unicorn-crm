@@ -91,5 +91,8 @@ public interface ICrmApiService
 
     // LicensePlate
     Task<List<LicensePlateModel>> CreateNewLicensePlates(Guid personId, List<LicensePlateModel> plates);
+
+    // PointOfContact
+    Task<PointOfContactModel> UpdatePointOfContactAsync(Guid pointOfContactId, PointOfContactModel pointOfContact);
 }
 
