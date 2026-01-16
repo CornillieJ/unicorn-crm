@@ -20,6 +20,7 @@ public interface ICrmApiService
     Task<bool> DeleteDepartmentAsync(Guid departmentId);
     Task<List<PersonModel>> GetPeopleByDepartmentAsync(Guid departmentId);
     Task<List<PersonModel>> GetAllPeopleAsync();
+    Task<List<PersonModel>> GetPeopleByIdAsync(IEnumerable<Guid> ids);
     Task<PersonModel> GetPersonAsync(Guid personId);
     Task<PersonModel> CreatePersonAsync(PersonModel person);
     Task<bool> DeletePersonAsync(Guid personId);
@@ -51,5 +52,9 @@ public interface ICrmApiService
     Task<CountryModel> CreateCountryAsync(CountryModel country);
     Task<bool> DeleteCountryAsync(Guid countryId);
     Task<OrganisationModel> GetOrganisationByIdAsync(Guid organisationId);
+    
+    // Relation methods
+    Task<RelationModel> CreateRelationAsync(RelationModel relation);
+    Task<bool> DeleteRelationAsync(Guid relationId);
 }
 

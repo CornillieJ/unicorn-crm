@@ -23,10 +23,10 @@
         <a class="btn btn-outline-primary" href="/Services">
             <i class="bi bi-boxes"></i> Services
         </a>
-        <a class="btn btn-outline-secondary" href="/People">
+        <a class="btn btn-outline-warning" href="/People">
             <i class="bi bi-people"></i> Personen
         </a>
-        <a class="btn btn-outline-dark" href="/">
+        <a class="btn btn-outline-secondary" href="/">
             <i class="bi bi-house"></i> Home
         </a>
     </div>
@@ -270,6 +270,69 @@ else if (person != null)
                             <div class="text-center py-4">
                                 <i class="bi bi-file-earmark display-4 text-muted"></i>
                                 <p class="text-muted mt-2">GEEN DOCUMENTEN BESCHIKBAAR</p>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <!-- Connections Section -->
+            <div class="row mt-4">
+                <div class="col-12">
+                    <div class="intelligence-header d-flex justify-content-between align-items-center">
+                        <h5 class="glow-text mb-0"><i class="bi bi-people-fill"></i> CONNECTIES</h5>
+                        <button class="btn btn-outline-primary btn-sm" @onclick="ShowAddConnectionModal">
+                            <i class="bi bi-plus-circle"></i> Toevoegen
+                        </button>
+                    </div>
+                    <div class="data-panel">
+                        @if (loadingConnections)
+                        {
+                            <div class="text-center py-4">
+                                <div class="spinner-border text-primary" role="status">
+                                    <span class="visually-hidden">Connecties laden...</span>
+                                </div>
+                                <p class="mt-2"><em>Connecties laden...</em></p>
+                            </div>
+                        }
+                        else if (connectedPeople?.Any() == true)
+                        {
+                            <div class="row">
+                                @foreach (var connectedPerson in connectedPeople)
+                                {
+                                    <div class="col-md-4 col-lg-3 mb-3">
+                                        <div class="card h-100" style="background: var(--mi-darker); border: 1px solid var(--mi-primary);">
+                                            <div class="card-body text-center">
+                                                <div class="bg-dark rounded-circle d-inline-flex align-items-center justify-content-center mb-2"
+                                                     style="width: 60px; height: 60px; border: 2px solid var(--mi-primary);">
+                                                    <i class="bi bi-person-fill fs-4 text-primary"></i>
+                                                </div>
+                                                <h6 class="card-title glow-text mb-1">@connectedPerson.FirstName @connectedPerson.LastName</h6>
+                                                @if (!string.IsNullOrEmpty(connectedPerson.Email))
+                                                {
+                                                    <small class="text-muted d-block text-truncate">@connectedPerson.Email</small>
+                                                }
+                                                <div class="mt-2">
+                                                    <button class="btn btn-outline-primary btn-sm me-1" 
+                                                            @onclick="() => NavigateToPerson(connectedPerson.Id)">
+                                                        <i class="bi bi-eye"></i>
+                                                    </button>
+                                                    <button class="btn btn-outline-danger btn-sm" 
+                                                            @onclick="() => RemoveConnection(connectedPerson.Id)">
+                                                        <i class="bi bi-trash"></i>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="text-center py-4">
+                                <i class="bi bi-people display-4 text-muted"></i>
+                                <p class="text-muted mt-2">GEEN CONNECTIES BESCHIKBAAR</p>
                             </div>
                         }
                     </div>
@@ -734,6 +797,78 @@ else
     </div>
 }
 
+<!-- Add Connection Modal -->
+@if (showAddConnectionModal)
+{
+    <div class="modal fade show d-block" tabindex="-1" style="background-color: rgba(0,0,0,0.5);">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content" style="background: var(--mi-light); border: 1px solid var(--mi-primary);">
+                <div class="modal-header">
+                    <h5 class="modal-title glow-text"><i class="bi bi-people-fill"></i> Connectie Toevoegen</h5>
+                    <button type="button" class="btn-close btn-close-white"
+                            @onclick="() => showAddConnectionModal = false"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label text-primary">Zoek persoon</label>
+                        <input type="text" class="form-control" @bind="connectionSearchText" @bind:event="oninput"
+                               placeholder="Zoek op naam..."
+                               style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+                    </div>
+                    
+                    @if (loadingAllPeople)
+                    {
+                        <div class="text-center py-4">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="visually-hidden">Personen laden...</span>
+                            </div>
+                            <p class="mt-2"><em>Personen laden...</em></p>
+                        </div>
+                    }
+                    else if (filteredPeopleForConnection?.Any() == true)
+                    {
+                        <div class="list-group" style="max-height: 400px; overflow-y: auto;">
+                            @foreach (var availablePerson in filteredPeopleForConnection)
+                            {
+                                <button type="button" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center"
+                                        style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"
+                                        @onclick="() => AddConnection(availablePerson.Id)">
+                                    <div class="d-flex align-items-center">
+                                        <div class="bg-dark rounded-circle d-inline-flex align-items-center justify-content-center me-3"
+                                             style="width: 40px; height: 40px; border: 1px solid var(--mi-primary);">
+                                            <i class="bi bi-person-fill text-primary"></i>
+                                        </div>
+                                        <div>
+                                            <h6 class="mb-0">@availablePerson.FirstName @availablePerson.LastName</h6>
+                                            @if (!string.IsNullOrEmpty(availablePerson.Email))
+                                            {
+                                                <small class="text-muted">@availablePerson.Email</small>
+                                            }
+                                        </div>
+                                    </div>
+                                    <i class="bi bi-plus-circle text-primary fs-5"></i>
+                                </button>
+                            }
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="text-center py-4">
+                            <i class="bi bi-search display-4 text-muted"></i>
+                            <p class="text-muted mt-2">Geen personen gevonden</p>
+                        </div>
+                    }
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" @onclick="() => showAddConnectionModal = false">
+                        Sluiten
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
 @code {
     [Parameter] public string personId { get; set; }
 
@@ -783,12 +918,29 @@ else
     private string newDocumentTypeText = "";
     private DocumentTypeModel selectedDocumentType = null;
 
+    // Connections
+    private bool showAddConnectionModal = false;
+    private bool loadingConnections = false;
+    private bool loadingAllPeople = false;
+    private List<PersonModel> connectedPeople = new List<PersonModel>();
+    private List<PersonModel> allPeople = new List<PersonModel>();
+    private string connectionSearchText = "";
+
+    private IEnumerable<PersonModel> filteredPeopleForConnection => 
+        allPeople?.Where(p => 
+            p.Id != person?.Id && 
+            !connectedPeople.Any(cp => cp.Id == p.Id) &&
+            (string.IsNullOrWhiteSpace(connectionSearchText) || 
+             $"{p.FirstName} {p.LastName}".Contains(connectionSearchText, StringComparison.OrdinalIgnoreCase)))
+        ?? Enumerable.Empty<PersonModel>();
+
     protected override async Task OnParametersSetAsync()
     {
         if (Guid.TryParse(personId, out var guid))
         {
             await LoadPerson(guid);
             await LoadLookupData();
+            await LoadConnections();
         }
         else
         {
@@ -1284,5 +1436,127 @@ else
         {
             Console.WriteLine($"Document type aanmaken fout: {ex.Message}");
         }
+    }
+
+    private async Task LoadConnections()
+    {
+        if (person == null) return;
+
+        loadingConnections = true;
+        try
+        {
+            // Get all related person IDs from relations
+            var relatedPeopleIds = new HashSet<Guid>();
+            
+            if (person.Relations?.Any() == true)
+            {
+                foreach (var relation in person.Relations)
+                {
+                    if (relation.Person1Id != person.Id)
+                        relatedPeopleIds.Add(relation.Person1Id);
+                    if (relation.Person2Id != person.Id)
+                        relatedPeopleIds.Add(relation.Person2Id);
+                }
+            }
+
+            // Fetch the related people
+            connectedPeople = await CrmApiService.GetPeopleByIdAsync(relatedPeopleIds) ?? [];
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Connecties laden fout: {ex.Message}");
+            connectedPeople = new List<PersonModel>();
+        }
+        finally
+        {
+            loadingConnections = false;
+        }
+    }
+
+    private async Task ShowAddConnectionModal()
+    {
+        showAddConnectionModal = true;
+        connectionSearchText = "";
+        
+        if (allPeople?.Any() != true)
+        {
+            loadingAllPeople = true;
+            try
+            {
+                allPeople = await CrmApiService.GetAllPeopleAsync() ?? [];
+            }
+            finally
+            {
+                loadingAllPeople = false;
+            }
+        }
+    }
+
+    private async Task AddConnection(Guid targetPersonId)
+    {
+        if (person == null) return;
+
+        try
+        {
+            var relation = new RelationModel
+            {
+                Person1Id = person.Id,
+                Person2Id = targetPersonId
+            };
+
+            var result = await CrmApiService.CreateRelationAsync(relation);
+
+            if (result != null)
+            {
+                showAddConnectionModal = false;
+                await LoadPerson(person.Id);
+                await LoadConnections();
+            }
+            else
+            {
+                Console.WriteLine("Connectie toevoegen mislukt");
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Connectie toevoegen fout: {ex.Message}");
+        }
+    }
+
+    private async Task RemoveConnection(Guid connectedPersonId)
+    {
+        if (person == null) return;
+
+        try
+        {
+            // Find the relation to delete
+            var relationToDelete = person.Relations?.FirstOrDefault(r =>
+                (r.Person1Id == person.Id && r.Person2Id == connectedPersonId) ||
+                (r.Person2Id == person.Id && r.Person1Id == connectedPersonId));
+
+            if (relationToDelete != null)
+            {
+                var success = await CrmApiService.DeleteRelationAsync(relationToDelete.Id);
+
+                if (success)
+                {
+                    await LoadPerson(person.Id);
+                    await LoadConnections();
+                }
+                else
+                {
+                    Console.WriteLine("Connectie verwijderen mislukt");
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Connectie verwijderen fout: {ex.Message}");
+        }
+    }
+
+    private void NavigateToPerson(Guid targetPersonId)
+    {
+        NavigationManager.NavigateTo($"/Person/{targetPersonId}");
     }
 }

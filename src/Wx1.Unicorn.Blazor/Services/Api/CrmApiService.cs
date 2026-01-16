@@ -111,6 +111,11 @@ public class CrmApiService : ApiService, ICrmApiService
         var result = await GetAsync<List<PersonDto>>("api/people");
         return _mapper.Map<List<PersonDto>, List<PersonModel>>(result.Data);
     }
+    public async Task<List<PersonModel>> GetPeopleByIdAsync(IEnumerable<Guid> ids)
+    {
+        var result = await GetAsync<List<PersonDto>>($"api/people?{ids.ToQueryListString()}");
+        return _mapper.Map<List<PersonDto>, List<PersonModel>>(result.Data);
+    }
     public async Task<PersonModel> GetPersonAsync(Guid personId)
     {
         var result = await GetAsync<PersonDto>("api/people", personId);
@@ -331,5 +336,18 @@ public class CrmApiService : ApiService, ICrmApiService
     {
         var result = await GetAsync<OrganisationDto>("api/organisations", organisationId);
         return _mapper.Map<OrganisationDto, OrganisationModel>(result.Data);
+    }
+
+    public async Task<RelationModel> CreateRelationAsync(RelationModel relation)
+    {
+        var relationDto = _mapper.Map<RelationModel, RelationDto>(relation);
+        var result = await PostAsync<RelationDto>("api/relations", relationDto);
+        return _mapper.Map<RelationDto, RelationModel>(result.Data);
+    }
+
+    public async Task<bool> DeleteRelationAsync(Guid relationId)
+    {
+        var result = await DeleteAsync("api/relations", relationId);
+        return result.IsSuccess;
     }
 }
