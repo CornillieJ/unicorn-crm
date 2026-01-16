@@ -69,7 +69,6 @@ else if (services != null)
                                 <div class="form-check">
                                     <input class="form-check-input" type="checkbox" id="amenity-@amenity.Id"
                                            @bind="selectedAmenities[amenity.Id]"
-                                           @bind:after="FilterServices"
                                            style="background: var(--mi-darker); border-color: var(--mi-primary);"/>
                                     <label class="form-check-label text-primary" for="amenity-@amenity.Id">
                                         @amenity.Name
@@ -364,14 +363,32 @@ else
     private bool loadingAmenities = false;
     private bool loadingCountries = false;
     private List<ServiceModel>? services;
-    private List<ServiceModel> allServices = new List<ServiceModel>();
     private List<AmenityModel> amenities = new List<AmenityModel>();
     private List<CountryModel> countries = new List<CountryModel>();
 
     // Filter state
     private Dictionary<Guid, bool> selectedAmenities = new Dictionary<Guid, bool>();
-    private List<AmenityModel> activeAmenityFilters = new List<AmenityModel>();
-    private IEnumerable<ServiceModel> filteredServices = new List<ServiceModel>();
+
+    // Computed filtered services
+    private IEnumerable<ServiceModel> filteredServices
+    {
+        get
+        {
+            if (services == null) return Enumerable.Empty<ServiceModel>();
+            
+            var activeFilters = selectedAmenities.Where(kvp => kvp.Value).Select(kvp => kvp.Key).ToList();
+            
+            if (!activeFilters.Any()) return services;
+            
+            return services.Where(service =>
+                service.Amenities?.Any() == true &&
+                activeFilters.All(filterId => service.Amenities.Any(a => a.Id == filterId)));
+        }
+    }
+
+    // Active filters for display
+    private IEnumerable<AmenityModel> activeAmenityFilters =>
+        amenities.Where(a => selectedAmenities.TryGetValue(a.Id, out var selected) && selected);
 
     // Modal state
     private bool showServiceModal = false;
@@ -390,21 +407,9 @@ else
         loading = true;
         try
         {
-            // Load services
             services = await CrmApiService.GetAllServicesAsync();
-            if (services != null)
-            {
-                allServices = services ?? new List<ServiceModel>();
-                filteredServices = allServices;
-            }
-
-            // Load amenities
             await LoadAmenities();
-
-            // Load countries
             await LoadCountries();
-
-            // Initialize filter dictionaries
             InitializeFilters();
         }
         finally
@@ -445,32 +450,12 @@ else
         selectedServiceAmenities = amenities.ToDictionary(a => a.Id, a => false);
     }
 
-    private void FilterServices()
-    {
-        activeAmenityFilters = amenities
-            .Where(a => selectedAmenities.ContainsKey(a.Id) && selectedAmenities[a.Id])
-            .ToList();
-
-        if (!activeAmenityFilters.Any())
-        {
-            filteredServices = allServices;
-        }
-        else
-        {
-            filteredServices = allServices.Where(service => {
-                if (!service.Amenities?.Any() == true) return false;
-
-                return activeAmenityFilters.All(filter =>
-                    service.Amenities.Any(a => a.Id == filter.Id));
-            });
-        }
-    }
-
     private void ClearFilters()
     {
-        selectedAmenities = amenities.ToDictionary(a => a.Id, a => false);
-        activeAmenityFilters = new List<AmenityModel>();
-        filteredServices = allServices;
+        foreach (var key in selectedAmenities.Keys.ToList())
+        {
+            selectedAmenities[key] = false;
+        }
     }
 
     private void RemoveAmenityFilter(Guid amenityId)
@@ -478,7 +463,6 @@ else
         if (selectedAmenities.ContainsKey(amenityId))
         {
             selectedAmenities[amenityId] = false;
-            FilterServices();
         }
     }
 

@@ -51,13 +51,12 @@ else if (meetings != null)
                 <div class="mb-4">
                     <h6 class="glow-text mb-3"><i class="bi bi-search"></i> ZOEKEN</h6>
                     <div class="input-group">
-                        <input type="text" class="form-control" @bind="searchTerm"
+                        <input type="text" class="form-control" @bind="searchTerm" @bind:event="oninput"
                                placeholder="Zoek meetings..."
-                               @oninput="FilterMeetings"
                                style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
-                        <button class="btn btn-outline-primary" @onclick="FilterMeetings">
-                            <i class="bi bi-search"></i>
-                        </button>
+                        <span class="input-group-text" style="background: var(--mi-darker); border-color: var(--mi-primary);">
+                            <i class="bi bi-search text-primary"></i>
+                        </span>
                     </div>
                 </div>
 
@@ -80,7 +79,6 @@ else if (meetings != null)
                                 <div class="form-check">
                                     <input class="form-check-input" type="checkbox" id="meeting-type-@meetingType.Id"
                                            @bind="selectedMeetingTypes[meetingType.Id]"
-                                           @bind:after="FilterMeetings"
                                            style="background: var(--mi-darker); border-color: var(--mi-primary);"/>
                                     <label class="form-check-label text-primary" for="meeting-type-@meetingType.Id">
                                         @meetingType.Name
@@ -117,7 +115,6 @@ else if (meetings != null)
                                     <input class="form-check-input" type="checkbox"
                                            id="request-status-@requestStatus.Id"
                                            @bind="selectedRequestStatuses[requestStatus.Id]"
-                                           @bind:after="FilterMeetings"
                                            style="background: var(--mi-darker); border-color: var(--mi-primary);"/>
                                     <label class="form-check-label text-primary" for="request-status-@requestStatus.Id">
                                         @requestStatus.Name
@@ -154,7 +151,6 @@ else if (meetings != null)
                                     <input class="form-check-input" type="checkbox"
                                            id="progress-status-@progressStatus.Id"
                                            @bind="selectedProgressStatuses[progressStatus.Id]"
-                                           @bind:after="FilterMeetings"
                                            style="background: var(--mi-darker); border-color: var(--mi-primary);"/>
                                     <label class="form-check-label text-primary"
                                            for="progress-status-@progressStatus.Id">
@@ -171,26 +167,6 @@ else if (meetings != null)
                         </div>
                     }
                 </div>
-
-                <!-- Active Filters Display -->
-                @if (activeFilters.Any())
-                {
-                    <div class="mb-4">
-                        <h6 class="glow-text mb-3"><i class="bi bi-funnel-fill"></i> ACTIEVE FILTERS</h6>
-                        <div class="d-flex flex-wrap gap-2">
-                            @foreach (var filter in activeFilters)
-                            {
-                                <span class="badge bg-primary d-flex align-items-center">
-                                    <span>@(((dynamic)filter).Name)</span>
-                                    <button class="btn btn-sm btn-outline-light ms-2 p-0"
-                                            @onclick="()=>RemoveFilter(filter)" style="line-height: 1;">
-                                        <i class="bi bi-x"></i>
-                                    </button>
-                                </span>
-                            }
-                        </div>
-                    </div>
-                }
 
                 <button class="btn btn-outline-primary mt-3" @onclick="ClearFilters">
                     <i class="bi bi-x-circle"></i> Alle Filters Wissen
@@ -261,7 +237,7 @@ else if (meetings != null)
                     <div class="text-center py-4">
                         <i class="bi bi-people display-4 text-muted"></i>
                         <p class="text-muted mt-2">
-                            @if (activeFilters.Any())
+                            @if (hasActiveFilters)
                             {
                                 <text>GEEN MEETINGS GEVONDEN MET DE GEFILTERDE FILTERS</text>
                             }
@@ -297,13 +273,56 @@ else
     private Dictionary<Guid, bool> selectedMeetingTypes = new Dictionary<Guid, bool>();
     private Dictionary<Guid, bool> selectedRequestStatuses = new Dictionary<Guid, bool>();
     private Dictionary<Guid, bool> selectedProgressStatuses = new Dictionary<Guid, bool>();
-    private List<MeetingModel> filteredMeetings = new List<MeetingModel>();
-    private List<object> activeFilters = new List<object>();
 
     // Loading states
     private bool loadingMeetingTypes = false;
     private bool loadingRequestStatuses = false;
     private bool loadingProgressStatuses = false;
+
+    // Computed filtered meetings
+    private IEnumerable<MeetingModel> filteredMeetings
+    {
+        get
+        {
+            if (meetings == null) return Enumerable.Empty<MeetingModel>();
+
+            var activeMeetingTypes = selectedMeetingTypes.Where(pair => pair.Value).Select(pair => pair.Key).ToHashSet();
+            var activeRequestStatuses = selectedRequestStatuses.Where(pair => pair.Value).Select(pair => pair.Key).ToHashSet();
+            var activeProgressStatuses = selectedProgressStatuses.Where(pair => pair.Value).Select(pair => pair.Key).ToHashSet();
+
+            return meetings.Where(meeting =>
+            {
+                // Search filter
+                if (!string.IsNullOrWhiteSpace(searchTerm) &&
+                    !meeting.Name.Contains(searchTerm, StringComparison.OrdinalIgnoreCase))
+                    return false;
+
+                // Meeting type filter
+                if (activeMeetingTypes.Any() &&
+                    (meeting.MeetingType == null || !activeMeetingTypes.Contains(meeting.MeetingType.Id)))
+                    return false;
+
+                // Request status filter
+                if (activeRequestStatuses.Any() &&
+                    (meeting.RequestStatus == null || !activeRequestStatuses.Contains(meeting.RequestStatus.Id)))
+                    return false;
+
+                // Progress status filter
+                if (activeProgressStatuses.Any() &&
+                    (meeting.ProgressStatus == null || !activeProgressStatuses.Contains(meeting.ProgressStatus.Id)))
+                    return false;
+
+                return true;
+            });
+        }
+    }
+
+    // Check if any filters are active
+    private bool hasActiveFilters =>
+        !string.IsNullOrWhiteSpace(searchTerm) ||
+        selectedMeetingTypes.Any(pair => pair.Value) ||
+        selectedRequestStatuses.Any(pair => pair.Value) ||
+        selectedProgressStatuses.Any(pair => pair.Value);
 
     protected override async Task OnInitializedAsync()
     {
@@ -318,18 +337,10 @@ else
             meetings = await PMApiService.GetAllMeetingsAsync();
             if (meetings != null)
             {
-                filteredMeetings = meetings ?? new List<MeetingModel>();
-
-                // Load filter data
                 await LoadMeetingTypes();
                 await LoadRequestStatuses();
                 await LoadProgressStatuses();
-
-                // Initialize filter dictionaries
                 InitializeFilters();
-
-                // Apply initial filters
-                FilterMeetings();
             }
         }
         finally
@@ -384,113 +395,20 @@ else
         selectedProgressStatuses = progressStatuses?.ToDictionary(ps => ps.Id, ps => false) ?? new Dictionary<Guid, bool>();
     }
 
-    private void FilterMeetings()
-    {
-        activeFilters.Clear();
-
-        if (meetings != null)
-        {
-            filteredMeetings = meetings.Where(meeting => {
-                // Search filter - include if search term is empty OR meeting name contains search term
-                if (!string.IsNullOrWhiteSpace(searchTerm) &&
-                    !meeting.Name.Contains(searchTerm, StringComparison.OrdinalIgnoreCase))
-                    return false;
-
-                // Meeting type filter - include if no types selected OR meeting type is in selected types
-                if (selectedMeetingTypes.Any(kvp => kvp.Value) &&
-                    (meeting.MeetingType == null || !selectedMeetingTypes.ContainsKey(meeting.MeetingType?.Id ?? Guid.Empty) || !selectedMeetingTypes[meeting.MeetingType?.Id ?? Guid.Empty]))
-                    return false;
-
-                // Request status filter - include if no statuses selected OR request status is in selected statuses
-                if (selectedRequestStatuses.Any(kvp => kvp.Value) &&
-                    (meeting.RequestStatus == null || !selectedRequestStatuses.ContainsKey(meeting.RequestStatus?.Id ?? Guid.Empty) || !selectedRequestStatuses[meeting.RequestStatus?.Id ?? Guid.Empty]))
-                    return false;
-
-                // Progress status filter - include if no statuses selected OR progress status is in selected statuses
-                if (selectedProgressStatuses.Any(kvp => kvp.Value) &&
-                    (meeting.ProgressStatus == null || !selectedProgressStatuses.ContainsKey(meeting.ProgressStatus?.Id ?? Guid.Empty) || !selectedProgressStatuses[meeting.ProgressStatus?.Id ?? Guid.Empty]))
-                    return false;
-
-                return true;
-            }).ToList();
-
-            // Track active filters for display
-            if (!string.IsNullOrWhiteSpace(searchTerm))
-            {
-                activeFilters.Add(new { Name = $"Zoek: {searchTerm}", Type = "Search" });
-            }
-
-            foreach (var filter in selectedMeetingTypes.Where(kvp => kvp.Value))
-            {
-                var meetingType = meetingTypes?.FirstOrDefault(mt => mt.Id == filter.Key);
-                if (meetingType != null)
-                {
-                    activeFilters.Add(new { Name = meetingType.Name, Type = "MeetingType", Id = filter.Key });
-                }
-            }
-
-            foreach (var filter in selectedRequestStatuses.Where(kvp => kvp.Value))
-            {
-                var requestStatus = requestStatuses?.FirstOrDefault(rs => rs.Id == filter.Key);
-                if (requestStatus != null)
-                {
-                    activeFilters.Add(new { Name = requestStatus.Name, Type = "RequestStatus", Id = filter.Key });
-                }
-            }
-
-            foreach (var filter in selectedProgressStatuses.Where(kvp => kvp.Value))
-            {
-                var progressStatus = progressStatuses?.FirstOrDefault(ps => ps.Id == filter.Key);
-                if (progressStatus != null)
-                {
-                    activeFilters.Add(new { Name = progressStatus.Name, Type = "ProgressStatus", Id = filter.Key });
-                }
-            }
-        }
-    }
-
     private void ClearFilters()
     {
         searchTerm = "";
-        InitializeFilters();
-        FilterMeetings();
-    }
-
-    private void RemoveFilter(object filter)
-    {
-        if (filter is not null)
+        foreach (var key in selectedMeetingTypes.Keys.ToList())
         {
-            var filterObj = (dynamic)filter;
-            if (filterObj.Type == "Search")
-            {
-                searchTerm = "";
-            }
-            else if (filterObj.Type == "MeetingType")
-            {
-                var filterId = (Guid)filterObj.Id;
-                if (selectedMeetingTypes.ContainsKey(filterId))
-                {
-                    selectedMeetingTypes[filterId] = false;
-                }
-            }
-            else if (filterObj.Type == "RequestStatus")
-            {
-                var filterId = (Guid)filterObj.Id;
-                if (selectedRequestStatuses.ContainsKey(filterId))
-                {
-                    selectedRequestStatuses[filterId] = false;
-                }
-            }
-            else if (filterObj.Type == "ProgressStatus")
-            {
-                var filterId = (Guid)filterObj.Id;
-                if (selectedProgressStatuses.ContainsKey(filterId))
-                {
-                    selectedProgressStatuses[filterId] = false;
-                }
-            }
-
-            FilterMeetings();
+            selectedMeetingTypes[key] = false;
+        }
+        foreach (var key in selectedRequestStatuses.Keys.ToList())
+        {
+            selectedRequestStatuses[key] = false;
+        }
+        foreach (var key in selectedProgressStatuses.Keys.ToList())
+        {
+            selectedProgressStatuses[key] = false;
         }
     }
 
