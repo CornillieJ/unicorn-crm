@@ -17,6 +17,8 @@ public class PMApiService : ApiService, IPMApiService
         _mapper = mapper;
     }
 
+    #region Event
+
     public async Task<List<EventModel>> GetAllEventsAsync()
     {
         var result = await GetAsync<List<EventDto>>("api/events");
@@ -27,52 +29,6 @@ public class PMApiService : ApiService, IPMApiService
     {
         var result = await GetAsync<EventDto>("api/events", eventId);
         return _mapper.Map<EventDto, EventModel>(result.Data);
-    }
-
-    public async Task<List<MeetingModel>> GetMeetingsByEventAsync(Guid eventId)
-    {
-        var result = await GetAsync<List<MeetingDto>>($"api/events/{eventId}/meetings");
-        return _mapper.Map<List<MeetingDto>, List<MeetingModel>>(result.Data);
-    }
-
-    public async Task<MeetingModel> GetMeetingAsync(Guid meetingId)
-    {
-        var result = await GetAsync<MeetingDto>("api/meetings", meetingId);
-        return _mapper.Map<MeetingDto, MeetingModel>(result.Data);
-    }
-
-    public async Task<ProjectModel> GetProjectAsync(Guid projectId)
-    {
-        var result = await GetAsync<ProjectDto>("api/projects", projectId);
-        return _mapper.Map<ProjectDto, ProjectModel>(result.Data);
-    }
-
-    public async Task<List<ProjectModel>> GetAllProjectsAsync()
-    {
-        var result = await GetAsync<List<ProjectDto>>("api/projects");
-        return _mapper.Map<List<ProjectDto>, List<ProjectModel>>(result.Data);
-    }
-
-    public async Task<List<MeetingModel>> GetAllMeetingsAsync()
-    {
-        var result = await GetAsync<List<MeetingDto>>("api/meetings");
-        return _mapper.Map<List<MeetingDto>, List<MeetingModel>>(result.Data);
-    }
-
-    public async Task<SessionModel> GetSessionAsync(Guid id)
-    {
-        var result = await GetAsync<SessionDto>($"api/sessions/{id}");
-        return _mapper.Map<SessionDto, SessionModel>(result.Data);
-    }
-
-    public async Task<List<SessionModel>> GetSessionsByIdsAsync(List<Guid> sessionIds)
-    {
-        if (sessionIds == null || !sessionIds.Any())
-            return new List<SessionModel>();
-
-        var queryString = string.Join("&", sessionIds.Select(id => $"ids={id}"));
-        var result = await GetAsync<List<SessionDto>>($"api/sessions?{queryString}");
-        return _mapper.Map<List<SessionDto>, List<SessionModel>>(result.Data);
     }
 
     public async Task<EventModel> CreateEventAsync(EventModel eventModel)
@@ -96,6 +52,28 @@ public class PMApiService : ApiService, IPMApiService
         return result.IsSuccess;
     }
 
+    #endregion
+
+    #region Meeting
+
+    public async Task<List<MeetingModel>> GetAllMeetingsAsync()
+    {
+        var result = await GetAsync<List<MeetingDto>>("api/meetings");
+        return _mapper.Map<List<MeetingDto>, List<MeetingModel>>(result.Data);
+    }
+
+    public async Task<List<MeetingModel>> GetMeetingsByEventAsync(Guid eventId)
+    {
+        var result = await GetAsync<List<MeetingDto>>($"api/events/{eventId}/meetings");
+        return _mapper.Map<List<MeetingDto>, List<MeetingModel>>(result.Data);
+    }
+
+    public async Task<MeetingModel> GetMeetingAsync(Guid meetingId)
+    {
+        var result = await GetAsync<MeetingDto>("api/meetings", meetingId);
+        return _mapper.Map<MeetingDto, MeetingModel>(result.Data);
+    }
+
     public async Task<MeetingModel> CreateMeetingAsync(MeetingModel meetingModel)
     {
         var meetingDto = _mapper.Map<MeetingModel, MeetingDto>(meetingModel);
@@ -115,6 +93,49 @@ public class PMApiService : ApiService, IPMApiService
     {
         var result = await DeleteAsync("api/meetings", meetingId);
         return result.IsSuccess;
+    }
+
+    #endregion
+
+    #region MeetingType
+
+    public async Task<List<MeetingTypeModel>> GetAllMeetingTypesAsync()
+    {
+        var result = await GetAsync<List<MeetingTypeDto>>("api/meetingtypes");
+        return _mapper.Map<List<MeetingTypeDto>, List<MeetingTypeModel>>(result.Data);
+    }
+
+    public async Task<MeetingTypeModel> CreateMeetingTypeAsync(MeetingTypeModel meetingTypeModel)
+    {
+        var meetingTypeDto = _mapper.Map<MeetingTypeModel, MeetingTypeDto>(meetingTypeModel);
+        var result = await PostAsync<MeetingTypeDto>("api/meetingtypes", meetingTypeDto);
+        return _mapper.Map<MeetingTypeDto, MeetingTypeModel>(result.Data);
+    }
+
+    #endregion
+
+    #region MeetingRoom
+
+    public async Task<List<MeetingRoomModel>> GetAllMeetingRoomsAsync()
+    {
+        var result = await GetAsync<List<MeetingRoomDto>>("api/meetingrooms");
+        return _mapper.Map<List<MeetingRoomDto>, List<MeetingRoomModel>>(result.Data);
+    }
+
+    #endregion
+
+    #region Project
+
+    public async Task<List<ProjectModel>> GetAllProjectsAsync()
+    {
+        var result = await GetAsync<List<ProjectDto>>("api/projects");
+        return _mapper.Map<List<ProjectDto>, List<ProjectModel>>(result.Data);
+    }
+
+    public async Task<ProjectModel> GetProjectAsync(Guid projectId)
+    {
+        var result = await GetAsync<ProjectDto>("api/projects", projectId);
+        return _mapper.Map<ProjectDto, ProjectModel>(result.Data);
     }
 
     public async Task<ProjectModel> CreateProjectAsync(ProjectModel projectModel)
@@ -138,6 +159,51 @@ public class PMApiService : ApiService, IPMApiService
         return result.IsSuccess;
     }
 
+    public async Task<ProjectModel> AddTopicsToProjectAsync(Guid projectId, List<TopicModel> topics)
+    {
+        var result = await GetAsync<ProjectDto>("api/projects", projectId);
+        var project = _mapper.Map<ProjectDto, ProjectModel>(result.Data);
+        project.Topics = topics;
+        return await UpdateProjectAsync(projectId, project);
+    }
+
+    #endregion
+
+    #region ProjectType
+
+    public async Task<List<ProjectTypeModel>> GetAllProjectTypesAsync()
+    {
+        var result = await GetAsync<List<ProjectTypeDto>>("api/projecttypes");
+        return _mapper.Map<List<ProjectTypeDto>, List<ProjectTypeModel>>(result.Data);
+    }
+
+    public async Task<ProjectTypeModel> CreateProjectTypeAsync(ProjectTypeModel projectTypeModel)
+    {
+        var projectTypeDto = _mapper.Map<ProjectTypeModel, ProjectTypeDto>(projectTypeModel);
+        var result = await PostAsync<ProjectTypeDto>("api/projecttypes", projectTypeDto);
+        return _mapper.Map<ProjectTypeDto, ProjectTypeModel>(result.Data);
+    }
+
+    #endregion
+
+    #region Session
+
+    public async Task<SessionModel> GetSessionAsync(Guid id)
+    {
+        var result = await GetAsync<SessionDto>($"api/sessions/{id}");
+        return _mapper.Map<SessionDto, SessionModel>(result.Data);
+    }
+
+    public async Task<List<SessionModel>> GetSessionsByIdsAsync(List<Guid> sessionIds)
+    {
+        if (sessionIds == null || !sessionIds.Any())
+            return new List<SessionModel>();
+
+        var queryString = string.Join("&", sessionIds.Select(id => $"ids={id}"));
+        var result = await GetAsync<List<SessionDto>>($"api/sessions?{queryString}");
+        return _mapper.Map<List<SessionDto>, List<SessionModel>>(result.Data);
+    }
+
     public async Task<SessionModel> CreateSessionAsync(SessionModel sessionModel)
     {
         var sessionDto = _mapper.Map<SessionModel, SessionDto>(sessionModel);
@@ -159,7 +225,10 @@ public class PMApiService : ApiService, IPMApiService
         return result.IsSuccess;
     }
 
-    // Type methods
+    #endregion
+
+    #region SessionType
+
     public async Task<List<SessionTypeModel>> GetAllSessionTypesAsync()
     {
         var result = await GetAsync<List<SessionTypeDto>>("api/sessiontypes");
@@ -173,7 +242,17 @@ public class PMApiService : ApiService, IPMApiService
         return _mapper.Map<SessionTypeDto, SessionTypeModel>(result.Data);
     }
 
+    #endregion
+
+    #region ProgressStatus
+
     public async Task<List<ProgressStatusModel>> GetAllProgressStatusesAsync()
+    {
+        var result = await GetAsync<List<ProgressStatusDto>>("api/progressstatuses");
+        return _mapper.Map<List<ProgressStatusDto>, List<ProgressStatusModel>>(result.Data);
+    }
+
+    public async Task<List<ProgressStatusModel>> GetAllProjectStatusesAsync()
     {
         var result = await GetAsync<List<ProgressStatusDto>>("api/progressstatuses");
         return _mapper.Map<List<ProgressStatusDto>, List<ProgressStatusModel>>(result.Data);
@@ -185,6 +264,10 @@ public class PMApiService : ApiService, IPMApiService
         var result = await PostAsync<ProgressStatusDto>("api/progressstatuses", progressStatusDto);
         return _mapper.Map<ProgressStatusDto, ProgressStatusModel>(result.Data);
     }
+
+    #endregion
+
+    #region RequestStatus
 
     public async Task<List<RequestStatusModel>> GetAllRequestStatusesAsync()
     {
@@ -199,23 +282,9 @@ public class PMApiService : ApiService, IPMApiService
         return _mapper.Map<RequestStatusDto, RequestStatusModel>(result.Data);
     }
 
-    public async Task<List<MeetingTypeModel>> GetAllMeetingTypesAsync()
-    {
-        var result = await GetAsync<List<MeetingTypeDto>>("api/meetingtypes");
-        return _mapper.Map<List<MeetingTypeDto>, List<MeetingTypeModel>>(result.Data);
-    }
+    #endregion
 
-    public async Task<List<ProjectTypeModel>> GetAllProjectTypesAsync()
-    {
-        var result = await GetAsync<List<ProjectTypeDto>>("api/projecttypes");
-        return _mapper.Map<List<ProjectTypeDto>, List<ProjectTypeModel>>(result.Data);
-    }
-
-    public async Task<List<ProgressStatusModel>> GetAllProjectStatusesAsync()
-    {
-        var result = await GetAsync<List<ProgressStatusDto>>("api/progressstatuses");
-        return _mapper.Map<List<ProgressStatusDto>, List<ProgressStatusModel>>(result.Data);
-    }
+    #region Topic
 
     public async Task<List<TopicModel>> GetAllTopicsAsync()
     {
@@ -230,18 +299,9 @@ public class PMApiService : ApiService, IPMApiService
         return _mapper.Map<TopicDto, TopicModel>(result.Data);
     }
 
-    public async Task<List<MeetingRoomModel>> GetAllMeetingRoomsAsync()
-    {
-        var result = await GetAsync<List<MeetingRoomDto>>("api/meetingrooms");
-        return _mapper.Map<List<MeetingRoomDto>, List<MeetingRoomModel>>(result.Data);
-    }
+    #endregion
 
-    public async Task<MeetingTypeModel> CreateMeetingTypeAsync(MeetingTypeModel meetingTypeModel)
-    {
-        var meetingTypeDto = _mapper.Map<MeetingTypeModel, MeetingTypeDto>(meetingTypeModel);
-        var result = await PostAsync<MeetingTypeDto>("api/meetingtypes", meetingTypeDto);
-        return _mapper.Map<MeetingTypeDto, MeetingTypeModel>(result.Data);
-    }
+    #region ClassificationLevel
 
     public async Task<List<ClassificationLevelModel>> GetAllClassificationLevelsAsync()
     {
@@ -249,17 +309,19 @@ public class PMApiService : ApiService, IPMApiService
         return _mapper.Map<List<ClassificationLevelDto>, List<ClassificationLevelModel>>(result.Data);
     }
 
+    #endregion
+
+    #region SecurityLevel
+
     public async Task<List<SecurityLevelModel>> GetAllSecurityLevelsAsync()
     {
         var result = await GetAsync<List<SecurityLevelDto>>("api/securitylevels");
         return _mapper.Map<List<SecurityLevelDto>, List<SecurityLevelModel>>(result.Data);
     }
 
-    public async Task<bool> DeleteDocumentAsync(Guid documentId)
-    {
-        var result = await DeleteAsync("api/documents", documentId);
-        return result.IsSuccess;
-    }
+    #endregion
+
+    #region Document
 
     public async Task<DocumentModel> UploadDocumentAsync(MultipartFormDataContent content)
     {
@@ -278,25 +340,20 @@ public class PMApiService : ApiService, IPMApiService
         return null;
     }
 
+    public async Task<bool> DeleteDocumentAsync(Guid documentId)
+    {
+        var result = await DeleteAsync("api/documents", documentId);
+        return result.IsSuccess;
+    }
+
+    #endregion
+
+    #region DocumentType
+
     public async Task<List<DocumentTypeModel>> GetAllDocumentTypesAsync()
     {
         var result = await GetAsync<List<DocumentTypeDto>>("api/documenttypes");
         return _mapper.Map<List<DocumentTypeDto>, List<DocumentTypeModel>>(result.Data);
-    }
-
-    public async Task<ProjectTypeModel> CreateProjectTypeAsync(ProjectTypeModel projectTypeModel)
-    {
-        var projectTypeDto = _mapper.Map<ProjectTypeModel, ProjectTypeDto>(projectTypeModel);
-        var result = await PostAsync<ProjectTypeDto>("api/projecttypes", projectTypeDto);
-        return _mapper.Map<ProjectTypeDto, ProjectTypeModel>(result.Data);
-    }
-
-    public async Task<ProjectModel> AddTopicsToProjectAsync(Guid projectId, List<TopicModel> topics)
-    {
-        var result = await GetAsync<ProjectDto>("api/projects", projectId);
-        var project = _mapper.Map<ProjectDto, ProjectModel>(result.Data);
-        project.Topics = topics;
-        return await UpdateProjectAsync(projectId, project);
     }
 
     public async Task<DocumentTypeModel> CreateDocumentTypeAsync(DocumentTypeModel documentTypeModel)
@@ -305,5 +362,7 @@ public class PMApiService : ApiService, IPMApiService
         var result = await PostAsync<DocumentTypeDto>("api/documenttypes", documentTypeDto);
         return _mapper.Map<DocumentTypeDto, DocumentTypeModel>(result.Data);
     }
+
+    #endregion
 }
 

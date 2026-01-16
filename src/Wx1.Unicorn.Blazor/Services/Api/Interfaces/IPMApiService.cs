@@ -4,52 +4,76 @@ namespace Wx1.Unicorn.Blazor.Services.Api.Interfaces;
 
 public interface IPMApiService
 {
+    // Event
     Task<List<EventModel>> GetAllEventsAsync();
     Task<EventModel> GetEventAsync(Guid eventId);
     Task<EventModel> CreateEventAsync(EventModel eventModel);
     Task<EventModel> UpdateEventAsync(Guid eventId, EventModel eventModel);
     Task<bool> DeleteEventAsync(Guid eventId);
-    
+
+    // Meeting
     Task<List<MeetingModel>> GetAllMeetingsAsync();
     Task<List<MeetingModel>> GetMeetingsByEventAsync(Guid eventId);
     Task<MeetingModel> GetMeetingAsync(Guid meetingId);
     Task<MeetingModel> CreateMeetingAsync(MeetingModel meetingModel);
     Task<MeetingModel> UpdateMeetingAsync(Guid meetingId, MeetingModel meetingModel);
     Task<bool> DeleteMeetingAsync(Guid meetingId);
-    
+
+    // MeetingType
+    Task<List<MeetingTypeModel>> GetAllMeetingTypesAsync();
+    Task<MeetingTypeModel> CreateMeetingTypeAsync(MeetingTypeModel meetingTypeModel);
+
+    // MeetingRoom
+    Task<List<MeetingRoomModel>> GetAllMeetingRoomsAsync();
+
+    // Project
+    Task<List<ProjectModel>> GetAllProjectsAsync();
     Task<ProjectModel> GetProjectAsync(Guid projectId);
-    Task<List<ProjectModel>> GetAllProjectsAsync(); 
     Task<ProjectModel> CreateProjectAsync(ProjectModel projectModel);
     Task<ProjectModel> UpdateProjectAsync(Guid projectId, ProjectModel projectModel);
     Task<bool> DeleteProjectAsync(Guid projectId);
-    
+    Task<ProjectModel> AddTopicsToProjectAsync(Guid projectId, List<TopicModel> topics);
+
+    // ProjectType
+    Task<List<ProjectTypeModel>> GetAllProjectTypesAsync();
+    Task<ProjectTypeModel> CreateProjectTypeAsync(ProjectTypeModel projectTypeModel);
+
+    // Session
     Task<SessionModel> GetSessionAsync(Guid id);
     Task<List<SessionModel>> GetSessionsByIdsAsync(List<Guid> sessionIds);
     Task<SessionModel> CreateSessionAsync(SessionModel sessionModel);
     Task<SessionModel> UpdateSessionAsync(Guid sessionId, SessionModel sessionModel);
     Task<bool> DeleteSessionAsync(Guid sessionId);
-    
-    // Type methods
+
+    // SessionType
     Task<List<SessionTypeModel>> GetAllSessionTypesAsync();
     Task<SessionTypeModel> CreateSessionTypeAsync(SessionTypeModel sessionTypeModel);
+
+    // ProgressStatus
     Task<List<ProgressStatusModel>> GetAllProgressStatusesAsync();
+    Task<List<ProgressStatusModel>> GetAllProjectStatusesAsync();
     Task<ProgressStatusModel> CreateProgressStatusAsync(ProgressStatusModel progressStatusModel);
+
+    // RequestStatus
     Task<List<RequestStatusModel>> GetAllRequestStatusesAsync();
     Task<RequestStatusModel> CreateRequestStatusAsync(RequestStatusModel requestStatusModel);
-    Task<List<MeetingTypeModel>> GetAllMeetingTypesAsync();
-    Task<List<ProjectTypeModel>> GetAllProjectTypesAsync();
-    Task<List<ProgressStatusModel>> GetAllProjectStatusesAsync();
+
+    // Topic
     Task<List<TopicModel>> GetAllTopicsAsync();
     Task<TopicModel> CreateTopicAsync(TopicModel topicModel);
-    Task<List<MeetingRoomModel>> GetAllMeetingRoomsAsync();
-    Task<MeetingTypeModel> CreateMeetingTypeAsync(MeetingTypeModel meetingTypeModel);
+
+    // ClassificationLevel
     Task<List<ClassificationLevelModel>> GetAllClassificationLevelsAsync();
+
+    // SecurityLevel
     Task<List<SecurityLevelModel>> GetAllSecurityLevelsAsync();
-    Task<bool> DeleteDocumentAsync(Guid documentId);
+
+    // Document
     Task<DocumentModel> UploadDocumentAsync(MultipartFormDataContent content);
-    Task<DocumentTypeModel> CreateDocumentTypeAsync(DocumentTypeModel documentTypeModel);
+    Task<bool> DeleteDocumentAsync(Guid documentId);
+
+    // DocumentType
     Task<List<DocumentTypeModel>> GetAllDocumentTypesAsync();
-    Task<ProjectTypeModel> CreateProjectTypeAsync(ProjectTypeModel projectTypeModel);
-    Task<ProjectModel> AddTopicsToProjectAsync(Guid projectId, List<TopicModel> topics);
+    Task<DocumentTypeModel> CreateDocumentTypeAsync(DocumentTypeModel documentTypeModel);
 }
 
