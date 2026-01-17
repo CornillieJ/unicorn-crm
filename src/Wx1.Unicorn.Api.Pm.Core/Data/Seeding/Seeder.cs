@@ -595,7 +595,8 @@ public static class Seeder
             {
                 Id = Guid.Parse("ffffffff-9999-9999-9999-999999999004"),
                 Name = "Pre-brief: planning & rollen",
-                Description = "Afstemming rollen, planning en verantwoordelijkheden (interne voorbereiding)",
+                Description =
+                    "Afstemming rollen, planning en verantwoordelijkheden (interne voorbereiding)",
                 StartDate = new DateTime(2026, 01, 17, 9, 0, 0, DateTimeKind.Utc),
                 EndDate = new DateTime(2026, 01, 17, 10, 30, 0, DateTimeKind.Utc),
                 ExtraRequirements = "Agenda vooraf doornemen",
