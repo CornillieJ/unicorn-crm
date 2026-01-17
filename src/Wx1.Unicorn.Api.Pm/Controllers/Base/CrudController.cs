@@ -35,8 +35,8 @@ public abstract class CrudController<TEntity, TDto, TService> : BaseController
             result = await Service.GetAllAsync();
 
         return result.ToActionResult(
-        this,
-        item => Ok(Mapper.Map<IEnumerable<TEntity>, IEnumerable<TDto>>(item))
+            this,
+            item => Ok(Mapper.Map<IEnumerable<TEntity>, IEnumerable<TDto>>(item))
         );
     }
 
