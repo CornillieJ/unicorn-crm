@@ -515,7 +515,9 @@ public class CrmApiService : ApiService, ICrmApiService
 
     #region PointOfContact
 
-    public async Task<PointOfContactModel> CreatePointOfContactAsync(PointOfContactModel pointOfContact)
+    public async Task<PointOfContactModel> CreatePointOfContactAsync(
+        PointOfContactModel pointOfContact
+    )
     {
         var pointOfContactDto = _mapper.Map<PointOfContactModel, PointOfContactDto>(pointOfContact);
         var result = await PostAsync<PointOfContactDto>("api/pointsofcontact", pointOfContactDto);
