@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Wx1.Unicorn.Api.Crm.Core.Data;
 using Wx1.Unicorn.Api.Crm.Core.Entities;
+using Wx1.Unicorn.Api.Crm.Core.Extensions;
 using Wx1.Unicorn.Api.Crm.Core.Services.Base;
 using Wx1.Unicorn.Api.Crm.Core.Services.Interfaces;
 using Wx1.Unicorn.Api.Crm.Core.Services.Models.RequestModels;
@@ -61,6 +62,7 @@ public class PeopleService : BaseService<Person>, IPeopleService
             .Include(p => p.Insights)
             .ThenInclude(i => i.Type)
             .Include(p => p.Documents)
+            .ThenInclude(d => d.Type)
             .Include(p => p.Histories)
             .ThenInclude(h => h.HistoryType)
             .Include(p => p.ClearanceLevel)
@@ -68,10 +70,28 @@ public class PeopleService : BaseService<Person>, IPeopleService
             .AsSplitQuery();
     }
 
+    public async Task<ResultModel<IEnumerable<Person>>> GetByOrganisationId(Guid id)
+    {
+        return await ServiceHelper.TryAsync<IEnumerable<Person>>(async () =>
+        {
+            var people = await DbContext
+                .People.Where(p =>
+                    p.DepartmentId != null
+                    && DbContext.Departments.Any(d =>
+                        d.Id == p.DepartmentId && d.OrganisationId == id
+                    )
+                )
+                .ToListAsync();
+
+            return people;
+        });
+    }
+
     public async Task<ResultModel<Person>> CreateNewAsync(ICreateRequestModel requestModel)
     {
         if (requestModel is not PersonCreateRequestModel createRequestModel)
             return ResultModel<Person>.Failure(ErrorType.Forbidden, "Invalid request model");
+
         if (await DoesEntityAlreadyExist(createRequestModel))
             return ResultModel<Person>.Failure(
                 ErrorType.Conflict,
@@ -137,16 +157,16 @@ public class PeopleService : BaseService<Person>, IPeopleService
             if (person == null)
                 throw new KeyNotFoundException("Person not found");
 
-            person.FirstName = updateRequestModel.FirstName?.Trim();
-            person.LastName = updateRequestModel.LastName?.Trim();
-            person.Email = updateRequestModel.Email?.Trim().ToLower();
-            person.Phone = updateRequestModel.Phone?.Trim();
-            person.Mobile = updateRequestModel.Mobile?.Trim();
-            person.Street = updateRequestModel.Street?.Trim();
-            person.Number = updateRequestModel.Number?.Trim();
-            person.PostalCode = updateRequestModel.PostalCode?.Trim();
-            person.City = updateRequestModel.City?.Trim();
-            person.Website = updateRequestModel.Website?.Trim();
+            person.FirstName = updateRequestModel.FirstName?.Trim() ?? person.FirstName;
+            person.LastName = updateRequestModel.LastName?.Trim() ?? person.LastName;
+            person.Email = updateRequestModel.Email?.Trim().ToLower() ?? person.Email;
+            person.Phone = updateRequestModel.Phone?.Trim() ?? person.Phone;
+            person.Mobile = updateRequestModel.Mobile?.Trim() ?? person.Mobile;
+            person.Street = updateRequestModel.Street?.Trim() ?? person.Street;
+            person.Number = updateRequestModel.Number?.Trim() ?? person.Number;
+            person.PostalCode = updateRequestModel.PostalCode?.Trim() ?? person.PostalCode;
+            person.City = updateRequestModel.City?.Trim() ?? person.City;
+            person.Website = updateRequestModel.Website?.Trim() ?? person.Website;
             person.DepartmentId = updateRequestModel.DepartmentId;
             person.CountryId = updateRequestModel.CountryId;
             person.ClearanceLevelId = updateRequestModel.ClearanceLevelId;
@@ -175,6 +195,8 @@ public class PeopleService : BaseService<Person>, IPeopleService
 
     private async Task<bool> DoesDepartmentExist(Guid? id)
     {
+        if (id == null || id == Guid.Empty)
+            return true;
         return await DbContext.Departments.AnyAsync(d => d.Id == id);
     }
 
@@ -273,28 +295,98 @@ public class PeopleService : BaseService<Person>, IPeopleService
 
     private async Task<ResultModel<bool>> ValidatePersonRequestAsync(PersonCreateRequestModel model)
     {
-        if (model.DepartmentId == Guid.Empty)
-            return ResultModel<bool>.Failure(ErrorType.Validation, "DepartmentId is required.");
+        // Validate required string properties
+        if (model.FirstName?.IsShorterThan(2) ?? true)
+            return ResultModel<bool>.Failure(
+                ErrorType.Validation,
+                "First name must be at least 2 characters long."
+            );
+
+        if (model.LastName?.IsShorterThan(2) ?? true)
+            return ResultModel<bool>.Failure(
+                ErrorType.Validation,
+                "Last name must be at least 2 characters long."
+            );
+
+        if (model.Email?.IsShorterThan(3) ?? true)
+            return ResultModel<bool>.Failure(
+                ErrorType.Validation,
+                "Email must be at least 3 characters long."
+            );
+
+        // Validate optional string properties
+        if (model.Phone?.IsShorterThan(5) ?? false)
+            return ResultModel<bool>.Failure(
+                ErrorType.Validation,
+                "Phone must be at least 5 characters long or null."
+            );
+
+        if (model.Mobile?.IsShorterThan(5) ?? false)
+            return ResultModel<bool>.Failure(
+                ErrorType.Validation,
+                "Mobile must be at least 5 characters long or null."
+            );
+
+        if (model.Street?.IsShorterThan(3) ?? false)
+            return ResultModel<bool>.Failure(
+                ErrorType.Validation,
+                "Street must be at least 3 characters long or null."
+            );
+
+        if (model.Number?.IsShorterThan(1) ?? false)
+            return ResultModel<bool>.Failure(
+                ErrorType.Validation,
+                "Number must be at least 1 character long or null."
+            );
+
+        if (model.PostalCode?.IsShorterThan(1) ?? false)
+            return ResultModel<bool>.Failure(
+                ErrorType.Validation,
+                "Postal code must be at least 1 character long or null."
+            );
+
+        if (model.City?.IsShorterThan(2) ?? false)
+            return ResultModel<bool>.Failure(
+                ErrorType.Validation,
+                "City must be at least 2 characters long or null."
+            );
+
+        if (model.Website?.IsShorterThan(5) ?? false)
+            return ResultModel<bool>.Failure(
+                ErrorType.Validation,
+                "Website must be at least 5 characters long or null."
+            );
+
         if (!await DoesDepartmentExist(model.DepartmentId))
             return ResultModel<bool>.Failure(ErrorType.Validation, "Department not found.");
 
         if (model.CountryId == Guid.Empty)
             return ResultModel<bool>.Failure(ErrorType.Validation, "CountryId is required.");
+
         if (!await DoesCountryExist(model.CountryId))
             return ResultModel<bool>.Failure(ErrorType.Validation, "Country not found.");
 
         if (model.ClearanceLevelId == Guid.Empty)
             return ResultModel<bool>.Failure(ErrorType.Validation, "ClearanceLevelId is required.");
+
         if (!await DoesClearanceLevelExist(model.ClearanceLevelId))
             return ResultModel<bool>.Failure(ErrorType.Validation, "Clearance level not found.");
 
-        if (!await DoPositionsExist(model.PositionIds))
+        if (
+            model.PositionIds != null
+            && model.PositionIds.Any()
+            && !await DoPositionsExist(model.PositionIds)
+        )
             return ResultModel<bool>.Failure(
                 ErrorType.Validation,
                 "One or more positions not found."
             );
 
-        if (!await DoLicensePlatesExist(model.LicensePlateIds))
+        if (
+            model.LicensePlateIds != null
+            && model.LicensePlateIds.Any()
+            && !await DoLicensePlatesExist(model.LicensePlateIds)
+        )
             return ResultModel<bool>.Failure(
                 ErrorType.Validation,
                 "One or more license plates not found."

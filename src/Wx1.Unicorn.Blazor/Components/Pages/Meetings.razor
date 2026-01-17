@@ -1,0 +1,420 @@
+@page "/Meetings"
+@using Wx1.Unicorn.Blazor.Models.Pm
+@using Wx1.Unicorn.Blazor.Services.Api.Interfaces
+@inject IPMApiService PMApiService
+@inject NavigationManager NavigationManager
+
+<PageTitle>Meetings</PageTitle>
+
+<div class="intelligence-header d-flex justify-content-between align-items-center">
+    <h3 class="glow-text mb-0"><i class="bi bi-people"></i> MEETINGS</h3>
+    <div class="btn-group" role="group">
+        <a class="btn btn-outline-primary" href="/AllProjects">
+            <i class="bi bi-kanban"></i> Projecten
+        </a>
+        <a class="btn btn-outline-success" href="/Events">
+            <i class="bi bi-calendar-event"></i> Evenementen
+        </a>
+        <a class="btn btn-outline-info" href="/Meetings">
+            <i class="bi bi-people"></i> Meetings
+        </a>
+        <a class="btn btn-outline-warning" href="/Calendar">
+            <i class="bi bi-calendar3"></i> Kalender
+        </a>
+        <a class="btn btn-outline-secondary" href="/">
+            <i class="bi bi-house"></i> Home
+        </a>
+    </div>
+</div>
+
+@if (loading)
+{
+    <div class="text-center py-5">
+        <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Meetings laden...</span>
+        </div>
+        <p class="mt-2"><em>Meetings laden...</em></p>
+    </div>
+}
+else if (meetings != null)
+{
+    <div class="row">
+        <!-- Filter Panel -->
+        <div class="col-md-2">
+            <div class="intelligence-header">
+                <h5 class="glow-text"><i class="bi bi-funnel"></i> FILTERS</h5>
+                <button class="btn btn-outline-primary btn-sm" @onclick="ClearFilters">
+                    <i class="bi bi-x-circle"></i> Filters Wissen
+                </button>
+            </div>
+            <div class="data-panel">
+                <div class="mb-4">
+                    <h6 class="glow-text mb-3"><i class="bi bi-search"></i> ZOEKEN</h6>
+                    <div class="input-group">
+                        <input type="text" class="form-control" @bind="searchTerm" @bind:event="oninput"
+                               placeholder="Zoek meetings..."
+                               style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+                        <span class="input-group-text" style="background: var(--mi-darker); border-color: var(--mi-primary);">
+                            <i class="bi bi-search text-primary"></i>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <h6 class="glow-text mb-3"><i class="bi bi-tag"></i> MEETING TYPES</h6>
+                    @if (loadingMeetingTypes)
+                    {
+                        <div class="text-center">
+                            <div class="spinner-border spinner-border-sm text-primary" role="status">
+                                <span class="visually-hidden">Meeting types laden...</span>
+                            </div>
+                            <p class="text-muted mt-2">Meeting types laden...</p>
+                        </div>
+                    }
+                    else if (meetingTypes?.Any() == true)
+                    {
+                        <div class="space-y-2">
+                            @foreach (var meetingType in meetingTypes.OrderBy(mt => mt.Name))
+                            {
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="meeting-type-@meetingType.Id"
+                                           @bind="selectedMeetingTypes[meetingType.Id]"
+                                           style="background: var(--mi-darker); border-color: var(--mi-primary);"/>
+                                    <label class="form-check-label text-primary" for="meeting-type-@meetingType.Id">
+                                        @meetingType.Name
+                                    </label>
+                                </div>
+                            }
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="alert alert-warning">
+                            <i class="bi bi-exclamation-triangle"></i> Geen meeting types beschikbaar
+                        </div>
+                    }
+                </div>
+
+                <div class="mb-4">
+                    <h6 class="glow-text mb-3"><i class="bi bi-info-circle"></i> REQUEST STATUS</h6>
+                    @if (loadingRequestStatuses)
+                    {
+                        <div class="text-center">
+                            <div class="spinner-border spinner-border-sm text-primary" role="status">
+                                <span class="visually-hidden">Request statuses laden...</span>
+                            </div>
+                            <p class="text-muted mt-2">Request statuses laden...</p>
+                        </div>
+                    }
+                    else if (requestStatuses?.Any() == true)
+                    {
+                        <div class="space-y-2">
+                            @foreach (var requestStatus in requestStatuses.OrderBy(rs => rs.Name))
+                            {
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox"
+                                           id="request-status-@requestStatus.Id"
+                                           @bind="selectedRequestStatuses[requestStatus.Id]"
+                                           style="background: var(--mi-darker); border-color: var(--mi-primary);"/>
+                                    <label class="form-check-label text-primary" for="request-status-@requestStatus.Id">
+                                        @requestStatus.Name
+                                    </label>
+                                </div>
+                            }
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="alert alert-warning">
+                            <i class="bi bi-exclamation-triangle"></i> Geen request statuses beschikbaar
+                        </div>
+                    }
+                </div>
+
+                <div class="mb-4">
+                    <h6 class="glow-text mb-3"><i class="bi bi-speedometer2"></i> PROGRESS STATUS</h6>
+                    @if (loadingProgressStatuses)
+                    {
+                        <div class="text-center">
+                            <div class="spinner-border spinner-border-sm text-primary" role="status">
+                                <span class="visually-hidden">Progress statuses laden...</span>
+                            </div>
+                            <p class="text-muted mt-2">Progress statuses laden...</p>
+                        </div>
+                    }
+                    else if (progressStatuses?.Any() == true)
+                    {
+                        <div class="space-y-2">
+                            @foreach (var progressStatus in progressStatuses.OrderBy(ps => ps.Name))
+                            {
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox"
+                                           id="progress-status-@progressStatus.Id"
+                                           @bind="selectedProgressStatuses[progressStatus.Id]"
+                                           style="background: var(--mi-darker); border-color: var(--mi-primary);"/>
+                                    <label class="form-check-label text-primary"
+                                           for="progress-status-@progressStatus.Id">
+                                        @progressStatus.Name
+                                    </label>
+                                </div>
+                            }
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="alert alert-warning">
+                            <i class="bi bi-exclamation-triangle"></i> Geen progress statuses beschikbaar
+                        </div>
+                    }
+                </div>
+
+                <button class="btn btn-outline-primary mt-3" @onclick="ClearFilters">
+                    <i class="bi bi-x-circle"></i> Alle Filters Wissen
+                </button>
+            </div>
+        </div>
+
+        <!-- Meetings List -->
+        <div class="col-md-10">
+            <div class="intelligence-header d-flex justify-content-between align-items-center">
+                <h5 class="glow-text mb-0"><i class="bi bi-people"></i> MEETINGS (@filteredMeetings.Count())</h5>
+            </div>
+            <div class="data-panel">
+                @if (filteredMeetings.Any())
+                {
+                    <div class="row">
+                        @foreach (var meeting in filteredMeetings)
+                        {
+                            <div class="col-md-6 col-lg-4 mb-4 position-relative">
+                                <div class="data-panel h-100">
+                                    <div class="d-flex justify-content-between align-items-start mb-3">
+                                        <h5 class="glow-text mb-0">@meeting.Name</h5>
+                                        @if (!string.IsNullOrEmpty(meeting.RequestStatus?.Name))
+                                        {
+                                            <div class="d-flex justify-content-between">
+                                                <small class="text-muted">Aanvraag: </small><small
+                                                    class="badge bg-primary d-flex align-items-center">@meeting.RequestStatus.Name</small>
+                                            </div>
+                                        }
+                                    </div>
+
+                                    <p class="mb-2">@meeting.Description</p>
+
+                                    <div class="row text-muted small">
+                                        <div class="col-12">
+                                            <i class="bi bi-calendar"></i> @meeting.StartDate.ToString("dd-MM-yyyy HH:mm")
+                                        </div>
+                                    </div>
+
+                                    @if (meeting.MeetingType != null)
+                                    {
+                                        <div class="mt-2">
+                                            <span class="badge bg-info">
+                                                <i class="bi bi-tag"></i> @meeting.MeetingType.Name
+                                            </span>
+                                        </div>
+                                    }
+
+                                    <div class="mt-3 d-flex justify-content-between">
+                                        @if (!string.IsNullOrEmpty(meeting.ProgressStatus?.Name))
+                                        {
+                                            <div class="d-flex justify-content-between">
+                                                <small class="text-muted d-flex align-items-center">Status: </small>
+                                                <small class="badge bg-secondary d-flex align-items-center">@meeting.ProgressStatus.Name</small>
+                                            </div>
+                                        }
+                                    <button class="btn btn-primary btn-sm" @onclick="() => SelectMeeting(meeting)">
+                                        <i class="bi bi-arrow-right"></i> Bekijk Details
+                                    </button>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                }
+                else
+                {
+                    <div class="text-center py-4">
+                        <i class="bi bi-people display-4 text-muted"></i>
+                        <p class="text-muted mt-2">
+                            @if (hasActiveFilters)
+                            {
+                                <text>GEEN MEETINGS GEVONDEN MET DE GEFILTERDE FILTERS</text>
+                            }
+                            else
+                            {
+                                <text>Geen meetings gevonden</text>
+                            }
+                        </p>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+}
+else
+{
+    <div class="alert alert-danger">
+        <strong><i class="bi bi-exclamation-circle"></i> Fout:</strong>
+        <p class="mb-0">Er is een fout opgetreden bij het laden van de meetings.</p>
+    </div>
+}
+
+@code {
+    private bool loading = true;
+    private List<MeetingModel>? meetings;
+    private MeetingModel? selectedMeeting;
+
+    // Filter state
+    private string searchTerm = "";
+    private List<MeetingTypeModel>? meetingTypes;
+    private List<RequestStatusModel>? requestStatuses;
+    private List<ProgressStatusModel>? progressStatuses;
+    private Dictionary<Guid, bool> selectedMeetingTypes = new Dictionary<Guid, bool>();
+    private Dictionary<Guid, bool> selectedRequestStatuses = new Dictionary<Guid, bool>();
+    private Dictionary<Guid, bool> selectedProgressStatuses = new Dictionary<Guid, bool>();
+
+    // Loading states
+    private bool loadingMeetingTypes = false;
+    private bool loadingRequestStatuses = false;
+    private bool loadingProgressStatuses = false;
+
+    // Computed filtered meetings
+    private IEnumerable<MeetingModel> filteredMeetings
+    {
+        get
+        {
+            if (meetings == null) return Enumerable.Empty<MeetingModel>();
+
+            var activeMeetingTypes = selectedMeetingTypes.Where(pair => pair.Value).Select(pair => pair.Key).ToHashSet();
+            var activeRequestStatuses = selectedRequestStatuses.Where(pair => pair.Value).Select(pair => pair.Key).ToHashSet();
+            var activeProgressStatuses = selectedProgressStatuses.Where(pair => pair.Value).Select(pair => pair.Key).ToHashSet();
+
+            return meetings.Where(meeting =>
+            {
+                // Search filter
+                if (!string.IsNullOrWhiteSpace(searchTerm) &&
+                    !meeting.Name.Contains(searchTerm, StringComparison.OrdinalIgnoreCase))
+                    return false;
+
+                // Meeting type filter
+                if (activeMeetingTypes.Any() &&
+                    (meeting.MeetingType == null || !activeMeetingTypes.Contains(meeting.MeetingType.Id)))
+                    return false;
+
+                // Request status filter
+                if (activeRequestStatuses.Any() &&
+                    (meeting.RequestStatus == null || !activeRequestStatuses.Contains(meeting.RequestStatus.Id)))
+                    return false;
+
+                // Progress status filter
+                if (activeProgressStatuses.Any() &&
+                    (meeting.ProgressStatus == null || !activeProgressStatuses.Contains(meeting.ProgressStatus.Id)))
+                    return false;
+
+                return true;
+            });
+        }
+    }
+
+    // Check if any filters are active
+    private bool hasActiveFilters =>
+        !string.IsNullOrWhiteSpace(searchTerm) ||
+        selectedMeetingTypes.Any(pair => pair.Value) ||
+        selectedRequestStatuses.Any(pair => pair.Value) ||
+        selectedProgressStatuses.Any(pair => pair.Value);
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadMeetings();
+    }
+
+    private async Task LoadMeetings()
+    {
+        loading = true;
+        try
+        {
+            meetings = await PMApiService.GetAllMeetingsAsync();
+            if (meetings != null)
+            {
+                await LoadMeetingTypes();
+                await LoadRequestStatuses();
+                await LoadProgressStatuses();
+                InitializeFilters();
+            }
+        }
+        finally
+        {
+            loading = false;
+        }
+    }
+
+    private async Task LoadMeetingTypes()
+    {
+        loadingMeetingTypes = true;
+        try
+        {
+            meetingTypes = await PMApiService.GetAllMeetingTypesAsync();
+        }
+        finally
+        {
+            loadingMeetingTypes = false;
+        }
+    }
+
+    private async Task LoadRequestStatuses()
+    {
+        loadingRequestStatuses = true;
+        try
+        {
+            requestStatuses = await PMApiService.GetAllRequestStatusesAsync();
+        }
+        finally
+        {
+            loadingRequestStatuses = false;
+        }
+    }
+
+    private async Task LoadProgressStatuses()
+    {
+        loadingProgressStatuses = true;
+        try
+        {
+            progressStatuses = await PMApiService.GetAllProgressStatusesAsync();
+        }
+        finally
+        {
+            loadingProgressStatuses = false;
+        }
+    }
+
+    private void InitializeFilters()
+    {
+        selectedMeetingTypes = meetingTypes?.ToDictionary(mt => mt.Id, mt => false) ?? new Dictionary<Guid, bool>();
+        selectedRequestStatuses = requestStatuses?.ToDictionary(rs => rs.Id, rs => false) ?? new Dictionary<Guid, bool>();
+        selectedProgressStatuses = progressStatuses?.ToDictionary(ps => ps.Id, ps => false) ?? new Dictionary<Guid, bool>();
+    }
+
+    private void ClearFilters()
+    {
+        searchTerm = "";
+        foreach (var key in selectedMeetingTypes.Keys.ToList())
+        {
+            selectedMeetingTypes[key] = false;
+        }
+        foreach (var key in selectedRequestStatuses.Keys.ToList())
+        {
+            selectedRequestStatuses[key] = false;
+        }
+        foreach (var key in selectedProgressStatuses.Keys.ToList())
+        {
+            selectedProgressStatuses[key] = false;
+        }
+    }
+
+    private void SelectMeeting(MeetingModel meeting)
+    {
+        selectedMeeting = meeting;
+        NavigationManager.NavigateTo($"/Meeting/{meeting.Id}");
+    }
+}

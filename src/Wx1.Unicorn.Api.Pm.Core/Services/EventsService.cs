@@ -91,13 +91,10 @@ namespace Wx1.Unicorn.Api.Pm.Core.Services
 
             return await ServiceHelper.TryAsync<Event>(async () =>
             {
-                List<Meeting> meetings = new List<Meeting>();
-
-                meetings =
-                    await GetRelatedEntityByIdsAsync(
-                        _dbContext.Meetings,
-                        updateRequestModel.MeetingIds
-                    ) ?? meetings;
+                var meetings = await GetRelatedEntityByIdsAsync(
+                    _dbContext.Meetings,
+                    updateRequestModel.MeetingIds
+                );
 
                 var project = await GetRelatedEntityByIdAsync(
                     _dbContext.Projects,
@@ -121,11 +118,7 @@ namespace Wx1.Unicorn.Api.Pm.Core.Services
                 eventToUpdate.EndDate = updateRequestModel.EndDate;
                 eventToUpdate.Project = project ?? eventToUpdate.Project;
                 eventToUpdate.ProjectId = updateRequestModel.ProjectId;
-                if (meetings is not null)
-                {
-                    eventToUpdate.Meetings?.Clear();
-                    eventToUpdate.Meetings = meetings;
-                }
+                eventToUpdate.Meetings = meetings ?? eventToUpdate.Meetings;
                 eventToUpdate.UpdatedAt = DateTime.UtcNow;
 
                 //update in db

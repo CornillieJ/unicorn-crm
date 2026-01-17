@@ -39,6 +39,19 @@ namespace Wx1.Unicorn.Api.Crm.Core.Services
                     "Name already exists"
                 );
 
+            // Validate string properties
+            if (createModel.Name?.IsShorterThan(3) ?? true)
+                return ResultModel<HistoryType>.Failure(
+                    ErrorType.Validation,
+                    "Name must be at least 3 characters long"
+                );
+
+            if (createModel.Description?.IsShorterThan(3) ?? false)
+                return ResultModel<HistoryType>.Failure(
+                    ErrorType.Validation,
+                    "Description must be at least 3 characters long or null"
+                );
+
             return await ServiceHelper.TryAsync<HistoryType>(async () =>
             {
                 var historyType = new HistoryType
@@ -68,6 +81,19 @@ namespace Wx1.Unicorn.Api.Crm.Core.Services
                     "Name already exists"
                 );
 
+            // Validate string properties
+            if (updateModel.Name?.IsShorterThan(3) ?? true)
+                return ResultModel<HistoryType>.Failure(
+                    ErrorType.Validation,
+                    "Name must be at least 3 characters long"
+                );
+
+            if (updateModel.Description?.IsShorterThan(3) ?? false)
+                return ResultModel<HistoryType>.Failure(
+                    ErrorType.Validation,
+                    "Description must be at least 3 characters long or null"
+                );
+
             return await ServiceHelper.TryAsync<HistoryType>(async () =>
             {
                 var historyType = await _dbContext.HistoryTypes.FirstOrDefaultAsync(ht =>
@@ -77,8 +103,9 @@ namespace Wx1.Unicorn.Api.Crm.Core.Services
                 if (historyType == null)
                     throw new KeyNotFoundException("History type not found");
 
-                historyType.Name = updateModel.Name?.Trim();
-                historyType.Description = updateModel.Description?.Trim();
+                historyType.Name = updateModel.Name?.Trim() ?? historyType.Name;
+                historyType.Description =
+                    updateModel.Description?.Trim() ?? historyType.Description;
                 historyType.UpdatedAt = DateTime.UtcNow;
 
                 _dbContext.HistoryTypes.Update(historyType);

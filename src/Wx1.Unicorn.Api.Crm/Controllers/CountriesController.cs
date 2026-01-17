@@ -31,7 +31,7 @@ namespace Wx1.Unicorn.Api.Crm.Controllers
         {
             var countryResult = await Service.GetByIdAsync(id);
             if (!countryResult.IsSuccess)
-                return countryResult.ToActionResult(this, Ok);
+                return countryResult.ToActionResult(this, null);
 
             var peopleIds = countryResult.Data.People?.Select(p => p.Id) ?? [];
             var peopleResult = await _peopleService.GetByIdsAsync(peopleIds);
@@ -46,7 +46,7 @@ namespace Wx1.Unicorn.Api.Crm.Controllers
         {
             var countryResult = await Service.GetByIdAsync(id);
             if (!countryResult.IsSuccess)
-                return countryResult.ToActionResult(this, Ok);
+                return countryResult.ToActionResult(this, null);
 
             var organisationIds = countryResult.Data.Organisations?.Select(o => o.Id) ?? [];
             var organisationsResult = await _organisationsService.GetByIdsAsync(organisationIds);
@@ -61,7 +61,7 @@ namespace Wx1.Unicorn.Api.Crm.Controllers
         {
             var countryResult = await Service.GetByIdAsync(id);
             if (!countryResult.IsSuccess)
-                return countryResult.ToActionResult(this, Ok);
+                return countryResult.ToActionResult(this, null);
 
             var serviceIds = countryResult.Data.Services?.Select(s => s.Id) ?? [];
             var servicesResult = await _servicesService.GetByIdsAsync(serviceIds);
