@@ -36,11 +36,14 @@
         <h5 class="text-primary"><i class="bi bi-building"></i> Organisatie: @organisation.Name</h5>
     </div>
 }
-<div class="w-25">
-    <button class="btn btn-primary btn-sm" @onclick="ShowAddDepartmentModal">
-        <i class="bi bi-plus-circle"></i> Departement Toevoegen
-    </button>
-</div>
+@if (OrganisationId.HasValue)
+{
+    <div class="w-25">
+        <button class="btn btn-primary btn-sm" @onclick="ShowAddDepartmentModal">
+            <i class="bi bi-plus-circle"></i> Departement Toevoegen
+        </button>
+    </div>
+}
 
 @if (loadingDepartments)
 {
@@ -516,7 +519,10 @@ else if (departments != null)
     private void ShowAddDepartmentModal()
     {
         isEditMode = false;
-        editDepartment = new DepartmentModel();
+        editDepartment = new DepartmentModel
+        {
+            OrganisationId = OrganisationId ?? Guid.Empty;
+        };
         showDepartmentModal = true;
     }
 
