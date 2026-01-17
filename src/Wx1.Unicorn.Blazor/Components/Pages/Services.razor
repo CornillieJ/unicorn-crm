@@ -489,7 +489,8 @@ else
             if (result != null)
             {
                 amenities.Add(result);
-                selectedServiceAmenities[result.Id] = true;// Auto-select the newly created amenity
+                selectedAmenities.Add(result.Id, false);
+                selectedServiceAmenities[result.Id] = true;
                 newAmenityText = "";
             }
             else
