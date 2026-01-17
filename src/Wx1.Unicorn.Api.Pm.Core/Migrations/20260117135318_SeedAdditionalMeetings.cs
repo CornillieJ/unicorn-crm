@@ -11,24 +11,24 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
     public partial class SeedAdditionalMeetings : Migration
     {
         private static readonly string[] columns = new[]
-                {
-                    "Id",
-                    "ClassificationLevelId",
-                    "CreatedAt",
-                    "DeletedAt",
-                    "Description",
-                    "EndDate",
-                    "EventId",
-                    "ExtraRequirements",
-                    "MeetingRoomId",
-                    "MeetingTypeId",
-                    "Name",
-                    "ProgressStatusId",
-                    "RequestStatusId",
-                    "SecurityLevelId",
-                    "StartDate",
-                    "UpdatedAt",
-                };
+        {
+            "Id",
+            "ClassificationLevelId",
+            "CreatedAt",
+            "DeletedAt",
+            "Description",
+            "EndDate",
+            "EventId",
+            "ExtraRequirements",
+            "MeetingRoomId",
+            "MeetingTypeId",
+            "Name",
+            "ProgressStatusId",
+            "RequestStatusId",
+            "SecurityLevelId",
+            "StartDate",
+            "UpdatedAt",
+        };
 
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
