@@ -9,6 +9,7 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Services
     public class EncounterService : IEncounterService
     {
         private readonly ApplicationDbContext _dbContext;
+
         public EncounterService(ApplicationDbContext dbContext)
         {
             _dbContext = dbContext;
@@ -16,16 +17,16 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Services
 
         public async Task<ResultModel<IEnumerable<EncounterGwDto>>> GetByRelationId(Guid relationId)
         {
-            var encounters = await _dbContext.Encounters
-               .AsNoTracking()
-               .Where(e => e.RelationId == relationId)
-               .Select(e => new EncounterGwDto
-               {
-                   Id = e.Id,
-                   RelationId = e.RelationId,
-                   MeetingId = e.MeetingId
-               })
-               .ToListAsync();
+            var encounters = await _dbContext
+                .Encounters.AsNoTracking()
+                .Where(e => e.RelationId == relationId)
+                .Select(e => new EncounterGwDto
+                {
+                    Id = e.Id,
+                    RelationId = e.RelationId,
+                    MeetingId = e.MeetingId,
+                })
+                .ToListAsync();
 
             return ResultModel<IEnumerable<EncounterGwDto>>.Success(encounters);
         }

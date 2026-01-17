@@ -11,16 +11,21 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
     {
         private readonly IEncounterService _encounterService;
 
-        public RelationsController(ICrmApiService crmApiService, IEncounterService encounterService) : base(crmApiService, "api/relations")
+        public RelationsController(ICrmApiService crmApiService, IEncounterService encounterService)
+            : base(crmApiService, "api/relations")
         {
             _encounterService = encounterService;
         }
 
         [HttpGet("between/{person1Id:guid}/{person2Id:guid}")]
-        public async Task<IActionResult> GetRelationsBetweenTwoPeople(Guid person1Id, Guid person2Id)
+        public async Task<IActionResult> GetRelationsBetweenTwoPeople(
+            Guid person1Id,
+            Guid person2Id
+        )
         {
             var result = await ApiService.GetAsync<IEnumerable<RelationGwDto>>(
-                $"{EndpointUrl}/between/{person1Id}/{person2Id}");
+                $"{EndpointUrl}/between/{person1Id}/{person2Id}"
+            );
             return result.ToActionResult(this, x => Ok(x));
         }
 
