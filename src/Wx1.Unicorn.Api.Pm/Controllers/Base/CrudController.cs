@@ -39,6 +39,7 @@ public abstract class CrudController<TEntity, TDto, TService> : BaseController
             item => Ok(Mapper.Map<IEnumerable<TEntity>, IEnumerable<TDto>>(item))
         );
     }
+
     [HttpGet("{id:guid}")]
     [ProducesResponseType(StatusCodes.Status200OK)]
     public virtual async Task<IActionResult> GetById(Guid id)
