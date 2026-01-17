@@ -6,10 +6,17 @@ using Wx1.Unicorn.Api.Gateway.Core.Services.Interfaces;
 
 namespace Wx1.Unicorn.Api.Gateway.Controllers
 {
-    public class LogisticProgressStatusController : CrudController<LogisticProgressStatus, LogisticProgressStatusGwDto, ILogisticProgressStatusService>
+    public class LogisticProgressStatusController
+        : CrudController<
+            LogisticProgressStatus,
+            LogisticProgressStatusGwDto,
+            ILogisticProgressStatusService
+        >
     {
-        public LogisticProgressStatusController(ILogisticProgressStatusService service, IMapper mapper) : base(service, mapper)
-        {
-        }
+        public LogisticProgressStatusController(
+            ILogisticProgressStatusService service,
+            IMapper mapper
+        )
+            : base(service, mapper) { }
     }
 }

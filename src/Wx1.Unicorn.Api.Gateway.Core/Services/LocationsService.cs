@@ -15,16 +15,18 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Services
     {
         private readonly ApplicationDbContext _dbContext;
 
-        public LocationsService(ApplicationDbContext dbContext) : base(dbContext, dbContext.Locations)
+        public LocationsService(ApplicationDbContext dbContext)
+            : base(dbContext, dbContext.Locations)
         {
             _dbContext = dbContext;
         }
 
         protected override IQueryable<Location> IncludeProperties(IQueryable<Location> dbSet)
         {
-            return dbSet.Include(l => l.LogisticsWithThisStartLocation)
-                    .Include(l => l.LogisticsWithThisEndLocation)
-                    .Include(l => l.LocationMeetings);
+            return dbSet
+                .Include(l => l.LogisticsWithThisStartLocation)
+                .Include(l => l.LogisticsWithThisEndLocation)
+                .Include(l => l.LocationMeetings);
         }
 
         public async Task<ResultModel<Location>> CreateNewAsync(ICreateRequestModel requestModel)
@@ -33,7 +35,10 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Services
                 return ResultModel<Location>.Failure(ErrorType.Forbidden, "Invalid request model");
 
             if (await DoesEntityAlreadyExist(createRequestModel))
-                return ResultModel<Location>.Failure(ErrorType.Conflict, "A location with this name and address already exists");
+                return ResultModel<Location>.Failure(
+                    ErrorType.Conflict,
+                    "A location with this name and address already exists"
+                );
 
             return await ServiceHelper.TryAsync(async () =>
             {
@@ -62,11 +67,16 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Services
                 return ResultModel<Location>.Failure(ErrorType.Forbidden, "Invalid request model");
 
             if (await DoesEntityAlreadyExist(updateRequestModel))
-                return ResultModel<Location>.Failure(ErrorType.Conflict, "A location with this name and address already exists");
+                return ResultModel<Location>.Failure(
+                    ErrorType.Conflict,
+                    "A location with this name and address already exists"
+                );
 
             return await ServiceHelper.TryAsync(async () =>
             {
-                var location = await _dbContext.Locations.FirstOrDefaultAsync(l => l.Id == updateRequestModel.Id);
+                var location = await _dbContext.Locations.FirstOrDefaultAsync(l =>
+                    l.Id == updateRequestModel.Id
+                );
 
                 if (location == null)
                     throw new KeyNotFoundException("Location not found");
@@ -95,10 +105,16 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Services
 
             if (requestModel is LocationUpdateRequestModel updateRequestModel)
                 return await _dbContext.Locations.AnyAsync(l =>
-                    l.Name == name && l.Street == street && l.Number == number && l.City == city && l.Id != updateRequestModel.Id
+                    l.Name == name
+                    && l.Street == street
+                    && l.Number == number
+                    && l.City == city
+                    && l.Id != updateRequestModel.Id
                 );
 
-            return await _dbContext.Locations.AnyAsync(l => l.Name == name && l.Street == street && l.Number == number && l.City == city);
+            return await _dbContext.Locations.AnyAsync(l =>
+                l.Name == name && l.Street == street && l.Number == number && l.City == city
+            );
         }
     }
 }
