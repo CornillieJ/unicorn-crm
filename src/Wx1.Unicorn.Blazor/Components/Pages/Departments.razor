@@ -97,7 +97,12 @@ else if (departments != null)
                     </div>
                     
                     <div class="col-md-6">
-                        <h5 class="text-primary"><i class="bi bi-person-lines-fill"></i> Contactgegevens</h5>
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <h5 class="text-primary mb-0"><i class="bi bi-person-lines-fill"></i> Contactgegevens</h5>
+                            <button class="btn btn-outline-primary btn-sm" @onclick="() => ShowAddPointOfContactModal(department)">
+                                <i class="bi bi-plus-circle"></i> Toevoegen
+                            </button>
+                        </div>
                         @if (department.PointsOfContact?.Any() == true)
                         {
                             <div class="space-y-2">
@@ -123,9 +128,14 @@ else if (departments != null)
                                                     }
                                                 </div>
                                             </div>
-                                            <button class="btn btn-outline-primary btn-sm" @onclick="() => ShowEditPointOfContactModal(poc)" title="Bewerk contactpersoon">
-                                                <i class="bi bi-pencil"></i>
-                                            </button>
+                                            <div class="btn-group btn-group-sm">
+                                                <button class="btn btn-outline-primary" @onclick="() => ShowEditPointOfContactModal(poc)" title="Bewerk contactpersoon">
+                                                    <i class="bi bi-pencil"></i>
+                                                </button>
+                                                <button class="btn btn-outline-danger" @onclick="() => DeletePointOfContact(poc)" title="Verwijder contactpersoon">
+                                                    <i class="bi bi-trash"></i>
+                                                </button>
+                                            </div>
                                         </div>
                                         
                                         <!-- Linked Person Section -->
@@ -336,7 +346,7 @@ else if (departments != null)
 
 <!-- Edit PointOfContact Modal -->
 <Modal @bind-IsOpen="showEditPointOfContactModal"
-       Title="Contactpersoon Bewerken"
+       Title="@(isEditModePoc ? "Contactpersoon Bewerken" : "Contactpersoon Toevoegen")"
        Icon="bi bi-person-lines-fill"
        ConfirmText="Opslaan"
        ConfirmIcon="bi bi-check-circle"
@@ -391,8 +401,10 @@ else if (departments != null)
     // PointOfContact state
     private bool showEditPointOfContactModal = false;
     private bool showChangePersonForPocModal = false;
+    private bool isEditModePoc = false;
     private PointOfContactModel editPointOfContact = new PointOfContactModel();
     private PointOfContactModel? selectedPointOfContact;
+    private DepartmentModel? selectedDepartmentForPoc;
     private Dictionary<Guid, PersonModel> pointOfContactPersons = new Dictionary<Guid, PersonModel>();
 
     protected override async Task OnParametersSetAsync()
@@ -696,6 +708,7 @@ else if (departments != null)
 
     private void ShowEditPointOfContactModal(PointOfContactModel poc)
     {
+        isEditModePoc = true;
         editPointOfContact = new PointOfContactModel
         {
             Id = poc.Id,
@@ -709,11 +722,31 @@ else if (departments != null)
         showEditPointOfContactModal = true;
     }
 
+    private void ShowAddPointOfContactModal(DepartmentModel department)
+    {
+        isEditModePoc = false;
+        selectedDepartmentForPoc = department;
+        editPointOfContact = new PointOfContactModel
+        {
+            DepartmentId = department.Id
+        };
+        showEditPointOfContactModal = true;
+    }
+
     private async Task SavePointOfContact()
     {
         try
         {
-            var result = await CrmApiService.UpdatePointOfContactAsync(editPointOfContact.Id, editPointOfContact);
+            PointOfContactModel? result;
+            
+            if (isEditModePoc)
+            {
+                result = await CrmApiService.UpdatePointOfContactAsync(editPointOfContact.Id, editPointOfContact);
+            }
+            else
+            {
+                result = await CrmApiService.CreatePointOfContactAsync(editPointOfContact);
+            }
             
             if (result != null)
             {
@@ -757,6 +790,7 @@ else if (departments != null)
                 await LoadDepartments();
                 
                 // Open the edit modal after successful person change
+                isEditModePoc = true;
                 editPointOfContact = new PointOfContactModel
                 {
                     Id = result.Id,
@@ -791,6 +825,27 @@ else if (departments != null)
         catch (Exception ex)
         {
             Console.WriteLine($"Persoon ontkoppelen van contactpersoon fout: {ex.Message}");
+        }
+    }
+
+    private async Task DeletePointOfContact(PointOfContactModel poc)
+    {
+        try
+        {
+            var success = await CrmApiService.DeletePointOfContactAsync(poc.Id);
+            
+            if (success)
+            {
+                await LoadDepartments();
+            }
+            else
+            {
+                Console.WriteLine("Contactpersoon verwijderen mislukt");
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Contactpersoon verwijderen fout: {ex.Message}");
         }
     }
 }

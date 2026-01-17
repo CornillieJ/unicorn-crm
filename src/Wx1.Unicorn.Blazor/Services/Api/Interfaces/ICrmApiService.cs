@@ -99,8 +99,10 @@ public interface ICrmApiService
     );
 
     // PointOfContact
+    Task<PointOfContactModel> CreatePointOfContactAsync(PointOfContactModel pointOfContact);
     Task<PointOfContactModel> UpdatePointOfContactAsync(
         Guid pointOfContactId,
         PointOfContactModel pointOfContact
     );
+    Task<bool> DeletePointOfContactAsync(Guid pointOfContactId);
 }

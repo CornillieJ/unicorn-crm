@@ -515,6 +515,13 @@ public class CrmApiService : ApiService, ICrmApiService
 
     #region PointOfContact
 
+    public async Task<PointOfContactModel> CreatePointOfContactAsync(PointOfContactModel pointOfContact)
+    {
+        var pointOfContactDto = _mapper.Map<PointOfContactModel, PointOfContactDto>(pointOfContact);
+        var result = await PostAsync<PointOfContactDto>("api/pointsofcontact", pointOfContactDto);
+        return _mapper.Map<PointOfContactDto, PointOfContactModel>(result.Data);
+    }
+
     public async Task<PointOfContactModel> UpdatePointOfContactAsync(
         Guid pointOfContactId,
         PointOfContactModel pointOfContact
@@ -524,6 +531,12 @@ public class CrmApiService : ApiService, ICrmApiService
         var pointOfContactDto = _mapper.Map<PointOfContactModel, PointOfContactDto>(pointOfContact);
         var result = await PutAsync<PointOfContactDto>("api/pointsofcontact", pointOfContactDto);
         return _mapper.Map<PointOfContactDto, PointOfContactModel>(result.Data);
+    }
+
+    public async Task<bool> DeletePointOfContactAsync(Guid pointOfContactId)
+    {
+        var result = await DeleteAsync("api/pointsofcontact", pointOfContactId);
+        return result.IsSuccess;
     }
 
     #endregion
