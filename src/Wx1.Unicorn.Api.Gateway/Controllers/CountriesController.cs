@@ -14,10 +14,8 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
     {
         private readonly ICountriesService _countriesService;
 
-        public CountriesController(
-            ICountriesService countriesService,
-            ICrmApiService crmApiService
-        ) : base(crmApiService, "api/Countries")
+        public CountriesController(ICountriesService countriesService, ICrmApiService crmApiService)
+            : base(crmApiService, "api/Countries")
         {
             _countriesService = countriesService;
         }
