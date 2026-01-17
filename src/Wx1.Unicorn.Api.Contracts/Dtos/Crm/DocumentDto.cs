@@ -6,6 +6,7 @@ public class DocumentDto : SimpleDocumentDto, IDto
 {
     //public Guid Id { get; set; }
     public string ContentType { get; set; }
+    public DateTime CreatedAt { get; set; }
 
     // Navigation props
     [SwaggerIgnore]
