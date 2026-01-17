@@ -11,17 +11,6 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Services.Interfaces
 {
     public interface ICountriesService
     {
-        Task<ResultModel<IEnumerable<CountryDto>>> GetAllAsync();
-
-        Task<ResultModel<CountryDto>> GetByIdAsync(Guid id);
-
-        Task<ResultModel<CountryDto>> CreateAsync(CountryDto dto);
-
-        Task<ResultModel<CountryDto>> UpdateAsync(Guid id, CountryDto dto);
-
-        Task<ResultModel<bool>> DeleteAsync(Guid id);
-
-
         Task<ResultModel<IEnumerable<MeetingDto>>> GetHostedMeetings(Guid countryId);
         Task<ResultModel<IEnumerable<ProjectDto>>> GetHostedProjects(Guid countryId);
     }
