@@ -369,7 +369,7 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                             LockoutEnabled = false,
                             NormalizedEmail = "ADMIN@HOWEST.BE",
                             NormalizedUserName = "ADMIN",
-                            PasswordHash = "AQAAAAIAAYagAAAAEE/EjWLm494nMTIPxiUd7JXjh5M4kJUozNDzV41c5f1dwZZn1RwxDniz8vbegk6AQw==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEC7DKTM5Q28mc8M7OBKjM3E1llCK5djdiSWVhNfNexBqYqZ132iZIcwQppxYVcCySg==",
                             PhoneNumberConfirmed = false,
                             SecurityStamp = "MQJ6FFIGKZG6HDXPLT2ZKZ7RY9AK1LMN",
                             TwoFactorEnabled = false,
@@ -385,7 +385,7 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                             LockoutEnabled = false,
                             NormalizedEmail = "USER@HOWEST.BE",
                             NormalizedUserName = "USER",
-                            PasswordHash = "AQAAAAIAAYagAAAAEHWLWHYxJlxvW+GpU23B0fQJ1BG5eHVrlBwRihhjut2kA2qKjlxcPZ65fv35smlwjA==",
+                            PasswordHash = "AQAAAAIAAYagAAAAENW+lVR9qLMlHEBFtjHiJXGqDIJB/HrV9PQC0ptKnIAjL4VnBPrOo/iaCsJUqhSccg==",
                             PhoneNumberConfirmed = false,
                             SecurityStamp = "MQJ6FFIGKZG6HDXPLT2ZKZ7RY9AK1LMN",
                             TwoFactorEnabled = false,
@@ -777,6 +777,87 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                             RequestStatusId = new Guid("33333333-cccc-cccc-cccc-ccccccccc001"),
                             SecurityLevelId = new Guid("22222222-bbbb-bbbb-bbbb-bbbbbbbbb002"),
                             StartDate = new DateTime(2025, 5, 5, 9, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = new Guid("ffffffff-9999-9999-9999-999999999004"),
+                            ClassificationLevelId = new Guid("11111111-aaaa-aaaa-aaaa-aaaaaaaaa001"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Afstemming rollen, planning en verantwoordelijkheden (interne voorbereiding)",
+                            EndDate = new DateTime(2026, 1, 17, 10, 30, 0, 0, DateTimeKind.Utc),
+                            EventId = new Guid("eeeeeeee-8888-8888-8888-888888888001"),
+                            ExtraRequirements = "Agenda vooraf doornemen",
+                            MeetingRoomId = new Guid("88888888-2222-2222-2222-222222222002"),
+                            MeetingTypeId = new Guid("77777777-1111-1111-1111-111111111001"),
+                            Name = "Pre-brief: planning & rollen",
+                            ProgressStatusId = new Guid("44444444-dddd-dddd-dddd-ddddddddd002"),
+                            RequestStatusId = new Guid("33333333-cccc-cccc-cccc-ccccccccc002"),
+                            SecurityLevelId = new Guid("22222222-bbbb-bbbb-bbbb-bbbbbbbbb001"),
+                            StartDate = new DateTime(2026, 1, 17, 9, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = new Guid("ffffffff-9999-9999-9999-999999999005"),
+                            ClassificationLevelId = new Guid("11111111-aaaa-aaaa-aaaa-aaaaaaaaa001"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Januari statusupdate + open punten en next steps",
+                            EndDate = new DateTime(2026, 1, 23, 14, 0, 0, 0, DateTimeKind.Utc),
+                            EventId = new Guid("eeeeeeee-8888-8888-8888-888888888002"),
+                            MeetingRoomId = new Guid("88888888-2222-2222-2222-222222222002"),
+                            MeetingTypeId = new Guid("77777777-1111-1111-1111-111111111001"),
+                            Name = "Kick-off: januari statusupdate",
+                            ProgressStatusId = new Guid("44444444-dddd-dddd-dddd-ddddddddd002"),
+                            RequestStatusId = new Guid("33333333-cccc-cccc-cccc-ccccccccc002"),
+                            SecurityLevelId = new Guid("22222222-bbbb-bbbb-bbbb-bbbbbbbbb001"),
+                            StartDate = new DateTime(2026, 1, 23, 13, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = new Guid("ffffffff-9999-9999-9999-999999999006"),
+                            ClassificationLevelId = new Guid("11111111-aaaa-aaaa-aaaa-aaaaaaaaa002"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Agenda finaliseren + deliverables afstemmen met partners",
+                            EndDate = new DateTime(2026, 1, 28, 11, 30, 0, 0, DateTimeKind.Utc),
+                            EventId = new Guid("eeeeeeee-8888-8888-8888-888888888001"),
+                            ExtraRequirements = "Geen smartphones in de zaal",
+                            MeetingRoomId = new Guid("88888888-2222-2222-2222-222222222001"),
+                            MeetingTypeId = new Guid("77777777-1111-1111-1111-111111111002"),
+                            Name = "Afstemming partners: agenda & deliverables",
+                            ProgressStatusId = new Guid("44444444-dddd-dddd-dddd-ddddddddd002"),
+                            RequestStatusId = new Guid("33333333-cccc-cccc-cccc-ccccccccc002"),
+                            SecurityLevelId = new Guid("22222222-bbbb-bbbb-bbbb-bbbbbbbbb002"),
+                            StartDate = new DateTime(2026, 1, 28, 10, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = new Guid("ffffffff-9999-9999-9999-999999999007"),
+                            ClassificationLevelId = new Guid("11111111-aaaa-aaaa-aaaa-aaaaaaaaa001"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Check-in over sprekers, topics, timing en risico’s",
+                            EndDate = new DateTime(2026, 2, 6, 15, 0, 0, 0, DateTimeKind.Utc),
+                            EventId = new Guid("eeeeeeee-8888-8888-8888-888888888002"),
+                            MeetingTypeId = new Guid("77777777-1111-1111-1111-111111111001"),
+                            Name = "Februari check-in: cyber workshop planning",
+                            ProgressStatusId = new Guid("44444444-dddd-dddd-dddd-ddddddddd002"),
+                            RequestStatusId = new Guid("33333333-cccc-cccc-cccc-ccccccccc002"),
+                            SecurityLevelId = new Guid("22222222-bbbb-bbbb-bbbb-bbbbbbbbb001"),
+                            StartDate = new DateTime(2026, 2, 6, 14, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = new Guid("ffffffff-9999-9999-9999-999999999008"),
+                            ClassificationLevelId = new Guid("11111111-aaaa-aaaa-aaaa-aaaaaaaaa003"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Scope review + milestones voor de oefening vastleggen",
+                            EndDate = new DateTime(2026, 2, 18, 11, 0, 0, 0, DateTimeKind.Utc),
+                            EventId = new Guid("eeeeeeee-8888-8888-8888-888888888003"),
+                            MeetingRoomId = new Guid("88888888-2222-2222-2222-222222222001"),
+                            MeetingTypeId = new Guid("77777777-1111-1111-1111-111111111002"),
+                            Name = "Scope review: exercise planning",
+                            ProgressStatusId = new Guid("44444444-dddd-dddd-dddd-ddddddddd001"),
+                            RequestStatusId = new Guid("33333333-cccc-cccc-cccc-ccccccccc001"),
+                            SecurityLevelId = new Guid("22222222-bbbb-bbbb-bbbb-bbbbbbbbb002"),
+                            StartDate = new DateTime(2026, 2, 18, 9, 30, 0, 0, DateTimeKind.Utc)
                         });
                 });
 

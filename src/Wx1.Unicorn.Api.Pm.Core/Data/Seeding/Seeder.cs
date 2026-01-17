@@ -591,6 +591,108 @@ public static class Seeder
                 ProgressStatusId = Guid.Parse("44444444-dddd-dddd-dddd-ddddddddd001"), // ToPlan
                 CreatedAt = SeededAt,
             },
+            new Meeting
+            {
+                Id = Guid.Parse("ffffffff-9999-9999-9999-999999999004"),
+                Name = "Pre-brief: planning & rollen",
+                Description = "Afstemming rollen, planning en verantwoordelijkheden (interne voorbereiding)",
+                StartDate = new DateTime(2026, 01, 17, 9, 0, 0, DateTimeKind.Utc),
+                EndDate = new DateTime(2026, 01, 17, 10, 30, 0, DateTimeKind.Utc),
+                ExtraRequirements = "Agenda vooraf doornemen",
+
+                MeetingTypeId = Guid.Parse("77777777-1111-1111-1111-111111111001"), // Kick-off
+                EventId = Guid.Parse("eeeeeeee-8888-8888-8888-888888888001"), // Partner meeting voorbereiden
+                MeetingRoomId = Guid.Parse("88888888-2222-2222-2222-222222222002"), // HQ - Room B
+
+                SecurityLevelId = Guid.Parse("22222222-bbbb-bbbb-bbbb-bbbbbbbbb001"), // Low
+                ClassificationLevelId = Guid.Parse("11111111-aaaa-aaaa-aaaa-aaaaaaaaa001"), // Publiek
+
+                RequestStatusId = Guid.Parse("33333333-cccc-cccc-cccc-ccccccccc002"), // Approved
+                ProgressStatusId = Guid.Parse("44444444-dddd-dddd-dddd-ddddddddd002"), // Planned
+
+                CreatedAt = SeededAt,
+            },
+            new Meeting
+            {
+                Id = Guid.Parse("ffffffff-9999-9999-9999-999999999005"),
+                Name = "Kick-off: januari statusupdate",
+                Description = "Januari statusupdate + open punten en next steps",
+                StartDate = new DateTime(2026, 01, 23, 13, 0, 0, DateTimeKind.Utc),
+                EndDate = new DateTime(2026, 01, 23, 14, 0, 0, DateTimeKind.Utc),
+
+                MeetingTypeId = Guid.Parse("77777777-1111-1111-1111-111111111001"), // Kick-off
+                EventId = Guid.Parse("eeeeeeee-8888-8888-8888-888888888002"), // Cyber workshop voorbereiding
+                MeetingRoomId = Guid.Parse("88888888-2222-2222-2222-222222222002"), // HQ - Room B
+
+                SecurityLevelId = Guid.Parse("22222222-bbbb-bbbb-bbbb-bbbbbbbbb001"), // Low
+                ClassificationLevelId = Guid.Parse("11111111-aaaa-aaaa-aaaa-aaaaaaaaa001"), // Publiek
+
+                RequestStatusId = Guid.Parse("33333333-cccc-cccc-cccc-ccccccccc002"), // Approved
+                ProgressStatusId = Guid.Parse("44444444-dddd-dddd-dddd-ddddddddd002"), // Planned
+
+                CreatedAt = SeededAt,
+            },
+            new Meeting
+            {
+                Id = Guid.Parse("ffffffff-9999-9999-9999-999999999006"),
+                Name = "Afstemming partners: agenda & deliverables",
+                Description = "Agenda finaliseren + deliverables afstemmen met partners",
+                StartDate = new DateTime(2026, 01, 28, 10, 0, 0, DateTimeKind.Utc),
+                EndDate = new DateTime(2026, 01, 28, 11, 30, 0, DateTimeKind.Utc),
+                ExtraRequirements = "Geen smartphones in de zaal",
+
+                MeetingTypeId = Guid.Parse("77777777-1111-1111-1111-111111111002"), // After Action Review
+                EventId = Guid.Parse("eeeeeeee-8888-8888-8888-888888888001"), // Partner meeting voorbereiden
+                MeetingRoomId = Guid.Parse("88888888-2222-2222-2222-222222222001"), // HQ - Room A
+
+                SecurityLevelId = Guid.Parse("22222222-bbbb-bbbb-bbbb-bbbbbbbbb002"), // High
+                ClassificationLevelId = Guid.Parse("11111111-aaaa-aaaa-aaaa-aaaaaaaaa002"), // Vertrouwelijk
+
+                RequestStatusId = Guid.Parse("33333333-cccc-cccc-cccc-ccccccccc002"), // Approved
+                ProgressStatusId = Guid.Parse("44444444-dddd-dddd-dddd-ddddddddd002"), // Planned
+
+                CreatedAt = SeededAt,
+            },
+            new Meeting
+            {
+                Id = Guid.Parse("ffffffff-9999-9999-9999-999999999007"),
+                Name = "Februari check-in: cyber workshop planning",
+                Description = "Check-in over sprekers, topics, timing en risico’s",
+                StartDate = new DateTime(2026, 02, 06, 14, 0, 0, DateTimeKind.Utc),
+                EndDate = new DateTime(2026, 02, 06, 15, 0, 0, DateTimeKind.Utc),
+
+                MeetingTypeId = Guid.Parse("77777777-1111-1111-1111-111111111001"), // Kick-off
+                EventId = Guid.Parse("eeeeeeee-8888-8888-8888-888888888002"), // Cyber workshop voorbereiding
+                MeetingRoomId = null, // Online / no room
+
+                SecurityLevelId = Guid.Parse("22222222-bbbb-bbbb-bbbb-bbbbbbbbb001"), // Low
+                ClassificationLevelId = Guid.Parse("11111111-aaaa-aaaa-aaaa-aaaaaaaaa001"), // Publiek
+
+                RequestStatusId = Guid.Parse("33333333-cccc-cccc-cccc-ccccccccc002"), // Approved
+                ProgressStatusId = Guid.Parse("44444444-dddd-dddd-dddd-ddddddddd002"), // Planned
+
+                CreatedAt = SeededAt,
+            },
+            new Meeting
+            {
+                Id = Guid.Parse("ffffffff-9999-9999-9999-999999999008"),
+                Name = "Scope review: exercise planning",
+                Description = "Scope review + milestones voor de oefening vastleggen",
+                StartDate = new DateTime(2026, 02, 18, 9, 30, 0, DateTimeKind.Utc),
+                EndDate = new DateTime(2026, 02, 18, 11, 0, 0, DateTimeKind.Utc),
+
+                MeetingTypeId = Guid.Parse("77777777-1111-1111-1111-111111111002"), // After Action Review
+                EventId = Guid.Parse("eeeeeeee-8888-8888-8888-888888888003"), // Exercise planning
+                MeetingRoomId = Guid.Parse("88888888-2222-2222-2222-222222222001"), // HQ - Room A
+
+                SecurityLevelId = Guid.Parse("22222222-bbbb-bbbb-bbbb-bbbbbbbbb002"), // High
+                ClassificationLevelId = Guid.Parse("11111111-aaaa-aaaa-aaaa-aaaaaaaaa003"), // Geheim
+
+                RequestStatusId = Guid.Parse("33333333-cccc-cccc-cccc-ccccccccc001"), // Requested
+                ProgressStatusId = Guid.Parse("44444444-dddd-dddd-dddd-ddddddddd001"), // ToPlan
+
+                CreatedAt = SeededAt,
+            },
         };
     }
 
