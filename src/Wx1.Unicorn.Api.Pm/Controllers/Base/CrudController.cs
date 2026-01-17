@@ -39,18 +39,6 @@ public abstract class CrudController<TEntity, TDto, TService> : BaseController
             item => Ok(Mapper.Map<IEnumerable<TEntity>, IEnumerable<TDto>>(item))
         );
     }
-
-    [HttpGet]
-    [ProducesResponseType(StatusCodes.Status200OK)]
-    public virtual async Task<IActionResult> GetAll()
-    {
-        var result = await Service.GetAllAsync();
-        return result.ToActionResult(
-            this,
-            items => Ok(Mapper.Map<IEnumerable<TEntity>, IEnumerable<TDto>>(items))
-        );
-    }
-
     [HttpGet("{id:guid}")]
     [ProducesResponseType(StatusCodes.Status200OK)]
     public virtual async Task<IActionResult> GetById(Guid id)
