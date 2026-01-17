@@ -33,7 +33,7 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Services
             var meetingIds = meetingAttendees.Select(a => a.MeetingId);
 
             return await _pmApiService.GetAsync<IEnumerable<MeetingDto>>(
-                $"meetings/{meetingIds.ToIdsQueryString()}"
+                $"api/meetings/{meetingIds.ToIdsQueryString()}"
             );
         }
     }
