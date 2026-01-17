@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using Wx1.Unicorn.Api.Contracts.Dtos.Gateway;
 using Wx1.Unicorn.Api.Gateway.Controllers.Base;
 using Wx1.Unicorn.Api.Gateway.Core.Entities;
+using Wx1.Unicorn.Api.Gateway.Core.Extensions;
 using Wx1.Unicorn.Api.Gateway.Core.Services.Api.Interfaces;
 using Wx1.Unicorn.Api.Gateway.Core.Services.Interfaces;
 using Wx1.Unicorn.Api.Shared.Extensions;
@@ -40,16 +41,16 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
             return Ok(Mapper.Map<IEnumerable<Logistic>, IEnumerable<LogisticGwDto>>(logistics));
         }
 
-        //[HttpGet("{id:guid}/Meetings")]
-        //public async Task<IActionResult> GetMeetingsByLocationId(Guid id)
-        //{
-        //    var locationResult = await Service.GetByIdAsync(id);
-        //    if (!locationResult.IsSuccess)
-        //        return locationResult.ToActionResult(this, null);
+        [HttpGet("{id:guid}/Meetings")]
+        public async Task<IActionResult> GetMeetingsByLocationId(Guid id)
+        {
+            var locationResult = await Service.GetByIdAsync(id);
+            if (!locationResult.IsSuccess)
+                return locationResult.ToActionResult(this, null);
 
-        //    var meetingIds = locationResult.Data.MeetingIds;
-        //    var meetingresults = await _pmApiService.GetAsync<IEnumerable<MeetingDto>>($"meetings/{meetingIds.ToIdsQueryString()}");
-        //    return meetingresults.ToActionResult(this, x => Ok(x));
-        //}
+            var meetingIds = locationResult.Data.LocationMeetings.Select(lm => lm.MeetingId);
+            var meetingresults = await _pmApiService.GetAsync<IEnumerable<MeetingGwDto>>($"meetings/{meetingIds.ToIdsQueryString()}");
+            return meetingresults.ToActionResult(this, x => Ok(x));
+        }
     }
 }
