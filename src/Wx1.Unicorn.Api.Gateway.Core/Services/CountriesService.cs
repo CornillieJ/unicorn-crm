@@ -21,29 +21,16 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Services
         private const string PmProjectsUrl = "api/pm/projects";
         private const string PmEventsUrl = "api/pm/events";
 
-        private readonly IApiService _apiService;
+        private readonly ICrmApiService _crmApiService;
+        private readonly IPmApiService _pmApiService;
         private readonly ApplicationDbContext _dbContext;
 
-        public CountriesService(IApiService apiService, ApplicationDbContext dbContext)
+        public CountriesService(ApplicationDbContext dbContext, ICrmApiService crmApiService, IPmApiService pmApiService)
         {
-            _apiService = apiService;
             _dbContext = dbContext;
+            _crmApiService = crmApiService;
+            _pmApiService = pmApiService;
         }
-
-        public Task<ResultModel<IEnumerable<CountryDto>>> GetAllAsync()
-            => _apiService.GetAsync<IEnumerable<CountryDto>>(CrmCountriesUrl);
-
-        public Task<ResultModel<CountryDto>> GetByIdAsync(Guid id)
-            => _apiService.GetAsync<CountryDto>(CrmCountriesUrl, id);
-
-        public Task<ResultModel<CountryDto>> CreateAsync(CountryDto dto)
-            => _apiService.PostAsync<CountryDto>(CrmCountriesUrl, dto);
-
-        public Task<ResultModel<CountryDto>> UpdateAsync(Guid id, CountryDto dto)
-            => _apiService.PutAsync<CountryDto>($"{CrmCountriesUrl}/{id}", dto);
-
-        public Task<ResultModel<bool>> DeleteAsync(Guid id)
-            => _apiService.DeleteAsync(CrmCountriesUrl, id);
 
         public async Task<ResultModel<IEnumerable<MeetingDto>>> GetHostedMeetings(Guid countryId)
         {
@@ -54,7 +41,7 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Services
                 return ResultModel<IEnumerable<MeetingDto>>.Success(Enumerable.Empty<MeetingDto>());
 
             //For simplicity, we fetch all meetings and filter them here. for future maybe implement get ids in Pm API
-            var meetingsResult = await _apiService.GetAsync<IEnumerable<MeetingDto>>(PmMeetingsUrl);           
+            var meetingsResult = await _pmApiService.GetAsync<IEnumerable<MeetingDto>>(PmMeetingsUrl);           
             if (!meetingsResult.IsSuccess)
                 return ResultModel<IEnumerable<MeetingDto>>.Copy(meetingsResult);
 
@@ -73,7 +60,7 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Services
             if (!meetingIds.Any())
                 return ResultModel<IEnumerable<ProjectDto>>.Success(Enumerable.Empty<ProjectDto>());
 
-            var eventsResult = await _apiService.GetAsync<IEnumerable<EventDto>>(PmEventsUrl);
+            var eventsResult = await _pmApiService.GetAsync<IEnumerable<EventDto>>(PmEventsUrl);
             if (!eventsResult.IsSuccess)
                 return ResultModel<IEnumerable<ProjectDto>>.Copy(eventsResult);
 
@@ -89,7 +76,7 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Services
             if (!projectIds.Any())
                 return ResultModel<IEnumerable<ProjectDto>>.Success(Enumerable.Empty<ProjectDto>());
 
-            var projectsResult = await _apiService.GetAsync<IEnumerable<ProjectDto>>(PmProjectsUrl);
+            var projectsResult = await _pmApiService.GetAsync<IEnumerable<ProjectDto>>(PmProjectsUrl);
             if (!projectsResult.IsSuccess)
                 return ResultModel<IEnumerable<ProjectDto>>.Copy(projectsResult);
 
@@ -102,7 +89,7 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Services
 
         private async Task<List<Guid>> GetMeetingIdsForCountry(Guid countryId)
         {
-            var orgsResult = await _apiService.GetAsync<IEnumerable<OrganisationDto>>(CrmOrganisationsUrl);
+            var orgsResult = await _crmApiService.GetAsync<IEnumerable<OrganisationDto>>(CrmOrganisationsUrl);
             if (!orgsResult.IsSuccess)
                 return null;
 
