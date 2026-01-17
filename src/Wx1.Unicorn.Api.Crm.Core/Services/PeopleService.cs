@@ -62,6 +62,7 @@ public class PeopleService : BaseService<Person>, IPeopleService
             .Include(p => p.Insights)
             .ThenInclude(i => i.Type)
             .Include(p => p.Documents)
+            .ThenInclude(d => d.Type)
             .Include(p => p.Histories)
             .ThenInclude(h => h.HistoryType)
             .Include(p => p.ClearanceLevel)
@@ -194,6 +195,8 @@ public class PeopleService : BaseService<Person>, IPeopleService
 
     private async Task<bool> DoesDepartmentExist(Guid? id)
     {
+        if (id == null || id == Guid.Empty)
+            return true;
         return await DbContext.Departments.AnyAsync(d => d.Id == id);
     }
 
@@ -353,10 +356,6 @@ public class PeopleService : BaseService<Person>, IPeopleService
                 ErrorType.Validation,
                 "Website must be at least 5 characters long or null."
             );
-
-        // Validate related entities
-        if (model.DepartmentId == Guid.Empty)
-            return ResultModel<bool>.Failure(ErrorType.Validation, "DepartmentId is required.");
 
         if (!await DoesDepartmentExist(model.DepartmentId))
             return ResultModel<bool>.Failure(ErrorType.Validation, "Department not found.");

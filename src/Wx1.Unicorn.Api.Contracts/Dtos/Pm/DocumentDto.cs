@@ -10,6 +10,7 @@ public class DocumentDto : IDto
     public string Description { get; set; }
     public string Name { get; set; }
     public string ContentType { get; set; }
+    public DateTime CreatedAt { get; set; }
 
     [SwaggerIgnore]
     public DocumentTypeDto Type { get; set; }
@@ -21,4 +22,5 @@ public class DocumentDto : IDto
     public ICollection<MeetingDto> Meetings { get; set; }
 
     public Guid TypeId { get; set; }
+    public ICollection<Guid> MeetingIds { get; set; }
 }

@@ -25,4 +25,5 @@ public class ServiceDto : IDto
 
     // Ids
     public Guid CountryId { get; set; }
+    public IEnumerable<Guid> AmenityIds { get; set; }
 }

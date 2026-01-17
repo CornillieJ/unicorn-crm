@@ -1,0 +1,170 @@
+@typeparam TItem where TItem : LookupModel, new()
+@using Wx1.Unicorn.Blazor.Models
+
+<div class="mb-3">
+    @if (!string.IsNullOrEmpty(Title))
+    {
+        <label class="form-label text-primary">@Title</label>
+    }
+    
+    @if (IsLoading)
+    {
+        <div class="text-center">
+            <div class="spinner-border spinner-border-sm text-primary" role="status">
+                <span class="visually-hidden">@LoadingText</span>
+            </div>
+            <p class="text-muted mt-2">@LoadingText</p>
+        </div>
+    }
+    else if (Items?.Any() == true)
+    {
+        <div class="d-flex flex-wrap gap-2">
+            @foreach (var item in Items)
+            {
+                <div class="lookup-item-wrapper position-relative d-inline-block"
+                     @onmouseenter="() => hoveredItemId = item.Id"
+                     @onmouseleave="() => hoveredItemId = null">
+                    <button type="button"
+                            class="btn-lookup btn @(SelectedItem?.Id == item.Id ? "btn-primary" : "btn-outline-primary") btn-sm"
+                            @onclick="() => SelectItem(item)">
+                        <i class="@Icon"></i> @item.Name
+                    </button>
+                    @if (OnDelete.HasDelegate && hoveredItemId == item.Id)
+                    {
+                        <button type="button"
+                                class="btn btn-dark text-white btn-sm position-absolute delete-btn"
+                                @onclick="() => DeleteItem(item)"
+                                @onclick:stopPropagation="true">
+                            <i class="bi bi-trash"></i>
+                        </button>
+                    }
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-warning">
+            <i class="bi bi-exclamation-triangle"></i> @EmptyText
+        </div>
+    }
+    
+    @if (OnCreate.HasDelegate)
+    {
+        <div class="mt-2">
+            <button type="button"
+                    class="btn btn-outline-success btn-sm"
+                    @onclick="ToggleNewItemInput">
+                <i class="bi bi-plus-circle"></i> Nieuw
+            </button>
+            
+            @if (showNewItemInput)
+            {
+                <div class="d-flex gap-2 mt-2">
+                    <input type="text" 
+                           class="form-control form-control-sm"
+                           placeholder="@NewItemPlaceholder"
+                           @bind="newItemName"
+                           @onkeydown="HandleKeyDown"
+                           style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+                    <button type="button" 
+                            class="btn btn-success btn-sm"
+                            @onclick="CreateItem"
+                            disabled="@(string.IsNullOrWhiteSpace(newItemName) || isCreating)">
+                        @if (isCreating)
+                        {
+                            <span class="spinner-border spinner-border-sm" role="status"></span>
+                        }
+                        else
+                        {
+                            <i class="bi bi-check"></i>
+                        }
+                    </button>
+                    <button type="button" 
+                            class="btn btn-secondary btn-sm"
+                            @onclick="CancelNewItem"
+                            disabled="@isCreating">
+                        <i class="bi bi-x"></i>
+                    </button>
+                </div>
+            }
+        </div>
+    }
+</div>
+
+@code {
+    [Parameter] public IEnumerable<TItem>? Items { get; set; }
+    [Parameter] public string? Title { get; set; }
+    [Parameter] public string Icon { get; set; } = "bi bi-tag";
+    [Parameter] public bool IsLoading { get; set; }
+    [Parameter] public string LoadingText { get; set; } = "Types laden...";
+    [Parameter] public string EmptyText { get; set; } = "Geen items beschikbaar";
+    [Parameter] public string NewItemPlaceholder { get; set; } = "Nieuwe item naam...";
+    
+    [Parameter] public TItem? SelectedItem { get; set; }
+    [Parameter] public EventCallback<TItem?> SelectedItemChanged { get; set; }
+    
+    [Parameter] public EventCallback<string> OnCreate { get; set; }
+    [Parameter] public EventCallback<TItem> OnDelete { get; set; }
+    
+    private string newItemName = string.Empty;
+    private bool showNewItemInput = false;
+    private bool isCreating = false;
+    private Guid? hoveredItemId = null;
+    
+    private async Task SelectItem(TItem item)
+    {
+        SelectedItem = item;
+        await SelectedItemChanged.InvokeAsync(item);
+    }
+    
+    private void ToggleNewItemInput()
+    {
+        showNewItemInput = !showNewItemInput;
+        if (!showNewItemInput)
+        {
+            newItemName = string.Empty;
+        }
+    }
+    
+    private void CancelNewItem()
+    {
+        showNewItemInput = false;
+        newItemName = string.Empty;
+    }
+    
+    private async Task CreateItem()
+    {
+        if (string.IsNullOrWhiteSpace(newItemName) || isCreating)
+            return;
+            
+        isCreating = true;
+        try
+        {
+            await OnCreate.InvokeAsync(newItemName.Trim());
+            newItemName = string.Empty;
+            showNewItemInput = false;
+        }
+        finally
+        {
+            isCreating = false;
+        }
+    }
+    
+    private async Task DeleteItem(TItem item)
+    {
+        await OnDelete.InvokeAsync(item);
+    }
+    
+    private async Task HandleKeyDown(KeyboardEventArgs e)
+    {
+        if (e.Key == "Enter")
+        {
+            await CreateItem();
+        }
+        else if (e.Key == "Escape")
+        {
+            CancelNewItem();
+        }
+    }
+}
