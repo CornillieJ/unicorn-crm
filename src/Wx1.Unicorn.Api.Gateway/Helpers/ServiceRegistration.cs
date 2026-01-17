@@ -4,7 +4,6 @@ using Wx1.Unicorn.Api.Gateway.Core.Services;
 using Wx1.Unicorn.Api.Gateway.Core.Services.Api;
 using Wx1.Unicorn.Api.Gateway.Core.Services.Api.Interfaces;
 using Wx1.Unicorn.Api.Gateway.Core.Services.Interfaces;
-using Wx1.Unicorn.Api.Gateway.Core.Services.Interfaces;
 using Wx1.Unicorn.Api.Gateway.Mapper;
 
 namespace Wx1.Unicorn.Api.Gateway.Helpers;
@@ -20,6 +19,8 @@ internal static class ServiceRegistration
     internal static void RegisterServices(WebApplicationBuilder builder)
     {
         var services = builder.Services;
+
+        RegisterMappers(services);
 
         // Register services
         services.AddScoped<IAuthenticationService, AuthenticationService>();
@@ -39,6 +40,11 @@ internal static class ServiceRegistration
         services.AddScoped<IMeetingService, MeetingsService>();
         services.AddScoped<ILogisticProgressStatusService, LogisticProgressStatusService>();
         services.AddScoped<ILocationsService, LocationsService>();
+    }
+
+    private static void RegisterMappers(IServiceCollection services)
+    {
+        MappingConfig.RegisterMappings();
         services.AddMapster();
     }
 }

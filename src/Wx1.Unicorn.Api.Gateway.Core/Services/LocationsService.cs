@@ -23,7 +23,8 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Services
         protected override IQueryable<Location> IncludeProperties(IQueryable<Location> dbSet)
         {
             return dbSet.Include(l => l.LogisticsWithThisStartLocation)
-                    .Include(l => l.LogisticsWithThisEndLocation);
+                    .Include(l => l.LogisticsWithThisEndLocation)
+                    .Include(l => l.LocationMeetings);
         }
 
         public async Task<ResultModel<Location>> CreateNewAsync(ICreateRequestModel requestModel)

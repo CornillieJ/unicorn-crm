@@ -29,6 +29,7 @@ namespace Wx1.Unicorn.Api.Gateway.Extensions
             return dto switch
             {
                 LogisticProgressStatusGwDto l => l.ToCreateRequestModel(),
+                LocationGwDto l => l.ToCreateRequestModel(),
                 _ => throw new NotImplementedException(
                     $"Mapping not implemented for {dto.GetType().Name}"
                 ),
@@ -43,9 +44,44 @@ namespace Wx1.Unicorn.Api.Gateway.Extensions
             return dto switch
             {
                 LogisticProgressStatusGwDto l => l.ToUpdateRequestModel(),
+                LocationGwDto l => l.ToUpdateRequestModel(),
                 _ => throw new NotImplementedException(
                     $"Mapping not implemented for {dto.GetType().Name}"
                 ),
+            };
+        }
+
+        // Location
+        public static ICreateRequestModel ToCreateRequestModel(this LocationGwDto dto)
+        {
+            if (dto == null)
+                return null;
+            return new LocationCreateRequestModel
+            {
+                Name = dto.Name,
+                Street = dto.Street,
+                Number = dto.Number,
+                City = dto.City,
+                PostalCode = dto.PostalCode,
+                Latitude = dto.Latitude,
+                Longitude = dto.Longitude,
+            };
+        }
+
+        public static IUpdateRequestModel ToUpdateRequestModel(this LocationGwDto dto)
+        {
+            if (dto == null)
+                return null;
+            return new LocationUpdateRequestModel
+            {
+                Id = dto.Id,
+                Name = dto.Name,
+                Street = dto.Street,
+                Number = dto.Number,
+                City = dto.City,
+                PostalCode = dto.PostalCode,
+                Latitude = dto.Latitude,
+                Longitude = dto.Longitude,
             };
         }
 
