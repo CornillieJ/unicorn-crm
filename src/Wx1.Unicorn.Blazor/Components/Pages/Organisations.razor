@@ -1,0 +1,399 @@
+@page "/Organisations"
+@using Wx1.Unicorn.Blazor.Models.Crm
+@using Wx1.Unicorn.Blazor.Services.Api.Interfaces
+@inject ICrmApiService CrmApiService
+@inject NavigationManager NavigationManager
+
+<PageTitle>Organisaties</PageTitle>
+
+<div class="intelligence-header d-flex justify-content-between align-items-center">
+    <h3 class="glow-text mb-0"><i class="bi bi-building"></i> ORGANISATIES</h3>
+    <div class="btn-group" role="group">
+        <a class="btn btn-outline-primary" href="/countries">
+            <i class="bi bi-globe2"></i> Landen
+        </a>
+        <button class="btn btn-outline-success" @onclick="RefreshPage">
+            <i class="bi bi-building"></i> Organisaties
+        </button>
+        <a class="btn btn-outline-info" href="/Departments">
+            <i class="bi bi-diagram-3"></i> Departementen
+        </a>
+        <a class="btn btn-outline-primary" href="/Services">
+            <i class="bi bi-boxes"></i> Services
+        </a>
+        <a class="btn btn-outline-warning" href="/People">
+            <i class="bi bi-people"></i> Personen
+        </a>
+        <a class="btn btn-outline-secondary" href="/">
+            <i class="bi bi-house"></i> Home
+        </a>
+    </div>
+</div>
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <button class="btn btn-primary btn-sm" @onclick="ShowAddOrganisationModal">
+        <i class="bi bi-plus-circle"></i> Organisatie Toevoegen
+    </button>
+    
+    <div class="btn-group" role="group" aria-label="Filter organisaties">
+        <button type="button" 
+                class="btn @(countryFilter == CountryFilterType.All ? "btn-primary" : "btn-outline-primary")"
+                @onclick="() => countryFilter = CountryFilterType.All">
+            <i class="bi bi-list"></i> Alle
+        </button>
+        <button type="button" 
+                class="btn @(countryFilter == CountryFilterType.WithCountry ? "btn-primary" : "btn-outline-primary")"
+                @onclick="() => countryFilter = CountryFilterType.WithCountry">
+            <i class="bi bi-globe"></i> UniLateraal
+        </button>
+        <button type="button" 
+                class="btn @(countryFilter == CountryFilterType.Multilateral ? "btn-primary" : "btn-outline-primary")"
+                @onclick="() => countryFilter = CountryFilterType.Multilateral">
+            <i class="bi bi-globe2"></i> Multilateraal
+        </button>
+    </div>
+</div>
+@if (loading)
+{
+    <div class="text-center py-5">
+        <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Organisaties laden...</span>
+        </div>
+        <p class="mt-2"><em>Organisaties laden...</em></p>
+    </div>
+}
+else if (organisations != null)
+{
+    <div class="row g-4">
+        @foreach (var organisation in filteredOrganisations)
+        {
+            if (selectedOrganisationId is null || organisation.Id == selectedOrganisationId)
+            {
+                <div class="@(selectedOrganisationId is null ?  "col-md-6 col-lg-4" : "")">
+                    <div
+                        class="card h-100 shadow-sm border-0 @(selectedOrganisationId == organisation.Id ? "border-primary border-2" : "")">
+                        <div class="card-header bg-primary text-white">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <h5 class="card-title mb-0">@organisation.Name</h5>
+                                <span class="badge bg-light text-primary">
+                                <i class="bi bi-flag"></i> @organisation.Country?.Abbreviation
+                            </span>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            @if (!string.IsNullOrEmpty(organisation.Description))
+                            {
+                                <p class="card-text text-muted">@organisation.Description</p>
+                            }
+
+                            <div class="mt-3">
+                                <div class="small text-muted mb-2">
+                                    <i class="bi bi-tag"></i> <strong>Type:</strong> @organisation.Type?.Name
+                                </div>
+                                @if (!string.IsNullOrEmpty(organisation.Country?.Name))
+                                {
+                                    <div class="small text-muted mb-2">
+                                        <i class="bi bi-globe"></i> <strong>Land:</strong> @organisation.Country.Name
+                                    </div>
+                                }
+                                else
+                                {
+                                    <div class="small text-muted mb-2">
+                                        <i class="bi bi-globe"></i> <strong>MULTILATERAAL</strong>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                        <div class="card-footer bg-transparent border-top-0">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div class="btn-group btn-group-sm" role="group">
+                                    <button class="btn btn-outline-primary"
+                                            @onclick="() => ShowEditOrganisationModal(organisation)">
+                                        <i class="bi bi-pencil"></i>
+                                    </button>
+                                    <button class="btn btn-outline-danger"
+                                            @onclick="() => DeleteOrganisation(organisation.Id)">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </div>
+                                <div>
+                                    <button class="btn btn-primary btn-sm"
+                                            @onclick="() => NavigateToDepartments(organisation.Id)">
+                                        <i class="bi bi-building"></i> Bekijk departementen
+                                    </button>
+                                    <span class="badge bg-secondary text-white ms-2">
+                                    <i class="bi bi-building"></i> @(organisation.Departments?.Count ?? 0)
+                                </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+    </div>
+}
+else
+{
+    <div class="alert alert-danger">
+        <strong><i class="bi bi-exclamation-circle"></i> Fout:</strong>
+        <p class="mb-0">Er is een fout opgetreden bij het laden van de organisaties.</p>
+    </div>
+}
+
+<!-- Add/Edit Organisation Modal -->
+<Modal @bind-IsOpen="showOrganisationModal"
+       Title="@(isEditMode ? "Organisatie Bewerken" : "Organisatie Toevoegen")"
+       Icon="bi bi-building"
+       ConfirmText="Opslaan"
+       ConfirmIcon="bi bi-check-circle"
+       OnConfirm="SaveOrganisation">
+    <div class="row">
+        <div class="col-md-6">
+            <div class="mb-3">
+                <label class="form-label text-primary">Organisatie Naam</label>
+                <input type="text" class="form-control" @bind="editOrganisation.Name"
+                       style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+            </div>
+            <div class="mb-3">
+                <label class="form-label text-primary">Beschrijving</label>
+                <textarea class="form-control" @bind="editOrganisation.Description" rows="3"
+                          style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"></textarea>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="mb-3">
+                <label class="form-label text-primary">Type</label>
+                @if (loadingTypes)
+                {
+                    <div class="text-center">
+                        <div class="spinner-border spinner-border-sm text-primary" role="status">
+                            <span class="visually-hidden">Types laden...</span>
+                        </div>
+                    </div>
+                }
+                else if (organisationTypes?.Any() == true)
+                {
+                    <select class="form-control" @bind="editOrganisation.TypeId"
+                            style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);">
+                        <option value="">Selecteer type</option>
+                        @foreach (var type in organisationTypes.OrderBy(t => t.Name))
+                        {
+                            <option value="@type.Id">@type.Name</option>
+                        }
+                    </select>
+                }
+                else
+                {
+                    <div class="alert alert-warning">
+                        <i class="bi bi-exclamation-triangle"></i> Geen types beschikbaar
+                    </div>
+                }
+            </div>
+            <div class="mb-3">
+                <label class="form-label text-primary">Land</label>
+                @if (loadingCountries)
+                {
+                    <div class="text-center">
+                        <div class="spinner-border spinner-border-sm text-primary" role="status">
+                            <span class="visually-hidden">Landen laden...</span>
+                        </div>
+                    </div>
+                }
+                else if (countries?.Any() == true)
+                {
+                    <select class="form-control" @bind="editOrganisation.CountryId"
+                            style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);">
+                        <option value="">Selecteer land</option>
+                        @foreach (var country in countries.OrderBy(c => c.Name))
+                        {
+                            <option value="@country.Id">@country.Name</option>
+                        }
+                    </select>
+                }
+                else
+                {
+                    <div class="alert alert-warning">
+                        <i class="bi bi-exclamation-triangle"></i> Geen landen beschikbaar
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</Modal>
+
+@code {
+    
+    private enum CountryFilterType { All, WithCountry, Multilateral }
+    
+    [SupplyParameterFromQuery] 
+    private Guid? OrganisationId { get; set; }
+
+    private bool loading = true;
+    private bool loadingTypes = false;
+    private bool loadingCountries = false;
+    private List<OrganisationModel>? organisations;
+    private List<OrganisationTypeModel> organisationTypes = new List<OrganisationTypeModel>();
+    private List<CountryModel> countries = new List<CountryModel>();
+    private Guid? selectedOrganisationId;
+    private CountryFilterType countryFilter = CountryFilterType.All;
+
+    private IEnumerable<OrganisationModel> filteredOrganisations => organisations?.Where(o =>
+        countryFilter == CountryFilterType.All ||
+        (countryFilter == CountryFilterType.WithCountry && o.CountryId.HasValue) ||
+        (countryFilter == CountryFilterType.Multilateral && !o.CountryId.HasValue)
+    ) ?? Enumerable.Empty<OrganisationModel>();
+
+    // Modal state
+    private bool showOrganisationModal = false;
+    private bool isEditMode = false;
+    private OrganisationModel editOrganisation = new OrganisationModel();
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (OrganisationId.HasValue && OrganisationId != Guid.Empty)
+        {
+            selectedOrganisationId = OrganisationId;
+        }
+
+        await LoadOrganisations();
+    }
+
+    private async Task LoadOrganisations()
+    {
+        loading = true;
+        try
+        {
+            organisations = await CrmApiService.GetAllOrganisationsAsync();
+
+            // Load types and countries
+            await LoadTypes();
+            await LoadCountries();
+        }
+        finally
+        {
+            loading = false;
+        }
+    }
+
+    private async Task LoadTypes()
+    {
+        loadingTypes = true;
+        try
+        {
+            organisationTypes = await CrmApiService.GetAllOrganisationTypesAsync() ?? new List<OrganisationTypeModel>();
+        }
+        finally
+        {
+            loadingTypes = false;
+        }
+    }
+
+    private async Task LoadCountries()
+    {
+        loadingCountries = true;
+        try
+        {
+            countries = await CrmApiService.GetCountriesAsync() ?? new List<CountryModel>();
+        }
+        finally
+        {
+            loadingCountries = false;
+        }
+    }
+
+    private void NavigateToDepartments(Guid organisationId)
+    {
+        NavigationManager.NavigateTo($"/Departments?organisationId={organisationId}");
+    }
+
+    private void ShowAddOrganisationModal()
+    {
+        isEditMode = false;
+        editOrganisation = new OrganisationModel();
+        showOrganisationModal = true;
+    }
+
+    private void ShowEditOrganisationModal(OrganisationModel organisation)
+    {
+        isEditMode = true;
+        editOrganisation = new OrganisationModel
+        {
+            Id = organisation.Id,
+            Name = organisation.Name,
+            Description = organisation.Description,
+            TypeId = organisation.TypeId,
+            CountryId = organisation.CountryId
+        };
+        showOrganisationModal = true;
+    }
+
+    private async Task SaveOrganisation()
+    {
+        try
+        {
+            // Fill navigation properties from current model when editing
+            if (isEditMode)
+            {
+                var currentOrganisation = organisations?.FirstOrDefault(o => o.Id == editOrganisation.Id);
+                if (currentOrganisation != null)
+                {
+                    editOrganisation.Type = currentOrganisation.Type;
+                    editOrganisation.Country = currentOrganisation.Country;
+                    editOrganisation.Departments = currentOrganisation.Departments;
+                }
+            }
+
+            OrganisationModel? result;
+
+            if (isEditMode)
+            {
+                result = await CrmApiService.UpdateOrganisationAsync(editOrganisation.Id, editOrganisation);
+            }
+            else
+            {
+                result = await CrmApiService.CreateOrganisationAsync(editOrganisation);
+            }
+
+            if (result != null)
+            {
+                showOrganisationModal = false;
+                await LoadOrganisations();// Reload all data
+            }
+            else
+            {
+                Console.WriteLine("Organisatie opslaan mislukt");
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Organisatie opslaan fout: {ex.Message}");
+        }
+    }
+
+    private async Task DeleteOrganisation(Guid organisationId)
+    {
+        try
+        {
+            var success = await CrmApiService.DeleteOrganisationAsync(organisationId);
+            if (success)
+            {
+                await LoadOrganisations();// Reload all data
+            }
+            else
+            {
+                Console.WriteLine("Organisatie verwijderen mislukt");
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Organisatie verwijderen fout: {ex.Message}");
+        }
+    }
+    private async Task RefreshPage()
+    {
+        NavigationManager.NavigateTo("/Organisations");
+        OrganisationId = null;
+        selectedOrganisationId = null;
+        await OnInitializedAsync();
+    }
+}

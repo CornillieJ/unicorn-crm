@@ -1,0 +1,389 @@
+@page "/countries"
+@using Wx1.Unicorn.Blazor.Models.Crm
+@using Wx1.Unicorn.Blazor.Services.Api.Interfaces
+@inject ICrmApiService CrmApiService
+@inject NavigationManager NavigationManager
+
+<PageTitle>Landen</PageTitle>
+
+<div class="intelligence-header d-flex justify-content-between align-items-center">
+    <h3 class="glow-text mb-0"><i class="bi bi-globe2"></i> LANDEN</h3>
+    <div class="btn-group" role="group">
+        <a class="btn btn-outline-primary" href="/countries">
+            <i class="bi bi-globe2"></i> Landen
+        </a>
+        <a class="btn btn-outline-success" href="/Organisations">
+            <i class="bi bi-building"></i> Organisaties
+        </a>
+        <a class="btn btn-outline-info" href="/Departments">
+            <i class="bi bi-diagram-3"></i> Departementen
+        </a>
+        <a class="btn btn-outline-primary" href="/Services">
+            <i class="bi bi-boxes"></i> Services
+        </a>
+        <a class="btn btn-outline-warning" href="/People">
+            <i class="bi bi-people"></i> Personen
+        </a>
+        <a class="btn btn-outline-secondary" href="/">
+            <i class="bi bi-house"></i> Home
+        </a>
+    </div>
+</div>
+<div class="w-25">
+    <button class="btn btn-primary btn-sm" @onclick="ShowAddCountryModal">
+        <i class="bi bi-plus-circle"></i> Land Toevoegen
+    </button>
+</div>
+
+<!-- Add/Edit Country Modal -->
+<Modal @bind-IsOpen="showCountryModal"
+       Title="@(isEditMode ? "Land Bewerken" : "Land Toevoegen")"
+       Icon="bi bi-globe2"
+       ConfirmText="Opslaan"
+       ConfirmIcon="bi bi-check-circle"
+       OnConfirm="SaveCountry">
+    <div class="mb-3">
+        <label class="form-label text-primary">Land Naam</label>
+        <input type="text" class="form-control" @bind="editCountry.Name"
+               style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+    </div>
+    <div class="mb-3">
+        <label class="form-label text-primary">Afkorting</label>
+        <input type="text" class="form-control" @bind="editCountry.Abbreviation" maxlength="3"
+               style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+    </div>
+</Modal>
+
+@if (loading)
+{
+    <p><em>Landen zijn aan het laden...</em></p>
+}
+else if (countries != null)
+{
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0"><i class="bi bi-globe"></i> Landen</h4>
+                </div>
+                <div class="card-body p-2">
+                    <div class="list-group list-group-flush">
+                        @foreach (var country in countries)
+                        {
+                            <button class="list-group-item list-group-item-action @(selectedCountry?.Id == country.Id ? "active" : "")"
+                                    @onclick="() => SelectCountry(country)">
+                                <div class="d-flex w-100 justify-content-between align-items-center">
+                                    <div class="flex-grow-1">
+                                        <h6 class="mb-1">@country.Name</h6>
+                                        <small class="text-muted">@country.Abbreviation</small>
+                                    </div>
+                                    <div class="d-flex align-items-center">
+                                        <div class="btn-group btn-group-sm me-2" role="group">
+                                            <button class="btn btn-outline-primary" @onclick="() => ShowEditCountryModal(country)" title="Land bewerken">
+                                                <i class="bi bi-pencil"></i>
+                                            </button>
+                                            <button class="btn btn-outline-danger" @onclick="() => DeleteCountry(country.Id)" title="Land verwijderen">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+                                        </div>
+                                        <i class="bi bi-chevron-right text-muted"></i>
+                                    </div>
+                                </div>
+                            </button>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            @if (selectedCountry != null)
+            {
+                <div class="card shadow-sm border-0">
+                    <div class="card-header bg-success text-white">
+                        <h4 class="mb-0"><i class="bi bi-building"></i> Organisaties in @selectedCountry.Name</h4>
+                    </div>
+                    <div class="card-body p-2">
+                        @if (loadingOrganisations)
+                        {
+                            <div class="text-center py-4">
+                                <div class="spinner-border text-success" role="status">
+                                    <span class="visually-hidden">Organisaties laden...</span>
+                                </div>
+                                <p class="mt-2"><em>Organisaties zijn aan het laden...</em></p>
+                            </div>
+                        }
+                        else if (organisations != null)
+                        {
+                            <div class="list-group list-group-flush">
+                                @foreach (var organisation in organisations)
+                                {
+                                    <button class="list-group-item list-group-item-action @(selectedOrganisation?.Id == organisation.Id ? "active" : "")"
+                                            @onclick="() => SelectOrganisation(organisation)">
+                                        <div class="d-flex w-100 justify-content-between align-items-center">
+                                            <div class="flex-grow-1">
+                                                <h6 class="mb-1">@organisation.Name</h6>
+                                                @if (!string.IsNullOrEmpty(organisation.Description))
+                                                {
+                                                    <small class="text-muted">@organisation.Description</small>
+                                                }
+                                                <div class="mt-1">
+                                                    <span class="badge bg-light text-success">
+                                                        <i class="bi bi-tag"></i> @organisation.Type?.Name
+                                                    </span>
+                                                </div>
+                                            </div>
+                                            <div class="d-flex align-items-center">
+                                                <button class="btn btn-outline-primary btn-sm me-2" @onclick="() => NavigateToOrganisation(organisation.Id)" title="Bekijk organisatie details">
+                                                    <i class="bi bi-eye"></i>
+                                                </button>
+                                                <i class="bi bi-chevron-right text-muted"></i>
+                                            </div>
+                                        </div>
+                                    </button>
+                                }
+                            </div>
+                        }
+                    </div>
+                </div>
+            }
+            else
+            {
+                <div class="card shadow-sm border-0">
+                    <div class="card-body text-center py-5">
+                        <i class="bi bi-globe-americas display-4 text-muted"></i>
+                        <p class="text-muted mt-3">Selecteer een land om organisaties te bekijken</p>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <div class="col-md-4">
+            @if (selectedOrganisation != null)
+            {
+                <div class="card shadow-sm border-0">
+                    <div class="card-header bg-info text-white">
+                        <h4 class="mb-0"><i class="bi bi-building"></i> Departementen in @selectedOrganisation.Name</h4>
+                    </div>
+                    <div class="card-body p-2">
+                        @if (loadingDepartments)
+                        {
+                            <div class="text-center py-4">
+                                <div class="spinner-border text-info" role="status">
+                                    <span class="visually-hidden">Departementen laden...</span>
+                                </div>
+                                <p class="mt-2"><em>Departementen zijn aan het laden...</em></p>
+                            </div>
+                        }
+                        else if (departments != null)
+                        {
+                            <div class="list-group list-group-flush">
+                                @foreach (var department in departments)
+                                {
+                                    <div class="list-group-item">
+                                        <div class="d-flex w-100 justify-content-between align-items-start">
+                                            <div class="flex-grow-1">
+                                                <h6 class="mb-1">@department.Name</h6>
+                                                @if (!string.IsNullOrEmpty(department.Description))
+                                                {
+                                                    <small class="text-muted d-block mb-2">@department.Description</small>
+                                                }
+                                                <div class="small text-muted">
+                                                    @if (!string.IsNullOrEmpty(department.Street))
+                                                    {
+                                                        <div><i class="bi bi-geo-alt"></i> @department.Street @department.Number</div>
+                                                    }
+                                                    @if (!string.IsNullOrEmpty(department.PostalCode) || !string.IsNullOrEmpty(department.City))
+                                                    {
+                                                        <div><i class="bi bi-geo"></i> @department.PostalCode @department.City</div>
+                                                    }
+                                                </div>
+                                            </div>
+                                            <div class="d-flex align-items-center">
+                                                <button class="btn btn-outline-info btn-sm me-2" @onclick="() => NavigateToDepartment(department.Id)" title="Bekijk departement details">
+                                                    <i class="bi bi-eye"></i>
+                                                </button>
+                                                <i class="bi bi-chevron-right text-muted"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        }
+                    </div>
+                </div>
+            }
+            else
+            {
+                <div class="card shadow-sm border-0">
+                    <div class="card-body text-center py-5">
+                        <i class="bi bi-building display-4 text-muted"></i>
+                        <p class="text-muted mt-3">Selecteer een organisatie om departementen te bekijken</p>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+}
+
+@code {
+    private bool loading = true;
+    private bool loadingOrganisations = false;
+    private bool loadingDepartments = false;
+    
+    private List<CountryModel>? countries;
+    private List<OrganisationModel>? organisations;
+    private List<DepartmentModel>? departments;
+    
+    private CountryModel? selectedCountry;
+    private OrganisationModel? selectedOrganisation;
+
+    // Modal state
+    private bool showCountryModal = false;
+    private bool isEditMode = false;
+    private CountryModel editCountry = new CountryModel();
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadCountries();
+    }
+
+    private async Task LoadCountries()
+    {
+        loading = true;
+        try
+        {
+            countries = await CrmApiService.GetCountriesAsync();
+        }
+        finally
+        {
+            loading = false;
+        }
+    }
+
+    private async Task SelectCountry(CountryModel country)
+    {
+        selectedCountry = country;
+        selectedOrganisation = null;
+        organisations = null;
+        departments = null;
+
+        loadingOrganisations = true;
+        try
+        {
+            organisations = await CrmApiService.GetOrganisationsByCountryAsync(country.Id);
+        }
+        finally
+        {
+            loadingOrganisations = false;
+        }
+    }
+
+    private async Task SelectOrganisation(OrganisationModel organisation)
+    {
+        selectedOrganisation = organisation;
+        departments = null;
+
+        loadingDepartments = true;
+        try
+        {
+            departments = await CrmApiService.GetDepartmentsByOrganisationAsync(organisation.Id);
+        }
+        finally
+        {
+            loadingDepartments = false;
+        }
+    }
+
+    private void NavigateToOrganisation(Guid organisationId)
+    {
+        NavigationManager.NavigateTo($"/Organisations?organisationId={organisationId}");
+    }
+
+    private void NavigateToDepartment(Guid departmentId)
+    {
+        NavigationManager.NavigateTo($"/Departments?organisationId={selectedOrganisation?.Id}&departmentId={departmentId}");
+    }
+
+    private void ShowAddCountryModal()
+    {
+        isEditMode = false;
+        editCountry = new CountryModel();
+        showCountryModal = true;
+    }
+
+    private void ShowEditCountryModal(CountryModel country)
+    {
+        isEditMode = true;
+        editCountry = new CountryModel
+        {
+            Id = country.Id,
+            Name = country.Name,
+            Abbreviation = country.Abbreviation
+        };
+        showCountryModal = true;
+    }
+
+    private async Task SaveCountry()
+    {
+        try
+        {
+            // Fill navigation properties from current model when editing
+            if (isEditMode)
+            {
+                var currentCountry = countries?.FirstOrDefault(c => c.Id == editCountry.Id);
+                if (currentCountry != null)
+                {
+                    editCountry.Services = currentCountry.Services;
+                    editCountry.Organisations = currentCountry.Organisations;
+                    editCountry.People = currentCountry.People;
+                }
+            }
+
+            CountryModel? result;
+
+            if (isEditMode)
+            {
+                result = await CrmApiService.UpdateCountryAsync(editCountry.Id, editCountry);
+            }
+            else
+            {
+                result = await CrmApiService.CreateCountryAsync(editCountry);
+            }
+
+            if (result != null)
+            {
+                showCountryModal = false;
+                await LoadCountries(); // Reload all data
+            }
+            else
+            {
+                Console.WriteLine("Land opslaan mislukt");
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Land opslaan fout: {ex.Message}");
+        }
+    }
+
+    private async Task DeleteCountry(Guid countryId)
+    {
+        try
+        {
+            var success = await CrmApiService.DeleteCountryAsync(countryId);
+            if (success)
+            {
+                await LoadCountries(); // Reload all data
+            }
+            else
+            {
+                Console.WriteLine("Land verwijderen mislukt");
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Land verwijderen fout: {ex.Message}");
+        }
+    }
+}
