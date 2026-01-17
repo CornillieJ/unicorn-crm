@@ -33,6 +33,19 @@ public class InsightTypesService : BaseService<InsightType>, IInsightTypesServic
         if (await DoesEntityAlreadyExistAsync(createModel))
             return ResultModel<InsightType>.Failure(ErrorType.Validation, "Name already exists");
 
+        // Validate string properties
+        if (createModel.Name?.IsShorterThan(3) ?? true)
+            return ResultModel<InsightType>.Failure(
+                ErrorType.Validation,
+                "Name must be at least 3 characters long"
+            );
+
+        if (createModel.Description?.IsShorterThan(3) ?? false)
+            return ResultModel<InsightType>.Failure(
+                ErrorType.Validation,
+                "Description must be at least 3 characters long or null"
+            );
+
         return await ServiceHelper.TryAsync<InsightType>(async () =>
         {
             var insightType = new InsightType
@@ -56,6 +69,19 @@ public class InsightTypesService : BaseService<InsightType>, IInsightTypesServic
         if (await DoesEntityAlreadyExistAsync(updateModel))
             return ResultModel<InsightType>.Failure(ErrorType.Validation, "Name already exists");
 
+        // Validate string properties
+        if (updateModel.Name?.IsShorterThan(3) ?? true)
+            return ResultModel<InsightType>.Failure(
+                ErrorType.Validation,
+                "Name must be at least 3 characters long"
+            );
+
+        if (updateModel.Description?.IsShorterThan(3) ?? false)
+            return ResultModel<InsightType>.Failure(
+                ErrorType.Validation,
+                "Description must be at least 3 characters long or null"
+            );
+
         return await ServiceHelper.TryAsync<InsightType>(async () =>
         {
             var insightType = await _dbContext.InsightTypes.FirstOrDefaultAsync(dt =>
@@ -65,8 +91,8 @@ public class InsightTypesService : BaseService<InsightType>, IInsightTypesServic
             if (insightType == null)
                 throw new KeyNotFoundException("Insight type not found");
 
-            insightType.Name = updateModel.Name?.Trim();
-            insightType.Description = updateModel.Description?.Trim();
+            insightType.Name = updateModel.Name?.Trim() ?? insightType.Name;
+            insightType.Description = updateModel.Description?.Trim() ?? insightType.Description;
             insightType.UpdatedAt = DateTime.UtcNow;
 
             _dbContext.InsightTypes.Update(insightType);

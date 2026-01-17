@@ -37,6 +37,19 @@ public class HistoriesService : BaseService<History>, IHistoriesService
         if (DoesEntityAlreadyExist(createRequestModel))
             return ResultModel<History>.Failure(ErrorType.Conflict, "History already exists");
 
+        // Validate string properties
+        if (createRequestModel.Title?.IsShorterThan(3) ?? true)
+            return ResultModel<History>.Failure(
+                ErrorType.Validation,
+                "Title must be at least 3 characters long"
+            );
+
+        if (createRequestModel.Description?.IsShorterThan(3) ?? false)
+            return ResultModel<History>.Failure(
+                ErrorType.Validation,
+                "Description must be at least 3 characters long or null"
+            );
+
         return await ServiceHelper.TryAsync<History>(async () =>
         {
             // Check related entities
@@ -54,8 +67,8 @@ public class HistoriesService : BaseService<History>, IHistoriesService
 
             var history = new History()
             {
-                Description = createRequestModel.Description,
-                Title = createRequestModel.Title,
+                Description = createRequestModel.Description?.Trim(),
+                Title = createRequestModel.Title?.Trim(),
                 StartDate = createRequestModel.StartDate,
                 EndDate = createRequestModel.EndDate,
                 PersonId = person.Id,
@@ -77,6 +90,19 @@ public class HistoriesService : BaseService<History>, IHistoriesService
 
         if (DoesEntityAlreadyExist(updateRequestModel))
             return ResultModel<History>.Failure(ErrorType.Conflict, "History already exists");
+
+        // Validate string properties
+        if (updateRequestModel.Title?.IsShorterThan(3) ?? true)
+            return ResultModel<History>.Failure(
+                ErrorType.Validation,
+                "Title must be at least 3 characters long"
+            );
+
+        if (updateRequestModel.Description?.IsShorterThan(3) ?? false)
+            return ResultModel<History>.Failure(
+                ErrorType.Validation,
+                "Description must be at least 3 characters long or null"
+            );
 
         return await ServiceHelper.TryAsync<History>(async () =>
         {
@@ -102,8 +128,8 @@ public class HistoriesService : BaseService<History>, IHistoriesService
                 throw new KeyNotFoundException("Person or HistoryType not found");
 
             //only change metadata here, not the file itself, responsibility of fileService
-            history.Description = updateRequestModel.Description;
-            history.Title = updateRequestModel.Title;
+            history.Description = updateRequestModel.Description.Trim() ?? history.Description;
+            history.Title = updateRequestModel.Title.Trim() ?? history.Title;
             history.StartDate = updateRequestModel.StartDate;
             history.EndDate = updateRequestModel.EndDate;
             history.PersonId = person.Id;
@@ -154,7 +180,7 @@ public class HistoriesService : BaseService<History>, IHistoriesService
             foreach (var historyType in typeResult.Data)
             {
                 var historiesWithType = await IncludeProperties(_dbContext.Histories)
-                    .Where(h => h.Id == historyType.Id)
+                    .Where(h => h.HistoryTypeId == historyType.Id)
                     .ToListAsync();
 
                 histories.AddRange(historiesWithType);
@@ -166,11 +192,10 @@ public class HistoriesService : BaseService<History>, IHistoriesService
 
     private bool DoesEntityAlreadyExist(HistoryCreateRequestModel requestModel)
     {
+        string title = requestModel.Title?.Trim();
         if (requestModel is HistoryUpdateRequestModel updateRequestModel)
-            return _dbContext.Histories.Any(x =>
-                x.Title == updateRequestModel.Title && x.Id != updateRequestModel.Id
-            );
+            return _dbContext.Histories.Any(x => x.Title == title && x.Id != updateRequestModel.Id);
 
-        return _dbContext.Histories.Any(x => x.Title == requestModel.Title);
+        return _dbContext.Histories.Any(x => x.Title == title);
     }
 }

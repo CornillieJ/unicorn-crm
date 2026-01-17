@@ -30,8 +30,22 @@ public class DocumentTypesService : BaseService<DocumentType>, IDocumentTypesSer
     {
         if (requestModel is not DocumentTypeCreateRequestModel createModel)
             return ResultModel<DocumentType>.Failure(ErrorType.Validation, "Invalid request model");
+
         if (await DoesEntityAlreadyExistAsync(createModel))
-            return ResultModel<DocumentType>.Failure(ErrorType.Validation, "Name already exists");
+            return ResultModel<DocumentType>.Failure(ErrorType.Conflict, "Name already exists");
+
+        // Validate string properties
+        if (createModel.Name?.IsShorterThan(3) ?? true)
+            return ResultModel<DocumentType>.Failure(
+                ErrorType.Validation,
+                "Name must be at least 3 characters long"
+            );
+
+        if (createModel.Description?.IsShorterThan(3) ?? false)
+            return ResultModel<DocumentType>.Failure(
+                ErrorType.Validation,
+                "Description must be at least 3 characters long or null"
+            );
 
         return await ServiceHelper.TryAsync<DocumentType>(async () =>
         {
@@ -53,8 +67,22 @@ public class DocumentTypesService : BaseService<DocumentType>, IDocumentTypesSer
     {
         if (requestModel is not DocumentTypeUpdateRequestModel updateModel)
             return ResultModel<DocumentType>.Failure(ErrorType.Validation, "Invalid request model");
+
         if (await DoesEntityAlreadyExistAsync(updateModel))
-            return ResultModel<DocumentType>.Failure(ErrorType.Validation, "Name already exists");
+            return ResultModel<DocumentType>.Failure(ErrorType.Conflict, "Name already exists");
+
+        // Validate string properties
+        if (updateModel.Name?.IsShorterThan(3) ?? true)
+            return ResultModel<DocumentType>.Failure(
+                ErrorType.Validation,
+                "Name must be at least 3 characters long"
+            );
+
+        if (updateModel.Description?.IsShorterThan(3) ?? false)
+            return ResultModel<DocumentType>.Failure(
+                ErrorType.Validation,
+                "Description must be at least 3 characters long or null"
+            );
 
         return await ServiceHelper.TryAsync<DocumentType>(async () =>
         {
@@ -65,8 +93,8 @@ public class DocumentTypesService : BaseService<DocumentType>, IDocumentTypesSer
             if (documentType == null)
                 throw new KeyNotFoundException("Document type not found");
 
-            documentType.Name = updateModel.Name?.Trim();
-            documentType.Description = updateModel.Description?.Trim();
+            documentType.Name = updateModel.Name?.Trim() ?? documentType.Name;
+            documentType.Description = updateModel.Description?.Trim() ?? documentType.Description;
             documentType.UpdatedAt = DateTime.UtcNow;
 
             _dbContext.DocumentTypes.Update(documentType);

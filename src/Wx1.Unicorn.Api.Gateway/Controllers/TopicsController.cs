@@ -6,6 +6,6 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers;
 
 public class TopicsController : PassThroughController<TopicDto>
 {
-    public TopicsController(IApiService apiService)
-        : base(apiService, "api/topics") { }
+    public TopicsController(ICrmApiService crmApiService)
+        : base(crmApiService, "api/topics") { }
 }

@@ -14,11 +14,13 @@ namespace Wx1.Unicorn.Api.Pm.Core.Services;
 public class SessionsService : BaseService<Session>, ISessionsService
 {
     private readonly ApplicationDbContext _dbContext;
+    public ISessionTypeService Types { get; set; }
 
-    public SessionsService(ApplicationDbContext dbContext)
+    public SessionsService(ApplicationDbContext dbContext, ISessionTypeService sessionTypes)
         : base(dbContext, dbContext.Sessions)
     {
         _dbContext = dbContext;
+        Types = sessionTypes;
     }
 
     protected override IQueryable<Session> IncludeProperties(IQueryable<Session> dbSet)
@@ -30,6 +32,21 @@ public class SessionsService : BaseService<Session>, ISessionsService
             .Include(s => s.RequestStatus)
             .Include(s => s.ProgressStatus)
             .AsSplitQuery();
+    }
+
+    public async Task<ResultModel<IEnumerable<Session>>> GetByTypeIdAsync(Guid typeId)
+    {
+        return await ServiceHelper.TryAsync<IEnumerable<Session>>(async () =>
+        {
+            var typeResult = await Types.GetByIdAsync(typeId);
+            if (!typeResult.IsSuccess)
+                throw new KeyNotFoundException("Session type not found");
+
+            var sessions = await IncludeProperties(_dbContext.Sessions)
+                .Where(s => s.SessionTypeId == typeId)
+                .ToListAsync();
+            return sessions;
+        });
     }
 
     public async Task<ResultModel<Session>> CreateNewAsync(ICreateRequestModel requestModel)

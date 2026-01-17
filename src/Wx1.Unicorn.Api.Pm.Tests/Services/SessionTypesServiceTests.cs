@@ -1,4 +1,4 @@
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using Wx1.Unicorn.Api.Pm.Core.Data;
 using Wx1.Unicorn.Api.Pm.Core.Entities;
 using Wx1.Unicorn.Api.Pm.Core.Services;
@@ -6,83 +6,73 @@ using Wx1.Unicorn.Api.Pm.Core.Services.Models.RequestModels;
 
 namespace Wx1.Unicorn.Api.Pm.Tests.Services
 {
-    public class ProjectStatusesServiceTests
+    public class SessionTypesServiceTests
     {
         private readonly ApplicationDbContext _dbContext;
-        private readonly ProjectStatusesService _service;
-        private readonly List<ProjectStatus> _projectStatuses;
+        private readonly SessionTypeService _service;
+        private readonly List<SessionType> _sessionTypes;
 
-        public ProjectStatusesServiceTests()
+        public SessionTypesServiceTests()
         {
             var options = new DbContextOptionsBuilder<ApplicationDbContext>()
                 .UseInMemoryDatabase(databaseName: Guid.NewGuid().ToString())
                 .Options;
 
             _dbContext = new ApplicationDbContext(options);
-            _service = new ProjectStatusesService(_dbContext);
+            _service = new SessionTypeService(_dbContext);
 
-            // Setup test data
-            _projectStatuses = new List<ProjectStatus>
+            _sessionTypes = new List<SessionType>
             {
-                new ProjectStatus
+                new()
                 {
-                    Id = Guid.NewGuid(),
-                    Name = "Draft",
-                    Description = "Project is in draft status",
+                    Id = Guid.Parse("99999999-3333-3333-3333-333333333001"),
+                    Name = "Briefing",
+                    Description = "Informatie/briefing sessie",
                     CreatedAt = DateTime.UtcNow.AddDays(-30),
                     UpdatedAt = DateTime.UtcNow.AddDays(-30),
                 },
-                new ProjectStatus
+                new()
                 {
-                    Id = Guid.NewGuid(),
-                    Name = "In Progress",
-                    Description = "Project is currently in progress",
-                    CreatedAt = DateTime.UtcNow.AddDays(-30),
-                    UpdatedAt = DateTime.UtcNow.AddDays(-30),
-                },
-                new ProjectStatus
-                {
-                    Id = Guid.NewGuid(),
-                    Name = "Completed",
-                    Description = "Project has been completed",
+                    Id = Guid.Parse("99999999-3333-3333-3333-333333333002"),
+                    Name = "Workshop",
+                    Description = "Interactieve werksessie",
                     CreatedAt = DateTime.UtcNow.AddDays(-30),
                     UpdatedAt = DateTime.UtcNow.AddDays(-30),
                 },
             };
 
-            _dbContext.ProjectStatuses.AddRange(_projectStatuses);
+            _dbContext.SessionTypes.AddRange(_sessionTypes);
             _dbContext.SaveChanges();
         }
 
         [Fact]
-        public async Task GetAllAsync_ReturnsAllProjectStatuses()
+        public async Task GetAllAsync_ReturnsAllSessionTypes()
         {
             // Act
             var result = await _service.GetAllAsync();
 
             // Assert
             Assert.True(result.IsSuccess);
-            var projectStatuses = result.Data.ToList();
-            Assert.Equal(3, projectStatuses.Count);
-            Assert.Contains(projectStatuses, ps => ps.Name == "Draft");
-            Assert.Contains(projectStatuses, ps => ps.Name == "In Progress");
-            Assert.Contains(projectStatuses, ps => ps.Name == "Completed");
+            var sessionTypes = result.Data.ToList();
+            Assert.Equal(2, sessionTypes.Count);
+            Assert.Contains(sessionTypes, st => st.Name == "Briefing");
+            Assert.Contains(sessionTypes, st => st.Name == "Workshop");
         }
 
         [Fact]
-        public async Task GetByIdAsync_ExistingId_ReturnsProjectStatus()
+        public async Task GetByIdAsync_ExistingId_ReturnsSessionType()
         {
             // Arrange
-            var expectedStatus = _projectStatuses[0];
+            var expectedType = _sessionTypes[0];
 
             // Act
-            var result = await _service.GetByIdAsync(expectedStatus.Id);
+            var result = await _service.GetByIdAsync(expectedType.Id);
 
             // Assert
             Assert.True(result.IsSuccess);
-            Assert.Equal(expectedStatus.Id, result.Data.Id);
-            Assert.Equal(expectedStatus.Name, result.Data.Name);
-            Assert.Equal(expectedStatus.Description, result.Data.Description);
+            Assert.Equal(expectedType.Id, result.Data.Id);
+            Assert.Equal(expectedType.Name, result.Data.Name);
+            Assert.Equal(expectedType.Description, result.Data.Description);
         }
 
         [Fact]
@@ -97,45 +87,45 @@ namespace Wx1.Unicorn.Api.Pm.Tests.Services
         }
 
         [Fact]
-        public async Task CreateNewAsync_ValidData_CreatesProjectStatus()
+        public async Task CreateNewAsync_ValidData_CreatesSessionType()
         {
             // Arrange
-            var newStatus = new ProjectStatusCreateRequestModel
+            var newType = new SessionTypeCreateRequestModel
             {
-                Name = "On Hold",
-                Description = "Project is currently on hold",
+                Name = "New Type",
+                Description = "Description",
             };
 
             // Act
-            var result = await _service.CreateNewAsync(newStatus);
+            var result = await _service.CreateNewAsync(newType);
 
             // Assert
             Assert.True(result.IsSuccess);
             Assert.NotNull(result.Data);
-            Assert.Equal(newStatus.Name, result.Data.Name);
-            Assert.Equal(newStatus.Description, result.Data.Description);
+            Assert.Equal(newType.Name, result.Data.Name);
+            Assert.Equal(newType.Description, result.Data.Description);
             Assert.NotEqual(Guid.Empty, result.Data.Id);
             Assert.True(result.Data.CreatedAt > DateTime.UtcNow.AddMinutes(-1));
             Assert.True(result.Data.UpdatedAt > DateTime.UtcNow.AddMinutes(-1));
 
             // Verify in database
-            var inDb = await _dbContext.ProjectStatuses.FindAsync(result.Data.Id);
+            var inDb = await _dbContext.SessionTypes.FindAsync(result.Data.Id);
             Assert.NotNull(inDb);
-            Assert.Equal(newStatus.Name, inDb.Name);
+            Assert.Equal(newType.Name, inDb.Name);
         }
 
         [Fact]
         public async Task CreateNewAsync_DuplicateName_ReturnsFailure()
         {
             // Arrange
-            var duplicateStatus = new ProjectStatusCreateRequestModel
+            var duplicateType = new SessionTypeCreateRequestModel
             {
-                Name = "Draft", // Already exists
-                Description = "Duplicate Draft Status",
+                Name = "Briefing", // Already exists
+                Description = "Duplicate Briefing",
             };
 
             // Act
-            var result = await _service.CreateNewAsync(duplicateStatus);
+            var result = await _service.CreateNewAsync(duplicateType);
 
             // Assert
             Assert.False(result.IsSuccess);
@@ -143,14 +133,14 @@ namespace Wx1.Unicorn.Api.Pm.Tests.Services
         }
 
         [Fact]
-        public async Task UpdateAsync_ValidData_UpdatesProjectStatus()
+        public async Task UpdateAsync_ValidData_UpdatesSessionType()
         {
             // Arrange
-            var statusToUpdate = _projectStatuses[0];
-            var updateModel = new ProjectStatusUpdateRequestModel
+            var typeToUpdate = _sessionTypes[0];
+            var updateModel = new SessionTypeUpdateRequestModel
             {
-                Id = statusToUpdate.Id,
-                Name = "Draft - Updated",
+                Id = typeToUpdate.Id,
+                Name = "Updated type",
                 Description = "Updated description",
             };
 
@@ -163,7 +153,7 @@ namespace Wx1.Unicorn.Api.Pm.Tests.Services
             Assert.Equal(updateModel.Description, result.Data.Description);
 
             // Verify in database
-            var inDb = await _dbContext.ProjectStatuses.FindAsync(statusToUpdate.Id);
+            var inDb = await _dbContext.SessionTypes.FindAsync(typeToUpdate.Id);
             Assert.NotNull(inDb);
             Assert.Equal(updateModel.Name, inDb.Name);
         }
@@ -172,12 +162,12 @@ namespace Wx1.Unicorn.Api.Pm.Tests.Services
         public async Task UpdateAsync_DuplicateName_ReturnsFailure()
         {
             // Arrange
-            var statusToUpdate = _projectStatuses[1];
-            var updateModel = new ProjectStatusUpdateRequestModel
+            var typeToUpdate = _sessionTypes[1];
+            var updateModel = new SessionTypeUpdateRequestModel
             {
-                Id = statusToUpdate.Id,
-                Name = "Completed", // Already exists
-                Description = statusToUpdate.Description,
+                Id = typeToUpdate.Id,
+                Name = "Briefing", // Already exists
+                Description = typeToUpdate.Description,
             };
 
             // Act
@@ -189,20 +179,20 @@ namespace Wx1.Unicorn.Api.Pm.Tests.Services
         }
 
         [Fact]
-        public async Task DeleteAsync_ExistingId_DeletesProjectStatus()
+        public async Task DeleteAsync_ExistingId_DeletesSessionType()
         {
             // Arrange
-            var statusToDelete = _projectStatuses[0];
+            var typeToDelete = _sessionTypes[0];
 
             // Act
-            var result = await _service.DeleteAsync(statusToDelete.Id);
+            var result = await _service.DeleteAsync(typeToDelete.Id);
 
             // Assert
             Assert.True(result.IsSuccess);
             Assert.True(result.Data);
 
             // Verify deleted
-            var inDb = await _dbContext.ProjectStatuses.FindAsync(statusToDelete.Id);
+            var inDb = await _dbContext.SessionTypes.FindAsync(typeToDelete.Id);
             Assert.Null(inDb);
         }
 

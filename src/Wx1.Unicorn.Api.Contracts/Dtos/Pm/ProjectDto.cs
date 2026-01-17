@@ -14,9 +14,6 @@ public class ProjectDto : IDto
     public ProjectTypeDto ProjectType { get; set; }
 
     [SwaggerIgnore]
-    public ProjectStatusDto ProjectStatus { get; set; }
-
-    [SwaggerIgnore]
     public RequestStatusDto RequestStatus { get; set; }
 
     [SwaggerIgnore]
