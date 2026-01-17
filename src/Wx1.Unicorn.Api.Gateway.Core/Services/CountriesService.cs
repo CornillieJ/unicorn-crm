@@ -15,11 +15,10 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Services
 {
     public class CountriesService : ICountriesService
     {
-        private const string CrmCountriesUrl = "api/Crm/Countries";
-        private const string CrmOrganisationsUrl = "api/crm/organisations";
-        private const string PmMeetingsUrl = "api/pm/meetings";
-        private const string PmProjectsUrl = "api/pm/projects";
-        private const string PmEventsUrl = "api/pm/events";
+        private const string CrmOrganisationsUrl = "api/organisations";
+        private const string PmMeetingsUrl = "api/meetings";
+        private const string PmProjectsUrl = "api/projects";
+        private const string PmEventsUrl = "api/events";
 
         private readonly ICrmApiService _crmApiService;
         private readonly IPmApiService _pmApiService;
