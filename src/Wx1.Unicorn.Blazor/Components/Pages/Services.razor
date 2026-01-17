@@ -1,0 +1,574 @@
+@page "/Services"
+@using Wx1.Unicorn.Blazor.Models.Crm
+@using Wx1.Unicorn.Blazor.Services.Api.Interfaces
+@inject ICrmApiService CrmApiService
+
+<PageTitle>Services</PageTitle>
+
+<div class="intelligence-header d-flex justify-content-between align-items-center">
+    <h3 class="glow-text mb-0"><i class="bi bi-boxes"></i> SERVICES</h3>
+    <div class="btn-group" role="group">
+        <a class="btn btn-outline-primary" href="/countries">
+            <i class="bi bi-globe2"></i> Landen
+        </a>
+        <a class="btn btn-outline-success" href="/Organisations">
+            <i class="bi bi-building"></i> Organisaties
+        </a>
+        <a class="btn btn-outline-info" href="/Departments">
+            <i class="bi bi-diagram-3"></i> Departementen
+        </a>
+        <a class="btn btn-outline-primary" href="/Services">
+            <i class="bi bi-boxes"></i> Services
+        </a>
+        <a class="btn btn-outline-warning" href="/People">
+            <i class="bi bi-people"></i> Personen
+        </a>
+        <a class="btn btn-outline-secondary" href="/">
+            <i class="bi bi-house"></i> Home
+        </a>
+    </div>
+</div>
+
+@if (loading)
+{
+    <div class="text-center py-5">
+        <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Services laden...</span>
+        </div>
+        <p class="mt-2"><em>Services laden...</em></p>
+    </div>
+}
+else if (services != null)
+{
+    <div class="row">
+        <!-- Filter Panel -->
+        <div class="col-md-3">
+            <div class="intelligence-header">
+                <h5 class="glow-text"><i class="bi bi-funnel"></i> FILTERS</h5>
+                <button class="btn btn-outline-primary btn-sm" @onclick="ClearFilters">
+                    <i class="bi bi-x-circle"></i> Filters Wissen
+                </button>
+            </div>
+            <div class="data-panel">
+                <div class="mb-4">
+                    <h6 class="glow-text mb-3"><i class="bi bi-check2-square"></i> AMENITIES</h6>
+                    @if (loadingAmenities)
+                    {
+                        <div class="text-center">
+                            <div class="spinner-border spinner-border-sm text-primary" role="status">
+                                <span class="visually-hidden">Amenities laden...</span>
+                            </div>
+                            <p class="text-muted mt-2">Amenities laden...</p>
+                        </div>
+                    }
+                    else if (amenities?.Any() == true)
+                    {
+                        <div class="space-y-2">
+                            @foreach (var amenity in amenities.OrderBy(a => a.Name))
+                            {
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="amenity-@amenity.Id"
+                                           @bind="selectedAmenities[amenity.Id]"
+                                           style="background: var(--mi-darker); border-color: var(--mi-primary);"/>
+                                    <label class="form-check-label text-primary" for="amenity-@amenity.Id">
+                                        @amenity.Name
+                                    </label>
+                                </div>
+                            }
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="alert alert-warning">
+                            <i class="bi bi-exclamation-triangle"></i> Geen amenities beschikbaar
+                        </div>
+                    }
+                </div>
+
+                <!-- Active Filters Display -->
+                @if (activeAmenityFilters.Any())
+                {
+                    <div class="mb-4">
+                        <h6 class="glow-text mb-3"><i class="bi bi-funnel-fill"></i> ACTIEVE FILTERS</h6>
+                        <div class="d-flex flex-wrap gap-2">
+                            @foreach (var amenity in activeAmenityFilters)
+                            {
+                                <span class="badge bg-primary d-flex align-items-center">
+                                    <span>@amenity.Name</span>
+                                    <button class="btn btn-sm btn-outline-light ms-2 p-0"
+                                            @onclick="() => RemoveAmenityFilter(amenity.Id)" style="line-height: 1;">
+                                        <i class="bi bi-x"></i>
+                                    </button>
+                                </span>
+                            }
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <!-- Services List -->
+        <div class="col-md-9">
+            <div class="intelligence-header d-flex justify-content-between align-items-center">
+                <h5 class="glow-text mb-0"><i class="bi bi-boxes"></i> SERVICES (@filteredServices.Count())</h5>
+                <button class="btn btn-outline-primary btn-sm" @onclick="ShowAddServiceModal">
+                    <i class="bi bi-plus-circle"></i> Service Toevoegen
+                </button>
+            </div>
+            <div class="data-panel">
+                @if (filteredServices.Any())
+                {
+                    <div class="row">
+                        @foreach (var service in filteredServices)
+                        {
+                            <div class="col-md-6 mb-3">
+                                <div class="card"
+                                     style="background: var(--mi-light); border: 1px solid var(--mi-primary);">
+                                    <div class="card-body">
+                                        <div class="d-flex justify-content-between align-items-start mb-2">
+                                            <h6 class="card-title text-primary mb-0">@service.Name</h6>
+                                            <div class="btn-group btn-group-sm" role="group">
+                                                <button class="btn btn-outline-primary"
+                                                        @onclick="() => ShowEditServiceModal(service)">
+                                                    <i class="bi bi-pencil"></i>
+                                                </button>
+                                                <button class="btn btn-outline-danger"
+                                                        @onclick="() => DeleteService(service.Id)">
+                                                    <i class="bi bi-trash"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+
+                                        <!-- Address Information -->
+                                        @if (!string.IsNullOrEmpty(service.Street) || !string.IsNullOrEmpty(service.City))
+                                        {
+                                            <div class="mt-2">
+                                                <address class="mb-0 small text-muted">
+                                                    @if (!string.IsNullOrEmpty(service.Street))
+                                                    {
+                                                        <div>@service.Street @service.Number</div>
+                                                    }
+                                                    @if (!string.IsNullOrEmpty(service.PostalCode) || !string.IsNullOrEmpty(service.City))
+                                                    {
+                                                        <div>@service.PostalCode @service.City</div>
+                                                    }
+                                                </address>
+                                            </div>
+                                        }
+
+                                        @if (service.Amenities?.Any() == true)
+                                        {
+                                            <div class="mt-2">
+                                                <h6 class="text-primary small mb-2"><i class="bi bi-check2-square"></i>
+                                                    Amenities:</h6>
+                                                <div class="d-flex flex-wrap gap-1">
+                                                    @foreach (var amenity in service.Amenities)
+                                                    {
+                                                        <span class="badge bg-info text-dark">@amenity.Name</span>
+                                                    }
+                                                </div>
+                                            </div>
+                                        }
+
+                                        @if (service.Country != null)
+                                        {
+                                            <div class="mt-2">
+                                                <small class="text-muted">
+                                                    <i class="bi bi-globe"></i> @service.Country.Name
+                                                </small>
+                                            </div>
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                }
+                else
+                {
+                    <div class="text-center py-4">
+                        <i class="bi bi-building display-4 text-muted"></i>
+                        <p class="text-muted mt-2">
+                            @if (activeAmenityFilters.Any())
+                            {
+                                <text>GEEN SERVICES GEVONDEN MET DE GEFILTERDE AMENITIES</text>
+                            }
+                            else
+                            {
+                                <text>GEEN SERVICES BESCHIKBAAR</text>
+                            }
+                        </p>
+                        @if (activeAmenityFilters.Any())
+                        {
+                            <button class="btn btn-outline-primary mt-2" @onclick="ClearFilters">
+                                <i class="bi bi-x-circle"></i> Filters Wissen
+                            </button>
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+}
+else
+{
+    <div class="alert alert-danger">
+        <strong><i class="bi bi-exclamation-circle"></i> Fout:</strong>
+        <p class="mb-0">Er is een fout opgetreden bij het laden van de services.</p>
+    </div>
+}
+
+<!-- Add/Edit Service Modal -->
+<Modal @bind-IsOpen="showServiceModal"
+       Title="@(isEditMode ? "Service Bewerken" : "Service Toevoegen")"
+       Icon="bi bi-building"
+       ConfirmText="Opslaan"
+       ConfirmIcon="bi bi-check-circle"
+       OnConfirm="SaveService"
+       IsLarge="true">
+    <div class="row">
+        <div class="col-md-6">
+            <div class="mb-3">
+                <label class="form-label text-primary">Service Naam</label>
+                <input type="text" class="form-control" @bind="editService.Name"
+                       style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+            </div>
+            <div class="mb-3">
+                <label class="form-label text-primary">Straat</label>
+                <input type="text" class="form-control" @bind="editService.Street"
+                       style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+            </div>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label text-primary">Nummer</label>
+                    <input type="text" class="form-control" @bind="editService.Number"
+                           style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label text-primary">Postcode</label>
+                    <input type="text" class="form-control" @bind="editService.PostalCode"
+                           style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+                </div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label text-primary">Stad</label>
+                <input type="text" class="form-control" @bind="editService.City"
+                       style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="mb-3">
+                <label class="form-label text-primary">Land</label>
+                @if (loadingCountries)
+                {
+                    <div class="text-center">
+                        <div class="spinner-border spinner-border-sm text-primary" role="status">
+                            <span class="visually-hidden">Landen laden...</span>
+                        </div>
+                    </div>
+                }
+                else if (countries?.Any() == true)
+                {
+                    <select class="form-control" @bind="editService.CountryId"
+                            style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);">
+                        <option value="">Selecteer land</option>
+                        @foreach (var country in countries.OrderBy(c => c.Name))
+                        {
+                            <option value="@country.Id">@country.Name</option>
+                        }
+                    </select>
+                }
+                else
+                {
+                    <div class="alert alert-warning">
+                        <i class="bi bi-exclamation-triangle"></i> Geen landen beschikbaar
+                    </div>
+                }
+            </div>
+            <div class="mb-3">
+                <label class="form-label text-primary">Amenities</label>
+                @if (loadingAmenities)
+                {
+                    <div class="text-center">
+                        <div class="spinner-border spinner-border-sm text-primary" role="status">
+                            <span class="visually-hidden">Amenities laden...</span>
+                        </div>
+                    </div>
+                }
+                else if (amenities?.Any() == true)
+                {
+                    <div class="space-y-2" style="max-height: 200px; overflow-y: auto;">
+                        @foreach (var amenity in amenities.OrderBy(a => a.Name))
+                        {
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox"
+                                       id="service-amenity-@amenity.Id"
+                                       @bind="selectedServiceAmenities[amenity.Id]"
+                                       style="background: var(--mi-darker); border-color: var(--mi-primary);"/>
+                                <label class="form-check-label text-primary"
+                                       for="service-amenity-@amenity.Id">
+                                    @amenity.Name
+                                </label>
+                            </div>
+                        }
+                    </div>
+                }
+                else
+                {
+                    <div class="alert alert-warning">
+                        <i class="bi bi-exclamation-triangle"></i> Geen amenities beschikbaar
+                    </div>
+                }
+
+                <!-- Add New Amenity -->
+                <div class="space-y-2" style="max-height: 200px; overflow-y: auto;">
+                    <div class="mb-3">
+                        <label class="form-label text-primary">Nieuwe Amenity</label>
+                        <div class="input-group">
+                            <input type="text" class="form-control" @bind="newAmenityText"
+                                   placeholder="Nieuwe amenity naam"
+                                   style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+                            <button class="btn btn-primary" @onclick="CreateNewAmenity">
+                                <i class="bi bi-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</Modal>
+
+@code {
+    private bool loading = true;
+    private bool loadingAmenities = false;
+    private bool loadingCountries = false;
+    private List<ServiceModel>? services;
+    private List<AmenityModel> amenities = new List<AmenityModel>();
+    private List<CountryModel> countries = new List<CountryModel>();
+
+    // Filter state
+    private Dictionary<Guid, bool> selectedAmenities = new Dictionary<Guid, bool>();
+
+    // Computed filtered services
+    private IEnumerable<ServiceModel> filteredServices
+    {
+        get
+        {
+            if (services == null) return Enumerable.Empty<ServiceModel>();
+            
+            var activeFilters = selectedAmenities.Where(kvp => kvp.Value).Select(kvp => kvp.Key).ToList();
+            
+            if (!activeFilters.Any()) return services;
+            
+            return services.Where(service =>
+                service.Amenities?.Any() == true &&
+                activeFilters.All(filterId => service.Amenities.Any(a => a.Id == filterId)));
+        }
+    }
+
+    // Active filters for display
+    private IEnumerable<AmenityModel> activeAmenityFilters =>
+        amenities.Where(a => selectedAmenities.TryGetValue(a.Id, out var selected) && selected);
+
+    // Modal state
+    private bool showServiceModal = false;
+    private bool isEditMode = false;
+    private ServiceModel editService = new ServiceModel();
+    private Dictionary<Guid, bool> selectedServiceAmenities = new Dictionary<Guid, bool>();
+    private string newAmenityText = "";
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadData();
+    }
+
+    private async Task LoadData()
+    {
+        loading = true;
+        try
+        {
+            services = await CrmApiService.GetAllServicesAsync();
+            await LoadAmenities();
+            await LoadCountries();
+            InitializeFilters();
+        }
+        finally
+        {
+            loading = false;
+        }
+    }
+
+    private async Task LoadAmenities()
+    {
+        loadingAmenities = true;
+        try
+        {
+            amenities = await CrmApiService.GetAllAmenitiesAsync() ?? new List<AmenityModel>();
+        }
+        finally
+        {
+            loadingAmenities = false;
+        }
+    }
+
+    private async Task LoadCountries()
+    {
+        loadingCountries = true;
+        try
+        {
+            countries = await CrmApiService.GetCountriesAsync() ?? new List<CountryModel>();
+        }
+        finally
+        {
+            loadingCountries = false;
+        }
+    }
+
+    private void InitializeFilters()
+    {
+        selectedAmenities = amenities.ToDictionary(a => a.Id, a => false);
+        selectedServiceAmenities = amenities.ToDictionary(a => a.Id, a => false);
+    }
+
+    private void ClearFilters()
+    {
+        foreach (var key in selectedAmenities.Keys.ToList())
+        {
+            selectedAmenities[key] = false;
+        }
+    }
+
+    private void RemoveAmenityFilter(Guid amenityId)
+    {
+        if (selectedAmenities.ContainsKey(amenityId))
+        {
+            selectedAmenities[amenityId] = false;
+        }
+    }
+
+    private void ShowAddServiceModal()
+    {
+        isEditMode = false;
+        editService = new ServiceModel();
+        selectedServiceAmenities = amenities.ToDictionary(a => a.Id, a => false);
+        newAmenityText = "";
+        showServiceModal = true;
+    }
+
+    private void ShowEditServiceModal(ServiceModel service)
+    {
+        isEditMode = true;
+        editService = new ServiceModel
+        {
+            Id = service.Id,
+            Name = service.Name,
+            Street = service.Street,
+            Number = service.Number,
+            PostalCode = service.PostalCode,
+            City = service.City,
+            CountryId = service.CountryId,
+            AmenityIds = service.Amenities?.Select(a => a.Id).ToList() ?? new List<Guid>()
+        };
+
+        selectedServiceAmenities = amenities.ToDictionary(a => a.Id, a =>
+            editService.AmenityIds.Contains(a.Id));
+
+        showServiceModal = true;
+    }
+
+    private async Task CreateNewAmenity()
+    {
+        if (string.IsNullOrWhiteSpace(newAmenityText)) return;
+
+        try
+        {
+            var newAmenity = new AmenityModel { Name = newAmenityText.Trim() };
+            var result = await CrmApiService.CreateAmenityAsync(newAmenity);
+
+            if (result != null)
+            {
+                amenities.Add(result);
+                selectedAmenities.Add(result.Id, false);
+                selectedServiceAmenities[result.Id] = true;
+                newAmenityText = "";
+            }
+            else
+            {
+                Console.WriteLine("Amenity aanmaken mislukt");
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Amenity aanmaken fout: {ex.Message}");
+        }
+    }
+
+    private async Task SaveService()
+    {
+        try
+        {
+            // Update selected amenities
+            editService.AmenityIds = selectedServiceAmenities
+                .Where(kvp => kvp.Value)
+                .Select(kvp => kvp.Key)
+                .ToList();
+
+            // Fill navigation properties from current model when editing
+            if (isEditMode)
+            {
+                var currentService = services?.FirstOrDefault(s => s.Id == editService.Id);
+                if (currentService != null)
+                {
+                    editService.Country = currentService.Country;
+                    editService.Amenities = currentService.Amenities;
+                }
+            }
+
+            ServiceModel? result;
+
+            if (isEditMode)
+            {
+                result = await CrmApiService.UpdateServiceAsync(editService.Id, editService);
+            }
+            else
+            {
+                result = await CrmApiService.CreateServiceAsync(editService);
+            }
+
+            if (result != null)
+            {
+                showServiceModal = false;
+                await LoadData();// Reload all data
+            }
+            else
+            {
+                Console.WriteLine("Service opslaan mislukt");
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Service opslaan fout: {ex.Message}");
+        }
+    }
+
+    private async Task DeleteService(Guid serviceId)
+    {
+        try
+        {
+            var success = await CrmApiService.DeleteServiceAsync(serviceId);
+            if (success)
+            {
+                await LoadData();// Reload all data
+            }
+            else
+            {
+                Console.WriteLine("Service verwijderen mislukt");
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Service verwijderen fout: {ex.Message}");
+        }
+    }
+}

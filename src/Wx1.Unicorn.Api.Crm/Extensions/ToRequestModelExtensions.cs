@@ -610,6 +610,7 @@ public static class ToRequestModelExtensions
             PostalCode = dto.PostalCode,
             City = dto.City,
             CountryId = dto.CountryId,
+            AmenitiyIds = dto.AmenityIds,
         };
     }
 
@@ -627,6 +628,7 @@ public static class ToRequestModelExtensions
             PostalCode = dto.PostalCode,
             City = dto.City,
             CountryId = dto.CountryId,
+            AmenitiyIds = dto.AmenityIds,
         };
     }
 }

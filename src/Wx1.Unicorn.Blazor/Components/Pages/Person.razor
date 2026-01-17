@@ -1,0 +1,1621 @@
+@page "/Person/{personId}"
+@using Wx1.Unicorn.Blazor.Models.Crm
+@using Wx1.Unicorn.Blazor.Services.Api.Interfaces
+@inject ICrmApiService CrmApiService
+@inject NavigationManager NavigationManager
+@inject IConfiguration Configuration
+
+<PageTitle>Persoon Details</PageTitle>
+
+
+<div class="intelligence-header d-flex justify-content-between align-items-center">
+    <h3 class="glow-text mb-0"><i class="bi bi-person-badge"></i> PERSOONLIJKE INFO</h3>
+    <div class="btn-group" role="group">
+        <a class="btn btn-outline-success" href="/countries">
+            <i class="bi bi-globe2"></i> Landen
+        </a>
+        <a class="btn btn-outline-info" href="/Organisations">
+            <i class="bi bi-building"></i> Organisaties
+        </a>
+        <a class="btn btn-outline-warning" href="/Departments">
+            <i class="bi bi-diagram-3"></i> Departementen
+        </a>
+        <a class="btn btn-outline-primary" href="/Services">
+            <i class="bi bi-boxes"></i> Services
+        </a>
+        <a class="btn btn-outline-warning" href="/People">
+            <i class="bi bi-people"></i> Personen
+        </a>
+       
+        <a class="btn btn-outline-secondary" href="/">
+            <i class="bi bi-house"></i> Home
+        </a>
+    </div>
+</div>
+
+@if (loading)
+{
+    <div class="text-center py-5">
+        <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Persoonsgegevens laden...</span>
+        </div>
+        <p class="mt-2"><em>Persoonsgegevens laden...</em></p>
+    </div>
+}
+else if (person != null)
+{
+
+    <div class="row">
+        <div class="col-md-4">
+            <div class="intelligence-header d-flex justify-content-between align-items-center">
+                <h5 class="glow-text"><i class="bi bi-person-circle"></i> PROFIEL</h5>
+                <button class="btn btn-outline-primary btn-sm" @onclick="ShowEditPersonModal">
+                    <i class="bi bi-pencil"></i> Bewerken
+                </button>
+            </div>
+            <div class="data-panel">
+                <div class="text-center mb-3">
+                    <div class="bg-dark rounded-circle d-inline-flex align-items-center justify-content-center"
+                         style="width: 120px; height: 120px; border: 2px solid var(--mi-primary); box-shadow: var(--mi-glow);">
+                        <i class="bi bi-person-fill display-1 text-primary"></i>
+                    </div>
+                    <h4 class="mt-3 glow-text">@person.FirstName @person.LastName</h4>
+                    <p class="text-muted">ID: @person.Id.ToString().Substring(0, 8).ToUpper()</p>
+                </div>
+
+                <div class="mb-3">
+                    <h6 class="glow-text"><i class="bi bi-envelope"></i> COMMUNICATIE</h6>
+                    @if (!string.IsNullOrEmpty(person.Email))
+                    {
+                        <div><i class="bi bi-envelope-fill"></i> @person.Email</div>
+                    }
+                    @if (!string.IsNullOrEmpty(person.Phone))
+                    {
+                        <div><i class="bi bi-telephone-fill"></i> @person.Phone</div>
+                    }
+                    @if (!string.IsNullOrEmpty(person.Mobile))
+                    {
+                        <div><i class="bi bi-phone-fill"></i> @person.Mobile</div>
+                    }
+                </div>
+
+                @if (!string.IsNullOrEmpty(person.Street) || !string.IsNullOrEmpty(person.City))
+                {
+                    <div class="mb-3">
+                        <h6 class="glow-text"><i class="bi bi-geo-alt-fill"></i> LOCATIE DATA</h6>
+                        <address class="mb-0">
+                            @if (!string.IsNullOrEmpty(person.Street))
+                            {
+                                <div>@person.Street @person.Number</div>
+                            }
+                            @if (!string.IsNullOrEmpty(person.PostalCode) || !string.IsNullOrEmpty(person.City))
+                            {
+                                <div>@person.PostalCode @person.City</div>
+                            }
+                        </address>
+                    </div>
+                }
+                @if (!string.IsNullOrEmpty(person.Website))
+                {
+                    <div><i class="bi bi-mail"></i> <a href="@person.Website">@person.Website</a></div>
+                }
+                @if (person.Country != null)
+                {
+                    <div><i class="bi bi-globe"></i> @person.Country.Name</div>
+                }
+                @if (person.Department != null)
+                {
+                    <div><i class="bi bi-diagram-3"></i> @person.Department.Name</div>
+                }
+            </div>
+        </div>
+
+        <div class="col-md-8">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="intelligence-header d-flex justify-content-between align-items-center">
+                        <h5 class="glow-text"><i class="bi bi-info-circle-fill"></i> INFO</h5>
+                        <button class="btn btn-outline-primary btn-sm" @onclick="ShowEditInfoModal">
+                            <i class="bi bi-pencil"></i> Bewerken
+                        </button>
+                    </div>
+                    <div class="data-panel">
+                        @if (person.Positions?.Any() == true)
+                        {
+                            <div class="mb-3">
+                                <h6 class="glow-text"><i class="bi bi-briefcase-fill"></i> POSITIES:</h6>
+                                <div class="mt-1">
+                                    @foreach (var position in person.Positions)
+                                    {
+                                        <span class="badge bg-primary me-1">@position.Title</span>
+                                    }
+                                </div>
+                            </div>
+                        }
+
+                        @if (person.LicensePlates?.Any() == true)
+                        {
+                            <div class="mb-3">
+                                <h6 class="glow-text"><i class="bi bi-car-front-fill"></i> KENTEKENS:</h6>
+                                <div class="mt-1">
+                                    @foreach (var licensePlate in person.LicensePlates)
+                                    {
+                                        <span class="badge bg-info me-1">@licensePlate.Plate</span>
+                                    }
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="intelligence-header d-flex justify-content-between align-items-center">
+                        <h5 class="glow-text mb-0"><i class="bi bi-lightbulb-fill"></i> INZICHTEN</h5>
+                        <button class="btn btn-outline-primary btn-sm" @onclick="() => ShowAddInsightModal()">
+                            <i class="bi bi-plus-circle"></i> Toevoegen
+                        </button>
+                    </div>
+                    <div class="data-panel">
+                        @if (person.Insights?.Any() == true)
+                        {
+                            <div class="space-y-2">
+                                @foreach (var insight in person.Insights)
+                                {
+                                    <div class="border rounded p-2 mb-2"
+                                         style="border-color: var(--mi-primary) !important;">
+                                        <div class="d-flex justify-content-between align-items-start">
+
+                                            <strong class="text-primary">
+                                                @if (!string.IsNullOrWhiteSpace(insight.Type?.Name))
+                                                {
+                                                    @insight.Type.Name
+                                                }
+                                            </strong>
+                                            <div class="d-flex gap-1">
+                                                <button class="btn btn-sm btn-link text-primary p-0"
+                                                        @onclick="() => ShowEditInsightModal(insight)" title="Bewerken">
+                                                    <i class="bi bi-pencil"></i>
+                                                </button>
+                                                <button class="btn btn-sm btn-link text-danger p-0"
+                                                        @onclick="() => DeleteInsight(insight.Id)" title="Verwijderen">
+                                                    <i class="bi bi-trash"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <p class="mb-0 mt-2">@insight.Content</p>
+                                    </div>
+                                }
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="text-center py-4">
+                                <i class="bi bi-lightbulb display-4 text-muted"></i>
+                                <p class="text-muted mt-2">GEEN INZICHTEN BESCHIKBAAR</p>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mt-4">
+                <div class="col-md-6">
+                    <div class="intelligence-header d-flex justify-content-between align-items-center">
+                        <h5 class="glow-text mb-0"><i class="bi bi-clock-history"></i> GESCHIEDENIS</h5>
+                        <button class="btn btn-outline-primary btn-sm" @onclick="() => ShowAddHistoryModal()">
+                            <i class="bi bi-plus-circle"></i> Toevoegen
+                        </button>
+                    </div>
+                    <div class="data-panel">
+                        @if (person.Histories?.Any() == true)
+                        {
+                            <div class="timeline">
+                                @foreach (var history in person.Histories.OrderByDescending(h => h.StartDate))
+                                {
+                                    <div class="border-start border-primary ps-3 pb-2"
+                                         style="border-color: var(--mi-primary) !important;">
+                                        <div class="border rounded p-2 mb-2"
+                                             style="border-color: var(--mi-primary) !important;">
+                                            <div class="d-flex justify-content-between align-items-start">
+                                                <strong class="text-primary">
+                                                    @if (!string.IsNullOrWhiteSpace(history.HistoryType?.Name))
+                                                    {
+                                                        @history.HistoryType.Name
+                                                    }
+                                                </strong>
+                                                <div class="d-flex gap-1">
+                                                    <button class="btn btn-sm btn-link text-primary p-0"
+                                                            @onclick="() => ShowEditHistoryModal(history)"
+                                                            title="Bewerken">
+                                                        <i class="bi bi-pencil"></i>
+                                                    </button>
+                                                    <button class="btn btn-sm btn-link text-danger p-0"
+                                                            @onclick="() => DeleteHistory(history.Id)"
+                                                            title="Verwijderen">
+                                                        <i class="bi bi-trash"></i>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                            <p class="mb-0">@history.Description</p>
+                                            <small class="text-muted">@history.StartDate.ToString("dd-MM-yyyy")</small>
+                                            <small class="text-muted">-</small>
+                                            <small class="text-muted">@history.EndDate.ToString("dd-MM-yyyy")</small>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="text-center py-4">
+                                <i class="bi bi-clock-history display-4 text-muted"></i>
+                                <p class="text-muted mt-2">GEEN GESCHIEDENIS BESCHIKBAAR</p>
+                            </div>
+                        }
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="intelligence-header d-flex justify-content-between align-items-center">
+                        <h5 class="glow-text mb-0"><i class="bi bi-file-earmark-lock"></i> DOCUMENTEN</h5>
+                        <button class="btn btn-outline-primary btn-sm" @onclick="ShowUploadDocumentModal">
+                            <i class="bi bi-upload"></i> Upload
+                        </button>
+                    </div>
+                    <div class="data-panel">
+                        @if (person.Documents?.Any() == true)
+                        {
+                            <div class="list-group list-group-flush">
+                                @foreach (var document in person.Documents)
+                                {
+                                    <div class="list-group-item list-group-item-action">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <div>
+                                                <h6 class="mb-1">@document.Name</h6>
+                                                <small
+                                                    class="text-muted">@document.CreatedAt.ToString("dd-MM-yyyy")</small>
+                                                @if (!string.IsNullOrEmpty(document.Description))
+                                                {
+                                                    <p class="mb-0 text-muted small">@document.Description</p>
+                                                }
+                                                @if (!string.IsNullOrEmpty(document.Type?.Name))
+                                                {
+                                                    <p class="mb-0 text-muted small">Type: @document.Type.Name</p>
+                                                }
+                                            </div>
+                                            <div class="btn-group" role="group">
+                                                <button class="btn btn-primary btn-sm"
+                                                        @onclick="() => DownloadDocument(document.Id)">
+                                                    <i class="bi bi-download"></i> Download
+                                                </button>
+                                                <button class="btn btn-danger btn-sm"
+                                                        @onclick="() => DeleteDocument(document.Id)">
+                                                    <i class="bi bi-trash"></i> Verwijder
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="text-center py-4">
+                                <i class="bi bi-file-earmark display-4 text-muted"></i>
+                                <p class="text-muted mt-2">GEEN DOCUMENTEN BESCHIKBAAR</p>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <!-- Connections Section -->
+            <div class="row mt-4">
+                <div class="col-12">
+                    <div class="intelligence-header d-flex justify-content-between align-items-center">
+                        <h5 class="glow-text mb-0"><i class="bi bi-people-fill"></i> CONNECTIES</h5>
+                        <button class="btn btn-outline-primary btn-sm" @onclick="ShowAddConnectionModal">
+                            <i class="bi bi-plus-circle"></i> Toevoegen
+                        </button>
+                    </div>
+                    <div class="data-panel">
+                        @if (loadingConnections)
+                        {
+                            <div class="text-center py-4">
+                                <div class="spinner-border text-primary" role="status">
+                                    <span class="visually-hidden">Connecties laden...</span>
+                                </div>
+                                <p class="mt-2"><em>Connecties laden...</em></p>
+                            </div>
+                        }
+                        else if (connectedPeople?.Any() == true)
+                        {
+                            <div class="row">
+                                @foreach (var connectedPerson in connectedPeople)
+                                {
+                                    <div class="col-md-4 col-lg-3 mb-3">
+                                        <div class="card h-100"
+                                             style="background: var(--mi-darker); border: 1px solid var(--mi-primary);">
+                                            <div class="card-body text-center">
+                                                <div
+                                                    class="bg-dark rounded-circle d-inline-flex align-items-center justify-content-center mb-2"
+                                                    style="width: 60px; height: 60px; border: 2px solid var(--mi-primary);">
+                                                    <i class="bi bi-person-fill fs-4 text-primary"></i>
+                                                </div>
+                                                <h6 class="card-title glow-text mb-1">@connectedPerson.FirstName @connectedPerson.LastName</h6>
+                                                @if (!string.IsNullOrEmpty(connectedPerson.Email))
+                                                {
+                                                    <small
+                                                        class="text-muted d-block text-truncate">@connectedPerson.Email</small>
+                                                }
+                                                <div class="mt-2">
+                                                    <button class="btn btn-outline-primary btn-sm me-1"
+                                                            @onclick="() => NavigateToPerson(connectedPerson.Id)">
+                                                        <i class="bi bi-eye"></i>
+                                                    </button>
+                                                    <button class="btn btn-outline-danger btn-sm"
+                                                            @onclick="() => RemoveConnection(connectedPerson.Id)">
+                                                        <i class="bi bi-trash"></i>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="text-center py-4">
+                                <i class="bi bi-people display-4 text-muted"></i>
+                                <p class="text-muted mt-2">GEEN CONNECTIES BESCHIKBAAR</p>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+else
+{
+    <div class="alert alert-danger">
+        <strong><i class="bi bi-exclamation-circle"></i> Fout:</strong>
+        <p class="mb-0">Persoon niet gevonden of er is een fout opgetreden.</p>
+    </div>
+}
+
+<!-- Edit Person Modal -->
+<Modal @bind-IsOpen="showEditPersonModal"
+       Title="Persoon Bewerken"
+       Icon="bi bi-pencil"
+       ConfirmText="Opslaan"
+       ConfirmIcon="bi bi-check-circle"
+       OnConfirm="UpdatePerson">
+    <div class="mb-3">
+        <label class="form-label text-primary">Voornaam</label>
+        <input type="text" class="form-control" @bind="editPerson.FirstName"
+               style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+    </div>
+    <div class="mb-3">
+        <label class="form-label text-primary">Achternaam</label>
+        <input type="text" class="form-control" @bind="editPerson.LastName"
+               style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+    </div>
+    <div class="mb-3">
+        <label class="form-label text-primary">Email</label>
+        <input type="email" class="form-control" @bind="editPerson.Email"
+               style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+    </div>
+    <div class="mb-3">
+        <label class="form-label text-primary">Website</label>
+        <input type="url" class="form-control" @bind="editPerson.Website"
+               style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+    </div>
+    <div class="mb-3">
+        <label class="form-label text-primary">Telefoon</label>
+        <input type="tel" class="form-control" @bind="editPerson.Phone"
+               style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+    </div>
+    <div class="mb-3">
+        <label class="form-label text-primary">Mobiel</label>
+        <input type="tel" class="form-control" @bind="editPerson.Mobile"
+               style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+    </div>
+    <div class="mb-3">
+        <label class="form-label text-primary">Straat</label>
+        <input type="text" class="form-control" @bind="editPerson.Street"
+               style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+    </div>
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label class="form-label text-primary">Nummer</label>
+            <input type="text" class="form-control" @bind="editPerson.Number"
+                   style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+        </div>
+        <div class="col-md-6 mb-3">
+            <label class="form-label text-primary">Postcode</label>
+            <input type="text" class="form-control" @bind="editPerson.PostalCode"
+                   style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+        </div>
+    </div>
+    <div class="mb-3">
+        <label class="form-label text-primary">Stad</label>
+        <input type="text" class="form-control" @bind="editPerson.City"
+               style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+    </div>
+</Modal>
+
+<!-- Add Insight Modal -->
+<Modal @bind-IsOpen="showAddInsightModal"
+       Title="Toevoegen"
+       Icon="bi bi-lightbulb"
+       ConfirmText="Toevoegen"
+       ConfirmIcon="bi bi-plus-circle"
+       OnConfirm="AddInsight">
+    <LookupSelector TItem="InsightTypeModel"
+                    Items="insightTypes"
+                    Title="Type"
+                    IsLoading="loadingLookupData"
+                    LoadingText="Types laden..."
+                    EmptyText="Geen inzicht types beschikbaar"
+                    NewItemPlaceholder="Nieuw inzicht type"
+                    @bind-SelectedItem="selectedInsightType"
+                    OnCreate="HandleCreateInsightType"
+                    OnDelete="HandleDeleteInsightType"/>
+    <!-- Add New Insight Type -->
+    <div class="mb-3">
+        <label class="form-label text-primary">Inzicht</label>
+        <textarea class="form-control" @bind="newInsight.Content" rows="3"
+                  style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"></textarea>
+    </div>
+</Modal>
+
+<!-- Add History Modal -->
+<Modal @bind-IsOpen="showAddHistoryModal"
+       Title="Geschiedenis Toevoegen"
+       Icon="bi bi-clock-history"
+       ConfirmText="Toevoegen"
+       ConfirmIcon="bi bi-plus-circle"
+       OnConfirm="AddHistory">
+    <LookupSelector TItem="HistoryTypeModel"
+                    Items="historyTypes"
+                    Title="Geschiedenis Type"
+                    IsLoading="loadingLookupData"
+                    LoadingText="Types laden..."
+                    EmptyText="Geen geschiedenis types beschikbaar"
+                    NewItemPlaceholder="Nieuw geschiedenis type"
+                    @bind-SelectedItem="selectedHistoryType"
+                    OnCreate="HandleCreateHistoryType"
+                    OnDelete="HandleDeleteHistoryType"/>
+    <!-- Add New History Type -->
+    <div class="mb-3">
+        <label class="form-label text-primary">Titel</label>
+        <textarea class="form-control" @bind="newHistory.Title" rows="1"
+                  style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"></textarea>
+    </div>
+    <div class="mb-3">
+        <label class="form-label text-primary">Beschrijving</label>
+        <textarea class="form-control" @bind="newHistory.Description" rows="3"
+                  style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"></textarea>
+    </div>
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label class="form-label text-primary">Start Datum</label>
+            <input type="date" class="form-control" @bind="newHistory.StartDate"
+                   style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+        </div>
+        <div class="col-md-6 mb-3">
+            <label class="form-label text-primary">Eind Datum</label>
+            <input type="date" class="form-control" @bind="newHistory.EndDate"
+                   style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+        </div>
+    </div>
+</Modal>
+
+<!-- Edit Insight Modal -->
+<Modal @bind-IsOpen="showEditInsightModal"
+       Title="Inzicht Bewerken"
+       Icon="bi bi-pencil"
+       ConfirmText="Opslaan"
+       ConfirmIcon="bi bi-check-circle"
+       OnConfirm="SaveEditInsight">
+    <LookupSelector TItem="InsightTypeModel"
+                    Items="insightTypes"
+                    Title="Type"
+                    EmptyText="Geen inzicht types beschikbaar"
+                    NewItemPlaceholder="Nieuw inzicht type"
+                    @bind-SelectedItem="selectedEditInsightType"
+                    OnCreate="HandleCreateInsightType"
+                    OnDelete="HandleDeleteInsightType"/>
+    <div class="mb-3">
+        <label class="form-label text-primary">Inzicht</label>
+        <textarea class="form-control" @bind="editInsight.Content" rows="3"
+                  style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"></textarea>
+    </div>
+</Modal>
+
+<!-- Edit History Modal -->
+<Modal @bind-IsOpen="showEditHistoryModal"
+       Title="Geschiedenis Bewerken"
+       Icon="bi bi-pencil"
+       ConfirmText="Opslaan"
+       ConfirmIcon="bi bi-check-circle"
+       OnConfirm="SaveEditHistory">
+    <LookupSelector TItem="HistoryTypeModel"
+                    Items="historyTypes"
+                    Title="Geschiedenis Type"
+                    EmptyText="Geen geschiedenis types beschikbaar"
+                    NewItemPlaceholder="Nieuw geschiedenis type"
+                    @bind-SelectedItem="selectedEditHistoryType"
+                    OnCreate="HandleCreateHistoryType"
+                    OnDelete="HandleDeleteHistoryType"/>
+    <div class="mb-3">
+        <label class="form-label text-primary">Titel</label>
+        <textarea class="form-control" @bind="editHistory.Title" rows="1"
+                  style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"></textarea>
+    </div>
+    <div class="mb-3">
+        <label class="form-label text-primary">Beschrijving</label>
+        <textarea class="form-control" @bind="editHistory.Description" rows="3"
+                  style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"></textarea>
+    </div>
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label class="form-label text-primary">Start Datum</label>
+            <input type="date" class="form-control" @bind="editHistory.StartDate"
+                   style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+        </div>
+        <div class="col-md-6 mb-3">
+            <label class="form-label text-primary">Eind Datum</label>
+            <input type="date" class="form-control" @bind="editHistory.EndDate"
+                   style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+        </div>
+    </div>
+</Modal>
+
+<!-- Edit Info Modal -->
+<Modal @bind-IsOpen="showEditInfoModal"
+       Title="Info Bewerken"
+       Icon="bi bi-info-circle-fill"
+       ConfirmText="Opslaan"
+       ConfirmIcon="bi bi-save"
+       OnConfirm="SaveEditInfo"
+       IsLarge="true">
+    <!-- Positions Section -->
+    <div class="mb-4">
+        <h6 class="glow-text mb-3"><i class="bi bi-briefcase"></i> POSITIES</h6>
+        @if (loadingLookupData)
+        {
+            <div class="text-center">
+                <div class="spinner-border spinner-border-sm text-primary" role="status">
+                    <span class="visually-hidden">Posities laden...</span>
+                </div>
+                <p class="text-muted mt-2">Posities laden...</p>
+            </div>
+        }
+        else if (allPositions?.Any() == true)
+        {
+            <div class="row">
+                @foreach (var position in allPositions)
+                {
+                    <div class="col-md-6 mb-2">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="position-@position.Id"
+                                   @bind="selectedPositions[position.Id]"
+                                   style="background: var(--mi-darker); border-color: var(--mi-primary);"/>
+                            <label class="form-check-label text-primary" for="position-@position.Id">
+                                <i class="bi bi-briefcase"></i> @position.Title
+                            </label>
+                        </div>
+                    </div>
+                }
+                <!-- Add New Position -->
+                <div class="col-md-12 mb-3">
+                    <div class="input-group">
+                        <input type="text" class="form-control w-50" @bind="newPositionText"
+                               placeholder="Nieuwe positie"
+                               style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+                        <button class="btn btn-primary" @onclick="CreateNewPosition">
+                            <i class="bi bi-plus-circle"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-warning">
+                <i class="bi bi-exclamation-triangle"></i> Geen posities beschikbaar
+            </div>
+        }
+    </div>
+
+    <!-- License Plates Section -->
+    <div class="mb-4">
+        <h6 class="glow-text mb-3"><i class="bi bi-car-front"></i> NUMMERPLATEN</h6>
+        <div class="mb-3">
+            <div class="input-group">
+                <input type="text" class="form-control" @bind="newLicensePlateText"
+                       placeholder="Nieuwe nummerplaat"
+                       style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+                <button class="btn btn-primary" @onclick="AddLicensePlate">
+                    <i class="bi bi-plus-circle"></i> Toevoegen
+                </button>
+            </div>
+        </div>
+        @if (licensePlates?.Any() == true)
+        {
+            <div class="d-flex flex-wrap gap-2">
+                @foreach (var plate in licensePlates)
+                {
+                    <div class="badge bg-primary d-flex align-items-center">
+                        <span>@plate.Plate</span>
+                        <button class="btn btn-sm btn-outline-light ms-2 p-0"
+                                @onclick="() => RemoveLicensePlate(plate)" style="line-height: 1;">
+                            <i class="bi bi-x"></i>
+                        </button>
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <p class="text-muted">Geen nummerplaten toegevoegd</p>
+        }
+    </div>
+</Modal>
+
+<!-- Upload Document Modal -->
+<Modal @bind-IsOpen="showUploadDocumentModal"
+       Title="Document Uploaden"
+       Icon="bi bi-upload"
+       ConfirmText="Uploaden"
+       ConfirmIcon="bi bi-upload"
+       ConfirmDisabled="@(selectedFile == null)"
+       OnConfirm="UploadDocument">
+    <LookupSelector TItem="DocumentTypeModel"
+                    Title="Document Type"
+                    Items="documentTypes"
+                    @bind-SelectedItem="selectedDocumentType"
+                    OnCreate="HandleCreateDocumentType"
+                    OnDelete="HandleDeleteDocumentType"
+                    IsLoading="loadingLookupData"
+                    Icon="bi bi-file-earmark"
+                    EmptyText="Geen document types beschikbaar"
+                    LoadingText="Document types laden..."
+                    NewItemPlaceholder="Nieuw document type naam..." />
+    <div class="mb-3">
+        <label class="form-label text-primary">Document</label>
+        <InputFile class="form-control" OnChange="HandleFileSelected"
+                   style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+    </div>
+    <div class="mb-3">
+        <label class="form-label text-primary">Document Naam</label>
+        <input type="text" class="form-control" @bind="documentName"
+               placeholder="Document naam"
+               style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+    </div>
+    <div class="mb-3">
+        <label class="form-label text-primary">Beschrijving</label>
+        <textarea class="form-control" @bind="documentDescription" rows="3"
+                  placeholder="Document beschrijving"
+                  style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"></textarea>
+    </div>
+    @if (selectedFile != null)
+    {
+        <div class="alert alert-info">
+            <i class="bi bi-info-circle"></i> Geselecteerd
+            bestand: @selectedFile.Name (@selectedFile.Size bytes)
+        </div>
+    }
+</Modal>
+
+<!-- Add Connection Modal -->
+<PeopleSelectModal @bind-IsOpen="showAddConnectionModal"
+                   Title="Connectie Toevoegen"
+                   Icon="bi bi-people-fill"
+                   ConfirmButtonText="Voeg connectie toe"
+                   People="allPeople"
+                   ExcludedPersonIds="excludedConnectionIds"
+                   IsLoading="loadingAllPeople"
+                   OnPersonConfirmed="AddConnection" />
+
+@code {
+    [Parameter] public string personId { get; set; }
+
+    private bool loading = true;
+    private PersonModel? person;
+
+    // Modal state
+    private bool showEditPersonModal = false;
+    private bool showAddInsightModal = false;
+    private bool showAddHistoryModal = false;
+    private bool showEditInsightModal = false;
+    private bool showEditHistoryModal = false;
+    private bool showEditInfoModal = false;
+    private bool showUploadDocumentModal = false;
+
+    // Edit person
+    private PersonModel editPerson = new PersonModel();
+
+    // New insight
+    private InsightModel newInsight = new InsightModel();
+    private InsightTypeModel selectedInsightType = null;
+
+    // Edit insight
+    private InsightModel editInsight = new InsightModel();
+    private InsightTypeModel selectedEditInsightType = null;
+
+    // New history
+    private HistoryModel newHistory = new HistoryModel();
+    private HistoryTypeModel selectedHistoryType = null;
+
+    // Edit history
+    private HistoryModel editHistory = new HistoryModel();
+    private HistoryTypeModel selectedEditHistoryType = null;
+
+    // Upload document
+    private IBrowserFile? selectedFile;
+    private string documentDescription = "";
+    private string documentName = "";
+
+    // Lookup data
+    private List<HistoryTypeModel> historyTypes = new List<HistoryTypeModel>();
+    private List<InsightTypeModel> insightTypes = new List<InsightTypeModel>();
+    private List<PositionModel> allPositions = new List<PositionModel>();
+    private List<DocumentTypeModel> documentTypes = new List<DocumentTypeModel>();
+    private bool loadingLookupData = false;
+
+    // Edit Info properties
+    private PersonModel editInfoPerson = new PersonModel();
+    private Dictionary<Guid, bool> selectedPositions = new Dictionary<Guid, bool>();
+    private List<LicensePlateModel> licensePlates = new List<LicensePlateModel>();
+    private string newLicensePlateText = "";
+    private string newPositionText = "";
+    private string newDocumentTypeText = "";
+    private DocumentTypeModel selectedDocumentType = null;
+
+    // Connections
+    private bool showAddConnectionModal = false;
+    private bool loadingConnections = false;
+    private bool loadingAllPeople = false;
+    private List<PersonModel> connectedPeople = new List<PersonModel>();
+    private List<PersonModel> allPeople = new List<PersonModel>();
+
+    private IEnumerable<Guid> excludedConnectionIds =>
+        connectedPeople.Select(cp => cp.Id).Concat(person != null ? [person.Id] : []);
+
+    protected override async Task OnParametersSetAsync()
+    {
+        if (Guid.TryParse(personId, out var guid))
+        {
+            await LoadPerson(guid);
+            await LoadLookupData();
+            await LoadConnections();
+        }
+        else
+        {
+            person = null;
+            loading = false;
+        }
+    }
+
+    private async Task LoadLookupData()
+    {
+        loadingLookupData = true;
+        try
+        {
+            historyTypes = await CrmApiService.GetAllHistoryTypesAsync() ?? [];
+
+            insightTypes = await CrmApiService.GetAllInsightTypesAsync() ?? [];
+
+            allPositions = await CrmApiService.GetAllPositionsAsync() ?? [];
+
+            documentTypes = await CrmApiService.GetAllDocumentTypesAsync() ?? [];
+        }
+        finally
+        {
+            loadingLookupData = false;
+        }
+    }
+
+    private async Task LoadDocumentTypes()
+    {
+        try
+        {
+            documentTypes = await CrmApiService.GetAllDocumentTypesAsync() ?? [];
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Document types laden fout: {ex.Message}");
+        }
+    }
+
+    private async Task LoadPerson(Guid id)
+    {
+        loading = true;
+        try
+        {
+            person = await CrmApiService.GetPersonAsync(id);
+            
+            // Load insights, histories, and documents with their types
+            if (person?.Insights?.Any() == true)
+            {
+                var insightIds = person.Insights.Select(i => i.Id);
+                person.Insights = await CrmApiService.GetInsightsByIdsAsync(insightIds);
+            }
+            
+            if (person?.Histories?.Any() == true)
+            {
+                var historyIds = person.Histories.Select(h => h.Id);
+                person.Histories = await CrmApiService.GetHistoriesByIdsAsync(historyIds);
+            }
+            
+            if (person?.Documents?.Any() == true)
+            {
+                var documentIds = person.Documents.Select(d => d.Id);
+                person.Documents = await CrmApiService.GetDocumentsByIdsAsync(documentIds);
+            }
+        }
+        finally
+        {
+            loading = false;
+        }
+    }
+
+    // Modal methods
+    private void ShowEditPersonModal()
+    {
+        if (person != null)
+        {
+            editPerson = new PersonModel
+            {
+                Id = person.Id,
+                FirstName = person.FirstName,
+                LastName = person.LastName,
+                Email = person.Email,
+                Phone = person.Phone,
+                Mobile = person.Mobile,
+                Street = person.Street,
+                Number = person.Number,
+                PostalCode = person.PostalCode,
+                City = person.City,
+                CountryId = person.CountryId,
+                DepartmentId = person.DepartmentId,
+                ClearanceLevelId = person.ClearanceLevelId,
+                LicensePlates = person.LicensePlates,
+                Positions = person.Positions,
+                Country = person.Country,
+                Department = person.Department,
+                LicensePlateIds = person.LicensePlateIds,
+                PositionIds = person.Positions.Select(p => p.Id).ToList(),
+                ClearanceLevel = person.ClearanceLevel,
+                Documents = person.Documents,
+                Histories = person.Histories,
+                Insights = person.Insights,
+                Relations = person.Relations,
+                PointsOfContact = person.PointsOfContact,
+                Website = person.Website
+            };
+            showEditPersonModal = true;
+        }
+    }
+
+    private void ShowEditInfoModal()
+    {
+        if (person == null) return;
+
+        // Copy current person data for editing
+        editInfoPerson = new PersonModel
+        {
+            Id = person.Id,
+            FirstName = person.FirstName,
+            LastName = person.LastName,
+            Email = person.Email,
+            Phone = person.Phone,
+            Mobile = person.Mobile,
+            Street = person.Street,
+            Number = person.Number,
+            PostalCode = person.PostalCode,
+            City = person.City,
+            CountryId = person.CountryId,
+            DepartmentId = person.DepartmentId,
+            ClearanceLevelId = person.ClearanceLevelId,
+            LicensePlates = person.LicensePlates,
+            Positions = person.Positions,
+            Country = person.Country,
+            Department = person.Department,
+            LicensePlateIds = person.LicensePlateIds,
+            PositionIds = person.Positions.Select(p => p.Id).ToList(),
+            ClearanceLevel = person.ClearanceLevel,
+            Documents = person.Documents,
+            Histories = person.Histories,
+            Insights = person.Insights,
+            Relations = person.Relations,
+            PointsOfContact = person.PointsOfContact,
+            Website = person.Website
+        };
+
+        // Set selected positions
+        selectedPositions = allPositions.ToDictionary(p => p.Id, p => person.Positions?.Any(pos => pos.Id == p.Id) == true);
+
+        // Set license plates
+        licensePlates = person.LicensePlates?.ToList() ?? new List<LicensePlateModel>();
+
+        showEditInfoModal = true;
+    }
+
+    private void AddLicensePlate()
+    {
+        if (string.IsNullOrWhiteSpace(newLicensePlateText)) return;
+        string plate = newLicensePlateText.Replace(" ", "").ToUpper();
+
+        if (licensePlates.Any(p => p.Plate.ToUpper() == plate))
+            return;
+
+        licensePlates.Add(new LicensePlateModel { Plate = plate });
+        newLicensePlateText = "";
+    }
+
+    private void RemoveLicensePlate(LicensePlateModel plate)
+    {
+        licensePlates.Remove(plate);
+    }
+
+    private async Task CreateNewPosition()
+    {
+        if (string.IsNullOrWhiteSpace(newPositionText)) return;
+
+        try
+        {
+            var newPosition = new PositionModel { Title = newPositionText.Trim() };
+            var result = await CrmApiService.CreatePositionAsync(newPosition);
+
+            if (result != null)
+            {
+                // Add to the list of available positions
+                allPositions.Add(result);
+
+                // Auto-select the newly created position
+                selectedPositions[result.Id] = true;
+
+                // Clear the input
+                newPositionText = "";
+            }
+            else
+            {
+                Console.WriteLine("Positie aanmaken mislukt");
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Positie aanmaken fout: {ex.Message}");
+        }
+    }
+
+    private async Task SaveEditInfo()
+    {
+        if (person == null) return;
+
+        try
+        {
+            // Update positions
+            editInfoPerson.Positions = allPositions.Where(p => selectedPositions.ContainsKey(p.Id) && selectedPositions[p.Id]).ToList();
+            editInfoPerson.PositionIds = editInfoPerson.Positions.Select(p => p.Id).ToList();
+
+            // Update license plates
+            var licensePlateResult = await CrmApiService.CreateNewLicensePlates(editInfoPerson.Id, licensePlates);
+            if (licensePlateResult != null)
+            {
+                editInfoPerson.LicensePlates = licensePlateResult;
+                editInfoPerson.LicensePlateIds = editInfoPerson.LicensePlates.Select(p => p.Id).ToList();
+            }
+            else
+                Console.WriteLine("nummerplaat bijwerken mislukt");
+
+
+            var result = await CrmApiService.UpdatePersonAsync(person.Id, editInfoPerson);
+
+            if (result != null)
+            {
+                showEditInfoModal = false;
+                await LoadPerson(person.Id);
+            }
+            else
+            {
+                Console.WriteLine("Info bijwerken mislukt");
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Info bijwerken fout: {ex.Message}");
+        }
+    }
+    private void ShowAddInsightModal()
+    {
+        newInsight = new InsightModel();
+        selectedInsightType = null;
+        showAddInsightModal = true;
+    }
+
+    private void ShowAddHistoryModal()
+    {
+        newHistory = new HistoryModel()
+        {
+            StartDate = DateTime.Now,
+            EndDate = DateTime.Now
+        };
+        showAddHistoryModal = true;
+    }
+
+    private void ShowEditInsightModal(InsightModel insight)
+    {
+        editInsight = new InsightModel
+        {
+            Id = insight.Id,
+            Content = insight.Content,
+            PersonId = insight.PersonId,
+            TypeId = insight.TypeId,
+            Type = insight.Type,
+            Person = insight.Person
+        };
+        selectedEditInsightType = insight.Type;
+        showEditInsightModal = true;
+    }
+
+    private void ShowEditHistoryModal(HistoryModel history)
+    {
+        editHistory = new HistoryModel
+        {
+            Id = history.Id,
+            Title = history.Title,
+            Description = history.Description,
+            StartDate = history.StartDate,
+            EndDate = history.EndDate,
+            PersonId = history.PersonId,
+            HistoryTypeId = history.HistoryTypeId,
+            HistoryType = history.HistoryType,
+            Person = history.Person
+        };
+        selectedEditHistoryType = history.HistoryType;
+        showEditHistoryModal = true;
+    }
+
+    private void ShowUploadDocumentModal()
+    {
+        selectedFile = null;
+        documentDescription = "";
+        documentName = "";
+        selectedDocumentType = null;
+        newDocumentTypeText = "";
+        showUploadDocumentModal = true;
+    }
+
+    private void HandleFileSelected(InputFileChangeEventArgs e)
+    {
+        selectedFile = e.File;
+        if (string.IsNullOrEmpty(documentName))
+        {
+            documentName = Path.GetFileNameWithoutExtension(e.File.Name);
+        }
+    }
+
+    private async Task UploadDocument()
+    {
+        if (person == null || selectedFile == null) return;
+
+        try
+        {
+            using var content = new MultipartFormDataContent();
+
+            // Add file content
+            using var fileStream = selectedFile.OpenReadStream(maxAllowedSize: 10 * 1024 * 1024);// 10MB limit
+            using var fileContent = new StreamContent(fileStream);
+            fileContent.Headers.ContentType = new System.Net.Http.Headers.MediaTypeHeaderValue(selectedFile.ContentType);
+            content.Add(fileContent, "File", selectedFile.Name);
+
+            // Create SimpleDocumentModel
+            var fileName = string.IsNullOrEmpty(documentName) ? selectedFile.Name : documentName;
+            var documentModel = new SimpleDocumentModel
+            {
+                Name = fileName,
+                Description = documentDescription,
+                PersonId = person.Id,
+                TypeId = selectedDocumentType?.Id ?? Guid.Empty
+            };
+
+            // Add document Model as form data (not JSON)
+            content.Add(new StringContent(documentModel.Name), "DocumentDto.Name");
+            content.Add(new StringContent(documentModel.Description ?? ""), "DocumentDto.Description");
+            content.Add(new StringContent(documentModel.PersonId.ToString()), "DocumentDto.PersonId");
+            content.Add(new StringContent(documentModel.TypeId.ToString()), "DocumentDto.TypeId");
+
+            var result = await CrmApiService.UploadDocumentAsync(content);
+
+            if (result != null)
+            {
+                showUploadDocumentModal = false;
+                await LoadPerson(person.Id);
+            }
+            else
+            {
+                Console.WriteLine("Document upload mislukt");
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Document upload fout: {ex.Message}");
+        }
+    }
+
+    private async Task UpdatePerson()
+    {
+        if (person == null) return;
+
+        try
+        {
+            var result = await CrmApiService.UpdatePersonAsync(person.Id, editPerson);
+
+            if (result != null)
+            {
+                showEditPersonModal = false;
+                await LoadPerson(person.Id);
+            }
+            else
+            {
+                Console.WriteLine("Update mislukt");
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Update fout: {ex.Message}");
+        }
+    }
+
+    private async Task AddInsight()
+    {
+        if (person == null || selectedInsightType == null) return;
+
+        try
+        {
+            var insight = new InsightModel
+            {
+                Content = newInsight.Content,
+                Type = selectedInsightType,
+                PersonId = person.Id,
+                TypeId = selectedInsightType.Id
+            };
+
+            var result = await CrmApiService.AddInsightAsync(person.Id, insight);
+
+            if (result != null)
+            {
+                showAddInsightModal = false;
+                await LoadPerson(person.Id);
+            }
+            else
+            {
+                Console.WriteLine("Inzicht toevoegen mislukt");
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Inzicht toevoegen fout: {ex.Message}");
+        }
+    }
+
+    private async Task AddHistory()
+    {
+        if (person == null || selectedHistoryType == null) return;
+
+        try
+        {
+            var history = new HistoryModel
+            {
+                Title = newHistory.Title,
+                Description = newHistory.Description,
+                HistoryType = selectedHistoryType,
+                PersonId = person.Id,
+                StartDate = newHistory.StartDate,
+                EndDate = newHistory.EndDate,
+                HistoryTypeId = selectedHistoryType.Id
+            };
+
+            var result = await CrmApiService.AddHistoryAsync(person.Id, history);
+
+            if (result != null)
+            {
+                showAddHistoryModal = false;
+                await LoadPerson(person.Id);
+            }
+            else
+            {
+                Console.WriteLine("Geschiedenis toevoegen mislukt");
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Geschiedenis toevoegen fout: {ex.Message}");
+        }
+    }
+
+    private async Task SaveEditInsight()
+    {
+        if (person == null || selectedEditInsightType == null) return;
+
+        try
+        {
+            editInsight.Type = selectedEditInsightType;
+            editInsight.TypeId = selectedEditInsightType.Id;
+            editInsight.Person = person;
+            editInsight.PersonId = person.Id;
+
+            var result = await CrmApiService.UpdateInsightAsync(editInsight.Id, editInsight);
+
+            if (result != null)
+            {
+                showEditInsightModal = false;
+                await LoadPerson(person.Id);
+            }
+            else
+            {
+                Console.WriteLine("Inzicht bewerken mislukt");
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Inzicht bewerken fout: {ex.Message}");
+        }
+    }
+
+    private async Task SaveEditHistory()
+    {
+        if (person == null || selectedEditHistoryType == null) return;
+
+        try
+        {
+            editHistory.HistoryType = selectedEditHistoryType;
+            editHistory.HistoryTypeId = selectedEditHistoryType.Id;
+            editHistory.Person = person;
+            editHistory.PersonId = person.Id;
+
+            var result = await CrmApiService.UpdateHistoryAsync(editHistory.Id, editHistory);
+
+            if (result != null)
+            {
+                showEditHistoryModal = false;
+                await LoadPerson(person.Id);
+            }
+            else
+            {
+                Console.WriteLine("Geschiedenis bewerken mislukt");
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Geschiedenis bewerken fout: {ex.Message}");
+        }
+    }
+
+    private async Task DeleteInsight(Guid insightId)
+    {
+        if (person == null) return;
+
+        try
+        {
+            var success = await CrmApiService.DeleteInsightAsync(insightId);
+            if (success)
+            {
+                await LoadPerson(person.Id);
+            }
+            else
+            {
+                Console.WriteLine("Inzicht verwijderen mislukt");
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Inzicht verwijderen fout: {ex.Message}");
+        }
+    }
+
+    private async Task DeleteHistory(Guid historyId)
+    {
+        if (person == null) return;
+
+        try
+        {
+            var success = await CrmApiService.DeleteHistoryAsync(historyId);
+            if (success)
+            {
+                await LoadPerson(person.Id);
+            }
+            else
+            {
+                Console.WriteLine("Geschiedenis verwijderen mislukt");
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Geschiedenis verwijderen fout: {ex.Message}");
+        }
+    }
+
+    private async Task DownloadDocument(Guid documentId)
+    {
+        try
+        {
+            // Get API base URL from configuration
+            var apiBaseUrl = Configuration["CRMApiSettings:BaseUrl"] ?? "https://localhost:44340";
+            var downloadUrl = $"{apiBaseUrl}/api/documents/{documentId}/download";
+
+            // Navigate to full API URL like Swagger does
+            NavigationManager.NavigateTo(downloadUrl, forceLoad: true);
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Download fout: {ex.Message}");
+        }
+    }
+
+    private async Task DeleteDocument(Guid documentId)
+    {
+        try
+        {
+            var success = await CrmApiService.DeleteDocumentAsync(documentId);
+
+            if (success)
+            {
+                // Reload person data to refresh documents list
+                await LoadPerson(person.Id);
+            }
+            else
+            {
+                Console.WriteLine("Verwijderen mislukt");
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Verwijderen fout: {ex.Message}");
+        }
+    }
+
+    private async Task HandleCreateInsightType(string name)
+    {
+        try
+        {
+            var newInsightType = new InsightTypeModel { Name = name };
+            var result = await CrmApiService.CreateInsightTypeAsync(newInsightType);
+
+            if (result != null)
+            {
+                insightTypes.Add(result);
+            }
+            else
+            {
+                Console.WriteLine("Inzicht type aanmaken mislukt");
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Inzicht type aanmaken fout: {ex.Message}");
+        }
+    }
+
+    private async Task HandleCreateHistoryType(string name)
+    {
+        try
+        {
+            var newHistoryType = new HistoryTypeModel { Name = name };
+            var result = await CrmApiService.CreateHistoryTypeAsync(newHistoryType);
+
+            if (result != null)
+            {
+                historyTypes.Add(result);
+            }
+            else
+            {
+                Console.WriteLine("Geschiedenis type aanmaken mislukt");
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Geschiedenis type aanmaken fout: {ex.Message}");
+        }
+    }
+
+    private async Task HandleDeleteInsightType(InsightTypeModel insightType)
+    {
+        try
+        {
+            var success = await CrmApiService.DeleteInsightTypeAsync(insightType.Id);
+            if (success)
+            {
+                insightTypes.Remove(insightType);
+                if (selectedInsightType?.Id == insightType.Id)
+                    selectedInsightType = null;
+                if (selectedEditInsightType?.Id == insightType.Id)
+                    selectedEditInsightType = null;
+            }
+            else
+            {
+                Console.WriteLine("Inzicht type verwijderen mislukt");
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Inzicht type verwijderen fout: {ex.Message}");
+        }
+    }
+
+    private async Task HandleDeleteHistoryType(HistoryTypeModel historyType)
+    {
+        try
+        {
+            var success = await CrmApiService.DeleteHistoryTypeAsync(historyType.Id);
+            if (success)
+            {
+                historyTypes.Remove(historyType);
+                if (selectedHistoryType?.Id == historyType.Id)
+                    selectedHistoryType = null;
+                if (selectedEditHistoryType?.Id == historyType.Id)
+                    selectedEditHistoryType = null;
+            }
+            else
+            {
+                Console.WriteLine("Geschiedenis type verwijderen mislukt");
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Geschiedenis type verwijderen fout: {ex.Message}");
+        }
+    }
+
+    private async Task HandleCreateDocumentType(string name)
+    {
+        var newDocumentType = new DocumentTypeModel { Name = name };
+        var result = await CrmApiService.CreateDocumentTypeAsync(newDocumentType);
+
+        if (result != null)
+        {
+            await LoadDocumentTypes();
+            selectedDocumentType = result;
+        }
+    }
+
+    private async Task HandleDeleteDocumentType(DocumentTypeModel documentType)
+    {
+        var success = await CrmApiService.DeleteDocumentTypeAsync(documentType.Id);
+
+        if (success)
+        {
+            await LoadDocumentTypes();
+            if (selectedDocumentType?.Id == documentType.Id)
+            {
+                selectedDocumentType = null;
+            }
+        }
+    }
+
+    private async Task LoadConnections()
+    {
+        if (person == null) return;
+
+        loadingConnections = true;
+        try
+        {
+            // Get all related person IDs from relations
+            var relatedPeopleIds = new HashSet<Guid>();
+
+            if (person.Relations?.Any() == true)
+            {
+                foreach (var relation in person.Relations)
+                {
+                    if (relation.Person1Id != person.Id)
+                        relatedPeopleIds.Add(relation.Person1Id);
+                    if (relation.Person2Id != person.Id)
+                        relatedPeopleIds.Add(relation.Person2Id);
+                }
+            }
+
+            // Fetch the related people
+            connectedPeople = await CrmApiService.GetPeopleByIdsAsync(relatedPeopleIds) ?? [];
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Connecties laden fout: {ex.Message}");
+            connectedPeople = new List<PersonModel>();
+        }
+        finally
+        {
+            loadingConnections = false;
+        }
+    }
+
+    private async Task ShowAddConnectionModal()
+    {
+        showAddConnectionModal = true;
+
+        if (allPeople?.Any() != true)
+        {
+            loadingAllPeople = true;
+            try
+            {
+                allPeople = await CrmApiService.GetAllPeopleAsync() ?? [];
+            }
+            finally
+            {
+                loadingAllPeople = false;
+            }
+        }
+    }
+
+    private async Task AddConnection(PersonModel targetPerson)
+    {
+        if (person == null) return;
+
+        try
+        {
+            var relation = new RelationModel
+            {
+                Person1Id = person.Id,
+                Person2Id = targetPerson.Id
+            };
+
+            var result = await CrmApiService.CreateRelationAsync(relation);
+
+            if (result != null)
+            {
+                await LoadPerson(person.Id);
+                await LoadConnections();
+            }
+            else
+            {
+                Console.WriteLine("Connectie toevoegen mislukt");
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Connectie toevoegen fout: {ex.Message}");
+        }
+    }
+
+    private async Task RemoveConnection(Guid connectedPersonId)
+    {
+        if (person == null) return;
+
+        try
+        {
+            // Find the relation to delete
+            var relationToDelete = person.Relations?.FirstOrDefault(r =>
+                (r.Person1Id == person.Id && r.Person2Id == connectedPersonId) ||
+                (r.Person2Id == person.Id && r.Person1Id == connectedPersonId));
+
+            if (relationToDelete != null)
+            {
+                var success = await CrmApiService.DeleteRelationAsync(relationToDelete.Id);
+
+                if (success)
+                {
+                    await LoadPerson(person.Id);
+                    await LoadConnections();
+                }
+                else
+                {
+                    Console.WriteLine("Connectie verwijderen mislukt");
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Connectie verwijderen fout: {ex.Message}");
+        }
+    }
+
+    private void NavigateToPerson(Guid targetPersonId)
+    {
+        NavigationManager.NavigateTo($"/Person/{targetPersonId}");
+    }
+}

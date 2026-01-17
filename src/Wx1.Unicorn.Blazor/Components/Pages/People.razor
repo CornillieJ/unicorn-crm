@@ -1,0 +1,530 @@
+@page "/People"
+@using Wx1.Unicorn.Blazor.Models.Crm
+@using Wx1.Unicorn.Blazor.Services.Api.Interfaces
+@inject ICrmApiService CrmApiService
+@inject NavigationManager NavigationManager
+
+<PageTitle>Personen</PageTitle>
+
+<div class="intelligence-header d-flex justify-content-between align-items-center">
+    <h3 class="glow-text mb-0"><i class="bi bi-people"></i> PERSONEN</h3>
+    <div class="btn-group" role="group">
+        <a class="btn btn-outline-primary" href="/countries">
+            <i class="bi bi-globe2"></i> Landen
+        </a>
+        <a class="btn btn-outline-success" href="/Organisations">
+            <i class="bi bi-building"></i> Organisaties
+        </a>
+        <a class="btn btn-outline-info" href="/Departments">
+            <i class="bi bi-diagram-3"></i> Departementen
+        </a>
+        <a class="btn btn-outline-primary" href="/Services">
+            <i class="bi bi-boxes"></i> Services
+        </a>
+        <a class="btn btn-outline-warning" href="/People">
+            <i class="bi bi-people"></i> Personen
+        </a>
+        <a class="btn btn-outline-secondary" href="/">
+            <i class="bi bi-house"></i> Home
+        </a>
+    </div>
+</div>
+<div class="w-25">
+    <button class="btn btn-primary btn-sm w-50" @onclick="ShowAddPersonModal">
+        <i class="bi bi-plus-circle"></i>Persoon Toevoegen
+    </button>
+</div>
+
+<div class="card shadow-sm border-0 mb-4">
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-8">
+                <div class="form-group">
+                    <label for="searchInput" class="form-label">
+                        <i class="bi bi-search"></i> Zoek personen
+                    </label>
+                    <input type="text"
+                           class="form-control"
+                           id="searchInput"
+                           placeholder="Typ om te zoeken op naam, email, telefoon..."
+                           @bind="searchTerm"
+                           @oninput="HandleSearchInput"/>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="bi bi-funnel"></i> ZoekFilters
+                    </label>
+                    <div class="btn-group w-100" role="group">
+                        <button class="btn @(activeFilter == "all" ? "btn-primary" : "btn-outline-primary")"
+                                @onclick='() => SetFilter("all")'>
+                            Alle
+                        </button>
+                        <button class="btn @(activeFilter == "name" ? "btn-primary" : "btn-outline-primary")"
+                                @onclick='() => SetFilter("name")'>
+                            Naam
+                        </button>
+                        <button class="btn @(activeFilter == "email" ? "btn-primary" : "btn-outline-primary")"
+                                @onclick='() => SetFilter("email")'>
+                            Email
+                        </button>
+                        <button class="btn @(activeFilter == "phone" ? "btn-primary" : "btn-outline-primary")"
+                                @onclick='() => SetFilter("phone")'>
+                            Telefoon
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        @if (!string.IsNullOrEmpty(searchTerm))
+        {
+            <div class="mt-3">
+                <small class="text-muted">
+                    <i class="bi bi-info-circle"></i>
+                    @if (filteredPeople?.Any() == true)
+                    {
+                        <span>@filteredPeople.Count() resultaten gevonden voor "@searchTerm"</span>
+                    }
+                    else
+                    {
+                        <span>Geen resultaten gevonden voor "@searchTerm"</span>
+                    }
+                </small>
+            </div>
+        }
+    </div>
+</div>
+
+@if (loading)
+{
+    <div class="text-center py-5">
+        <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Personen laden...</span>
+        </div>
+        <p class="mt-2"><em>Personen laden...</em></p>
+    </div>
+}
+else if (people != null)
+{
+    var peopleToShow = string.IsNullOrEmpty(searchTerm) ? people : filteredPeople;
+
+    if (peopleToShow?.Any() == true)
+    {
+        <div class="row g-4">
+            @foreach (var person in peopleToShow)
+            {
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 shadow-sm border-0">
+                        <div class="card-header bg-primary text-white">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <h5 class="card-title mb-0">
+                                    <i class="bi bi-person-circle"></i> @person.FirstName @person.LastName
+                                </h5>
+                                <div class="btn-group btn-group-sm" role="group">
+                                    <button class="btn btn-outline-danger" @onclick="() => DeletePerson(person.Id)">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="small text-muted">
+                                @if (!string.IsNullOrEmpty(person.Email))
+                                {
+                                    <div class="mb-2">
+                                        <i class="bi bi-envelope"></i>
+                                        <a href="mailto:@person.Email" class="text-primary">@person.Email</a>
+                                    </div>
+                                }
+                                @if (!string.IsNullOrEmpty(person.Phone))
+                                {
+                                    <div class="mb-2">
+                                        <i class="bi bi-telephone"></i> @person.Phone
+                                    </div>
+                                }
+                                @if (!string.IsNullOrEmpty(person.Mobile))
+                                {
+                                    <div class="mb-2">
+                                        <i class="bi bi-phone"></i> @person.Mobile
+                                    </div>
+                                }
+                                @if (person.Country != null)
+                                {
+                                    <div class="mb-2">
+                                        <i class="bi bi-geo-alt"></i> @person.Country.Name (@person.Country.Abbreviation)
+                                    </div>
+                                }
+                                @if (person.Department != null)
+                                {
+                                    <div class="mt-3 pt-3 border-top">
+                                        <div class="mb-1">
+                                            <i class="bi bi-building"></i>
+                                            <strong>Departement:</strong> @person.Department.Name
+                                        </div>
+                                        @if (person.Department.Organisation != null)
+                                        {
+                                            <div class="mb-1">
+                                                <i class="bi bi-briefcase"></i>
+                                                <strong>Organisatie:</strong> @person.Department.Organisation.Name
+                                            </div>
+                                        }
+                                    </div>
+                                }
+
+                                @if (person.Country != null)
+                                {
+                                    <div class="mb-1">
+                                        <i class="bi bi-geo-alt"></i>
+                                        <strong>Land:</strong> @person.Country.Name (@person.Country.Abbreviation)
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                        <div class="card-footer bg-transparent border-top-0">
+                            <button class="btn btn-primary btn-sm w-100" @onclick="() => NavigateToPerson(person.Id)">
+                                <i class="bi bi-eye"></i> Bekijk details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else if (!string.IsNullOrEmpty(searchTerm))
+    {
+        <div class="text-center py-5">
+            <i class="bi bi-search display-4 text-muted"></i>
+            <h4 class="text-muted mt-3">Geen resultaten gevonden</h4>
+            <p class="text-muted">Probeer een andere zoekterm of filter</p>
+        </div>
+    }
+    else
+    {
+        <div class="text-center py-5">
+            <i class="bi bi-people display-4 text-muted"></i>
+            <h4 class="text-muted mt-3">Geen personen gevonden</h4>
+            <p class="text-muted">Er zijn geen personen beschikbaar in het systeem</p>
+        </div>
+    }
+}
+else
+{
+    <div class="alert alert-danger">
+        <strong><i class="bi bi-exclamation-circle"></i> Fout:</strong>
+        <p class="mb-0">Er is een fout opgetreden bij het laden van de personen.</p>
+    </div>
+}
+
+<!-- Add/Edit Person Modal -->
+<Modal @bind-IsOpen="showPersonModal"
+       Title="Persoon Toevoegen"
+       Icon="bi bi-person"
+       ConfirmText="Opslaan"
+       ConfirmIcon="bi bi-check-circle"
+       OnConfirm="SavePerson"
+       IsLarge="true">
+    <div class="row">
+        <div class="col-md-6">
+            <div class="mb-3">
+                <label class="form-label text-primary">Voornaam</label>
+                <input type="text" class="form-control" @bind="editPerson.FirstName"
+                       style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+            </div>
+            <div class="mb-3">
+                <label class="form-label text-primary">Achternaam</label>
+                <input type="text" class="form-control" @bind="editPerson.LastName"
+                       style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+            </div>
+            <div class="mb-3">
+                <label class="form-label text-primary">Email</label>
+                <input type="email" class="form-control" @bind="editPerson.Email"
+                       style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+            </div>
+            <div class="mb-3">
+                <label class="form-label text-primary">Telefoon</label>
+                <input type="text" class="form-control" @bind="editPerson.Phone"
+                       style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+            </div>
+            <div class="mb-3">
+                <label class="form-label text-primary">Mobiel</label>
+                <input type="text" class="form-control" @bind="editPerson.Mobile"
+                       style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+            </div>
+            <div class="mb-3">
+                <label class="form-label text-primary">Website</label>
+                <input type="text" class="form-control" @bind="editPerson.Website"
+                       style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="mb-3">
+                <label class="form-label text-primary">Straat</label>
+                <input type="text" class="form-control" @bind="editPerson.Street"
+                       style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+            </div>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label text-primary">Nummer</label>
+                    <input type="text" class="form-control" @bind="editPerson.Number"
+                           style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label text-primary">Postcode</label>
+                    <input type="text" class="form-control" @bind="editPerson.PostalCode"
+                           style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+                </div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label text-primary">Stad</label>
+                <input type="text" class="form-control" @bind="editPerson.City"
+                       style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+            </div>
+            <div class="mb-3">
+                <label class="form-label text-primary">Land</label>
+                @if (loadingCountries)
+                {
+                    <div class="text-center">
+                        <div class="spinner-border spinner-border-sm text-primary" role="status">
+                            <span class="visually-hidden">Landen laden...</span>
+                        </div>
+                    </div>
+                }
+                else if (countries?.Any() == true)
+                {
+                    <select class="form-control" @bind="editPerson.CountryId"
+                            style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);">
+                        <option value="">Selecteer land</option>
+                        @foreach (var country in countries.OrderBy(c => c.Name))
+                        {
+                            <option value="@country.Id">@country.Name</option>
+                        }
+                    </select>
+                }
+                else
+                {
+                    <div class="alert alert-warning">
+                        <i class="bi bi-exclamation-triangle"></i> Geen landen beschikbaar
+                    </div>
+                }
+            </div>
+            <div class="mb-3">
+                <label class="form-label text-primary">Departement</label>
+                @if (loadingDepartments)
+                {
+                    <div class="text-center">
+                        <div class="spinner-border spinner-border-sm text-primary" role="status">
+                            <span class="visually-hidden">Departementen laden...</span>
+                        </div>
+                    </div>
+                }
+                else if (departments?.Any() == true)
+                {
+                    <select class="form-control" @bind="editPerson.DepartmentId"
+                            style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);">
+                        <option value="">Selecteer departement</option>
+                        @foreach (var department in departments.OrderBy(d => d.Name))
+                        {
+                            <option value="@department.Id">@department.Name</option>
+                        }
+                    </select>
+                }
+                else
+                {
+                    <div class="alert alert-warning">
+                        <i class="bi bi-exclamation-triangle"></i> Geen departementen beschikbaar
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</Modal>
+
+@code {
+    private bool loading = true;
+    private bool loadingCountries = false;
+    private bool loadingDepartments = false;
+    private List<PersonModel>? people;
+    private List<PersonModel>? filteredPeople;
+    private List<CountryModel> countries = new List<CountryModel>();
+    private List<DepartmentModel> departments = new List<DepartmentModel>();
+    private string searchTerm = "";
+    private string activeFilter = "all";
+    private Timer? searchTimer;
+
+    // Modal state
+    private bool showPersonModal = false;
+    private PersonModel editPerson = new PersonModel();
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadData();
+    }
+
+    private async Task LoadData()
+    {
+        loading = true;
+        try
+        {
+            // Load people
+            people = await CrmApiService.GetAllPeopleAsync();
+
+            // Load countries
+            await LoadCountries();
+
+            // Load departments
+            await LoadDepartments();
+        }
+        finally
+        {
+            loading = false;
+        }
+    }
+
+    private async Task LoadPeople()
+    {
+        loading = true;
+        try
+        {
+            people = await CrmApiService.GetAllPeopleAsync();
+        }
+        finally
+        {
+            loading = false;
+        }
+    }
+
+    private async Task LoadCountries()
+    {
+        loadingCountries = true;
+        try
+        {
+            countries = await CrmApiService.GetCountriesAsync() ?? new List<CountryModel>();
+        }
+        finally
+        {
+            loadingCountries = false;
+        }
+    }
+
+    private async Task LoadDepartments()
+    {
+        loadingDepartments = true;
+        try
+        {
+            departments = await CrmApiService.GetAllDepartmentsAsync() ?? new List<DepartmentModel>();
+        }
+        finally
+        {
+            loadingDepartments = false;
+        }
+    }
+
+    private void HandleSearchInput(ChangeEventArgs e)
+    {
+        searchTerm = e.Value?.ToString() ?? "";
+
+        // Clear existing timer
+        searchTimer?.Dispose();
+
+        // Set new timer for debounce (300ms)
+        searchTimer = new Timer(async _ => {
+            await InvokeAsync(() => {
+                FilterPeople();
+                StateHasChanged();
+            });
+        }, null, 300, Timeout.Infinite);
+    }
+
+    private void FilterPeople()
+    {
+        if (string.IsNullOrEmpty(searchTerm) || people == null)
+        {
+            filteredPeople = null;
+            return;
+        }
+
+        var searchLower = searchTerm.ToLowerInvariant();
+
+        filteredPeople = people.Where(person => {
+            return activeFilter switch
+            {
+                "name" => !string.IsNullOrEmpty(person.FirstName) && person.FirstName.ToLowerInvariant().Contains(searchLower) ||
+                          !string.IsNullOrEmpty(person.LastName) && person.LastName.ToLowerInvariant().Contains(searchLower),
+                "email" => !string.IsNullOrEmpty(person.Email) && person.Email.ToLowerInvariant().Contains(searchLower),
+                "phone" => !string.IsNullOrEmpty(person.Phone) && person.Phone.ToLowerInvariant().Contains(searchLower) ||
+                           !string.IsNullOrEmpty(person.Mobile) && person.Mobile.ToLowerInvariant().Contains(searchLower),
+                "all" => (!string.IsNullOrEmpty(person.FirstName) && person.FirstName.ToLowerInvariant().Contains(searchLower)) ||
+                         (!string.IsNullOrEmpty(person.LastName) && person.LastName.ToLowerInvariant().Contains(searchLower)) ||
+                         (!string.IsNullOrEmpty(person.Email) && person.Email.ToLowerInvariant().Contains(searchLower)) ||
+                         (!string.IsNullOrEmpty(person.Phone) && person.Phone.ToLowerInvariant().Contains(searchLower)) ||
+                         (!string.IsNullOrEmpty(person.Mobile) && person.Mobile.ToLowerInvariant().Contains(searchLower)),
+                _ => false
+            };
+        }).ToList();
+    }
+
+    private void SetFilter(string filter)
+    {
+        activeFilter = filter;
+        FilterPeople();
+    }
+
+    private void NavigateToPerson(Guid personId)
+    {
+        NavigationManager.NavigateTo($"/Person/{personId}");
+    }
+
+    private void ShowAddPersonModal()
+    {
+        editPerson = new PersonModel();
+        showPersonModal = true;
+    }
+
+    private async Task SavePerson()
+    {
+        try
+        {
+            var result = await CrmApiService.CreatePersonAsync(editPerson);
+            if (result != null)
+            {
+                showPersonModal = false;
+                await LoadData();// Reload all data
+            }
+            else
+            {
+                Console.WriteLine("Persoon opslaan mislukt");
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Persoon opslaan fout: {ex.Message}");
+        }
+    }
+
+    private async Task DeletePerson(Guid personId)
+    {
+        try
+        {
+            var success = await CrmApiService.DeletePersonAsync(personId);
+            if (success)
+            {
+                await LoadData();// Reload all data
+            }
+            else
+            {
+                Console.WriteLine("Persoon verwijderen mislukt");
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Persoon verwijderen fout: {ex.Message}");
+        }
+    }
+
+    public void Dispose()
+    {
+        searchTimer?.Dispose();
+    }
+}
