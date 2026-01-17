@@ -75,7 +75,10 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Services.Api
                 );
 
             if (await DoesEntityAlreadyExist(updateRequestModel))
-                return ResultModel<LogisticProgressStatus>.Failure(ErrorType.Conflict, "A logistic progress status with this name already exists");
+                return ResultModel<LogisticProgressStatus>.Failure(
+                    ErrorType.Conflict,
+                    "A logistic progress status with this name already exists"
+                );
 
             return await ServiceHelper.TryAsync<LogisticProgressStatus>(async () =>
             {
