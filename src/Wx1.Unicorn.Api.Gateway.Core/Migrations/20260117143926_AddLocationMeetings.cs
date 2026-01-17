@@ -485,13 +485,38 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Migrations
         }
 
         private static readonly string[] columns = new[] { "CreatedAt", "MeetingIds" };
-        private static readonly string[] columnsArray = new[] { "CreatedAt", "EndDate", "StartDate" };
-        private static readonly string[] columnsArray0 = new[] { "CreatedAt", "EndDate", "StartDate" };
+        private static readonly string[] columnsArray = new[]
+        {
+            "CreatedAt",
+            "EndDate",
+            "StartDate",
+        };
+        private static readonly string[] columnsArray0 = new[]
+        {
+            "CreatedAt",
+            "EndDate",
+            "StartDate",
+        };
         private static readonly string[] columnsArray1 = new[] { "CreatedAt", "MeetingIds" };
         private static readonly string[] columnsArray2 = new[] { "CreatedAt", "MeetingIds" };
-        private static readonly string[] columnsArray3 = new[] { "CreatedAt", "EndDate", "StartDate" };
-        private static readonly string[] columnsArray4 = new[] { "CreatedAt", "EndDate", "StartDate" };
-        private static readonly string[] columnsArray5 = new[] { "CreatedAt", "EndDate", "StartDate" };
+        private static readonly string[] columnsArray3 = new[]
+        {
+            "CreatedAt",
+            "EndDate",
+            "StartDate",
+        };
+        private static readonly string[] columnsArray4 = new[]
+        {
+            "CreatedAt",
+            "EndDate",
+            "StartDate",
+        };
+        private static readonly string[] columnsArray5 = new[]
+        {
+            "CreatedAt",
+            "EndDate",
+            "StartDate",
+        };
 
         /// <inheritdoc />
         protected override void Down(MigrationBuilder migrationBuilder)
