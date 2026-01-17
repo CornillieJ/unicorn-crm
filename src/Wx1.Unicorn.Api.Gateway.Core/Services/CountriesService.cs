@@ -114,13 +114,11 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Services
             if (!orgIds.Any())
                 return new List<Guid>();
 
-            var meetingIds = _dbContext.MeetingHosts
+            return _dbContext.MeetingHosts
                 .Where(mh => orgIds.Contains(mh.OrganisationId))
                 .Select(mh => mh.MeetingId)
                 .Distinct()
                 .ToList();
-
-            return meetingIds;
         }
     }
 }
