@@ -93,7 +93,7 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Services
                 return null;
 
             var orgIds = orgsResult.Data
-                .Where(o => o.Country.Id == countryId)
+                .Where(o => o.Country?.Id == countryId)
                 .Select(o => o.Id)
                 .ToList();
 
