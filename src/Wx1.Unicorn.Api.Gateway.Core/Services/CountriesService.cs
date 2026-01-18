@@ -44,10 +44,12 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Services
                     ErrorType.NotFound,
                     "Failed to retrieve organisations for country."
                 );
-            if (!meetingIds.Any())
+            if (meetingIds.Count == 0)
                 return ResultModel<IEnumerable<MeetingDto>>.Success(Enumerable.Empty<MeetingDto>());
 
-            var meetingsResult = await _pmApiService.GetAsync<IEnumerable<MeetingDto>>($"{PmMeetingsUrl}{meetingIds.ToIdsQueryString()}");          
+            var meetingsResult = await _pmApiService.GetAsync<IEnumerable<MeetingDto>>(
+                $"{PmMeetingsUrl}{meetingIds.ToIdsQueryString()}"
+            );
             if (!meetingsResult.IsSuccess)
                 return ResultModel<IEnumerable<MeetingDto>>.Copy(meetingsResult);
 
@@ -62,7 +64,7 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Services
                     ErrorType.NotFound,
                     "Failed to retrieve organisations for country."
                 );
-            if (!meetingIds.Any())
+            if (meetingIds.Count == 0)
                 return ResultModel<IEnumerable<ProjectDto>>.Success(Enumerable.Empty<ProjectDto>());
 
             var eventsResult = await _pmApiService.GetAsync<IEnumerable<EventDto>>(PmEventsUrl);
@@ -70,7 +72,9 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Services
                 return ResultModel<IEnumerable<ProjectDto>>.Copy(eventsResult);
 
             var events = eventsResult.Data ?? Enumerable.Empty<EventDto>();
-            var hostedEvents = events.Where(e => e.Meetings != null && e.Meetings.Any(m => meetingIds.Contains(m.Id))).ToList();
+            var hostedEvents = events
+                .Where(e => e.Meetings != null && e.Meetings.Any(m => meetingIds.Contains(m.Id)))
+                .ToList();
             if (hostedEvents.Count == 0)
                 return ResultModel<IEnumerable<ProjectDto>>.Success(Enumerable.Empty<ProjectDto>());
 
@@ -83,7 +87,9 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Services
             if (projectIds.Count == 0)
                 return ResultModel<IEnumerable<ProjectDto>>.Success(Enumerable.Empty<ProjectDto>());
 
-            var projectsResult = await _pmApiService.GetAsync<IEnumerable<ProjectDto>>($"{PmProjectsUrl}{projectIds.ToIdsQueryString()}");
+            var projectsResult = await _pmApiService.GetAsync<IEnumerable<ProjectDto>>(
+                $"{PmProjectsUrl}{projectIds.ToIdsQueryString()}"
+            );
             if (!projectsResult.IsSuccess)
                 return ResultModel<IEnumerable<ProjectDto>>.Copy(projectsResult);
 
@@ -103,7 +109,7 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Services
                 .Select(o => o.Id)
                 .ToList();
 
-            if (!orgIds.Any())
+            if (orgIds.Count == 0)
                 return new List<Guid>();
 
             return _dbContext
