@@ -54,5 +54,6 @@ internal static class ServiceRegistration
     {
         MappingConfig.RegisterMappings();
         services.AddMapster();
+        services.AddScoped<IPeopleService, PeopleService>();
     }
 }
