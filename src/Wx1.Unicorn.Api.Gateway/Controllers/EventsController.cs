@@ -13,13 +13,15 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
     {
         private readonly IPeopleService _peopleService;
 
-        public EventsController(IPmApiService pmApiService, IPeopleService peopleService) : base(pmApiService, "api/events")
+        public EventsController(IPmApiService pmApiService, IPeopleService peopleService)
+            : base(pmApiService, "api/events")
         {
             _peopleService = peopleService;
         }
 
         [HttpGet("{id:guid}/project")]
-        public async Task<IActionResult> GetProjectByEventId(Guid id) => await GetSubEndpoint<ProjectDto>(id, "project");
+        public async Task<IActionResult> GetProjectByEventId(Guid id) =>
+            await GetSubEndpoint<ProjectDto>(id, "project");
 
         [HttpGet("{id:guid}/People")]
         public async Task<IActionResult> GetPeopleWithEvent(Guid id)
@@ -28,7 +30,9 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
             if (!eventResult.IsSuccess)
                 return eventResult.ToActionResult(this, _ => NoContent());
 
-            var peopleResult = await _peopleService.GetPeopleWithEvent((EventRequestModel)eventResult.Data.ToRequestModel());
+            var peopleResult = await _peopleService.GetPeopleWithEvent(
+                (EventRequestModel)eventResult.Data.ToRequestModel()
+            );
             return peopleResult.ToActionResult(this, x => Ok(x));
         }
     }
