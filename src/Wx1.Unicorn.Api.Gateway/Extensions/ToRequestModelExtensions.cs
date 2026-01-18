@@ -2,6 +2,7 @@
 using Wx1.Unicorn.Api.Contracts.Dtos.Crm;
 using Wx1.Unicorn.Api.Contracts.Dtos.Gateway;
 using Wx1.Unicorn.Api.Contracts.Dtos.Pm;
+using Wx1.Unicorn.Api.Gateway.Core.Services.Api.Models.RequestModels;
 using Wx1.Unicorn.Api.Gateway.Core.Services.Models.RequestModels;
 using Wx1.Unicorn.Api.Shared.Services.Models.Interfaces;
 
@@ -17,6 +18,7 @@ namespace Wx1.Unicorn.Api.Gateway.Extensions
             return dto switch
             {
                 LogisticProgressStatusGwDto l => l.ToCreateRequestModel(),
+                LogisticTypeGwDto lt => lt.ToCreateRequestModel(),
                 _ => throw new NotImplementedException(
                     $"Mapping not implemented for {dto.GetType().Name}"
                 ),
@@ -32,6 +34,8 @@ namespace Wx1.Unicorn.Api.Gateway.Extensions
             {
                 DepartmentDto d => d.ToRequestModel(),
                 LogisticProgressStatusGwDto l => l.ToUpdateRequestModel(),
+                LogisticTypeGwDto lt => lt.ToUpdateRequestModel(),
+                LocationGwDto l => l.ToUpdateRequestModel(),
                 EventDto e => e.ToRequestModel(),
                 _ => throw new NotImplementedException(
                     $"Mapping not implemented for {dto.GetType().Name}"
@@ -95,6 +99,21 @@ namespace Wx1.Unicorn.Api.Gateway.Extensions
                 Name = dto.Name,
                 Description = dto.Description,
             };
+        }
+
+        // LogisticTypeGwDto
+        public static ICreateRequestModel ToCreateRequestModel(this LogisticTypeGwDto dto)
+        {
+            if (dto == null)
+                return null;
+            return new LogisticTypeCreateRequestModel { Name = dto.Name };
+        }
+
+        public static IUpdateRequestModel ToUpdateRequestModel(this LogisticTypeGwDto dto)
+        {
+            if (dto == null)
+                return null;
+            return new LogisticTypeUpdateRequestModel { Id = dto.Id, Name = dto.Name };
         }
 
         // DepartmentDto
