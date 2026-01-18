@@ -13,11 +13,14 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
     public class CountriesController : PassThroughController<CountryDto>
     {
         private readonly ICountriesService _countriesService;
+        private readonly IMeetingService _meetingService;
+        private readonly IProjectsService _projectsService;
 
-        public CountriesController(ICountriesService countriesService, ICrmApiService crmApiService)
+        public CountriesController(ICountriesService countriesService, ICrmApiService crmApiService, IMeetingService meetingService)
             : base(crmApiService, "api/Countries")
         {
             _countriesService = countriesService;
+            _meetingService = meetingService;
         }
 
         [HttpGet("{id:guid}/People")]
@@ -35,14 +38,14 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
         [HttpGet("{id:guid}/HostedMeetings")]
         public async Task<IActionResult> GetHostedMeetings(Guid id)
         {
-            var result = await _countriesService.GetHostedMeetings(id);
+            var result = await _meetingService.GetHostedMeetings(id);
             return result.ToActionResult(this, x => Ok(x));
         }
 
         [HttpGet("{id:guid}/Projects")]
-        public async Task<IActionResult> GetHostedProjects(Guid id)
+        public async Task<IActionResult> GetProjectsByCountryId(Guid id)
         {
-            var result = await _countriesService.GetProjectsFromCountry(id);
+            var result = await _projectsService.GetProjectsByCountryId(id);
             return result.ToActionResult(this, x => Ok(x));
         }
     }
