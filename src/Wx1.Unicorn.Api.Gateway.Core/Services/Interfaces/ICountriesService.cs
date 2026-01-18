@@ -11,7 +11,6 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Services.Interfaces
 {
     public interface ICountriesService
     {
-        Task<ResultModel<IEnumerable<MeetingDto>>> GetHostedMeetings(Guid countryId);
-        Task<ResultModel<IEnumerable<ProjectDto>>> GetProjectsFromCountry(Guid countryId);
+        //Empty now might be usefull later
     }
 }
