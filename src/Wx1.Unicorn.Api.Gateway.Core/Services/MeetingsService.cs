@@ -82,7 +82,7 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Services
 
             // spreek PmApiService aan met de meetingIds
             return await _pmApiService.GetAsync<IEnumerable<MeetingDto>>(
-                $"meetings/{meetingIds.ToIdsQueryString()}"
+                $"api/meetings/{meetingIds.ToIdsQueryString()}"
             );
         }
     }

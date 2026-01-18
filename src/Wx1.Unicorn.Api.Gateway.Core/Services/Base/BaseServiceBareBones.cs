@@ -4,7 +4,7 @@ using Wx1.Unicorn.Api.Shared.Entities.Base;
 using Wx1.Unicorn.Api.Shared.Helpers;
 using Wx1.Unicorn.Api.Shared.Services.Models.ResultModels;
 
-namespace Wx1.Unicorn.Api.Gateway.Core.Services.Api.Base
+namespace Wx1.Unicorn.Api.Gateway.Core.Services.Base
 {
     public class BaseServiceBareBones<T>
         where T : BaseEntity
@@ -20,7 +20,7 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Services.Api.Base
 
         public async Task<ResultModel<bool>> DeleteAsync(Guid id)
         {
-            return await ServiceHelper.TryAsync<bool>(async () =>
+            return await ServiceHelper.TryAsync(async () =>
             {
                 var result = await DbSet.FirstOrDefaultAsync(x => x.Id == id);
                 if (result is null)
