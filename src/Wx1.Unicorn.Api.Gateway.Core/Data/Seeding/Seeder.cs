@@ -79,7 +79,6 @@ public static class Seeder
                 PostalCode = "1000",
                 Latitude = 50.8503,
                 Longitude = 4.3517,
-                MeetingIds = new List<Guid>(),
                 CreatedAt = DateTime.UtcNow,
             },
             new Location
@@ -92,7 +91,6 @@ public static class Seeder
                 PostalCode = "1000",
                 Latitude = 50.8503,
                 Longitude = 4.3517,
-                MeetingIds = new List<Guid>(),
                 CreatedAt = DateTime.UtcNow,
             },
             new Location
@@ -105,7 +103,6 @@ public static class Seeder
                 PostalCode = "8800",
                 Latitude = 50.8655,
                 Longitude = 3.1306,
-                MeetingIds = new List<Guid>(),
                 CreatedAt = DateTime.UtcNow,
             },
             new Location
@@ -118,7 +115,6 @@ public static class Seeder
                 PostalCode = "1930",
                 Latitude = 50.9014,
                 Longitude = 4.4843,
-                MeetingIds = new List<Guid>(),
                 CreatedAt = DateTime.UtcNow,
             },
             new Location
@@ -131,7 +127,6 @@ public static class Seeder
                 PostalCode = "1020",
                 Latitude = 50.8949,
                 Longitude = 4.3404,
-                MeetingIds = new List<Guid>(),
                 CreatedAt = DateTime.UtcNow,
             },
         };
@@ -314,14 +309,14 @@ public static class Seeder
             new MeetingHost
             {
                 Id = Guid.Parse("70707070-7070-7070-7070-707070707001"),
-                MeetingId = Guid.Parse("60606060-6060-6060-6060-606060606001"),
+                MeetingId = Guid.Parse("ffffffff-9999-9999-9999-999999999001"),
                 OrganisationId = Guid.Parse("99999999-9999-9999-9999-999999999001"), // CRM Organisation "MI6"
                 CreatedAt = DateTime.UtcNow,
             },
             new MeetingHost
             {
                 Id = Guid.Parse("70707070-7070-7070-7070-707070707002"),
-                MeetingId = Guid.Parse("60606060-6060-6060-6060-606060606002"),
+                MeetingId = Guid.Parse("ffffffff-9999-9999-9999-999999999002"),
                 OrganisationId = Guid.Parse("99999999-9999-9999-9999-999999999004"), // CRM Organisation "MIVD"
                 CreatedAt = DateTime.UtcNow,
             },
@@ -336,21 +331,21 @@ public static class Seeder
             {
                 Id = Guid.Parse("80808080-8080-8080-8080-808080808001"),
                 PersonId = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc01"), // CRM Person "Niels"
-                ProjectId = Guid.Parse("90909090-9090-9090-9090-909090909001"),
+                ProjectId = Guid.Parse("dddddddd-7777-7777-7777-777777777001"),
                 CreatedAt = DateTime.UtcNow,
             },
             new PersonProject
             {
                 Id = Guid.Parse("80808080-8080-8080-8080-808080808002"),
                 PersonId = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc02"), // CRM Person "Jeffrey"
-                ProjectId = Guid.Parse("90909090-9090-9090-9090-909090909001"),
+                ProjectId = Guid.Parse("dddddddd-7777-7777-7777-777777777001"),
                 CreatedAt = DateTime.UtcNow,
             },
             new PersonProject
             {
                 Id = Guid.Parse("80808080-8080-8080-8080-808080808003"),
                 PersonId = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc03"), // CRM Person "Arne"
-                ProjectId = Guid.Parse("90909090-9090-9090-9090-909090909002"),
+                ProjectId = Guid.Parse("dddddddd-7777-7777-7777-777777777002"),
                 CreatedAt = DateTime.UtcNow,
             },
         };
@@ -412,14 +407,14 @@ public static class Seeder
             new Encounter
             {
                 Id = Guid.Parse("12121212-1212-1212-1212-121212121201"),
-                MeetingId = Guid.Parse("60606060-6060-6060-6060-606060606001"),
+                MeetingId = Guid.Parse("ffffffff-9999-9999-9999-999999999001"),
                 RelationId = Guid.Parse("13131313-1313-1313-1313-131313131301"),
                 CreatedAt = DateTime.UtcNow,
             },
             new Encounter
             {
                 Id = Guid.Parse("12121212-1212-1212-1212-121212121202"),
-                MeetingId = Guid.Parse("60606060-6060-6060-6060-606060606002"),
+                MeetingId = Guid.Parse("ffffffff-9999-9999-9999-999999999002"),
                 RelationId = Guid.Parse("13131313-1313-1313-1313-131313131302"),
                 CreatedAt = DateTime.UtcNow,
             },

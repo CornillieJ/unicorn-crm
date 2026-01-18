@@ -30,8 +30,8 @@ namespace Wx1.Unicorn.Api.Pm.Controllers
                 return typeResult.ToActionResult(this, null);
             var meetingIds = typeResult.Data.Meetings?.Select(m => m.Id) ?? [];
 
-            var reult = await _meetingsService.GetByIdsAsync(meetingIds);
-            return reult.ToActionResult(
+            var result = await _meetingsService.GetByIdsAsync(meetingIds);
+            return result.ToActionResult(
                 this,
                 m => Ok(Mapper.Map<IEnumerable<Meeting>, IEnumerable<MeetingDto>>(m))
             );

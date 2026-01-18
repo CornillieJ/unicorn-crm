@@ -21,7 +21,8 @@ internal static class ServiceRegistration
         var services = builder.Services;
 
         // Register Mapper
-        MappingConfig.RegisterMappings();
+        RegisterMappers(services);
+
         // Register services
         services.AddScoped<IAuthenticationService, AuthenticationService>();
         services.AddScoped<IApiService, ApiService>();
@@ -44,7 +45,14 @@ internal static class ServiceRegistration
         services.AddScoped<ITokenService, TokenService>();
         services.AddScoped<IMeetingService, MeetingsService>();
         services.AddScoped<ILogisticProgressStatusService, LogisticProgressStatusService>();
-        services.AddScoped<ILogisticService, LogisticService>();
+        services.AddScoped<ILocationsService, LocationsService>();
+        services.AddScoped<ICountriesService, CountriesService>();
+        services.AddScoped<IProjectsService, ProjectsService>();
+    }
+
+    private static void RegisterMappers(IServiceCollection services)
+    {
+        MappingConfig.RegisterMappings();
         services.AddMapster();
         services.AddScoped<IPeopleService, PeopleService>();
     }

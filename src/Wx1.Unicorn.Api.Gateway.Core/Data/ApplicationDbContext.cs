@@ -23,6 +23,7 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
     public DbSet<MeetingAttendee> MeetingAttendees { get; set; }
     public DbSet<MeetingHost> MeetingHosts { get; set; }
     public DbSet<PersonProject> PersonProjects { get; set; }
+    public DbSet<LocationMeeting> LocationMeetings { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -52,6 +53,17 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
             .HasForeignKey(l => l.EndLocationId)
             .OnDelete(DeleteBehavior.Restrict); // No deleting of Location if Logistics exist
         #endregion Logistic
+
+
+        #region LocationMeeting (nieuw)
+        modelBuilder
+            .Entity<LocationMeeting>()
+            .HasOne(e => e.Location)
+            .WithMany(l => l.LocationMeetings)
+            .HasForeignKey(e => e.LocationId)
+            .OnDelete(DeleteBehavior.Cascade);
+        #endregion
+
 
         #region LogisticType
         modelBuilder.Entity<LogisticType>().Property(lt => lt.Name).HasMaxLength(100);
