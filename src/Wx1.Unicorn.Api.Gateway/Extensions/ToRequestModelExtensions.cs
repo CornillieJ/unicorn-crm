@@ -109,7 +109,7 @@ namespace Wx1.Unicorn.Api.Gateway.Extensions
             };
         }
 
-        // DeparmtentDto
+        // DepartmentDto
         public static IUpdateRequestModel ToRequestModel(this DepartmentDto dto)
         {
             if (dto == null)

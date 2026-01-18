@@ -44,8 +44,8 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Services
                     Number = createRequestModel.Number?.Trim(),
                     City = createRequestModel.City?.Trim(),
                     PostalCode = createRequestModel.PostalCode?.Trim(),
-                    Latitude = (double)createRequestModel.Latitude,
-                    Longitude = (double)createRequestModel.Longitude,
+                    Latitude = (double)(createRequestModel.Latitude ?? 0),
+                    Longitude = (double)(createRequestModel.Longitude ?? 0),
                     CreatedAt = DateTime.UtcNow,
                     UpdatedAt = DateTime.UtcNow,
                 };

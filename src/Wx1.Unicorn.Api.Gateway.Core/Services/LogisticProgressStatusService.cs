@@ -64,7 +64,7 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Services
                 );
 
                 if (logisticProgressStatus == null)
-                    throw new KeyNotFoundException("Security level not found");
+                    throw new KeyNotFoundException("Logistic progress status not found");
 
                 logisticProgressStatus.Name = updateRequestModel.Name?.Trim() ?? logisticProgressStatus.Name;
                 logisticProgressStatus.Description = updateRequestModel.Description?.Trim() ?? logisticProgressStatus.Description;
