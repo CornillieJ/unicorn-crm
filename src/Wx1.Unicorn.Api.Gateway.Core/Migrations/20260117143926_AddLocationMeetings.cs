@@ -8,7 +8,12 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Migrations
     public partial class AddLocationMeetings : Migration
     {
         // Eén duidelijke definitie per semantiek (geen duplicaten meer)
-        private static readonly string[] LogisticsColumns = new[] { "CreatedAt", "EndDate", "StartDate" };
+        private static readonly string[] LogisticsColumns = new[]
+        {
+            "CreatedAt",
+            "EndDate",
+            "StartDate",
+        };
         private static readonly string[] LocationsColumns = new[] { "CreatedAt", "MeetingIds" };
 
         /// <inheritdoc />
