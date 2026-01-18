@@ -46,12 +46,13 @@ internal static class ServiceRegistration
         services.AddScoped<IMeetingService, MeetingsService>();
         services.AddScoped<ILogisticProgressStatusService, LogisticProgressStatusService>();
         services.AddScoped<ILocationsService, LocationsService>();
+        services.AddScoped<ICountriesService, CountriesService>();
+        services.AddScoped<IProjectsService, ProjectsService>();
     }
 
     private static void RegisterMappers(IServiceCollection services)
     {
         MappingConfig.RegisterMappings();
         services.AddMapster();
-        services.AddScoped<ICountriesService, CountriesService>();
     }
 }
