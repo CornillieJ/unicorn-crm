@@ -12,7 +12,7 @@ using Wx1.Unicorn.Api.Crm.Core.Data;
 namespace Wx1.Unicorn.Api.Crm.Core.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20260116185303_Initial")]
+    [Migration("20260118203016_Initial")]
     partial class Initial
     {
         /// <inheritdoc />
@@ -418,43 +418,43 @@ namespace Wx1.Unicorn.Api.Crm.Core.Migrations
                         new
                         {
                             Id = new Guid("77777777-7777-7777-7777-777777777001"),
-                            CreatedAt = new DateTime(2026, 1, 16, 18, 53, 1, 998, DateTimeKind.Utc).AddTicks(9120),
+                            CreatedAt = new DateTime(2026, 1, 18, 20, 30, 15, 303, DateTimeKind.Utc).AddTicks(8895),
                             Name = "Wi-Fi"
                         },
                         new
                         {
                             Id = new Guid("77777777-7777-7777-7777-777777777002"),
-                            CreatedAt = new DateTime(2026, 1, 16, 18, 53, 1, 998, DateTimeKind.Utc).AddTicks(9122),
+                            CreatedAt = new DateTime(2026, 1, 18, 20, 30, 15, 303, DateTimeKind.Utc).AddTicks(8896),
                             Name = "Parking"
                         },
                         new
                         {
                             Id = new Guid("77777777-7777-7777-7777-777777777003"),
-                            CreatedAt = new DateTime(2026, 1, 16, 18, 53, 1, 998, DateTimeKind.Utc).AddTicks(9318),
+                            CreatedAt = new DateTime(2026, 1, 18, 20, 30, 15, 306, DateTimeKind.Utc).AddTicks(1695),
                             Name = "Ontbijt"
                         },
                         new
                         {
                             Id = new Guid("77777777-7777-7777-7777-777777777004"),
-                            CreatedAt = new DateTime(2026, 1, 16, 18, 53, 1, 998, DateTimeKind.Utc).AddTicks(9321),
+                            CreatedAt = new DateTime(2026, 1, 18, 20, 30, 15, 306, DateTimeKind.Utc).AddTicks(1706),
                             Name = "Restaurant"
                         },
                         new
                         {
                             Id = new Guid("77777777-7777-7777-7777-777777777005"),
-                            CreatedAt = new DateTime(2026, 1, 16, 18, 53, 1, 998, DateTimeKind.Utc).AddTicks(9323),
+                            CreatedAt = new DateTime(2026, 1, 18, 20, 30, 15, 306, DateTimeKind.Utc).AddTicks(1710),
                             Name = "Gym"
                         },
                         new
                         {
                             Id = new Guid("77777777-7777-7777-7777-777777777006"),
-                            CreatedAt = new DateTime(2026, 1, 16, 18, 53, 1, 998, DateTimeKind.Utc).AddTicks(9326),
+                            CreatedAt = new DateTime(2026, 1, 18, 20, 30, 15, 306, DateTimeKind.Utc).AddTicks(1713),
                             Name = "Bar"
                         },
                         new
                         {
                             Id = new Guid("77777777-7777-7777-7777-777777777008"),
-                            CreatedAt = new DateTime(2026, 1, 16, 18, 53, 1, 998, DateTimeKind.Utc).AddTicks(9328),
+                            CreatedAt = new DateTime(2026, 1, 18, 20, 30, 15, 306, DateTimeKind.Utc).AddTicks(1717),
                             Name = "Airco"
                         });
                 });
@@ -536,7 +536,7 @@ namespace Wx1.Unicorn.Api.Crm.Core.Migrations
                             LockoutEnabled = false,
                             NormalizedEmail = "ADMIN@HOWEST.BE",
                             NormalizedUserName = "ADMIN",
-                            PasswordHash = "AQAAAAIAAYagAAAAENigDAxn8QoMBVHRRWr3j46hfIXxd6KuMcZcKfWOxOHIctNfi2PeNrgMgVtxtv85BA==",
+                            PasswordHash = "AQAAAAIAAYagAAAAELricjP6CNOfXPAjkRQ3FNRBDMzxcgzrMDKIF2VF9YmLJvpiFtbnAeGfCi4omqmJbA==",
                             PhoneNumberConfirmed = false,
                             SecurityStamp = "MQJ6FFIGKZG6HDXPLT2ZKZ7RY9AK1LMN",
                             TwoFactorEnabled = false,
@@ -552,7 +552,7 @@ namespace Wx1.Unicorn.Api.Crm.Core.Migrations
                             LockoutEnabled = false,
                             NormalizedEmail = "USER@HOWEST.BE",
                             NormalizedUserName = "USER",
-                            PasswordHash = "AQAAAAIAAYagAAAAEPsAJq/eiJzyjwE2fVmmx55BC33uQwwfA27l+UOueKWT1U4e6C5HF7cMSi5BWbMmww==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEDNDVythMJhzkZ33dMOs7+s3I5tQPNgS7Sv306ht7Pby5CZqPsKqMTzzIo5I8VXCTA==",
                             PhoneNumberConfirmed = false,
                             SecurityStamp = "MQJ6FFIGKZG6HDXPLT2ZKZ7RY9AK1LMN",
                             TwoFactorEnabled = false,
@@ -588,37 +588,37 @@ namespace Wx1.Unicorn.Api.Crm.Core.Migrations
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-333333333001"),
-                            CreatedAt = new DateTime(2026, 1, 16, 18, 53, 1, 998, DateTimeKind.Utc).AddTicks(9072),
+                            CreatedAt = new DateTime(2026, 1, 18, 20, 30, 15, 303, DateTimeKind.Utc).AddTicks(8856),
                             Name = "Publiek"
                         },
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-333333333002"),
-                            CreatedAt = new DateTime(2026, 1, 16, 18, 53, 1, 998, DateTimeKind.Utc).AddTicks(9074),
+                            CreatedAt = new DateTime(2026, 1, 18, 20, 30, 15, 303, DateTimeKind.Utc).AddTicks(8857),
                             Name = "Gevoelig - niet geclassificeerd"
                         },
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-333333333003"),
-                            CreatedAt = new DateTime(2026, 1, 16, 18, 53, 1, 998, DateTimeKind.Utc).AddTicks(9076),
+                            CreatedAt = new DateTime(2026, 1, 18, 20, 30, 15, 303, DateTimeKind.Utc).AddTicks(8859),
                             Name = "Vertrouwelijk"
                         },
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-333333333004"),
-                            CreatedAt = new DateTime(2026, 1, 16, 18, 53, 1, 998, DateTimeKind.Utc).AddTicks(9077),
+                            CreatedAt = new DateTime(2026, 1, 18, 20, 30, 15, 303, DateTimeKind.Utc).AddTicks(8860),
                             Name = "Geheim"
                         },
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-333333333005"),
-                            CreatedAt = new DateTime(2026, 1, 16, 18, 53, 1, 998, DateTimeKind.Utc).AddTicks(9079),
+                            CreatedAt = new DateTime(2026, 1, 18, 20, 30, 15, 303, DateTimeKind.Utc).AddTicks(8862),
                             Name = "Zeer geheim"
                         },
                         new
                         {
                             Id = new Guid("33333333-3333-3333-3333-333333333006"),
-                            CreatedAt = new DateTime(2026, 1, 16, 18, 53, 1, 998, DateTimeKind.Utc).AddTicks(9081),
+                            CreatedAt = new DateTime(2026, 1, 18, 20, 30, 15, 303, DateTimeKind.Utc).AddTicks(8863),
                             Name = "Zeer geheim - Codewoord"
                         });
                 });
@@ -657,35 +657,35 @@ namespace Wx1.Unicorn.Api.Crm.Core.Migrations
                         {
                             Id = new Guid("11111111-1111-1111-1111-111111111001"),
                             Abbreviation = "BE",
-                            CreatedAt = new DateTime(2026, 1, 16, 18, 53, 1, 998, DateTimeKind.Utc).AddTicks(9035),
+                            CreatedAt = new DateTime(2026, 1, 18, 20, 30, 15, 303, DateTimeKind.Utc).AddTicks(8830),
                             Name = "België"
                         },
                         new
                         {
                             Id = new Guid("11111111-1111-1111-1111-111111111002"),
                             Abbreviation = "NL",
-                            CreatedAt = new DateTime(2026, 1, 16, 18, 53, 1, 998, DateTimeKind.Utc).AddTicks(9039),
+                            CreatedAt = new DateTime(2026, 1, 18, 20, 30, 15, 303, DateTimeKind.Utc).AddTicks(8836),
                             Name = "Nederland"
                         },
                         new
                         {
                             Id = new Guid("11111111-1111-1111-1111-111111111003"),
                             Abbreviation = "VK",
-                            CreatedAt = new DateTime(2026, 1, 16, 18, 53, 1, 998, DateTimeKind.Utc).AddTicks(9042),
+                            CreatedAt = new DateTime(2026, 1, 18, 20, 30, 15, 303, DateTimeKind.Utc).AddTicks(8838),
                             Name = "Verenigd Koninkrijk"
                         },
                         new
                         {
                             Id = new Guid("11111111-1111-1111-1111-111111111004"),
                             Abbreviation = "FR",
-                            CreatedAt = new DateTime(2026, 1, 16, 18, 53, 1, 998, DateTimeKind.Utc).AddTicks(9047),
+                            CreatedAt = new DateTime(2026, 1, 18, 20, 30, 15, 303, DateTimeKind.Utc).AddTicks(8840),
                             Name = "Frankrijk"
                         },
                         new
                         {
                             Id = new Guid("11111111-1111-1111-1111-111111111005"),
                             Abbreviation = "CA",
-                            CreatedAt = new DateTime(2026, 1, 16, 18, 53, 1, 998, DateTimeKind.Utc).AddTicks(9051),
+                            CreatedAt = new DateTime(2026, 1, 18, 20, 30, 15, 303, DateTimeKind.Utc).AddTicks(8843),
                             Name = "Canada"
                         });
                 });
@@ -744,7 +744,7 @@ namespace Wx1.Unicorn.Api.Crm.Core.Migrations
                         {
                             Id = new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbb001"),
                             City = "Den Haag",
-                            CreatedAt = new DateTime(2026, 1, 16, 18, 53, 1, 998, DateTimeKind.Utc).AddTicks(9568),
+                            CreatedAt = new DateTime(2026, 1, 18, 20, 30, 15, 306, DateTimeKind.Utc).AddTicks(1856),
                             Description = "SIGINT en telecominterceptie",
                             Name = "Signals Intelligence Unit",
                             Number = "12",
@@ -756,7 +756,7 @@ namespace Wx1.Unicorn.Api.Crm.Core.Migrations
                         {
                             Id = new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbb002"),
                             City = "London",
-                            CreatedAt = new DateTime(2026, 1, 16, 18, 53, 1, 998, DateTimeKind.Utc).AddTicks(9572),
+                            CreatedAt = new DateTime(2026, 1, 18, 20, 30, 15, 306, DateTimeKind.Utc).AddTicks(1866),
                             Description = "MI6 veldoperatiedbureau",
                             Name = "London Station - Ops",
                             Number = "85",
@@ -768,7 +768,7 @@ namespace Wx1.Unicorn.Api.Crm.Core.Migrations
                         {
                             Id = new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbb003"),
                             City = "Ottawa",
-                            CreatedAt = new DateTime(2026, 1, 16, 18, 53, 1, 998, DateTimeKind.Utc).AddTicks(9577),
+                            CreatedAt = new DateTime(2026, 1, 18, 20, 30, 15, 306, DateTimeKind.Utc).AddTicks(1874),
                             Description = "Computer bescherming",
                             Name = "Cyber security",
                             Number = "1625",
@@ -780,7 +780,7 @@ namespace Wx1.Unicorn.Api.Crm.Core.Migrations
                         {
                             Id = new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbb004"),
                             City = "Parijs",
-                            CreatedAt = new DateTime(2026, 1, 16, 18, 53, 1, 998, DateTimeKind.Utc).AddTicks(9583),
+                            CreatedAt = new DateTime(2026, 1, 18, 20, 30, 15, 306, DateTimeKind.Utc).AddTicks(1881),
                             Description = "Anti terrorisme afdeling",
                             Name = "Anti terrorisme",
                             Number = "84",
@@ -792,7 +792,7 @@ namespace Wx1.Unicorn.Api.Crm.Core.Migrations
                         {
                             Id = new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbb005"),
                             City = "Neuilly-sur-Seine",
-                            CreatedAt = new DateTime(2026, 1, 16, 18, 53, 1, 998, DateTimeKind.Utc).AddTicks(9589),
+                            CreatedAt = new DateTime(2026, 1, 18, 20, 30, 15, 306, DateTimeKind.Utc).AddTicks(1888),
                             Description = "Afdeling voor innovatie, advies en wetenschappelijke oplossingen",
                             Name = "Science and Technology Organization",
                             Number = "25",
@@ -804,7 +804,7 @@ namespace Wx1.Unicorn.Api.Crm.Core.Migrations
                         {
                             Id = new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbb006"),
                             City = "Casteau",
-                            CreatedAt = new DateTime(2026, 1, 16, 18, 53, 1, 998, DateTimeKind.Utc).AddTicks(9593),
+                            CreatedAt = new DateTime(2026, 1, 18, 20, 30, 15, 306, DateTimeKind.Utc).AddTicks(1895),
                             Description = "Planning en uitvoeringsbureau militaire operaties",
                             Name = "Allied Command Operations",
                             Number = "",
@@ -865,7 +865,7 @@ namespace Wx1.Unicorn.Api.Crm.Core.Migrations
                         {
                             Id = new Guid("eeeeeeee-eeee-eeee-eeee-eeeeeeeeee01"),
                             ContentType = "image/jpeg",
-                            CreatedAt = new DateTime(2026, 1, 16, 18, 53, 1, 998, DateTimeKind.Utc).AddTicks(9729),
+                            CreatedAt = new DateTime(2026, 1, 18, 20, 30, 15, 306, DateTimeKind.Utc).AddTicks(2313),
                             Description = "Niels his passport",
                             DocumentUrl = "https://upload.wikimedia.org/wikipedia/commons/9/90/Belgian_Passport_2008_cover.jpg",
                             Name = "Passport",
@@ -876,7 +876,7 @@ namespace Wx1.Unicorn.Api.Crm.Core.Migrations
                         {
                             Id = new Guid("eeeeeeee-eeee-eeee-eeee-eeeeeeeeee02"),
                             ContentType = "image/jpeg",
-                            CreatedAt = new DateTime(2026, 1, 16, 18, 53, 1, 998, DateTimeKind.Utc).AddTicks(9733),
+                            CreatedAt = new DateTime(2026, 1, 18, 20, 30, 15, 306, DateTimeKind.Utc).AddTicks(2321),
                             Description = "Niels his ID card",
                             DocumentUrl = "https://m.media-amazon.com/images/I/61GpRdshKCL._AC_UF894,1000_QL80_.jpg",
                             Name = "id-card",
@@ -917,35 +917,35 @@ namespace Wx1.Unicorn.Api.Crm.Core.Migrations
                         new
                         {
                             Id = new Guid("44444444-4444-4444-4444-444444444001"),
-                            CreatedAt = new DateTime(2026, 1, 16, 18, 53, 1, 998, DateTimeKind.Utc).AddTicks(9088),
+                            CreatedAt = new DateTime(2026, 1, 18, 20, 30, 15, 303, DateTimeKind.Utc).AddTicks(8868),
                             Description = "Passport",
                             Name = "Passport"
                         },
                         new
                         {
                             Id = new Guid("44444444-4444-4444-4444-444444444002"),
-                            CreatedAt = new DateTime(2026, 1, 16, 18, 53, 1, 998, DateTimeKind.Utc).AddTicks(9089),
+                            CreatedAt = new DateTime(2026, 1, 18, 20, 30, 15, 303, DateTimeKind.Utc).AddTicks(8869),
                             Description = "Identiteitskaart",
                             Name = "Identiteitskaart"
                         },
                         new
                         {
                             Id = new Guid("44444444-4444-4444-4444-444444444003"),
-                            CreatedAt = new DateTime(2026, 1, 16, 18, 53, 1, 998, DateTimeKind.Utc).AddTicks(9091),
+                            CreatedAt = new DateTime(2026, 1, 18, 20, 30, 15, 303, DateTimeKind.Utc).AddTicks(8870),
                             Description = "Rijbewijs",
                             Name = "Rijbewijs"
                         },
                         new
                         {
                             Id = new Guid("44444444-4444-4444-4444-444444444004"),
-                            CreatedAt = new DateTime(2026, 1, 16, 18, 53, 1, 998, DateTimeKind.Utc).AddTicks(9093),
+                            CreatedAt = new DateTime(2026, 1, 18, 20, 30, 15, 303, DateTimeKind.Utc).AddTicks(8872),
                             Description = "Bewijs van veiligheidsmachtiging",
                             Name = "Certificaat van veiligheidsmachtiging"
                         },
                         new
                         {
                             Id = new Guid("44444444-4444-4444-4444-444444444005"),
-                            CreatedAt = new DateTime(2026, 1, 16, 18, 53, 1, 998, DateTimeKind.Utc).AddTicks(9095),
+                            CreatedAt = new DateTime(2026, 1, 18, 20, 30, 15, 303, DateTimeKind.Utc).AddTicks(8873),
                             Description = "Contract",
                             Name = "Werknemers contract"
                         });
@@ -999,7 +999,7 @@ namespace Wx1.Unicorn.Api.Crm.Core.Migrations
                         new
                         {
                             Id = new Guid("ffffffff-ffff-ffff-ffff-ffffffffff01"),
-                            CreatedAt = new DateTime(2026, 1, 16, 18, 53, 1, 998, DateTimeKind.Utc).AddTicks(9742),
+                            CreatedAt = new DateTime(2026, 1, 18, 20, 30, 15, 306, DateTimeKind.Utc).AddTicks(2340),
                             Description = "Joined IT department",
                             EndDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             HistoryTypeId = new Guid("55555555-5555-5555-5555-555555555001"),
@@ -1010,7 +1010,7 @@ namespace Wx1.Unicorn.Api.Crm.Core.Migrations
                         new
                         {
                             Id = new Guid("ffffffff-ffff-ffff-ffff-ffffffffff02"),
-                            CreatedAt = new DateTime(2026, 1, 16, 18, 53, 1, 998, DateTimeKind.Utc).AddTicks(9750),
+                            CreatedAt = new DateTime(2026, 1, 18, 20, 30, 15, 306, DateTimeKind.Utc).AddTicks(2350),
                             Description = "Graduated with honors",
                             EndDate = new DateTime(2020, 6, 30, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             HistoryTypeId = new Guid("55555555-5555-5555-5555-555555555002"),
@@ -1021,7 +1021,7 @@ namespace Wx1.Unicorn.Api.Crm.Core.Migrations
                         new
                         {
                             Id = new Guid("ffffffff-ffff-ffff-ffff-ffffffffff03"),
-                            CreatedAt = new DateTime(2026, 1, 16, 18, 53, 1, 998, DateTimeKind.Utc).AddTicks(9755),
+                            CreatedAt = new DateTime(2026, 1, 18, 20, 30, 15, 306, DateTimeKind.Utc).AddTicks(2359),
                             Description = "Training for first aid in offices",
                             EndDate = new DateTime(2025, 9, 30, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             HistoryTypeId = new Guid("55555555-5555-5555-5555-555555555003"),
@@ -1063,21 +1063,21 @@ namespace Wx1.Unicorn.Api.Crm.Core.Migrations
                         new
                         {
                             Id = new Guid("55555555-5555-5555-5555-555555555001"),
-                            CreatedAt = new DateTime(2026, 1, 16, 18, 53, 1, 998, DateTimeKind.Utc).AddTicks(9099),
+                            CreatedAt = new DateTime(2026, 1, 18, 20, 30, 15, 303, DateTimeKind.Utc).AddTicks(8877),
                             Description = "overzicht van vorige werkervaringen",
                             Name = "Cirriculum vitae"
                         },
                         new
                         {
                             Id = new Guid("55555555-5555-5555-5555-555555555002"),
-                            CreatedAt = new DateTime(2026, 1, 16, 18, 53, 1, 998, DateTimeKind.Utc).AddTicks(9101),
+                            CreatedAt = new DateTime(2026, 1, 18, 20, 30, 15, 303, DateTimeKind.Utc).AddTicks(8878),
                             Description = "Diploma van de gevolgde opleiding",
                             Name = "Diploma"
                         },
                         new
                         {
                             Id = new Guid("55555555-5555-5555-5555-555555555003"),
-                            CreatedAt = new DateTime(2026, 1, 16, 18, 53, 1, 998, DateTimeKind.Utc).AddTicks(9103),
+                            CreatedAt = new DateTime(2026, 1, 18, 20, 30, 15, 303, DateTimeKind.Utc).AddTicks(8880),
                             Description = "Bewijs van de gevolgde training",
                             Name = "Training"
                         });
@@ -1122,7 +1122,7 @@ namespace Wx1.Unicorn.Api.Crm.Core.Migrations
                         {
                             Id = new Guid("10101010-1010-1010-1010-101010101001"),
                             Content = "Werk ervaring",
-                            CreatedAt = new DateTime(2026, 1, 16, 18, 53, 1, 998, DateTimeKind.Utc).AddTicks(9760),
+                            CreatedAt = new DateTime(2026, 1, 18, 20, 30, 15, 306, DateTimeKind.Utc).AddTicks(2370),
                             PersonId = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc01"),
                             TypeId = new Guid("66666666-6666-6666-6666-666666666001")
                         },
@@ -1130,7 +1130,7 @@ namespace Wx1.Unicorn.Api.Crm.Core.Migrations
                         {
                             Id = new Guid("10101010-1010-1010-1010-101010101002"),
                             Content = "Behaald diploma industrieel ingenieur bouwkunde",
-                            CreatedAt = new DateTime(2026, 1, 16, 18, 53, 1, 998, DateTimeKind.Utc).AddTicks(9763),
+                            CreatedAt = new DateTime(2026, 1, 18, 20, 30, 15, 306, DateTimeKind.Utc).AddTicks(2377),
                             PersonId = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc01"),
                             TypeId = new Guid("66666666-6666-6666-6666-666666666002")
                         },
@@ -1138,7 +1138,7 @@ namespace Wx1.Unicorn.Api.Crm.Core.Migrations
                         {
                             Id = new Guid("10101010-1010-1010-1010-101010101003"),
                             Content = "Werk ervaring",
-                            CreatedAt = new DateTime(2026, 1, 16, 18, 53, 1, 998, DateTimeKind.Utc).AddTicks(9767),
+                            CreatedAt = new DateTime(2026, 1, 18, 20, 30, 15, 306, DateTimeKind.Utc).AddTicks(2385),
                             PersonId = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc02"),
                             TypeId = new Guid("66666666-6666-6666-6666-666666666001")
                         },
@@ -1146,7 +1146,7 @@ namespace Wx1.Unicorn.Api.Crm.Core.Migrations
                         {
                             Id = new Guid("10101010-1010-1010-1010-101010101004"),
                             Content = "Certificaat van de gevolgde opleiding cybersecurity",
-                            CreatedAt = new DateTime(2026, 1, 16, 18, 53, 1, 998, DateTimeKind.Utc).AddTicks(9771),
+                            CreatedAt = new DateTime(2026, 1, 18, 20, 30, 15, 306, DateTimeKind.Utc).AddTicks(2391),
                             PersonId = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc02"),
                             TypeId = new Guid("66666666-6666-6666-6666-666666666003")
                         });
@@ -1184,28 +1184,28 @@ namespace Wx1.Unicorn.Api.Crm.Core.Migrations
                         new
                         {
                             Id = new Guid("66666666-6666-6666-6666-666666666001"),
-                            CreatedAt = new DateTime(2026, 1, 16, 18, 53, 1, 998, DateTimeKind.Utc).AddTicks(9106),
+                            CreatedAt = new DateTime(2026, 1, 18, 20, 30, 15, 303, DateTimeKind.Utc).AddTicks(8886),
                             Description = "Algemene notitie",
                             Name = "Notitie"
                         },
                         new
                         {
                             Id = new Guid("66666666-6666-6666-6666-666666666002"),
-                            CreatedAt = new DateTime(2026, 1, 16, 18, 53, 1, 998, DateTimeKind.Utc).AddTicks(9110),
+                            CreatedAt = new DateTime(2026, 1, 18, 20, 30, 15, 303, DateTimeKind.Utc).AddTicks(8888),
                             Description = "Risico gerelateerde informatie",
                             Name = "Risico"
                         },
                         new
                         {
                             Id = new Guid("66666666-6666-6666-6666-666666666003"),
-                            CreatedAt = new DateTime(2026, 1, 16, 18, 53, 1, 998, DateTimeKind.Utc).AddTicks(9113),
+                            CreatedAt = new DateTime(2026, 1, 18, 20, 30, 15, 303, DateTimeKind.Utc).AddTicks(8889),
                             Description = "Voorkeuren",
                             Name = "Voorkeur"
                         },
                         new
                         {
                             Id = new Guid("66666666-6666-6666-6666-666666666004"),
-                            CreatedAt = new DateTime(2026, 1, 16, 18, 53, 1, 998, DateTimeKind.Utc).AddTicks(9116),
+                            CreatedAt = new DateTime(2026, 1, 18, 20, 30, 15, 303, DateTimeKind.Utc).AddTicks(8891),
                             Description = "Allergieën",
                             Name = "Allergie"
                         });
@@ -1239,19 +1239,19 @@ namespace Wx1.Unicorn.Api.Crm.Core.Migrations
                         new
                         {
                             Id = new Guid("12121212-1212-1212-1212-121212121201"),
-                            CreatedAt = new DateTime(2026, 1, 16, 18, 53, 1, 998, DateTimeKind.Utc).AddTicks(9776),
+                            CreatedAt = new DateTime(2026, 1, 18, 20, 30, 15, 306, DateTimeKind.Utc).AddTicks(2398),
                             Plate = "1-ABC-123"
                         },
                         new
                         {
                             Id = new Guid("12121212-1212-1212-1212-121212121202"),
-                            CreatedAt = new DateTime(2026, 1, 16, 18, 53, 1, 998, DateTimeKind.Utc).AddTicks(9778),
+                            CreatedAt = new DateTime(2026, 1, 18, 20, 30, 15, 306, DateTimeKind.Utc).AddTicks(2402),
                             Plate = "2-XYZ-789"
                         },
                         new
                         {
                             Id = new Guid("12121212-1212-1212-1212-121212121203"),
-                            CreatedAt = new DateTime(2026, 1, 16, 18, 53, 1, 998, DateTimeKind.Utc).AddTicks(9780),
+                            CreatedAt = new DateTime(2026, 1, 18, 20, 30, 15, 306, DateTimeKind.Utc).AddTicks(2405),
                             Plate = "2-HHA-413"
                         });
                 });
@@ -1299,7 +1299,7 @@ namespace Wx1.Unicorn.Api.Crm.Core.Migrations
                         {
                             Id = new Guid("99999999-9999-9999-9999-999999999001"),
                             CountryId = new Guid("11111111-1111-1111-1111-111111111002"),
-                            CreatedAt = new DateTime(2026, 1, 16, 18, 53, 1, 998, DateTimeKind.Utc).AddTicks(9351),
+                            CreatedAt = new DateTime(2026, 1, 18, 20, 30, 15, 306, DateTimeKind.Utc).AddTicks(1752),
                             Description = "Britse buitenlandse inlichtingendienst",
                             Name = "MI6",
                             TypeId = new Guid("22222222-2222-2222-2222-222222222002")
@@ -1308,7 +1308,7 @@ namespace Wx1.Unicorn.Api.Crm.Core.Migrations
                         {
                             Id = new Guid("99999999-9999-9999-9999-999999999002"),
                             CountryId = new Guid("11111111-1111-1111-1111-111111111005"),
-                            CreatedAt = new DateTime(2026, 1, 16, 18, 53, 1, 998, DateTimeKind.Utc).AddTicks(9355),
+                            CreatedAt = new DateTime(2026, 1, 18, 20, 30, 15, 306, DateTimeKind.Utc).AddTicks(1760),
                             Description = "Canadese signals intelligence en cyber-defensie",
                             Name = "CSE",
                             TypeId = new Guid("22222222-2222-2222-2222-222222222002")
@@ -1317,7 +1317,7 @@ namespace Wx1.Unicorn.Api.Crm.Core.Migrations
                         {
                             Id = new Guid("99999999-9999-9999-9999-999999999003"),
                             CountryId = new Guid("11111111-1111-1111-1111-111111111004"),
-                            CreatedAt = new DateTime(2026, 1, 16, 18, 53, 1, 998, DateTimeKind.Utc).AddTicks(9358),
+                            CreatedAt = new DateTime(2026, 1, 18, 20, 30, 15, 306, DateTimeKind.Utc).AddTicks(1768),
                             Description = "Franse binnenlandse veiligheidsdienst",
                             Name = "DGSI",
                             TypeId = new Guid("22222222-2222-2222-2222-222222222001")
@@ -1326,7 +1326,7 @@ namespace Wx1.Unicorn.Api.Crm.Core.Migrations
                         {
                             Id = new Guid("99999999-9999-9999-9999-999999999004"),
                             CountryId = new Guid("11111111-1111-1111-1111-111111111002"),
-                            CreatedAt = new DateTime(2026, 1, 16, 18, 53, 1, 998, DateTimeKind.Utc).AddTicks(9361),
+                            CreatedAt = new DateTime(2026, 1, 18, 20, 30, 15, 306, DateTimeKind.Utc).AddTicks(1776),
                             Description = "Nederlandse militaire inlichtingen- en veiligheidsdienst",
                             Name = "MIVD",
                             TypeId = new Guid("22222222-2222-2222-2222-222222222002")
@@ -1334,7 +1334,7 @@ namespace Wx1.Unicorn.Api.Crm.Core.Migrations
                         new
                         {
                             Id = new Guid("99999999-9999-9999-9999-999999999005"),
-                            CreatedAt = new DateTime(2026, 1, 16, 18, 53, 1, 998, DateTimeKind.Utc).AddTicks(9364),
+                            CreatedAt = new DateTime(2026, 1, 18, 20, 30, 15, 306, DateTimeKind.Utc).AddTicks(1781),
                             Description = "Internationaal liaisonkantoor voor coördinatie met NAVO-partners",
                             Name = "NATO",
                             TypeId = new Guid("22222222-2222-2222-2222-222222222003")
@@ -1373,28 +1373,28 @@ namespace Wx1.Unicorn.Api.Crm.Core.Migrations
                         new
                         {
                             Id = new Guid("22222222-2222-2222-2222-222222222001"),
-                            CreatedAt = new DateTime(2026, 1, 16, 18, 53, 1, 998, DateTimeKind.Utc).AddTicks(9058),
+                            CreatedAt = new DateTime(2026, 1, 18, 20, 30, 15, 303, DateTimeKind.Utc).AddTicks(8849),
                             Description = "Nationaal defensie/leger",
                             Name = "Defensie"
                         },
                         new
                         {
                             Id = new Guid("22222222-2222-2222-2222-222222222002"),
-                            CreatedAt = new DateTime(2026, 1, 16, 18, 53, 1, 998, DateTimeKind.Utc).AddTicks(9059),
+                            CreatedAt = new DateTime(2026, 1, 18, 20, 30, 15, 303, DateTimeKind.Utc).AddTicks(8850),
                             Description = "Inlichtingen- en veiligheidsdienst",
                             Name = "Inlichtingendienst"
                         },
                         new
                         {
                             Id = new Guid("22222222-2222-2222-2222-222222222003"),
-                            CreatedAt = new DateTime(2026, 1, 16, 18, 53, 1, 998, DateTimeKind.Utc).AddTicks(9061),
+                            CreatedAt = new DateTime(2026, 1, 18, 20, 30, 15, 303, DateTimeKind.Utc).AddTicks(8851),
                             Description = "Buitenlandse partnerorganisatie",
                             Name = "Internationale partner"
                         },
                         new
                         {
                             Id = new Guid("22222222-2222-2222-2222-222222222004"),
-                            CreatedAt = new DateTime(2026, 1, 16, 18, 53, 1, 998, DateTimeKind.Utc).AddTicks(9063),
+                            CreatedAt = new DateTime(2026, 1, 18, 20, 30, 15, 303, DateTimeKind.Utc).AddTicks(8853),
                             Description = "Externe leverancier of contractant",
                             Name = "Dienstverlener"
                         });
@@ -1483,7 +1483,7 @@ namespace Wx1.Unicorn.Api.Crm.Core.Migrations
                             City = "Ledeberg",
                             ClearanceLevelId = new Guid("33333333-3333-3333-3333-333333333002"),
                             CountryId = new Guid("11111111-1111-1111-1111-111111111004"),
-                            CreatedAt = new DateTime(2026, 1, 16, 18, 53, 1, 998, DateTimeKind.Utc).AddTicks(9636),
+                            CreatedAt = new DateTime(2026, 1, 18, 20, 30, 15, 306, DateTimeKind.Utc).AddTicks(1946),
                             DepartmentId = new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbb005"),
                             Email = "Niels.VANNIEUWENBORGH@student.howest.be",
                             FirstName = "Niels",
@@ -1499,7 +1499,7 @@ namespace Wx1.Unicorn.Api.Crm.Core.Migrations
                             Id = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc02"),
                             ClearanceLevelId = new Guid("33333333-3333-3333-3333-333333333006"),
                             CountryId = new Guid("11111111-1111-1111-1111-111111111003"),
-                            CreatedAt = new DateTime(2026, 1, 16, 18, 53, 1, 998, DateTimeKind.Utc).AddTicks(9644),
+                            CreatedAt = new DateTime(2026, 1, 18, 20, 30, 15, 306, DateTimeKind.Utc).AddTicks(1963),
                             DepartmentId = new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbb002"),
                             Email = "Jeffrey.CORNILLIE@student.howest.be",
                             FirstName = "Jeffrey",
@@ -1510,7 +1510,7 @@ namespace Wx1.Unicorn.Api.Crm.Core.Migrations
                             Id = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc03"),
                             ClearanceLevelId = new Guid("33333333-3333-3333-3333-333333333005"),
                             CountryId = new Guid("11111111-1111-1111-1111-111111111002"),
-                            CreatedAt = new DateTime(2026, 1, 16, 18, 53, 1, 998, DateTimeKind.Utc).AddTicks(9653),
+                            CreatedAt = new DateTime(2026, 1, 18, 20, 30, 15, 306, DateTimeKind.Utc).AddTicks(2200),
                             DepartmentId = new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbb001"),
                             Email = "Arne.HALLEZ@student.howest.be",
                             FirstName = "Arne",
@@ -1521,7 +1521,7 @@ namespace Wx1.Unicorn.Api.Crm.Core.Migrations
                             Id = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc04"),
                             ClearanceLevelId = new Guid("33333333-3333-3333-3333-333333333004"),
                             CountryId = new Guid("11111111-1111-1111-1111-111111111005"),
-                            CreatedAt = new DateTime(2026, 1, 16, 18, 53, 1, 998, DateTimeKind.Utc).AddTicks(9661),
+                            CreatedAt = new DateTime(2026, 1, 18, 20, 30, 15, 306, DateTimeKind.Utc).AddTicks(2214),
                             DepartmentId = new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbb003"),
                             Email = "Marlies.MAENHOUT@student.howest.be",
                             FirstName = "Marlies",
@@ -1532,7 +1532,7 @@ namespace Wx1.Unicorn.Api.Crm.Core.Migrations
                             Id = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc05"),
                             ClearanceLevelId = new Guid("33333333-3333-3333-3333-333333333003"),
                             CountryId = new Guid("11111111-1111-1111-1111-111111111001"),
-                            CreatedAt = new DateTime(2026, 1, 16, 18, 53, 1, 998, DateTimeKind.Utc).AddTicks(9668),
+                            CreatedAt = new DateTime(2026, 1, 18, 20, 30, 15, 306, DateTimeKind.Utc).AddTicks(2230),
                             DepartmentId = new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbb006"),
                             Email = "Cedric.VANWYNSBERGHE@student.howest.be",
                             FirstName = "Cédric",
@@ -1544,7 +1544,7 @@ namespace Wx1.Unicorn.Api.Crm.Core.Migrations
                             City = "Brugge",
                             ClearanceLevelId = new Guid("33333333-3333-3333-3333-333333333001"),
                             CountryId = new Guid("11111111-1111-1111-1111-111111111004"),
-                            CreatedAt = new DateTime(2026, 1, 16, 18, 53, 1, 998, DateTimeKind.Utc).AddTicks(9696),
+                            CreatedAt = new DateTime(2026, 1, 18, 20, 30, 15, 306, DateTimeKind.Utc).AddTicks(2255),
                             DepartmentId = new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbb005"),
                             Email = "jan.jansen@example.com",
                             FirstName = "Jan",
@@ -1606,7 +1606,7 @@ namespace Wx1.Unicorn.Api.Crm.Core.Migrations
                         new
                         {
                             Id = new Guid("dddddddd-dddd-dddd-dddd-dddddddddd01"),
-                            CreatedAt = new DateTime(2026, 1, 16, 18, 53, 1, 998, DateTimeKind.Utc).AddTicks(9705),
+                            CreatedAt = new DateTime(2026, 1, 18, 20, 30, 15, 306, DateTimeKind.Utc).AddTicks(2269),
                             DepartmentId = new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbb005"),
                             EmailAddress = "helpdesk@unicorn.gov",
                             Mobile = "+32 470 11 22 33",
@@ -1617,7 +1617,7 @@ namespace Wx1.Unicorn.Api.Crm.Core.Migrations
                         new
                         {
                             Id = new Guid("dddddddd-dddd-dddd-dddd-dddddddddd02"),
-                            CreatedAt = new DateTime(2026, 1, 16, 18, 53, 1, 998, DateTimeKind.Utc).AddTicks(9709),
+                            CreatedAt = new DateTime(2026, 1, 18, 20, 30, 15, 306, DateTimeKind.Utc).AddTicks(2276),
                             DepartmentId = new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbb001"),
                             EmailAddress = "hr@unicorn.corp",
                             Mobile = "+31 6 11 22 33 44",
@@ -1627,7 +1627,7 @@ namespace Wx1.Unicorn.Api.Crm.Core.Migrations
                         new
                         {
                             Id = new Guid("dddddddd-dddd-dddd-dddd-dddddddddd03"),
-                            CreatedAt = new DateTime(2026, 1, 16, 18, 53, 1, 998, DateTimeKind.Utc).AddTicks(9713),
+                            CreatedAt = new DateTime(2026, 1, 18, 20, 30, 15, 306, DateTimeKind.Utc).AddTicks(2284),
                             DepartmentId = new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbb002"),
                             EmailAddress = "intel@mi6.gov.uk",
                             Name = "Intelligence",
@@ -1636,7 +1636,7 @@ namespace Wx1.Unicorn.Api.Crm.Core.Migrations
                         new
                         {
                             Id = new Guid("dddddddd-dddd-dddd-dddd-dddddddddd04"),
-                            CreatedAt = new DateTime(2026, 1, 16, 18, 53, 1, 998, DateTimeKind.Utc).AddTicks(9716),
+                            CreatedAt = new DateTime(2026, 1, 18, 20, 30, 15, 306, DateTimeKind.Utc).AddTicks(2289),
                             DepartmentId = new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbb003"),
                             EmailAddress = "hr@cse.com",
                             Name = "HR Support"
@@ -1644,7 +1644,7 @@ namespace Wx1.Unicorn.Api.Crm.Core.Migrations
                         new
                         {
                             Id = new Guid("dddddddd-dddd-dddd-dddd-dddddddddd05"),
-                            CreatedAt = new DateTime(2026, 1, 16, 18, 53, 1, 998, DateTimeKind.Utc).AddTicks(9719),
+                            CreatedAt = new DateTime(2026, 1, 18, 20, 30, 15, 306, DateTimeKind.Utc).AddTicks(2295),
                             DepartmentId = new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbb004"),
                             EmailAddress = "hr@dgsi.fr",
                             Name = "HR Support"
@@ -1652,7 +1652,7 @@ namespace Wx1.Unicorn.Api.Crm.Core.Migrations
                         new
                         {
                             Id = new Guid("dddddddd-dddd-dddd-dddd-dddddddddd06"),
-                            CreatedAt = new DateTime(2026, 1, 16, 18, 53, 1, 998, DateTimeKind.Utc).AddTicks(9722),
+                            CreatedAt = new DateTime(2026, 1, 18, 20, 30, 15, 306, DateTimeKind.Utc).AddTicks(2300),
                             DepartmentId = new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbb006"),
                             EmailAddress = "hr@allied-dep.nato",
                             Name = "HR Support"
@@ -1687,25 +1687,25 @@ namespace Wx1.Unicorn.Api.Crm.Core.Migrations
                         new
                         {
                             Id = new Guid("88888888-8888-8888-8888-888888888001"),
-                            CreatedAt = new DateTime(2026, 1, 16, 18, 53, 1, 998, DateTimeKind.Utc).AddTicks(9334),
+                            CreatedAt = new DateTime(2026, 1, 18, 20, 30, 15, 306, DateTimeKind.Utc).AddTicks(1726),
                             Title = "Analist"
                         },
                         new
                         {
                             Id = new Guid("88888888-8888-8888-8888-888888888002"),
-                            CreatedAt = new DateTime(2026, 1, 16, 18, 53, 1, 998, DateTimeKind.Utc).AddTicks(9336),
+                            CreatedAt = new DateTime(2026, 1, 18, 20, 30, 15, 306, DateTimeKind.Utc).AddTicks(1730),
                             Title = "Voorzitter"
                         },
                         new
                         {
                             Id = new Guid("88888888-8888-8888-8888-888888888003"),
-                            CreatedAt = new DateTime(2026, 1, 16, 18, 53, 1, 998, DateTimeKind.Utc).AddTicks(9338),
+                            CreatedAt = new DateTime(2026, 1, 18, 20, 30, 15, 306, DateTimeKind.Utc).AddTicks(1734),
                             Title = "Notulist"
                         },
                         new
                         {
                             Id = new Guid("88888888-8888-8888-8888-888888888004"),
-                            CreatedAt = new DateTime(2026, 1, 16, 18, 53, 1, 998, DateTimeKind.Utc).AddTicks(9340),
+                            CreatedAt = new DateTime(2026, 1, 18, 20, 30, 15, 306, DateTimeKind.Utc).AddTicks(1738),
                             Title = "Deelnemer"
                         });
                 });
@@ -1748,70 +1748,70 @@ namespace Wx1.Unicorn.Api.Crm.Core.Migrations
                         new
                         {
                             Id = new Guid("13131313-1313-1313-1313-131313131301"),
-                            CreatedAt = new DateTime(2026, 1, 16, 18, 53, 1, 998, DateTimeKind.Utc).AddTicks(9787),
+                            CreatedAt = new DateTime(2026, 1, 18, 20, 30, 15, 306, DateTimeKind.Utc).AddTicks(2416),
                             Person1Id = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc01"),
                             Person2Id = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc02")
                         },
                         new
                         {
                             Id = new Guid("13131313-1313-1313-1313-131313131302"),
-                            CreatedAt = new DateTime(2026, 1, 16, 18, 53, 1, 998, DateTimeKind.Utc).AddTicks(9790),
+                            CreatedAt = new DateTime(2026, 1, 18, 20, 30, 15, 306, DateTimeKind.Utc).AddTicks(2422),
                             Person1Id = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc01"),
                             Person2Id = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc03")
                         },
                         new
                         {
                             Id = new Guid("13131313-1313-1313-1313-131313131303"),
-                            CreatedAt = new DateTime(2026, 1, 16, 18, 53, 1, 998, DateTimeKind.Utc).AddTicks(9793),
+                            CreatedAt = new DateTime(2026, 1, 18, 20, 30, 15, 306, DateTimeKind.Utc).AddTicks(2428),
                             Person1Id = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc01"),
                             Person2Id = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc04")
                         },
                         new
                         {
                             Id = new Guid("13131313-1313-1313-1313-131313131304"),
-                            CreatedAt = new DateTime(2026, 1, 16, 18, 53, 1, 998, DateTimeKind.Utc).AddTicks(9795),
+                            CreatedAt = new DateTime(2026, 1, 18, 20, 30, 15, 306, DateTimeKind.Utc).AddTicks(2434),
                             Person1Id = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc01"),
                             Person2Id = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc05")
                         },
                         new
                         {
                             Id = new Guid("13131313-1313-1313-1313-131313131305"),
-                            CreatedAt = new DateTime(2026, 1, 16, 18, 53, 1, 998, DateTimeKind.Utc).AddTicks(9798),
+                            CreatedAt = new DateTime(2026, 1, 18, 20, 30, 15, 306, DateTimeKind.Utc).AddTicks(2440),
                             Person1Id = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc02"),
                             Person2Id = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc03")
                         },
                         new
                         {
                             Id = new Guid("13131313-1313-1313-1313-131313131306"),
-                            CreatedAt = new DateTime(2026, 1, 16, 18, 53, 1, 998, DateTimeKind.Utc).AddTicks(9801),
+                            CreatedAt = new DateTime(2026, 1, 18, 20, 30, 15, 306, DateTimeKind.Utc).AddTicks(2446),
                             Person1Id = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc02"),
                             Person2Id = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc04")
                         },
                         new
                         {
                             Id = new Guid("13131313-1313-1313-1313-131313131307"),
-                            CreatedAt = new DateTime(2026, 1, 16, 18, 53, 1, 998, DateTimeKind.Utc).AddTicks(9804),
+                            CreatedAt = new DateTime(2026, 1, 18, 20, 30, 15, 306, DateTimeKind.Utc).AddTicks(2452),
                             Person1Id = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc02"),
                             Person2Id = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc05")
                         },
                         new
                         {
                             Id = new Guid("13131313-1313-1313-1313-131313131308"),
-                            CreatedAt = new DateTime(2026, 1, 16, 18, 53, 1, 998, DateTimeKind.Utc).AddTicks(9807),
+                            CreatedAt = new DateTime(2026, 1, 18, 20, 30, 15, 306, DateTimeKind.Utc).AddTicks(2459),
                             Person1Id = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc03"),
                             Person2Id = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc04")
                         },
                         new
                         {
                             Id = new Guid("13131313-1313-1313-1313-131313131309"),
-                            CreatedAt = new DateTime(2026, 1, 16, 18, 53, 1, 998, DateTimeKind.Utc).AddTicks(9809),
+                            CreatedAt = new DateTime(2026, 1, 18, 20, 30, 15, 306, DateTimeKind.Utc).AddTicks(2465),
                             Person1Id = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc03"),
                             Person2Id = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc05")
                         },
                         new
                         {
                             Id = new Guid("13131313-1313-1313-1313-131313131310"),
-                            CreatedAt = new DateTime(2026, 1, 16, 18, 53, 1, 998, DateTimeKind.Utc).AddTicks(9812),
+                            CreatedAt = new DateTime(2026, 1, 18, 20, 30, 15, 306, DateTimeKind.Utc).AddTicks(2471),
                             Person1Id = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc04"),
                             Person2Id = new Guid("cccccccc-cccc-cccc-cccc-cccccccccc05")
                         });
@@ -1868,7 +1868,7 @@ namespace Wx1.Unicorn.Api.Crm.Core.Migrations
                             Id = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaa001"),
                             City = "Brussels",
                             CountryId = new Guid("11111111-1111-1111-1111-111111111001"),
-                            CreatedAt = new DateTime(2026, 1, 16, 18, 53, 1, 998, DateTimeKind.Utc).AddTicks(9371),
+                            CreatedAt = new DateTime(2026, 1, 18, 20, 30, 15, 306, DateTimeKind.Utc).AddTicks(1794),
                             Name = "Radisson Collection Grand Place Brussels",
                             Number = "47",
                             PostalCode = "1000",
@@ -1879,7 +1879,7 @@ namespace Wx1.Unicorn.Api.Crm.Core.Migrations
                             Id = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaa002"),
                             City = "Brussels",
                             CountryId = new Guid("11111111-1111-1111-1111-111111111001"),
-                            CreatedAt = new DateTime(2026, 1, 16, 18, 53, 1, 998, DateTimeKind.Utc).AddTicks(9374),
+                            CreatedAt = new DateTime(2026, 1, 18, 20, 30, 15, 306, DateTimeKind.Utc).AddTicks(1801),
                             Name = "Hotel Le Plaza Brussels",
                             Number = "118",
                             PostalCode = "1000",
@@ -1890,7 +1890,7 @@ namespace Wx1.Unicorn.Api.Crm.Core.Migrations
                             Id = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaa003"),
                             City = "Brussels",
                             CountryId = new Guid("11111111-1111-1111-1111-111111111001"),
-                            CreatedAt = new DateTime(2026, 1, 16, 18, 53, 1, 998, DateTimeKind.Utc).AddTicks(9377),
+                            CreatedAt = new DateTime(2026, 1, 18, 20, 30, 15, 306, DateTimeKind.Utc).AddTicks(1808),
                             Name = "Taxisverts",
                             Number = "50",
                             PostalCode = "1000",
@@ -1901,7 +1901,7 @@ namespace Wx1.Unicorn.Api.Crm.Core.Migrations
                             Id = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaa004"),
                             City = "Roeselare",
                             CountryId = new Guid("11111111-1111-1111-1111-111111111001"),
-                            CreatedAt = new DateTime(2026, 1, 16, 18, 53, 1, 998, DateTimeKind.Utc).AddTicks(9554),
+                            CreatedAt = new DateTime(2026, 1, 18, 20, 30, 15, 306, DateTimeKind.Utc).AddTicks(1841),
                             Name = "Boury",
                             Number = "300",
                             PostalCode = "8800",
