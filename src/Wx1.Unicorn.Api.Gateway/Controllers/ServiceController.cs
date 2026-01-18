@@ -16,7 +16,12 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
         private readonly ILogisticService _logisticService;
         private readonly IMapper _mapper;
 
-        public ServiceController(ICrmApiService crmApiService, ILogisticService logisticService, IMapper mapper) : base(crmApiService, "api/services")
+        public ServiceController(
+            ICrmApiService crmApiService,
+            ILogisticService logisticService,
+            IMapper mapper
+        )
+            : base(crmApiService, "api/services")
         {
             _logisticService = logisticService;
             _mapper = mapper;
@@ -24,14 +29,16 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
 
         [HttpGet("{id:guid}/Amenities")]
         [ProducesResponseType(StatusCodes.Status200OK)]
-        public async Task<IActionResult> GetAmenitiesFromService(Guid id) => await GetSubEndpoint<IEnumerable<AmenityDto>>(id, "Amenities");
+        public async Task<IActionResult> GetAmenitiesFromService(Guid id) =>
+            await GetSubEndpoint<IEnumerable<AmenityDto>>(id, "Amenities");
 
         [HttpGet("by-amenities")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         public async Task<IActionResult> GetServicesFromAmenities([FromQuery] List<Guid> amenityIds)
         {
-
-            var result = await ApiService.GetAsync<IEnumerable<ServiceDto>>($"api/services/by-amenities?{amenityIds.ToIdsQueryString("amenityIds")}");
+            var result = await ApiService.GetAsync<IEnumerable<ServiceDto>>(
+                $"api/services/by-amenities?{amenityIds.ToIdsQueryString("amenityIds")}"
+            );
             return result.ToActionResult(this, x => Ok(x));
         }
 
@@ -40,7 +47,10 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
         public async Task<IActionResult> GetLogisticsFromService(Guid id)
         {
             var result = await _logisticService.GetLogisticsForService(id);
-            return result.ToActionResult(this, x => Ok(_mapper.Map<IEnumerable<Logistic>, IEnumerable<LogisticGwDto>>(x)));
+            return result.ToActionResult(
+                this,
+                x => Ok(_mapper.Map<IEnumerable<Logistic>, IEnumerable<LogisticGwDto>>(x))
+            );
         }
     }
 }
