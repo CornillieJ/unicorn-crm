@@ -56,7 +56,7 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Services
             return ResultModel<IEnumerable<MeetingDto>>.Success(meetingsResult.Data);
         }
 
-        public async Task<ResultModel<IEnumerable<ProjectDto>>> GetHostedProjects(Guid countryId)
+        public async Task<ResultModel<IEnumerable<ProjectDto>>> GetProjectsFromCountry(Guid countryId)
         {
             var meetingIds = await GetMeetingIdsForCountry(countryId);
             if (meetingIds == null)

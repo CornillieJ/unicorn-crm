@@ -42,7 +42,7 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
         [HttpGet("{id:guid}/Projects")]
         public async Task<IActionResult> GetHostedProjects(Guid id)
         {
-            var result = await _countriesService.GetHostedProjects(id);
+            var result = await _countriesService.GetProjectsFromCountry(id);
             return result.ToActionResult(this, x => Ok(x));
         }
     }
