@@ -15,8 +15,10 @@ public class LocationGwDto : IDto
     // PM Ids
     [SwaggerIgnore]
     public ICollection<Guid> MeetingIds { get; set; }
+
     [SwaggerIgnore]
     public ICollection<Guid> LogisticsWithThisStartLocation { get; set; }
+
     [SwaggerIgnore]
     public ICollection<Guid> LogisticsWithThisEndLocation { get; set; }
 }

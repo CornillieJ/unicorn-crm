@@ -129,6 +129,5 @@ namespace Wx1.Unicorn.Api.Gateway.Extensions
                 PointsOfContact = dto.PointsOfContact ?? [],
             };
         }
-
     }
 }

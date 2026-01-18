@@ -3,7 +3,5 @@ using Wx1.Unicorn.Api.Shared.Services.Interfaces;
 
 namespace Wx1.Unicorn.Api.Gateway.Core.Services.Interfaces
 {
-    public interface ILocationsService : IHasCrud<Location>
-    {
-    }
+    public interface ILocationsService : IHasCrud<Location> { }
 }

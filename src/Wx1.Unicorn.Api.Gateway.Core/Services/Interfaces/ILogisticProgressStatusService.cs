@@ -3,7 +3,5 @@ using Wx1.Unicorn.Api.Shared.Services.Interfaces;
 
 namespace Wx1.Unicorn.Api.Gateway.Core.Services.Interfaces
 {
-    public interface ILogisticProgressStatusService : IHasCrud<LogisticProgressStatus>
-    {
-    }
+    public interface ILogisticProgressStatusService : IHasCrud<LogisticProgressStatus> { }
 }

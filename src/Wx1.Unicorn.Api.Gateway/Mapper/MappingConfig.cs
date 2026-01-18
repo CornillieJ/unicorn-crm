@@ -20,22 +20,25 @@ namespace Wx1.Unicorn.Api.Gateway.Mapper
                 .MaxDepth(2)
                 .Map(
                     d => d.MeetingIds,
-                    s => (s.LocationMeetings ?? Enumerable.Empty<LocationMeeting>())
-                          .Select(m => m.MeetingId)
-                          .ToList()
-                 )
+                    s =>
+                        (s.LocationMeetings ?? Enumerable.Empty<LocationMeeting>())
+                            .Select(m => m.MeetingId)
+                            .ToList()
+                )
                 .Map(
                     d => d.LogisticsWithThisStartLocation,
-                    s => (s.LogisticsWithThisStartLocation ?? Enumerable.Empty<Logistic>())
-                          .Select(l => l.Id)
-                          .ToList()
-                 )
+                    s =>
+                        (s.LogisticsWithThisStartLocation ?? Enumerable.Empty<Logistic>())
+                            .Select(l => l.Id)
+                            .ToList()
+                )
                 .Map(
                     d => d.LogisticsWithThisEndLocation,
-                    s => (s.LogisticsWithThisEndLocation ?? Enumerable.Empty<Logistic>())
-                          .Select(l => l.Id)
-                          .ToList()
-                 );
+                    s =>
+                        (s.LogisticsWithThisEndLocation ?? Enumerable.Empty<Logistic>())
+                            .Select(l => l.Id)
+                            .ToList()
+                );
 
             //Dto to Entity
             TypeAdapterConfig<LogisticProgressStatusGwDto, LogisticProgressStatus>
@@ -50,7 +53,6 @@ namespace Wx1.Unicorn.Api.Gateway.Mapper
                 .Ignore(d => d.LocationMeetings)
                 .Ignore(d => d.LogisticsWithThisStartLocation)
                 .Ignore(d => d.LogisticsWithThisEndLocation);
-
         }
     }
 }

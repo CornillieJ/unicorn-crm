@@ -56,11 +56,12 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
 
 
         #region LocationMeeting (nieuw)
-        modelBuilder.Entity<LocationMeeting>()
-                  .HasOne(e => e.Location)
-                  .WithMany(l => l.LocationMeetings)
-                  .HasForeignKey(e => e.LocationId)
-                  .OnDelete(DeleteBehavior.Cascade);
+        modelBuilder
+            .Entity<LocationMeeting>()
+            .HasOne(e => e.Location)
+            .WithMany(l => l.LocationMeetings)
+            .HasForeignKey(e => e.LocationId)
+            .OnDelete(DeleteBehavior.Cascade);
         #endregion
 
 

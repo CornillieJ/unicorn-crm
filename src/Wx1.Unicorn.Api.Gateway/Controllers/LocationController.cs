@@ -14,7 +14,12 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
     {
         private readonly IPmApiService _pmApiService;
 
-        public LocationController(ILocationsService service, IMapper mapper, IPmApiService pmApiService) : base(service, mapper)
+        public LocationController(
+            ILocationsService service,
+            IMapper mapper,
+            IPmApiService pmApiService
+        )
+            : base(service, mapper)
         {
             _pmApiService = pmApiService;
         }
