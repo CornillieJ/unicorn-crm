@@ -1,6 +1,6 @@
 ﻿namespace Wx1.Unicorn.Api.Gateway.Core.Extensions
 {
-    public static class IEnumerableSlugExtensions
+    public static class IEnumerableGuidExtensions
     {
         public static string ToIdsQueryString(
             this IEnumerable<Guid> ids,

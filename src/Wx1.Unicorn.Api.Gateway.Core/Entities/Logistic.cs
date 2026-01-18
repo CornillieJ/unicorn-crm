@@ -11,7 +11,7 @@ public class Logistic : BaseEntity
     public string ExtraInfo { get; set; }
 
     // Navigation props
-    public IEnumerable<MeetingAttendee> Attendees { get; set; }
+    public ICollection<MeetingAttendee> Attendees { get; set; }
     public Location StartLocation { get; set; }
     public Location EndLocation { get; set; }
     public LogisticType Type { get; set; }
