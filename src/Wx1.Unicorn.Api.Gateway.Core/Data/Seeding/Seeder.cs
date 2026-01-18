@@ -281,7 +281,7 @@ public static class Seeder
             {
                 Id = Guid.Parse("50505050-5050-5050-5050-505050505001"),
                 SeatNumber = 1,
-                MeetingId = Guid.Parse("60606060-6060-6060-6060-606060606001"),
+                MeetingId = Guid.Parse("ffffffff-9999-9999-9999-999999999001"),
                 PositionId = Guid.Parse("88888888-8888-8888-8888-888888888001"), // CRM Position "Analist"
                 PersonId = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc01"), // CRM Person "Niels"
                 CreatedAt = DateTime.UtcNow,
@@ -290,7 +290,7 @@ public static class Seeder
             {
                 Id = Guid.Parse("50505050-5050-5050-5050-505050505002"),
                 SeatNumber = 2,
-                MeetingId = Guid.Parse("60606060-6060-6060-6060-606060606001"),
+                MeetingId = Guid.Parse("ffffffff-9999-9999-9999-999999999001"),
                 PositionId = Guid.Parse("88888888-8888-8888-8888-888888888002"), // CRM Position "Voorzitter"
                 PersonId = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc02"), // CRM Person "Jeffrey"
                 CreatedAt = DateTime.UtcNow,
@@ -299,7 +299,7 @@ public static class Seeder
             {
                 Id = Guid.Parse("50505050-5050-5050-5050-505050505003"),
                 SeatNumber = 3,
-                MeetingId = Guid.Parse("60606060-6060-6060-6060-606060606002"),
+                MeetingId = Guid.Parse("ffffffff-9999-9999-9999-999999999002"),
                 PositionId = Guid.Parse("88888888-8888-8888-8888-888888888003"), // CRM Position "Notulist"
                 PersonId = Guid.Parse("cccccccc-cccc-cccc-cccc-cccccccccc03"), // CRM Person "Arne"
                 CreatedAt = DateTime.UtcNow,
