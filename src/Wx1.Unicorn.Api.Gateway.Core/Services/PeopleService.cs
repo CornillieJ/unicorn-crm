@@ -35,7 +35,7 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Services
                 return ResultModel<IEnumerable<PersonDto>>.Success(Enumerable.Empty<PersonDto>());
 
             return await _crmApiService.GetAsync<IEnumerable<PersonDto>>(
-                $"api/people/{peopleIds.ToIdsQueryString("peopleIds")}"
+                $"api/people?{peopleIds.ToIdsQueryString()}"
             );
         }
     }
