@@ -57,7 +57,7 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Services
                 return ResultModel<IEnumerable<MeetingDto>>.Success(Enumerable.Empty<MeetingDto>());
 
             var meetingsResult = await _pmApiService.GetAsync<IEnumerable<MeetingDto>>(
-                $"{PmMeetingsUrl}{meetingIds.ToIdsQueryString()}"
+                $"{PmMeetingsUrl}?{meetingIds.ToIdsQueryString()}"
             );
             if (!meetingsResult.IsSuccess)
                 return ResultModel<IEnumerable<MeetingDto>>.Copy(meetingsResult);
@@ -82,7 +82,7 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Services
 
             // spreek PmApiService aan met de meetingIds
             return await _pmApiService.GetAsync<IEnumerable<MeetingDto>>(
-                $"api/meetings/{meetingIds.ToIdsQueryString()}"
+                $"api/meetings?{meetingIds.ToIdsQueryString()}"
             );
         }
     }

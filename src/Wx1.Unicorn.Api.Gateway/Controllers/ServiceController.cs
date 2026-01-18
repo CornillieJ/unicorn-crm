@@ -40,7 +40,7 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
                 return BadRequest("At least one amenityIds value must be provided.");
 
             var result = await ApiService.GetAsync<IEnumerable<ServiceDto>>(
-                $"api/services/by-amenities?{amenityIds.ToIdsQueryString("amenityIds")}"
+                $"api/services/by-amenities?{amenityIds.ToIdsQueryString()}"
             );
             return result.ToActionResult(this, x => Ok(x));
         }
