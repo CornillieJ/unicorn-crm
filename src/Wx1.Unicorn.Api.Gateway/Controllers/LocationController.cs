@@ -56,7 +56,7 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
             var meetingIds =
                 locationResult.Data.LocationMeetings.Select(lm => lm.MeetingId)
                 ?? Enumerable.Empty<Guid>();
-            var endpoint = $"api/meetings/{meetingIds.ToIdsQueryString()}";
+            var endpoint = $"api/meetings?{meetingIds.ToIdsQueryString()}";
             var meetingResults = await _pmApiService.GetAsync<IEnumerable<MeetingGwDto>>(endpoint);
             return meetingResults.ToActionResult(this, x => Ok(x));
         }

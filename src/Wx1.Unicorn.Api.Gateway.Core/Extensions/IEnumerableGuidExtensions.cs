@@ -14,7 +14,7 @@
 
             var queryParts = guids.Select(g => $"{parameterName}={g}");
             var queryString = string.Join("&", queryParts);
-            return $"?{queryString}";
+            return $"{queryString}";
         }
     }
 }

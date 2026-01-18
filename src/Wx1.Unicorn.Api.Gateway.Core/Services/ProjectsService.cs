@@ -83,7 +83,7 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Services
                 return ResultModel<IEnumerable<ProjectDto>>.Success(Enumerable.Empty<ProjectDto>());
 
             var projectsResult = await _pmApiService.GetAsync<IEnumerable<ProjectDto>>(
-                $"{PmProjectsUrl}{projectIds.ToIdsQueryString()}"
+                $"{PmProjectsUrl}?{projectIds.ToIdsQueryString()}"
             );
             if (!projectsResult.IsSuccess)
                 return ResultModel<IEnumerable<ProjectDto>>.Copy(projectsResult);
