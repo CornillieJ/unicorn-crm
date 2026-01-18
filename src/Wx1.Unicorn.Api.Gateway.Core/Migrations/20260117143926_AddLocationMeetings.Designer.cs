@@ -12,7 +12,7 @@ using Wx1.Unicorn.Api.Gateway.Core.Data;
 namespace Wx1.Unicorn.Api.Gateway.Core.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20260117143926_AddLocationMeetings")]
+    [Migration("20260117143926_")]
     partial class AddLocationMeetings
     {
         /// <inheritdoc />

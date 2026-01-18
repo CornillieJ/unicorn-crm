@@ -1,5 +1,4 @@
-﻿using System;
-using Microsoft.EntityFrameworkCore.Migrations;
+﻿using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
@@ -8,7 +7,9 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Migrations
     /// <inheritdoc />
     public partial class AddLocationMeetings : Migration
     {
-        private static readonly string[] columns = new[] { "CreatedAt", "EndDate", "StartDate" };
+        // Eén duidelijke definitie per semantiek (geen duplicaten meer)
+        private static readonly string[] LogisticsColumns = new[] { "CreatedAt", "EndDate", "StartDate" };
+        private static readonly string[] LocationsColumns = new[] { "CreatedAt", "MeetingIds" };
 
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -257,12 +258,13 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Migrations
                 value: new DateTime(2026, 1, 17, 14, 39, 25, 423, DateTimeKind.Utc).AddTicks(6710)
             );
 
+            // Logistics (Up): consequent LogisticsColumns gebruiken
             migrationBuilder.UpdateData(
                 schema: "Gateway",
                 table: "Logistics",
                 keyColumn: "Id",
                 keyValue: new Guid("14141414-1414-1414-1414-141414141401"),
-                columns: columns,
+                columns: LogisticsColumns,
                 values: new object[]
                 {
                     new DateTime(2026, 1, 17, 14, 39, 25, 423, DateTimeKind.Utc).AddTicks(6911),
@@ -276,7 +278,7 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Migrations
                 table: "Logistics",
                 keyColumn: "Id",
                 keyValue: new Guid("14141414-1414-1414-1414-141414141402"),
-                columns: columns,
+                columns: LogisticsColumns,
                 values: new object[]
                 {
                     new DateTime(2026, 1, 17, 14, 39, 25, 423, DateTimeKind.Utc).AddTicks(6923),
@@ -290,7 +292,7 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Migrations
                 table: "Logistics",
                 keyColumn: "Id",
                 keyValue: new Guid("14141414-1414-1414-1414-141414141403"),
-                columns: columnsArray,
+                columns: LogisticsColumns,
                 values: new object[]
                 {
                     new DateTime(2026, 1, 17, 14, 39, 25, 423, DateTimeKind.Utc).AddTicks(6934),
@@ -304,7 +306,7 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Migrations
                 table: "Logistics",
                 keyColumn: "Id",
                 keyValue: new Guid("14141414-1414-1414-1414-141414141404"),
-                columns: columnsArray,
+                columns: LogisticsColumns,
                 values: new object[]
                 {
                     new DateTime(2026, 1, 17, 14, 39, 25, 423, DateTimeKind.Utc).AddTicks(6944),
@@ -318,7 +320,7 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Migrations
                 table: "Logistics",
                 keyColumn: "Id",
                 keyValue: new Guid("14141414-1414-1414-1414-141414141405"),
-                columns: columnsArray0,
+                columns: LogisticsColumns,
                 values: new object[]
                 {
                     new DateTime(2026, 1, 17, 14, 39, 25, 423, DateTimeKind.Utc).AddTicks(6954),
@@ -332,7 +334,7 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Migrations
                 table: "Logistics",
                 keyColumn: "Id",
                 keyValue: new Guid("14141414-1414-1414-1414-141414141406"),
-                columns: columnsArray0,
+                columns: LogisticsColumns,
                 values: new object[]
                 {
                     new DateTime(2026, 1, 17, 14, 39, 25, 423, DateTimeKind.Utc).AddTicks(6964),
@@ -484,40 +486,6 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Migrations
             );
         }
 
-        private static readonly string[] columns = new[] { "CreatedAt", "MeetingIds" };
-        private static readonly string[] columnsArray = new[]
-        {
-            "CreatedAt",
-            "EndDate",
-            "StartDate",
-        };
-        private static readonly string[] columnsArray0 = new[]
-        {
-            "CreatedAt",
-            "EndDate",
-            "StartDate",
-        };
-        private static readonly string[] columnsArray1 = new[] { "CreatedAt", "MeetingIds" };
-        private static readonly string[] columnsArray2 = new[] { "CreatedAt", "MeetingIds" };
-        private static readonly string[] columnsArray3 = new[]
-        {
-            "CreatedAt",
-            "EndDate",
-            "StartDate",
-        };
-        private static readonly string[] columnsArray4 = new[]
-        {
-            "CreatedAt",
-            "EndDate",
-            "StartDate",
-        };
-        private static readonly string[] columnsArray5 = new[]
-        {
-            "CreatedAt",
-            "EndDate",
-            "StartDate",
-        };
-
         /// <inheritdoc />
         protected override void Down(MigrationBuilder migrationBuilder)
         {
@@ -612,12 +580,13 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Migrations
                 value: new DateTime(2026, 1, 2, 17, 35, 50, 260, DateTimeKind.Utc).AddTicks(8463)
             );
 
+            // Locations (Down): consequent LocationsColumns gebruiken
             migrationBuilder.UpdateData(
                 schema: "Gateway",
                 table: "Locations",
                 keyColumn: "Id",
                 keyValue: new Guid("10101010-1010-1010-1010-101010101001"),
-                columns: columns,
+                columns: LocationsColumns,
                 values: new object[]
                 {
                     new DateTime(2026, 1, 2, 17, 35, 50, 260, DateTimeKind.Utc).AddTicks(8350),
@@ -630,7 +599,7 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Migrations
                 table: "Locations",
                 keyColumn: "Id",
                 keyValue: new Guid("10101010-1010-1010-1010-101010101002"),
-                columns: columns,
+                columns: LocationsColumns,
                 values: new object[]
                 {
                     new DateTime(2026, 1, 2, 17, 35, 50, 260, DateTimeKind.Utc).AddTicks(8360),
@@ -643,7 +612,7 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Migrations
                 table: "Locations",
                 keyColumn: "Id",
                 keyValue: new Guid("10101010-1010-1010-1010-101010101003"),
-                columns: columnsArray1,
+                columns: LocationsColumns,
                 values: new object[]
                 {
                     new DateTime(2026, 1, 2, 17, 35, 50, 260, DateTimeKind.Utc).AddTicks(8363),
@@ -656,7 +625,7 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Migrations
                 table: "Locations",
                 keyColumn: "Id",
                 keyValue: new Guid("10101010-1010-1010-1010-101010101004"),
-                columns: columnsArray1,
+                columns: LocationsColumns,
                 values: new object[]
                 {
                     new DateTime(2026, 1, 2, 17, 35, 50, 260, DateTimeKind.Utc).AddTicks(8367),
@@ -669,7 +638,7 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Migrations
                 table: "Locations",
                 keyColumn: "Id",
                 keyValue: new Guid("10101010-1010-1010-1010-101010101005"),
-                columns: columnsArray2,
+                columns: LocationsColumns,
                 values: new object[]
                 {
                     new DateTime(2026, 1, 2, 17, 35, 50, 260, DateTimeKind.Utc).AddTicks(8370),
@@ -767,12 +736,13 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Migrations
                 value: new DateTime(2026, 1, 2, 17, 35, 50, 260, DateTimeKind.Utc).AddTicks(8380)
             );
 
+            // Logistics (Down): hergebruik LogisticsColumns
             migrationBuilder.UpdateData(
                 schema: "Gateway",
                 table: "Logistics",
                 keyColumn: "Id",
                 keyValue: new Guid("14141414-1414-1414-1414-141414141401"),
-                columns: columnsArray3,
+                columns: LogisticsColumns,
                 values: new object[]
                 {
                     new DateTime(2026, 1, 2, 17, 35, 50, 260, DateTimeKind.Utc).AddTicks(8532),
@@ -786,7 +756,7 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Migrations
                 table: "Logistics",
                 keyColumn: "Id",
                 keyValue: new Guid("14141414-1414-1414-1414-141414141402"),
-                columns: columnsArray3,
+                columns: LogisticsColumns,
                 values: new object[]
                 {
                     new DateTime(2026, 1, 2, 17, 35, 50, 260, DateTimeKind.Utc).AddTicks(8541),
@@ -800,7 +770,7 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Migrations
                 table: "Logistics",
                 keyColumn: "Id",
                 keyValue: new Guid("14141414-1414-1414-1414-141414141403"),
-                columns: columnsArray4,
+                columns: LogisticsColumns,
                 values: new object[]
                 {
                     new DateTime(2026, 1, 2, 17, 35, 50, 260, DateTimeKind.Utc).AddTicks(8550),
@@ -814,7 +784,7 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Migrations
                 table: "Logistics",
                 keyColumn: "Id",
                 keyValue: new Guid("14141414-1414-1414-1414-141414141404"),
-                columns: columnsArray4,
+                columns: LogisticsColumns,
                 values: new object[]
                 {
                     new DateTime(2026, 1, 2, 17, 35, 50, 260, DateTimeKind.Utc).AddTicks(8559),
@@ -828,7 +798,7 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Migrations
                 table: "Logistics",
                 keyColumn: "Id",
                 keyValue: new Guid("14141414-1414-1414-1414-141414141405"),
-                columns: columnsArray5,
+                columns: LogisticsColumns,
                 values: new object[]
                 {
                     new DateTime(2026, 1, 2, 17, 35, 50, 260, DateTimeKind.Utc).AddTicks(8568),
@@ -842,7 +812,7 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Migrations
                 table: "Logistics",
                 keyColumn: "Id",
                 keyValue: new Guid("14141414-1414-1414-1414-141414141406"),
-                columns: columnsArray5,
+                columns: LogisticsColumns,
                 values: new object[]
                 {
                     new DateTime(2026, 1, 2, 17, 35, 50, 260, DateTimeKind.Utc).AddTicks(8720),
@@ -912,78 +882,6 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Migrations
                 keyValue: new Guid("30303030-3030-3030-3030-303030303007"),
                 column: "CreatedAt",
                 value: new DateTime(2026, 1, 2, 17, 35, 50, 260, DateTimeKind.Utc).AddTicks(8397)
-            );
-
-            migrationBuilder.UpdateData(
-                schema: "Gateway",
-                table: "MeetingAttendees",
-                keyColumn: "Id",
-                keyValue: new Guid("50505050-5050-5050-5050-505050505001"),
-                column: "CreatedAt",
-                value: new DateTime(2026, 1, 2, 17, 35, 50, 260, DateTimeKind.Utc).AddTicks(8417)
-            );
-
-            migrationBuilder.UpdateData(
-                schema: "Gateway",
-                table: "MeetingAttendees",
-                keyColumn: "Id",
-                keyValue: new Guid("50505050-5050-5050-5050-505050505002"),
-                column: "CreatedAt",
-                value: new DateTime(2026, 1, 2, 17, 35, 50, 260, DateTimeKind.Utc).AddTicks(8420)
-            );
-
-            migrationBuilder.UpdateData(
-                schema: "Gateway",
-                table: "MeetingAttendees",
-                keyColumn: "Id",
-                keyValue: new Guid("50505050-5050-5050-5050-505050505003"),
-                column: "CreatedAt",
-                value: new DateTime(2026, 1, 2, 17, 35, 50, 260, DateTimeKind.Utc).AddTicks(8423)
-            );
-
-            migrationBuilder.UpdateData(
-                schema: "Gateway",
-                table: "MeetingHosts",
-                keyColumn: "Id",
-                keyValue: new Guid("70707070-7070-7070-7070-707070707001"),
-                column: "CreatedAt",
-                value: new DateTime(2026, 1, 2, 17, 35, 50, 260, DateTimeKind.Utc).AddTicks(8428)
-            );
-
-            migrationBuilder.UpdateData(
-                schema: "Gateway",
-                table: "MeetingHosts",
-                keyColumn: "Id",
-                keyValue: new Guid("70707070-7070-7070-7070-707070707002"),
-                column: "CreatedAt",
-                value: new DateTime(2026, 1, 2, 17, 35, 50, 260, DateTimeKind.Utc).AddTicks(8431)
-            );
-
-            migrationBuilder.UpdateData(
-                schema: "Gateway",
-                table: "PersonProjects",
-                keyColumn: "Id",
-                keyValue: new Guid("80808080-8080-8080-8080-808080808001"),
-                column: "CreatedAt",
-                value: new DateTime(2026, 1, 2, 17, 35, 50, 260, DateTimeKind.Utc).AddTicks(8435)
-            );
-
-            migrationBuilder.UpdateData(
-                schema: "Gateway",
-                table: "PersonProjects",
-                keyColumn: "Id",
-                keyValue: new Guid("80808080-8080-8080-8080-808080808002"),
-                column: "CreatedAt",
-                value: new DateTime(2026, 1, 2, 17, 35, 50, 260, DateTimeKind.Utc).AddTicks(8437)
-            );
-
-            migrationBuilder.UpdateData(
-                schema: "Gateway",
-                table: "PersonProjects",
-                keyColumn: "Id",
-                keyValue: new Guid("80808080-8080-8080-8080-808080808003"),
-                column: "CreatedAt",
-                value: new DateTime(2026, 1, 2, 17, 35, 50, 260, DateTimeKind.Utc).AddTicks(8440)
             );
         }
     }

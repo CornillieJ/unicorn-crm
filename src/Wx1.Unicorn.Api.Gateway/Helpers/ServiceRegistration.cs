@@ -20,17 +20,23 @@ internal static class ServiceRegistration
     {
         var services = builder.Services;
 
+        // Register Mapper
         RegisterMappers(services);
 
         // Register services
         services.AddScoped<IAuthenticationService, AuthenticationService>();
-        services.AddHttpClient<ICrmApiService, CrmApiService>(client =>
+        services.AddScoped<IApiService, ApiService>();
+        services.AddScoped<ICrmApiService, ApiService>();
+        services.AddScoped<IPmApiService, ApiService>();
+        services.AddScoped<ITokenService, TokenService>();
+        services.AddScoped<IMeetingService, MeetingsService>();
+        services.AddHttpClient<ICrmApiService, ApiService>(client =>
         {
             client.BaseAddress = new Uri(
-                builder.Configuration["CRMApiSettings:BaseUrl"] ?? "https://localhost:7127"
+                builder.Configuration["CRMApiSettings:BaseUrl"] ?? "https://localhost:44340"
             );
         });
-        services.AddHttpClient<IPmApiService, PmApiService>(client =>
+        services.AddHttpClient<IPmApiService, ApiService>(client =>
         {
             client.BaseAddress = new Uri(
                 builder.Configuration["PMApiSettings:BaseUrl"] ?? "https://localhost:7259"

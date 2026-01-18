@@ -8,19 +8,6 @@ namespace Wx1.Unicorn.Api.Gateway.Extensions
 {
     public static class ToRequestModelExtensions
     {
-        public static IUpdateRequestModel ToRequestModel(this IDto dto)
-        {
-            if (dto == null)
-                return null;
-            return dto switch
-            {
-                DepartmentDto d => d.ToRequestModel(),
-                _ => throw new NotImplementedException(
-                    $"Mapping not implemented for {dto.GetType().Name}"
-                ),
-            };
-        }
-
         public static ICreateRequestModel ToCreateRequestModel(this IDto dto)
         {
             if (dto == null)
@@ -29,7 +16,6 @@ namespace Wx1.Unicorn.Api.Gateway.Extensions
             return dto switch
             {
                 LogisticProgressStatusGwDto l => l.ToCreateRequestModel(),
-                LocationGwDto l => l.ToCreateRequestModel(),
                 _ => throw new NotImplementedException(
                     $"Mapping not implemented for {dto.GetType().Name}"
                 ),
@@ -43,6 +29,7 @@ namespace Wx1.Unicorn.Api.Gateway.Extensions
 
             return dto switch
             {
+                DepartmentDto d => d.ToRequestModel(),
                 LogisticProgressStatusGwDto l => l.ToUpdateRequestModel(),
                 LocationGwDto l => l.ToUpdateRequestModel(),
                 _ => throw new NotImplementedException(
@@ -114,6 +101,7 @@ namespace Wx1.Unicorn.Api.Gateway.Extensions
         {
             if (dto == null)
                 return null;
+
             return new DepartmentRequestModel
             {
                 Id = dto.Id,

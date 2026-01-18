@@ -6,7 +6,7 @@ using Wx1.Unicorn.Api.Gateway.Core.Services.Models.RequestModels;
 
 namespace Wx1.Unicorn.Api.Gateway.Tests.Services
 {
-    public class LogisticProgressStatusServiceTest
+    public class LogisticProgressStatusServiceTest : IDisposable
     {
         private readonly ApplicationDbContext _dbContext;
         private readonly LogisticProgressStatusService _service;
@@ -150,7 +150,7 @@ namespace Wx1.Unicorn.Api.Gateway.Tests.Services
             var updateModel = new LogisticProgressStatusUpdateRequestModel
             {
                 Id = typeToUpdate.Id,
-                Name = "Updated opleiding",
+                Name = "Updated status",
                 Description = "Updated description",
             };
 
@@ -215,6 +215,11 @@ namespace Wx1.Unicorn.Api.Gateway.Tests.Services
             // Assert
             Assert.False(result.IsSuccess);
             Assert.False(result.Data);
+        }
+
+        public void Dispose()
+        {
+            _dbContext.Dispose();
         }
     }
 }
