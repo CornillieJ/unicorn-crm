@@ -1,9 +1,9 @@
-﻿using Microsoft.EntityFrameworkCore;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Microsoft.EntityFrameworkCore;
 using Wx1.Unicorn.Api.Contracts.Dtos.Pm;
 using Wx1.Unicorn.Api.Gateway.Core.Data;
 using Wx1.Unicorn.Api.Gateway.Core.Extensions;
@@ -18,6 +18,7 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Services
     {
         private readonly IPmApiService _pmApiService;
         private readonly ApplicationDbContext _dbContext;
+
         public PersonService(IPmApiService pmApiService, ApplicationDbContext dbContext)
         {
             _pmApiService = pmApiService;
@@ -27,8 +28,8 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Services
         public async Task<ResultModel<IEnumerable<ProjectDto>>> GetProjectsByPersonId(Guid id)
         {
             var projectIdsResult = await ServiceHelper.TryAsync(async () =>
-                await _dbContext.PersonProjects
-                    .AsNoTracking()
+                await _dbContext
+                    .PersonProjects.AsNoTracking()
                     .Where(pp => pp.PersonId == id)
                     .Select(pp => pp.ProjectId)
                     .Distinct()
@@ -48,8 +49,8 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Services
         public async Task<ResultModel<IEnumerable<MeetingDto>>> GetMeetingsByPersonId(Guid personId)
         {
             var meetingIdsResult = await ServiceHelper.TryAsync(async () =>
-                await _dbContext.MeetingAttendees
-                    .AsNoTracking()
+                await _dbContext
+                    .MeetingAttendees.AsNoTracking()
                     .Where(a => a.PersonId == personId)
                     .Select(a => a.MeetingId)
                     .Distinct()
@@ -69,8 +70,8 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Services
         public async Task<ResultModel<IEnumerable<EventDto>>> GetEventsByPersonId(Guid personId)
         {
             var meetingIdsResult = await ServiceHelper.TryAsync(async () =>
-                await _dbContext.MeetingAttendees
-                    .AsNoTracking()
+                await _dbContext
+                    .MeetingAttendees.AsNoTracking()
                     .Where(a => a.PersonId == personId)
                     .Select(a => a.MeetingId)
                     .Distinct()

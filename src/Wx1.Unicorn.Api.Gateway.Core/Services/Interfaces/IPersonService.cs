@@ -13,6 +13,5 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Services.Interfaces
         Task<ResultModel<IEnumerable<ProjectDto>>> GetProjectsByPersonId(Guid personId);
         Task<ResultModel<IEnumerable<MeetingDto>>> GetMeetingsByPersonId(Guid personId);
         Task<ResultModel<IEnumerable<EventDto>>> GetEventsByPersonId(Guid personId);
-
     }
 }

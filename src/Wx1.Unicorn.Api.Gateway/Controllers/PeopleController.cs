@@ -6,13 +6,14 @@ using Wx1.Unicorn.Api.Gateway.Core.Services.Api.Interfaces;
 using Wx1.Unicorn.Api.Gateway.Core.Services.Interfaces;
 using Wx1.Unicorn.Api.Shared.Extensions;
 
-
 namespace Wx1.Unicorn.Api.Gateway.Controllers
 {
     public class PeopleController : PassThroughController<PersonGwDto>
     {
         private readonly IPersonService _personService;
-        public PeopleController(ICrmApiService crmApiService, IPersonService personService) : base(crmApiService, "api/people")
+
+        public PeopleController(ICrmApiService crmApiService, IPersonService personService)
+            : base(crmApiService, "api/people")
         {
             _personService = personService;
         }
