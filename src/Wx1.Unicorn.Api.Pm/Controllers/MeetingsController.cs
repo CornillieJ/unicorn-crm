@@ -111,7 +111,7 @@ namespace Wx1.Unicorn.Api.Pm.Controllers
             );
         }
 
-        [HttpGet("/on-date/{dateTime:datetime}")]
+        [HttpGet("on-date/{dateTime:datetime}")]
         public async Task<IActionResult> GetMeetingsAtDate(Guid id, DateTime dateTime)
         {
             var result = await Service.GetByDateAsync(dateTime);
