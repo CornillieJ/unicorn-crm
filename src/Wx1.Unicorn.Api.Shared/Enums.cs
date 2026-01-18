@@ -11,4 +11,6 @@ public enum ErrorType
     Database,
     Unknown,
     Internal,
+    BadRequest,
+    TooManyRequests,
 }

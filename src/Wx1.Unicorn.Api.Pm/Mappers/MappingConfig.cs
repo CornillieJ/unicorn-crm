@@ -34,10 +34,6 @@ public static class MappingConfig
             .PreserveReference(true)
             .MaxDepth(2);
         TypeAdapterConfig<Project, ProjectDto>.NewConfig().PreserveReference(true).MaxDepth(2);
-        TypeAdapterConfig<ProjectStatus, ProjectStatusDto>
-            .NewConfig()
-            .PreserveReference(true)
-            .MaxDepth(2);
         TypeAdapterConfig<ProjectType, ProjectTypeDto>
             .NewConfig()
             .PreserveReference(true)
@@ -82,10 +78,6 @@ public static class MappingConfig
             .PreserveReference(true)
             .MaxDepth(2);
         TypeAdapterConfig<ProjectDto, Project>.NewConfig().PreserveReference(true).MaxDepth(2);
-        TypeAdapterConfig<ProjectStatusDto, ProjectStatus>
-            .NewConfig()
-            .PreserveReference(true)
-            .MaxDepth(2);
         TypeAdapterConfig<ProjectTypeDto, ProjectType>
             .NewConfig()
             .PreserveReference(true)

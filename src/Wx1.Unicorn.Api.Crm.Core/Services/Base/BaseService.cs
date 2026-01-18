@@ -138,7 +138,7 @@ public class BaseService<T> : BaseServiceBareBones<T>
     /// Gets entity with that id
     /// </summary>
     /// <param name="dbSet">The Dbset in the database</param>
-    /// <param name="ids">the id/param>
+    /// <param name="ids">the id</param>
     /// <typeparam name="T">The entity type</typeparam>
     /// <returns>The entity corresponding to the id, or null if id is empty</returns>
     /// <exception cref="KeyNotFoundException">If the entity is not found by the id</exception>

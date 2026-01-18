@@ -33,11 +33,42 @@ public class ServicesService : BaseService<Service>, IServicesService
         if (await DoesEntityAlreadyExistAsync(createModel))
             return ResultModel<Service>.Failure(ErrorType.Conflict, "Service already exists");
 
+        // Validate string properties
+        if (createModel.Name?.IsShorterThan(3) ?? true)
+            return ResultModel<Service>.Failure(
+                ErrorType.Validation,
+                "Name must be at least 3 characters long"
+            );
+
+        if (createModel.Street?.IsShorterThan(3) ?? false)
+            return ResultModel<Service>.Failure(
+                ErrorType.Validation,
+                "Street must be at least 3 characters long or null"
+            );
+
+        if (createModel.Number?.IsShorterThan(1) ?? false)
+            return ResultModel<Service>.Failure(
+                ErrorType.Validation,
+                "Number must be at least 1 character long or null"
+            );
+
+        if (createModel.PostalCode?.IsShorterThan(1) ?? false)
+            return ResultModel<Service>.Failure(
+                ErrorType.Validation,
+                "Postal code must be at least 1 character long or null"
+            );
+
+        if (createModel.City?.IsShorterThan(2) ?? false)
+            return ResultModel<Service>.Failure(
+                ErrorType.Validation,
+                "City must be at least 2 characters long or null"
+            );
+
         return await ServiceHelper.TryAsync<Service>(async () =>
         {
             var amenities = await GetRelatedEntityByIdsAsync(
                 _dbContext.Amenities,
-                createModel.AmenitiesIds ?? Enumerable.Empty<Guid>()
+                createModel.AmenitiyIds ?? []
             );
 
             if (createModel.CountryId != null && createModel.CountryId != Guid.Empty) //Check country only if provided
@@ -69,6 +100,37 @@ public class ServicesService : BaseService<Service>, IServicesService
         if (await DoesEntityAlreadyExistAsync(updateModel))
             return ResultModel<Service>.Failure(ErrorType.Conflict, "Service already exists");
 
+        // Validate string properties
+        if (updateModel.Name?.IsShorterThan(3) ?? true)
+            return ResultModel<Service>.Failure(
+                ErrorType.Validation,
+                "Name must be at least 3 characters long"
+            );
+
+        if (updateModel.Street?.IsShorterThan(3) ?? false)
+            return ResultModel<Service>.Failure(
+                ErrorType.Validation,
+                "Street must be at least 3 characters long or null"
+            );
+
+        if (updateModel.Number?.IsShorterThan(1) ?? false)
+            return ResultModel<Service>.Failure(
+                ErrorType.Validation,
+                "Number must be at least 1 character long or null"
+            );
+
+        if (updateModel.PostalCode?.IsShorterThan(1) ?? false)
+            return ResultModel<Service>.Failure(
+                ErrorType.Validation,
+                "Postal code must be at least 1 character long or null"
+            );
+
+        if (updateModel.City?.IsShorterThan(2) ?? false)
+            return ResultModel<Service>.Failure(
+                ErrorType.Validation,
+                "City must be at least 2 characters long or null"
+            );
+
         return await ServiceHelper.TryAsync<Service>(async () =>
         {
             var service = await _dbContext
@@ -80,21 +142,20 @@ public class ServicesService : BaseService<Service>, IServicesService
 
             var amenities = await GetRelatedEntityByIdsAsync(
                 _dbContext.Amenities,
-                updateModel.AmenitiesIds
+                updateModel.AmenitiyIds
             );
 
             if (updateModel.CountryId != null && updateModel.CountryId != Guid.Empty) //Check country only if provided
                 _ = await GetRelatedEntityByIdAsync(_dbContext.Countries, updateModel.CountryId);
 
-            service.Name = updateModel.Name?.Trim();
-            service.Street = updateModel.Street?.Trim();
-            service.Number = updateModel.Number?.Trim();
-            service.PostalCode = updateModel.PostalCode?.Trim();
-            service.City = updateModel.City?.Trim();
+            service.Name = updateModel.Name?.Trim() ?? service.Name;
+            service.Street = updateModel.Street?.Trim() ?? service.Street;
+            service.Number = updateModel.Number?.Trim() ?? service.Number;
+            service.PostalCode = updateModel.PostalCode?.Trim() ?? service.PostalCode;
+            service.City = updateModel.City?.Trim() ?? service.City;
             service.CountryId = updateModel.CountryId;
             service.UpdatedAt = DateTime.UtcNow;
-            if (amenities is not null)
-                service.Amenities = amenities ?? [];
+            service.Amenities = amenities ?? service.Amenities;
 
             _dbContext.Services.Update(service);
             await _dbContext.SaveChangesAsync();
@@ -119,6 +180,16 @@ public class ServicesService : BaseService<Service>, IServicesService
         return await _dbContext.Services.AnyAsync(x =>
             x.Name == name && x.Street == street && x.Number == number
         );
+    }
+
+    public async Task<ResultModel<IEnumerable<Service>>> GetByAmenityId(Guid amenityId)
+    {
+        return await ServiceHelper.TryAsync<IEnumerable<Service>>(async () =>
+        {
+            return IncludeProperties(_dbContext.Services)
+                .Where(s => s.Amenities.Any(a => a.Id == amenityId))
+                .ToList();
+        });
     }
 
     public async Task<ResultModel<IEnumerable<Service>>> GetByAmenityIds(

@@ -10,14 +10,14 @@ namespace Wx1.Unicorn.Api.Pm.Controllers
 {
     public class ProjectsController : CrudController<Project, ProjectDto, IProjectsService>
     {
-        private readonly IEventService _eventService;
+        private readonly IEventsService _eventService;
         private readonly ITopicsService _topicsService;
         private readonly IDocumentsService _documentsService;
         private readonly IMeetingsService _meetingsService;
 
         public ProjectsController(
             IProjectsService service,
-            IEventService eventService,
+            IEventsService eventService,
             ITopicsService topicsService,
             IDocumentsService documentsService,
             IMeetingsService meetingsService,
@@ -36,7 +36,7 @@ namespace Wx1.Unicorn.Api.Pm.Controllers
         {
             var projectResult = await Service.GetByIdAsync(id);
             if (!projectResult.IsSuccess)
-                return projectResult.ToActionResult(this, Ok);
+                return projectResult.ToActionResult(this, null);
 
             var eventIds = projectResult.Data.Events?.Select(e => e.Id).ToList() ?? [];
             var eventResult = await _eventService.GetByIdsAsync(eventIds);
@@ -52,7 +52,7 @@ namespace Wx1.Unicorn.Api.Pm.Controllers
         {
             var projectResult = await Service.GetByIdAsync(id);
             if (!projectResult.IsSuccess)
-                return projectResult.ToActionResult(this, Ok);
+                return projectResult.ToActionResult(this, null);
 
             var topicIds = projectResult.Data.Topics?.Select(t => t.Id).ToList() ?? [];
             var topicResult = await _topicsService.GetByIdsAsync(topicIds);
@@ -68,7 +68,7 @@ namespace Wx1.Unicorn.Api.Pm.Controllers
         {
             var projectResult = await Service.GetByIdAsync(id);
             if (!projectResult.IsSuccess)
-                return projectResult.ToActionResult(this, Ok);
+                return projectResult.ToActionResult(this, null);
 
             var documentIds = projectResult.Data.Documents?.Select(d => d.Id).ToList() ?? [];
             var documentResult = await _documentsService.GetByIdsAsync(documentIds);
@@ -84,12 +84,12 @@ namespace Wx1.Unicorn.Api.Pm.Controllers
         {
             var projectResult = await Service.GetByIdAsync(id);
             if (!projectResult.IsSuccess)
-                return projectResult.ToActionResult(this, Ok);
+                return projectResult.ToActionResult(this, null);
 
             var eventIds = projectResult.Data.Events?.Select(e => e.Id).ToList() ?? [];
             var eventResult = await _eventService.GetByIdsAsync(eventIds);
             if (!eventResult.IsSuccess)
-                return eventResult.ToActionResult(this, Ok);
+                return eventResult.ToActionResult(this, null);
 
             var meetingIds =
                 eventResult

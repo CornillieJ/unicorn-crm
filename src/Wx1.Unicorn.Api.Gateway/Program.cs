@@ -1,4 +1,6 @@
-﻿using Wx1.Unicorn.Api.Gateway.Extensions;
+﻿using Wx1.Unicorn.Api.Gateway.Core.Services.Api;
+using Wx1.Unicorn.Api.Gateway.Core.Services.Api.Interfaces;
+using Wx1.Unicorn.Api.Gateway.Extensions;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -10,6 +12,7 @@ builder.Services.AddControllers();
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
+builder.Services.AddHttpClient();
 
 var app = builder.Build();
 
@@ -29,6 +32,7 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();

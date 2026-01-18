@@ -43,7 +43,7 @@ namespace Wx1.Unicorn.Api.Crm.Controllers
         {
             var personResult = await Service.GetByIdAsync(id);
             if (!personResult.IsSuccess)
-                return personResult.ToActionResult(this, Ok);
+                return personResult.ToActionResult(this, null);
 
             var positionIds = personResult.Data.Positions?.Select(p => p.Id) ?? [];
             var positionsResult = await _positionsService.GetByIdsAsync(positionIds);
@@ -58,7 +58,7 @@ namespace Wx1.Unicorn.Api.Crm.Controllers
         {
             var personResult = await Service.GetByIdAsync(id);
             if (!personResult.IsSuccess)
-                return personResult.ToActionResult(this, Ok);
+                return personResult.ToActionResult(this, null);
 
             var licensePlateIds = personResult.Data.LicensePlates?.Select(lp => lp.Id) ?? [];
             var licensePlatesResult = await _licensePlatesService.GetByIdsAsync(licensePlateIds);
@@ -73,7 +73,7 @@ namespace Wx1.Unicorn.Api.Crm.Controllers
         {
             var personResult = await Service.GetByIdAsync(id);
             if (!personResult.IsSuccess)
-                return personResult.ToActionResult(this, Ok);
+                return personResult.ToActionResult(this, null);
 
             var documentIds = personResult.Data.Documents?.Select(d => d.Id) ?? [];
             var documentsResult = await _documentsService.GetByIdsAsync(documentIds);
@@ -88,7 +88,7 @@ namespace Wx1.Unicorn.Api.Crm.Controllers
         {
             var personResult = await Service.GetByIdAsync(id);
             if (!personResult.IsSuccess)
-                return personResult.ToActionResult(this, Ok);
+                return personResult.ToActionResult(this, null);
 
             var insightIds = personResult.Data.Insights?.Select(i => i.Id) ?? [];
             var insightsResult = await _insightsService.GetByIdsAsync(insightIds);
@@ -103,7 +103,7 @@ namespace Wx1.Unicorn.Api.Crm.Controllers
         {
             var personResult = await Service.GetByIdAsync(id);
             if (!personResult.IsSuccess)
-                return personResult.ToActionResult(this, Ok);
+                return personResult.ToActionResult(this, null);
 
             var relationIds = personResult.Data.Relations?.Select(r => r.Id) ?? [];
             var relationsResult = await _relationsService.GetByIdsAsync(relationIds);
@@ -118,7 +118,7 @@ namespace Wx1.Unicorn.Api.Crm.Controllers
         {
             var personResult = await Service.GetByIdAsync(id);
             if (!personResult.IsSuccess)
-                return personResult.ToActionResult(this, Ok);
+                return personResult.ToActionResult(this, null);
 
             var historyIds = personResult.Data.Histories?.Select(h => h.Id) ?? [];
             var historiesResult = await _historiesService.GetByIdsAsync(historyIds);

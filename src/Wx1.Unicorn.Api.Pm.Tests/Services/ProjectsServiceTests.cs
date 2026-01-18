@@ -11,7 +11,6 @@ namespace Wx1.Unicorn.Api.Pm.Tests.Services
     {
         private readonly ApplicationDbContext _dbContext;
         private readonly List<ProjectType> _projectTypes;
-        private readonly List<ProjectStatus> _projectStatuses;
         private readonly List<RequestStatus> _requestStatuses;
         private readonly List<ProgressStatus> _progressStatuses;
         private readonly List<ClassificationLevel> _classificationLevels;
@@ -45,25 +44,6 @@ namespace Wx1.Unicorn.Api.Pm.Tests.Services
                     Id = Guid.Parse("10000000-0000-0000-0000-000000000002"),
                     Name = "Type B",
                     Description = "B",
-                    CreatedAt = DateTime.UtcNow.AddDays(-30),
-                    UpdatedAt = DateTime.UtcNow.AddDays(-30),
-                },
-            };
-            _projectStatuses = new List<ProjectStatus>
-            {
-                new()
-                {
-                    Id = Guid.Parse("20000000-0000-0000-0000-000000000001"),
-                    Name = "Active",
-                    Description = "Active",
-                    CreatedAt = DateTime.UtcNow.AddDays(-30),
-                    UpdatedAt = DateTime.UtcNow.AddDays(-30),
-                },
-                new()
-                {
-                    Id = Guid.Parse("20000000-0000-0000-0000-000000000002"),
-                    Name = "Closed",
-                    Description = "Closed",
                     CreatedAt = DateTime.UtcNow.AddDays(-30),
                     UpdatedAt = DateTime.UtcNow.AddDays(-30),
                 },
@@ -135,7 +115,6 @@ namespace Wx1.Unicorn.Api.Pm.Tests.Services
                     Description = "Alpha Desc",
                     GeographicZone = "EU",
                     ProjectTypeId = _projectTypes[0].Id,
-                    ProjectStatusId = _projectStatuses[0].Id,
                     RequestStatusId = _requestStatuses[0].Id,
                     ProgressStatusId = _progressStatuses[0].Id,
                     ClassificationLevelId = _classificationLevels[0].Id,
@@ -149,7 +128,6 @@ namespace Wx1.Unicorn.Api.Pm.Tests.Services
                     Description = "Beta Desc",
                     GeographicZone = "EU",
                     ProjectTypeId = _projectTypes[1].Id,
-                    ProjectStatusId = _projectStatuses[1].Id,
                     RequestStatusId = _requestStatuses[1].Id,
                     ProgressStatusId = _progressStatuses[1].Id,
                     ClassificationLevelId = _classificationLevels[1].Id,
@@ -212,7 +190,6 @@ namespace Wx1.Unicorn.Api.Pm.Tests.Services
 
             // Add to in-memory db
             _dbContext.ProjectTypes.AddRange(_projectTypes);
-            _dbContext.ProjectStatuses.AddRange(_projectStatuses);
             _dbContext.RequestStatuses.AddRange(_requestStatuses);
             _dbContext.ProgressStatuses.AddRange(_progressStatuses);
             _dbContext.ClassificationLevels.AddRange(_classificationLevels);
@@ -221,7 +198,9 @@ namespace Wx1.Unicorn.Api.Pm.Tests.Services
             _dbContext.Topics.AddRange(_topics);
             _dbContext.SaveChanges();
 
-            _service = new ProjectsService(_dbContext);
+            var typeService = new ProjectTypesService(_dbContext);
+            var statusService = new ProgressStatusesService(_dbContext);
+            _service = new ProjectsService(_dbContext, statusService, typeService);
         }
 
         #region Get All
@@ -271,9 +250,6 @@ namespace Wx1.Unicorn.Api.Pm.Tests.Services
             Assert.NotNull(project.ProjectType);
             Assert.Equal(_projectTypes[0].Id, project.ProjectType.Id);
 
-            Assert.NotNull(project.ProjectStatus);
-            Assert.Equal(_projectStatuses[0].Id, project.ProjectStatus.Id);
-
             Assert.NotNull(project.RequestStatus);
             Assert.Equal(_requestStatuses[0].Id, project.RequestStatus.Id);
 
@@ -315,7 +291,6 @@ namespace Wx1.Unicorn.Api.Pm.Tests.Services
                 Description = "Gamma Desc",
                 GeographicZone = "US",
                 ProjectTypeId = _projectTypes[0].Id,
-                ProjectStatusId = _projectStatuses[0].Id,
                 RequestStatusId = _requestStatuses[0].Id,
                 ProgressStatusId = _progressStatuses[0].Id,
                 ClassificationLevelId = _classificationLevels[0].Id,
@@ -352,7 +327,6 @@ namespace Wx1.Unicorn.Api.Pm.Tests.Services
                 Description = "Delta Desc",
                 GeographicZone = "EU",
                 ProjectTypeId = _projectTypes[0].Id,
-                ProjectStatusId = _projectStatuses[0].Id,
                 RequestStatusId = _requestStatuses[0].Id,
                 ProgressStatusId = _progressStatuses[0].Id,
                 ClassificationLevelId = null, // optional
@@ -377,7 +351,6 @@ namespace Wx1.Unicorn.Api.Pm.Tests.Services
                 Description = "Dup",
                 GeographicZone = "EU",
                 ProjectTypeId = _projectTypes[0].Id,
-                ProjectStatusId = _projectStatuses[0].Id,
                 RequestStatusId = _requestStatuses[0].Id,
                 ProgressStatusId = _progressStatuses[0].Id,
             };
@@ -400,7 +373,6 @@ namespace Wx1.Unicorn.Api.Pm.Tests.Services
                 Description = "E",
                 GeographicZone = "NA",
                 ProjectTypeId = Guid.NewGuid(), // invalid
-                ProjectStatusId = _projectStatuses[0].Id,
                 RequestStatusId = _requestStatuses[0].Id,
                 ProgressStatusId = _progressStatuses[0].Id,
             };
@@ -423,7 +395,6 @@ namespace Wx1.Unicorn.Api.Pm.Tests.Services
                 Description = "Z",
                 GeographicZone = "EU",
                 ProjectTypeId = _projectTypes[0].Id,
-                ProjectStatusId = _projectStatuses[0].Id,
                 RequestStatusId = _requestStatuses[0].Id,
                 ProgressStatusId = _progressStatuses[0].Id,
                 ClassificationLevelId = Guid.NewGuid(), // invalid
@@ -450,7 +421,6 @@ namespace Wx1.Unicorn.Api.Pm.Tests.Services
                 Description = "Alpha Desc Upd",
                 GeographicZone = "MEA",
                 ProjectTypeId = _projectTypes[1].Id,
-                ProjectStatusId = _projectStatuses[1].Id,
                 RequestStatusId = _requestStatuses[1].Id,
                 ProgressStatusId = _progressStatuses[1].Id,
                 ClassificationLevelId = null, // remove association
@@ -478,7 +448,6 @@ namespace Wx1.Unicorn.Api.Pm.Tests.Services
                 Description = "X",
                 GeographicZone = "EU",
                 ProjectTypeId = _projectTypes[0].Id,
-                ProjectStatusId = _projectStatuses[0].Id,
                 RequestStatusId = _requestStatuses[0].Id,
                 ProgressStatusId = _progressStatuses[0].Id,
             };
@@ -502,7 +471,6 @@ namespace Wx1.Unicorn.Api.Pm.Tests.Services
                 Description = "N/A",
                 GeographicZone = "EU",
                 ProjectTypeId = _projectTypes[0].Id,
-                ProjectStatusId = _projectStatuses[0].Id,
                 RequestStatusId = _requestStatuses[0].Id,
                 ProgressStatusId = _progressStatuses[0].Id,
             };
@@ -526,7 +494,6 @@ namespace Wx1.Unicorn.Api.Pm.Tests.Services
                 Description = "X",
                 GeographicZone = "EU",
                 ProjectTypeId = Guid.NewGuid(), // invalid
-                ProjectStatusId = _projectStatuses[0].Id,
                 RequestStatusId = _requestStatuses[0].Id,
                 ProgressStatusId = _progressStatuses[0].Id,
             };

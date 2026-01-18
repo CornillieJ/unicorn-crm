@@ -36,6 +36,13 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                     b.HasIndex("MeetingsId");
 
                     b.ToTable("DocumentMeeting", "Pm");
+
+                    b.HasData(
+                        new
+                        {
+                            DocumentsId = new Guid("cccccccc-6666-6666-6666-666666666002"),
+                            MeetingsId = new Guid("ffffffff-9999-9999-9999-999999999001")
+                        });
                 });
 
             modelBuilder.Entity("DocumentProject", b =>
@@ -51,6 +58,23 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                     b.HasIndex("ProjectsId");
 
                     b.ToTable("DocumentProject", "Pm");
+
+                    b.HasData(
+                        new
+                        {
+                            DocumentsId = new Guid("cccccccc-6666-6666-6666-666666666001"),
+                            ProjectsId = new Guid("dddddddd-7777-7777-7777-777777777001")
+                        },
+                        new
+                        {
+                            DocumentsId = new Guid("cccccccc-6666-6666-6666-666666666003"),
+                            ProjectsId = new Guid("dddddddd-7777-7777-7777-777777777002")
+                        },
+                        new
+                        {
+                            DocumentsId = new Guid("cccccccc-6666-6666-6666-666666666004"),
+                            ProjectsId = new Guid("dddddddd-7777-7777-7777-777777777003")
+                        });
                 });
 
             modelBuilder.Entity("MeetingTopic", b =>
@@ -66,6 +90,18 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                     b.HasIndex("TopicsId");
 
                     b.ToTable("MeetingTopic", "Pm");
+
+                    b.HasData(
+                        new
+                        {
+                            MeetingsId = new Guid("ffffffff-9999-9999-9999-999999999001"),
+                            TopicsId = new Guid("aaaaaaaa-4444-4444-4444-444444444001")
+                        },
+                        new
+                        {
+                            MeetingsId = new Guid("ffffffff-9999-9999-9999-999999999001"),
+                            TopicsId = new Guid("aaaaaaaa-4444-4444-4444-444444444003")
+                        });
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>
@@ -93,6 +129,22 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                         .HasFilter("[NormalizedName] IS NOT NULL");
 
                     b.ToTable("AspNetRoles", "Pm");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = "00000000-0000-0000-0000-000000000001",
+                            ConcurrencyStamp = "eca4c473-c961-471a-a34f-ecc02657d888",
+                            Name = "Admin",
+                            NormalizedName = "ADMIN"
+                        },
+                        new
+                        {
+                            Id = "00000000-0000-0000-0000-000000000002",
+                            ConcurrencyStamp = "d0ddbe4d-c7f3-4462-87cd-c08897991ebb",
+                            Name = "User",
+                            NormalizedName = "USER"
+                        });
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
@@ -180,6 +232,18 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                     b.HasIndex("RoleId");
 
                     b.ToTable("AspNetUserRoles", "Pm");
+
+                    b.HasData(
+                        new
+                        {
+                            UserId = "00000000-0000-0000-0000-000000000001",
+                            RoleId = "00000000-0000-0000-0000-000000000001"
+                        },
+                        new
+                        {
+                            UserId = "00000000-0000-0000-0000-000000000002",
+                            RoleId = "00000000-0000-0000-0000-000000000002"
+                        });
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<string>", b =>
@@ -214,6 +278,18 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                     b.HasIndex("TopicsId");
 
                     b.ToTable("ProjectTopic", "Pm");
+
+                    b.HasData(
+                        new
+                        {
+                            ProjectsId = new Guid("dddddddd-7777-7777-7777-777777777001"),
+                            TopicsId = new Guid("aaaaaaaa-4444-4444-4444-444444444001")
+                        },
+                        new
+                        {
+                            ProjectsId = new Guid("dddddddd-7777-7777-7777-777777777001"),
+                            TopicsId = new Guid("aaaaaaaa-4444-4444-4444-444444444002")
+                        });
                 });
 
             modelBuilder.Entity("Wx1.Unicorn.Api.Pm.Core.Entities.ApplicationUser", b =>
@@ -293,11 +369,27 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                             LockoutEnabled = false,
                             NormalizedEmail = "ADMIN@HOWEST.BE",
                             NormalizedUserName = "ADMIN",
-                            PasswordHash = "AQAAAAIAAYagAAAAEKZ/YvXHHtH2ecXLzms//IvpJX1BlKnJKcjV9ruipZQI+NmNq/REzbdQycLu3GYJbg==",
+                            PasswordHash = "AQAAAAIAAYagAAAAELNgbn3I2x42Ho79+ikcedwBQ4G/6LxMsna/IeWt+EeAUaQYs6NbTELI1xKFJ//6Fw==",
                             PhoneNumberConfirmed = false,
                             SecurityStamp = "MQJ6FFIGKZG6HDXPLT2ZKZ7RY9AK1LMN",
                             TwoFactorEnabled = false,
                             UserName = "admin"
+                        },
+                        new
+                        {
+                            Id = "00000000-0000-0000-0000-000000000002",
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "6c42ag5f-4df6-4e9e-afd5-98884a8b7c4d",
+                            Email = "user@howest.be",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            NormalizedEmail = "USER@HOWEST.BE",
+                            NormalizedUserName = "USER",
+                            PasswordHash = "AQAAAAIAAYagAAAAEPm42R5OW+hSN0OLtPg9G+6v7xzcpQURMHOmdMyKWWCaYQtWLCqU2tTKJuVjnOoEbQ==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "MQJ6FFIGKZG6HDXPLT2ZKZ7RY9AK1LMN",
+                            TwoFactorEnabled = false,
+                            UserName = "user"
                         });
                 });
 
@@ -328,6 +420,29 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("ClassificationLevels", "Pm");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("11111111-aaaa-aaaa-aaaa-aaaaaaaaa001"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Publiek toegankelijke informatie",
+                            Name = "Publiek"
+                        },
+                        new
+                        {
+                            Id = new Guid("11111111-aaaa-aaaa-aaaa-aaaaaaaaa002"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Beperkte distributie binnen organisatie/partners",
+                            Name = "Vertrouwelijk"
+                        },
+                        new
+                        {
+                            Id = new Guid("11111111-aaaa-aaaa-aaaa-aaaaaaaaa003"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Sterk beperkte distributie, streng gecontroleerd",
+                            Name = "Geheim"
+                        });
                 });
 
             modelBuilder.Entity("Wx1.Unicorn.Api.Pm.Core.Entities.Document", b =>
@@ -370,6 +485,48 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                     b.HasIndex("TypeId");
 
                     b.ToTable("Documents", "Pm");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("cccccccc-6666-6666-6666-666666666001"),
+                            ContentType = "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Template voor AAR",
+                            DocumentUrl = "https://example.com/templates/aar.docx",
+                            Name = "AAR Template",
+                            TypeId = new Guid("bbbbbbbb-5555-5555-5555-555555555001")
+                        },
+                        new
+                        {
+                            Id = new Guid("cccccccc-6666-6666-6666-666666666002"),
+                            ContentType = "application/pdf",
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Voorbeeld MOU (draft)",
+                            DocumentUrl = "https://example.com/docs/mou-draft.pdf",
+                            Name = "MOU Draft",
+                            TypeId = new Guid("bbbbbbbb-5555-5555-5555-555555555002")
+                        },
+                        new
+                        {
+                            Id = new Guid("cccccccc-6666-6666-6666-666666666003"),
+                            ContentType = "application/pdf",
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Roadmap voor gezamenlijke cyberdefensie",
+                            DocumentUrl = "https://example.com/docs/cyber-roadmap.pdf",
+                            Name = "Cyber defence roadmap",
+                            TypeId = new Guid("bbbbbbbb-5555-5555-5555-555555555002")
+                        },
+                        new
+                        {
+                            Id = new Guid("cccccccc-6666-6666-6666-666666666004"),
+                            ContentType = "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Eerste draft van het oefenscenario",
+                            DocumentUrl = "https://example.com/docs/exercise-scenario.docx",
+                            Name = "Exercise scenario draft",
+                            TypeId = new Guid("bbbbbbbb-5555-5555-5555-555555555001")
+                        });
                 });
 
             modelBuilder.Entity("Wx1.Unicorn.Api.Pm.Core.Entities.DocumentType", b =>
@@ -399,6 +556,22 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("DocumentTypes", "Pm");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("bbbbbbbb-5555-5555-5555-555555555001"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "After Action Report",
+                            Name = "AAR – After Action Report"
+                        },
+                        new
+                        {
+                            Id = new Guid("bbbbbbbb-5555-5555-5555-555555555002"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Memorandum of Understanding",
+                            Name = "MOU – Memorandum of Understanding"
+                        });
                 });
 
             modelBuilder.Entity("Wx1.Unicorn.Api.Pm.Core.Entities.Event", b =>
@@ -449,6 +622,38 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                     b.HasIndex("RequestStatusId");
 
                     b.ToTable("Events", "Pm");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("eeeeeeee-8888-8888-8888-888888888001"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Voorbereiding van bilateraal overleg + agenda",
+                            EndDate = new DateTime(2025, 3, 27, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Name = "Partner meeting voorbereiden",
+                            ProjectId = new Guid("dddddddd-7777-7777-7777-777777777001"),
+                            StartDate = new DateTime(2025, 3, 20, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = new Guid("eeeeeeee-8888-8888-8888-888888888002"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Voorbereiding inhoud en sprekers",
+                            EndDate = new DateTime(2025, 4, 20, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Name = "Cyber workshop voorbereiding",
+                            ProjectId = new Guid("dddddddd-7777-7777-7777-777777777002"),
+                            StartDate = new DateTime(2025, 4, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = new Guid("eeeeeeee-8888-8888-8888-888888888003"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Planning en scopebepaling oefening",
+                            EndDate = new DateTime(2025, 5, 15, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Name = "Exercise planning",
+                            ProjectId = new Guid("dddddddd-7777-7777-7777-777777777003"),
+                            StartDate = new DateTime(2025, 5, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        });
                 });
 
             modelBuilder.Entity("Wx1.Unicorn.Api.Pm.Core.Entities.Meeting", b =>
@@ -480,7 +685,7 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                         .HasMaxLength(2000)
                         .HasColumnType("nvarchar(2000)");
 
-                    b.Property<Guid>("HostId")
+                    b.Property<Guid?>("MeetingRoomId")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<Guid>("MeetingTypeId")
@@ -495,9 +700,6 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<Guid>("RequestStatusId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<Guid?>("RoomId")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<Guid>("SecurityLevelId")
@@ -515,17 +717,148 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
 
                     b.HasIndex("EventId");
 
+                    b.HasIndex("MeetingRoomId");
+
                     b.HasIndex("MeetingTypeId");
 
                     b.HasIndex("ProgressStatusId");
 
                     b.HasIndex("RequestStatusId");
 
-                    b.HasIndex("RoomId");
-
                     b.HasIndex("SecurityLevelId");
 
                     b.ToTable("Meetings", "Pm");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("ffffffff-9999-9999-9999-999999999001"),
+                            ClassificationLevelId = new Guid("11111111-aaaa-aaaa-aaaa-aaaaaaaaa002"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Kick-off meeting voor afstemming doelstellingen en planning",
+                            EndDate = new DateTime(2025, 3, 27, 12, 0, 0, 0, DateTimeKind.Utc),
+                            EventId = new Guid("eeeeeeee-8888-8888-8888-888888888001"),
+                            ExtraRequirements = "Geen smartphones in de zaal",
+                            MeetingRoomId = new Guid("88888888-2222-2222-2222-222222222001"),
+                            MeetingTypeId = new Guid("77777777-1111-1111-1111-111111111001"),
+                            Name = "Kick-off partneroverleg",
+                            ProgressStatusId = new Guid("44444444-dddd-dddd-dddd-ddddddddd002"),
+                            RequestStatusId = new Guid("33333333-cccc-cccc-cccc-ccccccccc002"),
+                            SecurityLevelId = new Guid("22222222-bbbb-bbbb-bbbb-bbbbbbbbb002"),
+                            StartDate = new DateTime(2025, 3, 27, 9, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = new Guid("ffffffff-9999-9999-9999-999999999002"),
+                            ClassificationLevelId = new Guid("11111111-aaaa-aaaa-aaaa-aaaaaaaaa001"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Online overleg zonder fysieke locatie",
+                            EndDate = new DateTime(2025, 4, 15, 15, 0, 0, 0, DateTimeKind.Utc),
+                            EventId = new Guid("eeeeeeee-8888-8888-8888-888888888002"),
+                            MeetingTypeId = new Guid("77777777-1111-1111-1111-111111111002"),
+                            Name = "Virtueel overleg cyber partners",
+                            ProgressStatusId = new Guid("44444444-dddd-dddd-dddd-ddddddddd002"),
+                            RequestStatusId = new Guid("33333333-cccc-cccc-cccc-ccccccccc002"),
+                            SecurityLevelId = new Guid("22222222-bbbb-bbbb-bbbb-bbbbbbbbb001"),
+                            StartDate = new DateTime(2025, 4, 15, 13, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = new Guid("ffffffff-9999-9999-9999-999999999003"),
+                            ClassificationLevelId = new Guid("11111111-aaaa-aaaa-aaaa-aaaaaaaaa003"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Gesloten planning met beperkte toegang",
+                            EndDate = new DateTime(2025, 5, 5, 11, 30, 0, 0, DateTimeKind.Utc),
+                            EventId = new Guid("eeeeeeee-8888-8888-8888-888888888003"),
+                            MeetingRoomId = new Guid("88888888-2222-2222-2222-222222222001"),
+                            MeetingTypeId = new Guid("77777777-1111-1111-1111-111111111001"),
+                            Name = "Classified planning session",
+                            ProgressStatusId = new Guid("44444444-dddd-dddd-dddd-ddddddddd001"),
+                            RequestStatusId = new Guid("33333333-cccc-cccc-cccc-ccccccccc001"),
+                            SecurityLevelId = new Guid("22222222-bbbb-bbbb-bbbb-bbbbbbbbb002"),
+                            StartDate = new DateTime(2025, 5, 5, 9, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = new Guid("ffffffff-9999-9999-9999-999999999004"),
+                            ClassificationLevelId = new Guid("11111111-aaaa-aaaa-aaaa-aaaaaaaaa001"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Afstemming rollen, planning en verantwoordelijkheden (interne voorbereiding)",
+                            EndDate = new DateTime(2026, 1, 17, 10, 30, 0, 0, DateTimeKind.Utc),
+                            EventId = new Guid("eeeeeeee-8888-8888-8888-888888888001"),
+                            ExtraRequirements = "Agenda vooraf doornemen",
+                            MeetingRoomId = new Guid("88888888-2222-2222-2222-222222222002"),
+                            MeetingTypeId = new Guid("77777777-1111-1111-1111-111111111001"),
+                            Name = "Pre-brief: planning & rollen",
+                            ProgressStatusId = new Guid("44444444-dddd-dddd-dddd-ddddddddd002"),
+                            RequestStatusId = new Guid("33333333-cccc-cccc-cccc-ccccccccc002"),
+                            SecurityLevelId = new Guid("22222222-bbbb-bbbb-bbbb-bbbbbbbbb001"),
+                            StartDate = new DateTime(2026, 1, 17, 9, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = new Guid("ffffffff-9999-9999-9999-999999999005"),
+                            ClassificationLevelId = new Guid("11111111-aaaa-aaaa-aaaa-aaaaaaaaa001"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Januari statusupdate + open punten en next steps",
+                            EndDate = new DateTime(2026, 1, 23, 14, 0, 0, 0, DateTimeKind.Utc),
+                            EventId = new Guid("eeeeeeee-8888-8888-8888-888888888002"),
+                            MeetingRoomId = new Guid("88888888-2222-2222-2222-222222222002"),
+                            MeetingTypeId = new Guid("77777777-1111-1111-1111-111111111001"),
+                            Name = "Kick-off: januari statusupdate",
+                            ProgressStatusId = new Guid("44444444-dddd-dddd-dddd-ddddddddd002"),
+                            RequestStatusId = new Guid("33333333-cccc-cccc-cccc-ccccccccc002"),
+                            SecurityLevelId = new Guid("22222222-bbbb-bbbb-bbbb-bbbbbbbbb001"),
+                            StartDate = new DateTime(2026, 1, 23, 13, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = new Guid("ffffffff-9999-9999-9999-999999999006"),
+                            ClassificationLevelId = new Guid("11111111-aaaa-aaaa-aaaa-aaaaaaaaa002"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Agenda finaliseren + deliverables afstemmen met partners",
+                            EndDate = new DateTime(2026, 1, 28, 11, 30, 0, 0, DateTimeKind.Utc),
+                            EventId = new Guid("eeeeeeee-8888-8888-8888-888888888001"),
+                            ExtraRequirements = "Geen smartphones in de zaal",
+                            MeetingRoomId = new Guid("88888888-2222-2222-2222-222222222001"),
+                            MeetingTypeId = new Guid("77777777-1111-1111-1111-111111111002"),
+                            Name = "Afstemming partners: agenda & deliverables",
+                            ProgressStatusId = new Guid("44444444-dddd-dddd-dddd-ddddddddd002"),
+                            RequestStatusId = new Guid("33333333-cccc-cccc-cccc-ccccccccc002"),
+                            SecurityLevelId = new Guid("22222222-bbbb-bbbb-bbbb-bbbbbbbbb002"),
+                            StartDate = new DateTime(2026, 1, 28, 10, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = new Guid("ffffffff-9999-9999-9999-999999999007"),
+                            ClassificationLevelId = new Guid("11111111-aaaa-aaaa-aaaa-aaaaaaaaa001"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Check-in over sprekers, topics, timing en risico’s",
+                            EndDate = new DateTime(2026, 2, 6, 15, 0, 0, 0, DateTimeKind.Utc),
+                            EventId = new Guid("eeeeeeee-8888-8888-8888-888888888002"),
+                            MeetingTypeId = new Guid("77777777-1111-1111-1111-111111111001"),
+                            Name = "Februari check-in: cyber workshop planning",
+                            ProgressStatusId = new Guid("44444444-dddd-dddd-dddd-ddddddddd002"),
+                            RequestStatusId = new Guid("33333333-cccc-cccc-cccc-ccccccccc002"),
+                            SecurityLevelId = new Guid("22222222-bbbb-bbbb-bbbb-bbbbbbbbb001"),
+                            StartDate = new DateTime(2026, 2, 6, 14, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = new Guid("ffffffff-9999-9999-9999-999999999008"),
+                            ClassificationLevelId = new Guid("11111111-aaaa-aaaa-aaaa-aaaaaaaaa003"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Scope review + milestones voor de oefening vastleggen",
+                            EndDate = new DateTime(2026, 2, 18, 11, 0, 0, 0, DateTimeKind.Utc),
+                            EventId = new Guid("eeeeeeee-8888-8888-8888-888888888003"),
+                            MeetingRoomId = new Guid("88888888-2222-2222-2222-222222222001"),
+                            MeetingTypeId = new Guid("77777777-1111-1111-1111-111111111002"),
+                            Name = "Scope review: exercise planning",
+                            ProgressStatusId = new Guid("44444444-dddd-dddd-dddd-ddddddddd001"),
+                            RequestStatusId = new Guid("33333333-cccc-cccc-cccc-ccccccccc001"),
+                            SecurityLevelId = new Guid("22222222-bbbb-bbbb-bbbb-bbbbbbbbb002"),
+                            StartDate = new DateTime(2026, 2, 18, 9, 30, 0, 0, DateTimeKind.Utc)
+                        });
                 });
 
             modelBuilder.Entity("Wx1.Unicorn.Api.Pm.Core.Entities.MeetingRoom", b =>
@@ -558,6 +891,24 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("MeetingRooms", "Pm");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("88888888-2222-2222-2222-222222222001"),
+                            AmountOfSeats = 12,
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "HQ - Room A (Secure)",
+                            Name = "HQ - Room A"
+                        },
+                        new
+                        {
+                            Id = new Guid("88888888-2222-2222-2222-222222222002"),
+                            AmountOfSeats = 8,
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "HQ - Room B",
+                            Name = "HQ - Room B"
+                        });
                 });
 
             modelBuilder.Entity("Wx1.Unicorn.Api.Pm.Core.Entities.MeetingType", b =>
@@ -587,6 +938,22 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("MeetingTypes", "Pm");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("77777777-1111-1111-1111-111111111001"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Startmeeting",
+                            Name = "Kick-off"
+                        },
+                        new
+                        {
+                            Id = new Guid("77777777-1111-1111-1111-111111111002"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Evaluatie en lessons learned",
+                            Name = "After Action Review"
+                        });
                 });
 
             modelBuilder.Entity("Wx1.Unicorn.Api.Pm.Core.Entities.ProgressStatus", b =>
@@ -616,6 +983,43 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("ProgressStatuses", "Pm");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("44444444-dddd-dddd-dddd-ddddddddd001"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Nog te plannen",
+                            Name = "ToPlan"
+                        },
+                        new
+                        {
+                            Id = new Guid("44444444-dddd-dddd-dddd-ddddddddd002"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Gepland",
+                            Name = "Planned"
+                        },
+                        new
+                        {
+                            Id = new Guid("44444444-dddd-dddd-dddd-ddddddddd003"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Bezig",
+                            Name = "Ongoing"
+                        },
+                        new
+                        {
+                            Id = new Guid("44444444-dddd-dddd-dddd-ddddddddd004"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Afgewerkt",
+                            Name = "Done"
+                        },
+                        new
+                        {
+                            Id = new Guid("44444444-dddd-dddd-dddd-ddddddddd005"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Geannuleerd",
+                            Name = "Cancelled"
+                        });
                 });
 
             modelBuilder.Entity("Wx1.Unicorn.Api.Pm.Core.Entities.Project", b =>
@@ -667,42 +1071,52 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
 
                     b.HasIndex("ProgressStatusId");
 
-                    b.HasIndex("ProjectStatusId");
-
                     b.HasIndex("ProjectTypeId");
 
                     b.HasIndex("RequestStatusId");
 
                     b.ToTable("Projects", "Pm");
-                });
 
-            modelBuilder.Entity("Wx1.Unicorn.Api.Pm.Core.Entities.ProjectStatus", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("datetime2");
-
-                    b.Property<DateTime?>("DeletedAt")
-                        .HasColumnType("datetime2");
-
-                    b.Property<string>("Description")
-                        .HasMaxLength(500)
-                        .HasColumnType("nvarchar(500)");
-
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
-
-                    b.Property<DateTime?>("UpdatedAt")
-                        .HasColumnType("datetime2");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("ProjectStatuses", "Pm");
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("dddddddd-7777-7777-7777-777777777001"),
+                            ClassificationLevelId = new Guid("11111111-aaaa-aaaa-aaaa-aaaaaaaaa002"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Coördinatie en voorbereiding rond bescherming van schepen",
+                            GeographicZone = "Rode Zee",
+                            Name = "Rode Zee - Maritieme bescherming",
+                            ProgressStatusId = new Guid("44444444-dddd-dddd-dddd-ddddddddd003"),
+                            ProjectStatusId = new Guid("00000000-0000-0000-0000-000000000000"),
+                            ProjectTypeId = new Guid("55555555-eeee-eeee-eeee-eeeeeeeee001"),
+                            RequestStatusId = new Guid("33333333-cccc-cccc-cccc-ccccccccc002")
+                        },
+                        new
+                        {
+                            Id = new Guid("dddddddd-7777-7777-7777-777777777002"),
+                            ClassificationLevelId = new Guid("11111111-aaaa-aaaa-aaaa-aaaaaaaaa001"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Samenwerking rond cyberdefensie en kennisdeling",
+                            GeographicZone = "Europa",
+                            Name = "Cyber defence samenwerking EU",
+                            ProgressStatusId = new Guid("44444444-dddd-dddd-dddd-ddddddddd002"),
+                            ProjectStatusId = new Guid("00000000-0000-0000-0000-000000000000"),
+                            ProjectTypeId = new Guid("55555555-eeee-eeee-eeee-eeeeeeeee002"),
+                            RequestStatusId = new Guid("33333333-cccc-cccc-cccc-ccccccccc002")
+                        },
+                        new
+                        {
+                            Id = new Guid("dddddddd-7777-7777-7777-777777777003"),
+                            ClassificationLevelId = new Guid("11111111-aaaa-aaaa-aaaa-aaaaaaaaa003"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Internationale oefening met partnerdiensten",
+                            GeographicZone = "Midden-Oosten",
+                            Name = "Joint intelligence exercise",
+                            ProgressStatusId = new Guid("44444444-dddd-dddd-dddd-ddddddddd001"),
+                            ProjectStatusId = new Guid("00000000-0000-0000-0000-000000000000"),
+                            ProjectTypeId = new Guid("55555555-eeee-eeee-eeee-eeeeeeeee001"),
+                            RequestStatusId = new Guid("33333333-cccc-cccc-cccc-ccccccccc001")
+                        });
                 });
 
             modelBuilder.Entity("Wx1.Unicorn.Api.Pm.Core.Entities.ProjectType", b =>
@@ -732,6 +1146,22 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("ProjectTypes", "Pm");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("55555555-eeee-eeee-eeee-eeeeeeeee001"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Operationele projecten met uitvoering in het veld",
+                            Name = "Operatie"
+                        },
+                        new
+                        {
+                            Id = new Guid("55555555-eeee-eeee-eeee-eeeeeeeee002"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Onderzoek/innovatieprojecten met partners",
+                            Name = "Innovatie"
+                        });
                 });
 
             modelBuilder.Entity("Wx1.Unicorn.Api.Pm.Core.Entities.RequestStatus", b =>
@@ -761,6 +1191,29 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("RequestStatuses", "Pm");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("33333333-cccc-cccc-cccc-ccccccccc001"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "In aanvraag",
+                            Name = "Requested"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-cccc-cccc-cccc-ccccccccc002"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Goedgekeurd",
+                            Name = "Approved"
+                        },
+                        new
+                        {
+                            Id = new Guid("33333333-cccc-cccc-cccc-ccccccccc003"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Afgewezen",
+                            Name = "Denied"
+                        });
                 });
 
             modelBuilder.Entity("Wx1.Unicorn.Api.Pm.Core.Entities.SecurityLevel", b =>
@@ -790,6 +1243,22 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("SecurityLevels", "Pm");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("22222222-bbbb-bbbb-bbbb-bbbbbbbbb001"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Standaard beveiliging",
+                            Name = "Low"
+                        },
+                        new
+                        {
+                            Id = new Guid("22222222-bbbb-bbbb-bbbb-bbbbbbbbb002"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Verhoogde beveiliging + checks",
+                            Name = "High"
+                        });
                 });
 
             modelBuilder.Entity("Wx1.Unicorn.Api.Pm.Core.Entities.Session", b =>
@@ -850,6 +1319,78 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                     b.HasIndex("TopicId");
 
                     b.ToTable("Sessions", "Pm");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("12121212-aaaa-bbbb-cccc-000000000001"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Briefing over de operationele context en risico’s",
+                            EndDateTime = new DateTime(2025, 3, 27, 10, 0, 0, 0, DateTimeKind.Utc),
+                            MeetingId = new Guid("ffffffff-9999-9999-9999-999999999001"),
+                            Name = "Operational briefing",
+                            ProgressStatusId = new Guid("44444444-dddd-dddd-dddd-ddddddddd002"),
+                            RequestStatusId = new Guid("33333333-cccc-cccc-cccc-ccccccccc002"),
+                            SessionTypeId = new Guid("99999999-3333-3333-3333-333333333001"),
+                            StartDateTime = new DateTime(2025, 3, 27, 9, 0, 0, 0, DateTimeKind.Utc),
+                            TopicId = new Guid("aaaaaaaa-4444-4444-4444-444444444003")
+                        },
+                        new
+                        {
+                            Id = new Guid("12121212-aaaa-bbbb-cccc-000000000002"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Workshop om planning en acties vast te leggen",
+                            EndDateTime = new DateTime(2025, 3, 27, 11, 30, 0, 0, DateTimeKind.Utc),
+                            MeetingId = new Guid("ffffffff-9999-9999-9999-999999999001"),
+                            Name = "Planning workshop",
+                            ProgressStatusId = new Guid("44444444-dddd-dddd-dddd-ddddddddd002"),
+                            RequestStatusId = new Guid("33333333-cccc-cccc-cccc-ccccccccc002"),
+                            SessionTypeId = new Guid("99999999-3333-3333-3333-333333333002"),
+                            StartDateTime = new DateTime(2025, 3, 27, 10, 15, 0, 0, DateTimeKind.Utc),
+                            TopicId = new Guid("aaaaaaaa-4444-4444-4444-444444444001")
+                        },
+                        new
+                        {
+                            Id = new Guid("12121212-aaaa-bbbb-cccc-000000000003"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Overzicht actuele cyberdreigingen",
+                            EndDateTime = new DateTime(2025, 4, 15, 14, 0, 0, 0, DateTimeKind.Utc),
+                            MeetingId = new Guid("ffffffff-9999-9999-9999-999999999002"),
+                            Name = "Cyber threat overview",
+                            ProgressStatusId = new Guid("44444444-dddd-dddd-dddd-ddddddddd002"),
+                            RequestStatusId = new Guid("33333333-cccc-cccc-cccc-ccccccccc002"),
+                            SessionTypeId = new Guid("99999999-3333-3333-3333-333333333001"),
+                            StartDateTime = new DateTime(2025, 4, 15, 13, 0, 0, 0, DateTimeKind.Utc),
+                            TopicId = new Guid("aaaaaaaa-4444-4444-4444-444444444002")
+                        },
+                        new
+                        {
+                            Id = new Guid("12121212-aaaa-bbbb-cccc-000000000004"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Uitwerken van oefenscenario’s",
+                            EndDateTime = new DateTime(2025, 5, 5, 10, 15, 0, 0, DateTimeKind.Utc),
+                            MeetingId = new Guid("ffffffff-9999-9999-9999-999999999003"),
+                            Name = "Scenario building",
+                            ProgressStatusId = new Guid("44444444-dddd-dddd-dddd-ddddddddd001"),
+                            RequestStatusId = new Guid("33333333-cccc-cccc-cccc-ccccccccc001"),
+                            SessionTypeId = new Guid("99999999-3333-3333-3333-333333333002"),
+                            StartDateTime = new DateTime(2025, 5, 5, 9, 0, 0, 0, DateTimeKind.Utc),
+                            TopicId = new Guid("aaaaaaaa-4444-4444-4444-444444444003")
+                        },
+                        new
+                        {
+                            Id = new Guid("12121212-aaaa-bbbb-cccc-000000000005"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Samenvatting en beslissingen",
+                            EndDateTime = new DateTime(2025, 5, 5, 11, 30, 0, 0, DateTimeKind.Utc),
+                            MeetingId = new Guid("ffffffff-9999-9999-9999-999999999003"),
+                            Name = "Wrap-up & decisions",
+                            ProgressStatusId = new Guid("44444444-dddd-dddd-dddd-ddddddddd001"),
+                            RequestStatusId = new Guid("33333333-cccc-cccc-cccc-ccccccccc001"),
+                            SessionTypeId = new Guid("99999999-3333-3333-3333-333333333001"),
+                            StartDateTime = new DateTime(2025, 5, 5, 10, 30, 0, 0, DateTimeKind.Utc),
+                            TopicId = new Guid("aaaaaaaa-4444-4444-4444-444444444001")
+                        });
                 });
 
             modelBuilder.Entity("Wx1.Unicorn.Api.Pm.Core.Entities.SessionType", b =>
@@ -879,6 +1420,22 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("SessionTypes", "Pm");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("99999999-3333-3333-3333-333333333001"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Informatie/briefing sessie",
+                            Name = "Briefing"
+                        },
+                        new
+                        {
+                            Id = new Guid("99999999-3333-3333-3333-333333333002"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Interactieve werksessie",
+                            Name = "Workshop"
+                        });
                 });
 
             modelBuilder.Entity("Wx1.Unicorn.Api.Pm.Core.Entities.Topic", b =>
@@ -908,6 +1465,29 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Topics", "Pm");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("aaaaaaaa-4444-4444-4444-444444444001"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Planning, timing en deliverables",
+                            Name = "Planning"
+                        },
+                        new
+                        {
+                            Id = new Guid("aaaaaaaa-4444-4444-4444-444444444002"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Security, policies en maatregelen",
+                            Name = "Veiligheid"
+                        },
+                        new
+                        {
+                            Id = new Guid("aaaaaaaa-4444-4444-4444-444444444003"),
+                            CreatedAt = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Operationele context en uitvoering",
+                            Name = "Operaties"
+                        });
                 });
 
             modelBuilder.Entity("DocumentMeeting", b =>
@@ -1065,6 +1645,11 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("Wx1.Unicorn.Api.Pm.Core.Entities.MeetingRoom", "MeetingRoom")
+                        .WithMany("Meetings")
+                        .HasForeignKey("MeetingRoomId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
                     b.HasOne("Wx1.Unicorn.Api.Pm.Core.Entities.MeetingType", "MeetingType")
                         .WithMany("Meetings")
                         .HasForeignKey("MeetingTypeId")
@@ -1082,11 +1667,6 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                         .HasForeignKey("RequestStatusId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
-
-                    b.HasOne("Wx1.Unicorn.Api.Pm.Core.Entities.MeetingRoom", "MeetingRoom")
-                        .WithMany("Meetings")
-                        .HasForeignKey("RoomId")
-                        .OnDelete(DeleteBehavior.SetNull);
 
                     b.HasOne("Wx1.Unicorn.Api.Pm.Core.Entities.SecurityLevel", "SecurityLevel")
                         .WithMany("Meetings")
@@ -1122,12 +1702,6 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("Wx1.Unicorn.Api.Pm.Core.Entities.ProjectStatus", "ProjectStatus")
-                        .WithMany("Projects")
-                        .HasForeignKey("ProjectStatusId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
                     b.HasOne("Wx1.Unicorn.Api.Pm.Core.Entities.ProjectType", "ProjectType")
                         .WithMany("Projects")
                         .HasForeignKey("ProjectTypeId")
@@ -1143,8 +1717,6 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
                     b.Navigation("ClassificationLevel");
 
                     b.Navigation("ProgressStatus");
-
-                    b.Navigation("ProjectStatus");
 
                     b.Navigation("ProjectType");
 
@@ -1240,11 +1812,6 @@ namespace Wx1.Unicorn.Api.Pm.Core.Migrations
             modelBuilder.Entity("Wx1.Unicorn.Api.Pm.Core.Entities.Project", b =>
                 {
                     b.Navigation("Events");
-                });
-
-            modelBuilder.Entity("Wx1.Unicorn.Api.Pm.Core.Entities.ProjectStatus", b =>
-                {
-                    b.Navigation("Projects");
                 });
 
             modelBuilder.Entity("Wx1.Unicorn.Api.Pm.Core.Entities.ProjectType", b =>

@@ -17,9 +17,9 @@ public class PersonCreateRequestModel : ICreateRequestModel
     public string PostalCode { get; set; }
     public string City { get; set; }
     public string Website { get; set; }
-    public Guid DepartmentId { get; set; }
-    public Guid CountryId { get; set; }
-    public Guid ClearanceLevelId { get; set; }
+    public Guid? DepartmentId { get; set; }
+    public Guid? CountryId { get; set; }
+    public Guid? ClearanceLevelId { get; set; }
     public IEnumerable<Guid> PositionIds { get; set; }
     public IEnumerable<Guid> LicensePlateIds { get; set; }
 }

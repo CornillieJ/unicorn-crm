@@ -14,22 +14,21 @@ public static class ToRequestModelExtensions
 
         return dto switch
         {
-            ClassificationLevelDto => dto.ToCreateRequestModel(),
-            DocumentDto => dto.ToCreateRequestModel(),
-            DocumentTypeDto => dto.ToCreateRequestModel(),
-            EventDto => dto.ToCreateRequestModel(),
-            MeetingDto => dto.ToCreateRequestModel(),
-            MeetingRoomDto => dto.ToCreateRequestModel(),
-            MeetingTypeDto => dto.ToCreateRequestModel(),
-            ProgressStatusDto => dto.ToCreateRequestModel(),
-            ProjectDto => dto.ToCreateRequestModel(),
-            ProjectStatusDto => dto.ToCreateRequestModel(),
-            ProjectTypeDto => dto.ToCreateRequestModel(),
-            RequestStatusDto => dto.ToCreateRequestModel(),
-            SecurityLevelDto => dto.ToCreateRequestModel(),
-            SessionDto => dto.ToCreateRequestModel(),
-            SessionTypeDto => dto.ToCreateRequestModel(),
-            TopicDto => dto.ToCreateRequestModel(),
+            ClassificationLevelDto c => c.ToCreateRequestModel(),
+            DocumentDto d => d.ToCreateRequestModel(),
+            DocumentTypeDto d => d.ToCreateRequestModel(),
+            EventDto e => e.ToCreateRequestModel(),
+            MeetingDto m => m.ToCreateRequestModel(),
+            MeetingRoomDto m => m.ToCreateRequestModel(),
+            MeetingTypeDto m => m.ToCreateRequestModel(),
+            ProgressStatusDto p => p.ToCreateRequestModel(),
+            ProjectDto p => p.ToCreateRequestModel(),
+            ProjectTypeDto p => p.ToCreateRequestModel(),
+            RequestStatusDto r => r.ToCreateRequestModel(),
+            SecurityLevelDto s => s.ToCreateRequestModel(),
+            SessionDto s => s.ToCreateRequestModel(),
+            SessionTypeDto s => s.ToCreateRequestModel(),
+            TopicDto t => t.ToCreateRequestModel(),
             _ => throw new NotImplementedException(
                 $"Mapping not implemented for {dto.GetType().Name}"
             ),
@@ -43,22 +42,21 @@ public static class ToRequestModelExtensions
 
         return dto switch
         {
-            ClassificationLevelDto => dto.ToUpdateRequestModel(),
-            DocumentDto => dto.ToUpdateRequestModel(),
-            DocumentTypeDto => dto.ToUpdateRequestModel(),
-            EventDto => dto.ToUpdateRequestModel(),
-            MeetingDto => dto.ToUpdateRequestModel(),
-            MeetingRoomDto => dto.ToUpdateRequestModel(),
-            MeetingTypeDto => dto.ToUpdateRequestModel(),
-            ProgressStatusDto => dto.ToUpdateRequestModel(),
-            ProjectDto => dto.ToUpdateRequestModel(),
-            ProjectStatusDto => dto.ToUpdateRequestModel(),
-            ProjectTypeDto => dto.ToUpdateRequestModel(),
-            RequestStatusDto => dto.ToUpdateRequestModel(),
-            SecurityLevelDto => dto.ToUpdateRequestModel(),
-            SessionDto => dto.ToUpdateRequestModel(),
-            SessionTypeDto => dto.ToUpdateRequestModel(),
-            TopicDto => dto.ToUpdateRequestModel(),
+            ClassificationLevelDto c => c.ToUpdateRequestModel(),
+            DocumentDto d => d.ToUpdateRequestModel(),
+            DocumentTypeDto d => d.ToUpdateRequestModel(),
+            EventDto e => e.ToUpdateRequestModel(),
+            MeetingDto m => m.ToUpdateRequestModel(),
+            MeetingRoomDto m => m.ToUpdateRequestModel(),
+            MeetingTypeDto m => m.ToUpdateRequestModel(),
+            ProgressStatusDto p => p.ToUpdateRequestModel(),
+            ProjectDto p => p.ToUpdateRequestModel(),
+            ProjectTypeDto p => p.ToUpdateRequestModel(),
+            RequestStatusDto r => r.ToUpdateRequestModel(),
+            SecurityLevelDto s => s.ToUpdateRequestModel(),
+            SessionDto s => s.ToUpdateRequestModel(),
+            SessionTypeDto s => s.ToUpdateRequestModel(),
+            TopicDto t => t.ToUpdateRequestModel(),
             _ => throw new NotImplementedException(
                 $"Mapping not implemented for {dto.GetType().Name}"
             ),
@@ -158,6 +156,7 @@ public static class ToRequestModelExtensions
 
         return new MeetingUpdateRequestModel
         {
+            Id = dto.Id,
             Name = dto.Name,
             Description = dto.Description,
             StartDate = dto.StartDate,
@@ -186,7 +185,7 @@ public static class ToRequestModelExtensions
         {
             Name = dto.Name,
             Description = dto.Description,
-            Capacity = dto.Capacity,
+            AmountOfSeats = dto.Capacity,
             MeetingIds = dto.Meetings?.Select(m => m.Id) ?? [],
         };
     }
@@ -201,7 +200,7 @@ public static class ToRequestModelExtensions
             Id = dto.Id,
             Name = dto.Name,
             Description = dto.Description,
-            Capacity = dto.Capacity,
+            AmountOfSeats = dto.Capacity,
             MeetingIds = dto.Meetings?.Select(m => m.Id) ?? [],
         };
     }
@@ -266,7 +265,6 @@ public static class ToRequestModelExtensions
             Description = dto.Description,
             GeographicZone = dto.GeographicZone,
             ProjectTypeId = dto.ProjectType?.Id ?? Guid.Empty,
-            ProjectStatusId = dto.ProjectStatus?.Id ?? Guid.Empty,
             ProgressStatusId = dto.ProgressStatus?.Id ?? Guid.Empty,
             RequestStatusId = dto.RequestStatus?.Id ?? Guid.Empty,
             EventIds = dto.Events?.Select(e => e.Id) ?? [],
@@ -287,38 +285,11 @@ public static class ToRequestModelExtensions
             Description = dto.Description,
             GeographicZone = dto.GeographicZone,
             ProjectTypeId = dto.ProjectType?.Id ?? Guid.Empty,
-            ProjectStatusId = dto.ProjectStatus?.Id ?? Guid.Empty,
             ProgressStatusId = dto.ProgressStatus?.Id ?? Guid.Empty,
             RequestStatusId = dto.RequestStatus?.Id ?? Guid.Empty,
             EventIds = dto.Events?.Select(e => e.Id) ?? [],
             TopicIds = dto.Topics?.Select(t => t.Id) ?? [],
             DocumentIds = dto.Documents?.Select(d => d.Id) ?? [],
-        };
-    }
-
-    // ProjectStatusDto
-    public static ICreateRequestModel ToCreateRequestModel(this ProjectStatusDto dto)
-    {
-        if (dto == null)
-            return null;
-
-        return new ProjectStatusCreateRequestModel
-        {
-            Name = dto.Name,
-            Description = dto.Description,
-        };
-    }
-
-    public static IUpdateRequestModel ToUpdateRequestModel(this ProjectStatusDto dto)
-    {
-        if (dto == null)
-            return null;
-
-        return new ProjectStatusUpdateRequestModel
-        {
-            Id = dto.Id,
-            Name = dto.Name,
-            Description = dto.Description,
         };
     }
 
@@ -354,6 +325,7 @@ public static class ToRequestModelExtensions
         {
             Name = dto.Name,
             Description = dto.Description,
+            SessionIds = dto.Sessions?.Select(s => s.Id) ?? [],
         };
     }
 
@@ -406,8 +378,8 @@ public static class ToRequestModelExtensions
         {
             Name = dto.Name,
             Description = dto.Description,
-            StartDate = dto.StartDate,
-            EndDate = dto.EndDate,
+            StartDate = dto.StartDateTime,
+            EndDate = dto.EndDateTime,
             SessionTypeId = dto.SessionType?.Id ?? Guid.Empty,
             ProgressStatusId = dto.ProgressStatus?.Id ?? Guid.Empty,
             RequestStatusId = dto.RequestStatus?.Id ?? Guid.Empty,
@@ -426,8 +398,8 @@ public static class ToRequestModelExtensions
             Id = dto.Id,
             Name = dto.Name,
             Description = dto.Description,
-            StartDate = dto.StartDate,
-            EndDate = dto.EndDate,
+            StartDate = dto.StartDateTime,
+            EndDate = dto.EndDateTime,
             SessionTypeId = dto.SessionType?.Id ?? Guid.Empty,
             ProgressStatusId = dto.ProgressStatus?.Id ?? Guid.Empty,
             RequestStatusId = dto.RequestStatus?.Id ?? Guid.Empty,

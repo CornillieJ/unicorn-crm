@@ -4,7 +4,9 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Entities;
 
 public class Encounter : BaseEntity
 {
-    // Unshadowed Ids
-    public Guid MeetingId { get; set; }
+    //CRM Ids
     public Guid RelationId { get; set; }
+
+    //PM Ids
+    public Guid MeetingId { get; set; }
 }

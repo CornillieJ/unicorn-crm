@@ -20,6 +20,7 @@ public static class ToRequestModelExtensions
             CountryDto c => c.ToCreateRequestModel(),
             DepartmentDto d => d.ToCreateRequestModel(),
             DocumentDto d => d.ToCreateRequestModel(),
+            SimpleDocumentDto sd => sd.ToCreateRequestModel(),
             DocumentTypeDto d => d.ToCreateRequestModel(),
             HistoryDto h => h.ToCreateRequestModel(),
             HistoryTypeDto h => h.ToCreateRequestModel(),
@@ -52,6 +53,7 @@ public static class ToRequestModelExtensions
             CountryDto c => c.ToUpdateRequestModel(),
             DepartmentDto d => d.ToUpdateRequestModel(),
             DocumentDto d => d.ToUpdateRequestModel(),
+            SimpleDocumentDto sd => sd.ToUpdateRequestModel(),
             DocumentTypeDto d => d.ToUpdateRequestModel(),
             HistoryDto h => h.ToUpdateRequestModel(),
             HistoryTypeDto h => h.ToUpdateRequestModel(),
@@ -113,7 +115,7 @@ public static class ToRequestModelExtensions
 
         return new ApplicationUserUpdateRequestModel
         {
-            Id = Guid.Parse(dto.Id),
+            Id = dto.Id,
             Email = dto.Email,
             UserName = dto.UserName,
         };
@@ -208,6 +210,7 @@ public static class ToRequestModelExtensions
 
         return new DocumentCreateRequestModel
         {
+            Name = dto.Name,
             Description = dto.Description,
             PersonId = dto.PersonId,
             TypeId = dto.TypeId,
@@ -222,6 +225,35 @@ public static class ToRequestModelExtensions
         return new DocumentUpdateRequestModel
         {
             Id = dto.Id,
+            Name = dto.Name,
+            Description = dto.Description,
+            PersonId = dto.PersonId,
+            TypeId = dto.TypeId,
+        };
+    }
+
+    // SimpleDocumentDto
+    public static ICreateRequestModel ToCreateRequestModel(this SimpleDocumentDto dto)
+    {
+        if (dto == null)
+            return null;
+
+        return new DocumentCreateRequestModel
+        {
+            Name = dto.Name,
+            Description = dto.Description,
+            PersonId = dto.PersonId,
+            TypeId = dto.TypeId,
+        };
+    }
+
+    public static IUpdateRequestModel ToUpdateRequestModel(this SimpleDocumentDto dto)
+    {
+        if (dto == null)
+            return null;
+
+        return new DocumentUpdateRequestModel
+        {
             Description = dto.Description,
             PersonId = dto.PersonId,
             TypeId = dto.TypeId,
@@ -578,6 +610,7 @@ public static class ToRequestModelExtensions
             PostalCode = dto.PostalCode,
             City = dto.City,
             CountryId = dto.CountryId,
+            AmenitiyIds = dto.AmenityIds,
         };
     }
 
@@ -595,6 +628,7 @@ public static class ToRequestModelExtensions
             PostalCode = dto.PostalCode,
             City = dto.City,
             CountryId = dto.CountryId,
+            AmenitiyIds = dto.AmenityIds,
         };
     }
 }

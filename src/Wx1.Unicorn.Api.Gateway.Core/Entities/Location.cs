@@ -12,8 +12,9 @@ public class Location : BaseEntity
     public double Latitude { get; set; }
     public double Longitude { get; set; }
 
-    public ICollection<Logistic> LogisticsAtThisLocation { get; set; }
+    // Navigation props
+    public ICollection<Logistic> LogisticsWithThisStartLocation { get; set; }
+    public ICollection<Logistic> LogisticsWithThisEndLocation { get; set; }
 
-    // Unshadowed Ids
-    public ICollection<Guid> MeetingIds { get; set; }
+    public ICollection<LocationMeeting> LocationMeetings { get; set; }
 }
