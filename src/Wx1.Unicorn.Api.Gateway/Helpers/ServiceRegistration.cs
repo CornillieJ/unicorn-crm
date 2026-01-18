@@ -1,8 +1,10 @@
-﻿using Microsoft.AspNetCore.Authentication;
+﻿using Mapster;
+using Microsoft.AspNetCore.Authentication;
 using Wx1.Unicorn.Api.Gateway.Core.Services;
 using Wx1.Unicorn.Api.Gateway.Core.Services.Api;
 using Wx1.Unicorn.Api.Gateway.Core.Services.Api.Interfaces;
 using Wx1.Unicorn.Api.Gateway.Core.Services.Interfaces;
+using Wx1.Unicorn.Api.Gateway.Mapper;
 
 namespace Wx1.Unicorn.Api.Gateway.Helpers;
 
@@ -18,6 +20,8 @@ internal static class ServiceRegistration
     {
         var services = builder.Services;
 
+        // Register Mapper
+        MappingConfig.RegisterMappings();
         // Register services
         services.AddScoped<IAuthenticationService, AuthenticationService>();
         services.AddScoped<IApiService, ApiService>();
@@ -37,5 +41,9 @@ internal static class ServiceRegistration
                 builder.Configuration["PMApiSettings:BaseUrl"] ?? "https://localhost:7259"
             );
         });
+        services.AddScoped<ITokenService, TokenService>();
+        services.AddScoped<IMeetingService, MeetingsService>();
+        services.AddScoped<ILogisticProgressStatusService, LogisticProgressStatusService>();
+        services.AddMapster();
     }
 }
