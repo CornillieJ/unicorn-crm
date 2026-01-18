@@ -19,12 +19,13 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
         public CountriesController(
             ICountriesService countriesService,
             ICrmApiService crmApiService,
-            IMeetingService meetingService
-        )
+            IMeetingService meetingService,
+            IProjectsService projectsService)
             : base(crmApiService, "api/Countries")
         {
             _countriesService = countriesService;
             _meetingService = meetingService;
+            _projectsService = projectsService;
         }
 
         [HttpGet("{id:guid}/People")]
