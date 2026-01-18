@@ -1,4 +1,4 @@
-﻿using Wx1.Unicorn.Api.Gateway.Core.Services.Api.Interfaces;
+using Wx1.Unicorn.Api.Gateway.Core.Services.Api.Interfaces;
 
 namespace Wx1.Unicorn.Api.Gateway.Core.Services.Api
 {
