@@ -103,21 +103,14 @@ namespace Wx1.Unicorn.Api.Gateway.Extensions
         {
             if (dto == null)
                 return null;
-            return new LogisticTypeCreateRequestModel
-            {
-                Name = dto.Name,
-            };
+            return new LogisticTypeCreateRequestModel { Name = dto.Name };
         }
 
         public static IUpdateRequestModel ToUpdateRequestModel(this LogisticTypeGwDto dto)
         {
             if (dto == null)
                 return null;
-            return new LogisticTypeUpdateRequestModel
-            {
-                Id = dto.Id,
-                Name = dto.Name,
-            };
+            return new LogisticTypeUpdateRequestModel { Id = dto.Id, Name = dto.Name };
         }
 
         // DepartmentDto
