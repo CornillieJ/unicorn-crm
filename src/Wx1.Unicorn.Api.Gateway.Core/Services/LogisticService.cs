@@ -26,7 +26,8 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Services
                     .Include(l => l.EndLocation)
                     .Include(l => l.Type)
                     .Include(l => l.ProgressStatus)
-                    .Where(l => l.ServiceId == serviceId).ToListAsync();
+                    .Where(l => l.ServiceId == serviceId)
+                    .ToListAsync();
             });
         }
     }
