@@ -420,9 +420,6 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Migrations
                     b.Property<double>("Longitude")
                         .HasColumnType("float");
 
-                    b.Property<string>("MeetingIds")
-                        .HasColumnType("nvarchar(max)");
-
                     b.Property<string>("Name")
                         .HasMaxLength(200)
                         .HasColumnType("nvarchar(200)");
@@ -454,7 +451,6 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Migrations
                             CreatedAt = new DateTime(2026, 1, 18, 17, 49, 40, 374, DateTimeKind.Utc).AddTicks(2944),
                             Latitude = 50.850299999999997,
                             Longitude = 4.3517000000000001,
-                            MeetingIds = "[]",
                             Name = "Radisson Collection Grand Place Brussels",
                             Number = "47",
                             PostalCode = "1000",
@@ -467,7 +463,6 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Migrations
                             CreatedAt = new DateTime(2026, 1, 18, 17, 49, 40, 374, DateTimeKind.Utc).AddTicks(2946),
                             Latitude = 50.850299999999997,
                             Longitude = 4.3517000000000001,
-                            MeetingIds = "[]",
                             Name = "Hotel Le Plaza Brussels",
                             Number = "118",
                             PostalCode = "1000",
@@ -480,7 +475,6 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Migrations
                             CreatedAt = new DateTime(2026, 1, 18, 17, 49, 40, 374, DateTimeKind.Utc).AddTicks(2948),
                             Latitude = 50.865499999999997,
                             Longitude = 3.1305999999999998,
-                            MeetingIds = "[]",
                             Name = "Boury Roeselare",
                             Number = "300",
                             PostalCode = "8800",
@@ -493,7 +487,6 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Migrations
                             CreatedAt = new DateTime(2026, 1, 18, 17, 49, 40, 374, DateTimeKind.Utc).AddTicks(2950),
                             Latitude = 50.901400000000002,
                             Longitude = 4.4843000000000002,
-                            MeetingIds = "[]",
                             Name = "Brussels Airport",
                             Number = "1",
                             PostalCode = "1930",
@@ -506,12 +499,39 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Migrations
                             CreatedAt = new DateTime(2026, 1, 18, 17, 49, 40, 374, DateTimeKind.Utc).AddTicks(2951),
                             Latitude = 50.8949,
                             Longitude = 4.3403999999999998,
-                            MeetingIds = "[]",
                             Name = "Atomium",
                             Number = "1",
                             PostalCode = "1020",
                             Street = "Atomiumplein"
                         });
+                });
+
+            modelBuilder.Entity("Wx1.Unicorn.Api.Gateway.Core.Entities.LocationMeeting", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("LocationId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("MeetingId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("LocationId");
+
+                    b.ToTable("LocationMeetings", "Gateway");
                 });
 
             modelBuilder.Entity("Wx1.Unicorn.Api.Gateway.Core.Entities.Logistic", b =>
@@ -1100,6 +1120,17 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("Wx1.Unicorn.Api.Gateway.Core.Entities.LocationMeeting", b =>
+                {
+                    b.HasOne("Wx1.Unicorn.Api.Gateway.Core.Entities.Location", "Location")
+                        .WithMany("LocationMeetings")
+                        .HasForeignKey("LocationId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Location");
+                });
+
             modelBuilder.Entity("Wx1.Unicorn.Api.Gateway.Core.Entities.Logistic", b =>
                 {
                     b.HasOne("Wx1.Unicorn.Api.Gateway.Core.Entities.Location", "EndLocation")
@@ -1141,6 +1172,8 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Migrations
 
             modelBuilder.Entity("Wx1.Unicorn.Api.Gateway.Core.Entities.Location", b =>
                 {
+                    b.Navigation("LocationMeetings");
+
                     b.Navigation("LogisticsWithThisEndLocation");
 
                     b.Navigation("LogisticsWithThisStartLocation");
