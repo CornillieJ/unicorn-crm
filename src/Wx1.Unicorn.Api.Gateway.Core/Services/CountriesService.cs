@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using Wx1.Unicorn.Api.Contracts.Dtos.Crm;
 using Wx1.Unicorn.Api.Contracts.Dtos.Pm;
 using Wx1.Unicorn.Api.Gateway.Core.Data;
+using Wx1.Unicorn.Api.Gateway.Core.Extensions;
 using Wx1.Unicorn.Api.Gateway.Core.Services.Api.Interfaces;
 using Wx1.Unicorn.Api.Gateway.Core.Services.Interfaces;
 using Wx1.Unicorn.Api.Shared;
@@ -39,16 +40,11 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Services
             if (!meetingIds.Any())
                 return ResultModel<IEnumerable<MeetingDto>>.Success(Enumerable.Empty<MeetingDto>());
 
-            //For simplicity, we fetch all meetings and filter them here. for future maybe implement get ids in Pm API
-            var meetingsResult = await _pmApiService.GetAsync<IEnumerable<MeetingDto>>(PmMeetingsUrl);           
+            var meetingsResult = await _pmApiService.GetAsync<IEnumerable<MeetingDto>>($"{PmMeetingsUrl}{meetingIds.ToIdsQueryString()}");          
             if (!meetingsResult.IsSuccess)
                 return ResultModel<IEnumerable<MeetingDto>>.Copy(meetingsResult);
 
-            var hostedMeetings = meetingsResult.Data
-                .Where(m => meetingIds.Contains(m.Id))
-                .ToList();
-
-            return ResultModel<IEnumerable<MeetingDto>>.Success(hostedMeetings);
+            return ResultModel<IEnumerable<MeetingDto>>.Success(meetingsResult.Data);
         }
 
         public async Task<ResultModel<IEnumerable<ProjectDto>>> GetHostedProjects(Guid countryId)
@@ -68,22 +64,19 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Services
                 return ResultModel<IEnumerable<ProjectDto>>.Success(Enumerable.Empty<ProjectDto>());
 
             var projectIds = hostedEvents
-                .Select(e => e.Project?.Id ?? Guid.Empty)
-                .Where(id => id != Guid.Empty)
+                .Select(e => e.Project?.Id)
+                .Where(id => id.HasValue)
+                .Select(id => id.Value)
                 .Distinct()
                 .ToList();
             if (!projectIds.Any())
                 return ResultModel<IEnumerable<ProjectDto>>.Success(Enumerable.Empty<ProjectDto>());
 
-            var projectsResult = await _pmApiService.GetAsync<IEnumerable<ProjectDto>>(PmProjectsUrl);
+            var projectsResult = await _pmApiService.GetAsync<IEnumerable<ProjectDto>>($"{PmProjectsUrl}{projectIds.ToIdsQueryString()}");
             if (!projectsResult.IsSuccess)
                 return ResultModel<IEnumerable<ProjectDto>>.Copy(projectsResult);
 
-            var hostedProjects = projectsResult.Data
-                .Where(p => projectIds.Contains(p.Id))
-                .ToList();
-
-            return ResultModel<IEnumerable<ProjectDto>>.Success(hostedProjects);
+            return ResultModel<IEnumerable<ProjectDto>>.Success(projectsResult.Data);
         }
 
         private async Task<List<Guid>> GetMeetingIdsForCountry(Guid countryId)
