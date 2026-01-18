@@ -33,10 +33,13 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Services
                     .ToListAsync();
             });
         }
-        public async Task<ResultModel<IEnumerable<Logistic>>> GetLogisticsByTypeId(Guid logisticTypeId)
+
+        public async Task<ResultModel<IEnumerable<Logistic>>> GetLogisticsByTypeId(
+            Guid logisticTypeId
+        )
         {
-            var exists = await _dbContext.LogisticTypes
-                .AsNoTracking()
+            var exists = await _dbContext
+                .LogisticTypes.AsNoTracking()
                 .AnyAsync(lt => lt.Id == logisticTypeId);
 
             if (!exists)
@@ -47,8 +50,8 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Services
 
             return await ServiceHelper.TryAsync<IEnumerable<Logistic>>(async () =>
             {
-                return await _dbContext.Logistics
-                    .AsNoTracking()
+                return await _dbContext
+                    .Logistics.AsNoTracking()
                     .Include(l => l.Attendees)
                     .Include(l => l.StartLocation)
                     .Include(l => l.EndLocation)

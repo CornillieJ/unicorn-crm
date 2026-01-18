@@ -19,7 +19,8 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
             ILogisticTypesService service,
             ILogisticService logisticService,
             IMapper mapper
-        ) : base(service, mapper)
+        )
+            : base(service, mapper)
         {
             _logisticService = logisticService;
         }
