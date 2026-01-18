@@ -24,14 +24,20 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Services
         private readonly ICrmApiService _crmApiService;
         private readonly ApplicationDbContext _dbContext;
 
-        public ProjectsService(IPmApiService pmApiService, ICrmApiService crmApiService, ApplicationDbContext dbContext)
+        public ProjectsService(
+            IPmApiService pmApiService,
+            ICrmApiService crmApiService,
+            ApplicationDbContext dbContext
+        )
         {
             _pmApiService = pmApiService;
             _crmApiService = crmApiService;
             _dbContext = dbContext;
         }
 
-        public async Task<ResultModel<IEnumerable<ProjectDto>>> GetProjectsByCountryId(Guid countryId)
+        public async Task<ResultModel<IEnumerable<ProjectDto>>> GetProjectsByCountryId(
+            Guid countryId
+        )
         {
             var orgsResult = await _crmApiService.GetAsync<IEnumerable<OrganisationDto>>(
                 $"{CrmCountriesUrl}/{countryId}/Organisations"

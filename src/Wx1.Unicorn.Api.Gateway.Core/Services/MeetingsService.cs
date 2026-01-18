@@ -20,7 +20,11 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Services
         private readonly ICrmApiService _crmApiService;
         private readonly ApplicationDbContext _dbContext;
 
-        public MeetingsService(IPmApiService pmApiService, ApplicationDbContext dbContext, ICrmApiService crmApiService)
+        public MeetingsService(
+            IPmApiService pmApiService,
+            ApplicationDbContext dbContext,
+            ICrmApiService crmApiService
+        )
         {
             _pmApiService = pmApiService;
             _dbContext = dbContext;
