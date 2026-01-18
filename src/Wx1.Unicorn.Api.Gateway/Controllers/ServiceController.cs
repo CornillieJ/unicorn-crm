@@ -4,9 +4,9 @@ using Wx1.Unicorn.Api.Contracts.Dtos.Crm;
 using Wx1.Unicorn.Api.Contracts.Dtos.Gateway;
 using Wx1.Unicorn.Api.Gateway.Controllers.Base;
 using Wx1.Unicorn.Api.Gateway.Core.Entities;
+using Wx1.Unicorn.Api.Gateway.Core.Extensions;
 using Wx1.Unicorn.Api.Gateway.Core.Services.Api.Interfaces;
 using Wx1.Unicorn.Api.Gateway.Core.Services.Interfaces;
-using Wx1.Unicorn.Api.Gateway.Extensions;
 using Wx1.Unicorn.Api.Shared.Extensions;
 
 namespace Wx1.Unicorn.Api.Gateway.Controllers
@@ -36,6 +36,9 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
         [ProducesResponseType(StatusCodes.Status200OK)]
         public async Task<IActionResult> GetServicesFromAmenities([FromQuery] List<Guid> amenityIds)
         {
+            if (amenityIds == null || amenityIds.Count == 0)
+                return BadRequest("At least one amenityIds value must be provided.");
+
             var result = await ApiService.GetAsync<IEnumerable<ServiceDto>>(
                 $"api/services/by-amenities?{amenityIds.ToIdsQueryString("amenityIds")}"
             );
