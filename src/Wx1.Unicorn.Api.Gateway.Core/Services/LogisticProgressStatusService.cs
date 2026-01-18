@@ -1,15 +1,15 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Wx1.Unicorn.Api.Gateway.Core.Data;
 using Wx1.Unicorn.Api.Gateway.Core.Entities;
-using Wx1.Unicorn.Api.Gateway.Core.Services.Api.Base;
-using Wx1.Unicorn.Api.Gateway.Core.Services.Api.Interfaces;
-using Wx1.Unicorn.Api.Gateway.Core.Services.Api.Models.RequestModels;
+using Wx1.Unicorn.Api.Gateway.Core.Services.Base;
+using Wx1.Unicorn.Api.Gateway.Core.Services.Interfaces;
+using Wx1.Unicorn.Api.Gateway.Core.Services.Models.RequestModels;
 using Wx1.Unicorn.Api.Shared;
 using Wx1.Unicorn.Api.Shared.Helpers;
 using Wx1.Unicorn.Api.Shared.Services.Models.Interfaces;
 using Wx1.Unicorn.Api.Shared.Services.Models.ResultModels;
 
-namespace Wx1.Unicorn.Api.Gateway.Core.Services.Api
+namespace Wx1.Unicorn.Api.Gateway.Core.Services
 {
     public class LogisticProgressStatusService
         : BaseService<LogisticProgressStatus>,
@@ -46,7 +46,7 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Services.Api
                     "A logistic progressstatus with this name already exists"
                 );
 
-            return await ServiceHelper.TryAsync<LogisticProgressStatus>(async () =>
+            return await ServiceHelper.TryAsync(async () =>
             {
                 var logisticProgressStatus = new LogisticProgressStatus()
                 {
@@ -80,7 +80,7 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Services.Api
                     "A logistic progress status with this name already exists"
                 );
 
-            return await ServiceHelper.TryAsync<LogisticProgressStatus>(async () =>
+            return await ServiceHelper.TryAsync(async () =>
             {
                 var logisticProgressStatus =
                     await _dbContext.LogisticsProgressStatuses.FirstOrDefaultAsync(sl =>
