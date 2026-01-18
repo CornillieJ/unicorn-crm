@@ -27,7 +27,7 @@ internal static class ServiceRegistration
         services.AddHttpClient<ICrmApiService, CrmApiService>(client =>
         {
             client.BaseAddress = new Uri(
-                builder.Configuration["CRMApiSettings:BaseUrl"] ?? "https://localhost:7127"
+                builder.Configuration["CRMApiSettings:BaseUrl"] ?? "https://localhost:44340"
             );
         });
         services.AddHttpClient<IPmApiService, PmApiService>(client =>
