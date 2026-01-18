@@ -21,7 +21,6 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
     public DbSet<MeetingRoom> MeetingRooms { get; set; }
     public DbSet<MeetingType> MeetingTypes { get; set; }
     public DbSet<Project> Projects { get; set; }
-    public DbSet<ProjectStatus> ProjectStatuses { get; set; }
     public DbSet<RequestStatus> RequestStatuses { get; set; }
     public DbSet<ProgressStatus> ProgressStatuses { get; set; }
     public DbSet<ProjectType> ProjectTypes { get; set; }
@@ -186,14 +185,6 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
             .WithMany(t => t.Projects)
             .HasForeignKey(p => p.ProjectTypeId)
             .OnDelete(DeleteBehavior.Restrict);
-
-        modelBuilder
-            .Entity<Project>()
-            .HasOne(p => p.ProjectStatus)
-            .WithMany(s => s.Projects)
-            .HasForeignKey(p => p.ProjectStatusId)
-            .OnDelete(DeleteBehavior.Restrict);
-
         modelBuilder
             .Entity<Project>()
             .HasOne(p => p.RequestStatus)
@@ -219,12 +210,6 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
 
         modelBuilder.Entity<Project>().HasMany(p => p.Documents).WithMany(d => d.Projects);
         #endregion Project
-
-        #region ProjectStatus
-        modelBuilder.Entity<ProjectStatus>().Property(ps => ps.Name).HasMaxLength(100).IsRequired();
-        modelBuilder.Entity<ProjectStatus>().Property(ps => ps.Description).HasMaxLength(500);
-        #endregion ProjectStatus
-
         #region ProgressStatus
         modelBuilder
             .Entity<ProgressStatus>()

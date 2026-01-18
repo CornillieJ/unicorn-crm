@@ -6,7 +6,7 @@ namespace Wx1.Unicorn.Api.Pm.Core.Services.Interfaces
 {
     public interface IProjectsService : IHasCrud<Project>
     {
-        IProjectStatusesService Statuses { get; }
+        IProgressStatusesService Statuses { get; }
         IProjectTypesService Types { get; }
         Task<ResultModel<IEnumerable<Project>>> GetByClassificationLevelIdAsync(
             Guid classificationId

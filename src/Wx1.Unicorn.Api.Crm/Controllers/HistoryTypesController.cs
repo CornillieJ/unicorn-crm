@@ -12,7 +12,10 @@ namespace Wx1.Unicorn.Api.Crm.Controllers
         private readonly IHistoriesService _historyService;
 
         public HistoryTypesController(IHistoriesService historiesService, IMapper mapper)
-            : base(historiesService.HistoryTypes, mapper) { }
+            : base(historiesService.HistoryTypes, mapper)
+        {
+            _historyService = historiesService;
+        }
 
         [HttpGet("{id:guid}/Histories")]
         [ProducesResponseType(StatusCodes.Status200OK)]

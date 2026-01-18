@@ -36,6 +36,31 @@ public class PointsOfContactService : BaseService<PointOfContact>, IPointsOfCont
                 "Invalid request model"
             );
 
+        // Validate string properties
+        if (createRequestModel.Name?.IsShorterThan(3) ?? true)
+            return ResultModel<PointOfContact>.Failure(
+                ErrorType.Validation,
+                "Name must be at least 3 characters long"
+            );
+
+        if (createRequestModel.EmailAddress?.IsShorterThan(5) ?? false)
+            return ResultModel<PointOfContact>.Failure(
+                ErrorType.Validation,
+                "Email address must be at least 5 characters long or null"
+            );
+
+        if (createRequestModel.Phone?.IsShorterThan(5) ?? false)
+            return ResultModel<PointOfContact>.Failure(
+                ErrorType.Validation,
+                "Phone must be at least 5 characters long or null"
+            );
+
+        if (createRequestModel.Mobile?.IsShorterThan(5) ?? false)
+            return ResultModel<PointOfContact>.Failure(
+                ErrorType.Validation,
+                "Mobile must be at least 5 characters long or null"
+            );
+
         return await ServiceHelper.TryAsync<PointOfContact>(async () =>
         {
             // Check related entities
@@ -81,6 +106,31 @@ public class PointsOfContactService : BaseService<PointOfContact>, IPointsOfCont
                 "Invalid request model"
             );
 
+        // Validate string properties
+        if (updateRequestModel.Name?.IsShorterThan(3) ?? true)
+            return ResultModel<PointOfContact>.Failure(
+                ErrorType.Validation,
+                "Name must be at least 3 characters long"
+            );
+
+        if (updateRequestModel.EmailAddress?.IsShorterThan(5) ?? false)
+            return ResultModel<PointOfContact>.Failure(
+                ErrorType.Validation,
+                "Email address must be at least 5 characters long or null"
+            );
+
+        if (updateRequestModel.Phone?.IsShorterThan(5) ?? false)
+            return ResultModel<PointOfContact>.Failure(
+                ErrorType.Validation,
+                "Phone must be at least 5 characters long or null"
+            );
+
+        if (updateRequestModel.Mobile?.IsShorterThan(5) ?? false)
+            return ResultModel<PointOfContact>.Failure(
+                ErrorType.Validation,
+                "Mobile must be at least 5 characters long or null"
+            );
+
         return await ServiceHelper.TryAsync<PointOfContact>(async () =>
         {
             var poc = await _dbContext
@@ -91,13 +141,11 @@ public class PointsOfContactService : BaseService<PointOfContact>, IPointsOfCont
             if (poc == null)
                 throw new KeyNotFoundException("PointOfContact not found");
 
-            Person person = new Person();
-
             // Check related entities
-            if (
-                updateRequestModel.PersonId is not null
-                && updateRequestModel.PersonId != Guid.Empty
-            ) //Check person only if provided
+            bool isPersonIdEmpty =
+                updateRequestModel.PersonId is null || updateRequestModel.PersonId == Guid.Empty;
+            Person person = null;
+            if (!isPersonIdEmpty) //Check person only if provided
             {
                 person = await GetRelatedEntityByIdAsync(
                     _dbContext.People,
@@ -112,11 +160,11 @@ public class PointsOfContactService : BaseService<PointOfContact>, IPointsOfCont
             if (department == null)
                 throw new KeyNotFoundException("Department not found");
 
-            poc.Name = updateRequestModel.Name?.Trim();
-            poc.EmailAddress = updateRequestModel.EmailAddress?.Trim();
-            poc.Phone = updateRequestModel.Phone?.Trim();
-            poc.Mobile = updateRequestModel.Mobile?.Trim();
-            poc.PersonId = person.Id;
+            poc.Name = updateRequestModel.Name?.Trim() ?? poc.Name;
+            poc.EmailAddress = updateRequestModel.EmailAddress?.Trim() ?? poc.EmailAddress;
+            poc.Phone = updateRequestModel.Phone?.Trim() ?? poc.Phone;
+            poc.Mobile = updateRequestModel.Mobile?.Trim() ?? poc.Mobile;
+            poc.PersonId = isPersonIdEmpty ? null : person?.Id ?? poc.PersonId;
             poc.DepartmentId = department.Id;
             poc.UpdatedAt = DateTime.UtcNow;
 
