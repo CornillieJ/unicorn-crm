@@ -1,8 +1,8 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Wx1.Unicorn.Api.Gateway.Core.Data;
 using Wx1.Unicorn.Api.Gateway.Core.Entities;
-using Wx1.Unicorn.Api.Gateway.Core.Services.Api;
-using Wx1.Unicorn.Api.Gateway.Core.Services.Api.Models.RequestModels;
+using Wx1.Unicorn.Api.Gateway.Core.Services;
+using Wx1.Unicorn.Api.Gateway.Core.Services.Models.RequestModels;
 
 namespace Wx1.Unicorn.Api.Gateway.Tests.Services
 {

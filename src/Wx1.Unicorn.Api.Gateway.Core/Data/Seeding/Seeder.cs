@@ -79,7 +79,6 @@ public static class Seeder
                 PostalCode = "1000",
                 Latitude = 50.8503,
                 Longitude = 4.3517,
-                MeetingIds = new List<Guid>(),
                 CreatedAt = DateTime.UtcNow,
             },
             new Location
@@ -92,7 +91,6 @@ public static class Seeder
                 PostalCode = "1000",
                 Latitude = 50.8503,
                 Longitude = 4.3517,
-                MeetingIds = new List<Guid>(),
                 CreatedAt = DateTime.UtcNow,
             },
             new Location
@@ -105,7 +103,6 @@ public static class Seeder
                 PostalCode = "8800",
                 Latitude = 50.8655,
                 Longitude = 3.1306,
-                MeetingIds = new List<Guid>(),
                 CreatedAt = DateTime.UtcNow,
             },
             new Location
@@ -118,7 +115,6 @@ public static class Seeder
                 PostalCode = "1930",
                 Latitude = 50.9014,
                 Longitude = 4.4843,
-                MeetingIds = new List<Guid>(),
                 CreatedAt = DateTime.UtcNow,
             },
             new Location
@@ -131,7 +127,6 @@ public static class Seeder
                 PostalCode = "1020",
                 Latitude = 50.8949,
                 Longitude = 4.3404,
-                MeetingIds = new List<Guid>(),
                 CreatedAt = DateTime.UtcNow,
             },
         };

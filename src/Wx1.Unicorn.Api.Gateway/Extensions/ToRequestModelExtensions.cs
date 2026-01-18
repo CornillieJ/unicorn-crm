@@ -1,7 +1,6 @@
 ﻿using Wx1.Unicorn.Api.Contracts.Dtos;
 using Wx1.Unicorn.Api.Contracts.Dtos.Crm;
 using Wx1.Unicorn.Api.Contracts.Dtos.Gateway;
-using Wx1.Unicorn.Api.Gateway.Core.Services.Api.Models.RequestModels;
 using Wx1.Unicorn.Api.Gateway.Core.Services.Models.RequestModels;
 using Wx1.Unicorn.Api.Shared.Services.Models.Interfaces;
 
@@ -34,9 +33,44 @@ namespace Wx1.Unicorn.Api.Gateway.Extensions
                 DepartmentDto d => d.ToRequestModel(),
                 LogisticProgressStatusGwDto l => l.ToUpdateRequestModel(),
                 LogisticTypeGwDto lt => lt.ToUpdateRequestModel(),
+                LocationGwDto l => l.ToUpdateRequestModel(),
                 _ => throw new NotImplementedException(
                     $"Mapping not implemented for {dto.GetType().Name}"
                 ),
+            };
+        }
+
+        // Location
+        public static ICreateRequestModel ToCreateRequestModel(this LocationGwDto dto)
+        {
+            if (dto == null)
+                return null;
+            return new LocationCreateRequestModel
+            {
+                Name = dto.Name,
+                Street = dto.Street,
+                Number = dto.Number,
+                City = dto.City,
+                PostalCode = dto.PostalCode,
+                Latitude = dto.Latitude,
+                Longitude = dto.Longitude,
+            };
+        }
+
+        public static IUpdateRequestModel ToUpdateRequestModel(this LocationGwDto dto)
+        {
+            if (dto == null)
+                return null;
+            return new LocationUpdateRequestModel
+            {
+                Id = dto.Id,
+                Name = dto.Name,
+                Street = dto.Street,
+                Number = dto.Number,
+                City = dto.City,
+                PostalCode = dto.PostalCode,
+                Latitude = dto.Latitude,
+                Longitude = dto.Longitude,
             };
         }
 
@@ -94,6 +128,7 @@ namespace Wx1.Unicorn.Api.Gateway.Extensions
 
             return new DepartmentRequestModel
             {
+                Id = dto.Id,
                 Name = dto.Name,
                 Description = dto.Description,
                 Street = dto.Street,

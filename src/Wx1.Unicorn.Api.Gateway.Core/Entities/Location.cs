@@ -16,6 +16,5 @@ public class Location : BaseEntity
     public ICollection<Logistic> LogisticsWithThisStartLocation { get; set; }
     public ICollection<Logistic> LogisticsWithThisEndLocation { get; set; }
 
-    // PM Ids
-    public ICollection<Guid> MeetingIds { get; set; }
+    public ICollection<LocationMeeting> LocationMeetings { get; set; }
 }

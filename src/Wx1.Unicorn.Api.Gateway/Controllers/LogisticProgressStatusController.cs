@@ -2,7 +2,7 @@
 using Wx1.Unicorn.Api.Contracts.Dtos.Gateway;
 using Wx1.Unicorn.Api.Gateway.Controllers.Base;
 using Wx1.Unicorn.Api.Gateway.Core.Entities;
-using Wx1.Unicorn.Api.Gateway.Core.Services.Api.Interfaces;
+using Wx1.Unicorn.Api.Gateway.Core.Services.Interfaces;
 
 namespace Wx1.Unicorn.Api.Gateway.Controllers
 {

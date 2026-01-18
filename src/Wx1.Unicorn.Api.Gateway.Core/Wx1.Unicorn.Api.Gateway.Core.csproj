@@ -23,4 +23,7 @@
     <ProjectReference Include="..\Wx1.Unicorn.Api.Contracts\Wx1.Unicorn.Api.Contracts.csproj" />
     <ProjectReference Include="..\Wx1.Unicorn.Api.Shared\Wx1.Unicorn.Api.Shared.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Services\Api\Models\RequestModels\" />
+  </ItemGroup>
 </Project>
