@@ -20,6 +20,10 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
             _countriesService = countriesService;
         }
 
+        [HttpGet("{id:guid}/People")]
+        public Task<IActionResult> GetPeopleFromCountry(Guid id)
+            => GetSubEndpoint<IEnumerable<PersonDto>>(id, "People");
+
         [HttpGet("{id:guid}/HostedMeetings")]
         public async Task<IActionResult> GetHostedMeetings(Guid id)
         {
