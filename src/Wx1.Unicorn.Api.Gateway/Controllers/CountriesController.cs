@@ -20,7 +20,8 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
             ICountriesService countriesService,
             ICrmApiService crmApiService,
             IMeetingService meetingService,
-            IProjectsService projectsService)
+            IProjectsService projectsService
+        )
             : base(crmApiService, "api/Countries")
         {
             _countriesService = countriesService;
