@@ -490,17 +490,47 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Migrations
         }
 
         private static readonly string[] columns = new[] { "CreatedAt", "MeetingId" };
-        private static readonly string[] columnsArray = new[] { "CreatedAt", "EndDate", "StartDate" };
-        private static readonly string[] columnsArray0 = new[] { "CreatedAt", "EndDate", "StartDate" };
-        private static readonly string[] columnsArray1 = new[] { "CreatedAt", "EndDate", "StartDate" };
+        private static readonly string[] columnsArray = new[]
+        {
+            "CreatedAt",
+            "EndDate",
+            "StartDate",
+        };
+        private static readonly string[] columnsArray0 = new[]
+        {
+            "CreatedAt",
+            "EndDate",
+            "StartDate",
+        };
+        private static readonly string[] columnsArray1 = new[]
+        {
+            "CreatedAt",
+            "EndDate",
+            "StartDate",
+        };
         private static readonly string[] columnsArray2 = new[] { "CreatedAt", "MeetingId" };
         private static readonly string[] columnsArray3 = new[] { "CreatedAt", "MeetingId" };
         private static readonly string[] columnsArray4 = new[] { "CreatedAt", "MeetingId" };
         private static readonly string[] columnsArray5 = new[] { "CreatedAt", "ProjectId" };
         private static readonly string[] columnsArray6 = new[] { "CreatedAt", "ProjectId" };
-        private static readonly string[] columnsArray7 = new[] { "CreatedAt", "EndDate", "StartDate" };
-        private static readonly string[] columnsArray8 = new[] { "CreatedAt", "EndDate", "StartDate" };
-        private static readonly string[] columnsArray9 = new[] { "CreatedAt", "EndDate", "StartDate" };
+        private static readonly string[] columnsArray7 = new[]
+        {
+            "CreatedAt",
+            "EndDate",
+            "StartDate",
+        };
+        private static readonly string[] columnsArray8 = new[]
+        {
+            "CreatedAt",
+            "EndDate",
+            "StartDate",
+        };
+        private static readonly string[] columnsArray9 = new[]
+        {
+            "CreatedAt",
+            "EndDate",
+            "StartDate",
+        };
         private static readonly string[] columnsArray10 = new[] { "CreatedAt", "MeetingId" };
         private static readonly string[] columnsArray11 = new[] { "CreatedAt", "MeetingId" };
         private static readonly string[] columnsArray12 = new[] { "CreatedAt", "ProjectId" };
