@@ -44,7 +44,7 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Services
                     ErrorType.NotFound,
                     "Failed to retrieve organisations for country."
                 );
-            if (meetingIds.Count == 0)
+            if (!meetingIds.Any())
                 return ResultModel<IEnumerable<MeetingDto>>.Success(Enumerable.Empty<MeetingDto>());
 
             var meetingsResult = await _pmApiService.GetAsync<IEnumerable<MeetingDto>>($"{PmMeetingsUrl}{meetingIds.ToIdsQueryString()}");          
@@ -52,10 +52,6 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Services
                 return ResultModel<IEnumerable<MeetingDto>>.Copy(meetingsResult);
 
             return ResultModel<IEnumerable<MeetingDto>>.Success(meetingsResult.Data);
-
-            return ResultModel<IEnumerable<MeetingDto>>.Success(hostedMeetings);
-
-            return ResultModel<IEnumerable<MeetingDto>>.Success(hostedMeetings);
         }
 
         public async Task<ResultModel<IEnumerable<ProjectDto>>> GetHostedProjects(Guid countryId)
@@ -66,16 +62,15 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Services
                     ErrorType.NotFound,
                     "Failed to retrieve organisations for country."
                 );
-            if (meetingIds.Count == 0)
+            if (!meetingIds.Any())
                 return ResultModel<IEnumerable<ProjectDto>>.Success(Enumerable.Empty<ProjectDto>());
 
             var eventsResult = await _pmApiService.GetAsync<IEnumerable<EventDto>>(PmEventsUrl);
             if (!eventsResult.IsSuccess)
                 return ResultModel<IEnumerable<ProjectDto>>.Copy(eventsResult);
 
-            var hostedEvents = eventsResult
-                .Data.Where(e => e.Meetings.Any(m => meetingIds.Contains(m.Id)))
-                .ToList();
+            var events = eventsResult.Data ?? Enumerable.Empty<EventDto>();
+            var hostedEvents = events.Where(e => e.Meetings != null && e.Meetings.Any(m => meetingIds.Contains(m.Id))).ToList();
             if (hostedEvents.Count == 0)
                 return ResultModel<IEnumerable<ProjectDto>>.Success(Enumerable.Empty<ProjectDto>());
 
@@ -84,19 +79,15 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Services
                 .Where(id => id.HasValue)
                 .Select(id => id.Value)
                 .Distinct()
-            var projectsResult = await _pmApiService.GetAsync<IEnumerable<ProjectDto>>($"{PmProjectsUrl}{projectIds.ToIdsQueryString()}");
+                .ToList();
             if (projectIds.Count == 0)
-            var projectsResult = await _pmApiService.GetAsync<IEnumerable<ProjectDto>>(PmProjectsUrl);
+                return ResultModel<IEnumerable<ProjectDto>>.Success(Enumerable.Empty<ProjectDto>());
+
+            var projectsResult = await _pmApiService.GetAsync<IEnumerable<ProjectDto>>($"{PmProjectsUrl}{projectIds.ToIdsQueryString()}");
+            if (!projectsResult.IsSuccess)
+                return ResultModel<IEnumerable<ProjectDto>>.Copy(projectsResult);
 
             return ResultModel<IEnumerable<ProjectDto>>.Success(projectsResult.Data);
-                .Where(p => projectIds.Contains(p.Id))
-                .ToList();
-
-            return ResultModel<IEnumerable<ProjectDto>>.Success(hostedProjects);
-                .Where(p => projectIds.Contains(p.Id))
-                .ToList();
-
-            return ResultModel<IEnumerable<ProjectDto>>.Success(hostedProjects);
         }
 
         private async Task<List<Guid>> GetMeetingIdsForCountry(Guid countryId)
@@ -107,12 +98,12 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Services
             if (!orgsResult.IsSuccess)
                 return null;
 
-            var orgIds = orgsResult
-                .Data.Where(o => o.Country?.Id == countryId)
+            var orgIds = (orgsResult.Data ?? Enumerable.Empty<OrganisationDto>())
+                .Where(o => o.Country?.Id == countryId)
                 .Select(o => o.Id)
                 .ToList();
 
-            if (orgIds.Count == 0)
+            if (!orgIds.Any())
                 return new List<Guid>();
 
             return _dbContext
