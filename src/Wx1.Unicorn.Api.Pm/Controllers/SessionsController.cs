@@ -28,9 +28,9 @@ namespace Wx1.Unicorn.Api.Pm.Controllers
         }
 
         [HttpGet("{id:guid}/Topics")]
-        public async Task<IActionResult> GetTopicBySession(Guid sessionId)
+        public async Task<IActionResult> GetTopicBySession(Guid id)
         {
-            var sessionResult = await Service.GetByIdAsync(sessionId);
+            var sessionResult = await Service.GetByIdAsync(id);
             if (!sessionResult.IsSuccess)
                 return sessionResult.ToActionResult(this, null);
 
@@ -43,9 +43,9 @@ namespace Wx1.Unicorn.Api.Pm.Controllers
         }
 
         [HttpGet("{id:guid}/Meetings")]
-        public async Task<IActionResult> GetMeetingsBySession(Guid sessionId)
+        public async Task<IActionResult> GetMeetingsBySession(Guid id)
         {
-            var sessionResult = await Service.GetByIdAsync(sessionId);
+            var sessionResult = await Service.GetByIdAsync(id);
             if (!sessionResult.IsSuccess)
                 return sessionResult.ToActionResult(this, null);
 
