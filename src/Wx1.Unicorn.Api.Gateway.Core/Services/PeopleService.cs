@@ -26,7 +26,9 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Services
         {
             var meetingIds = eventRequestModel.Meetings?.Select(p => p.Id) ?? [];
 
-            var meetingAttendees = await _dbContext.MeetingAttendees.Where(a => meetingIds.Contains(a.MeetingId)).ToListAsync();
+            var meetingAttendees = await _dbContext
+                .MeetingAttendees.Where(a => meetingIds.Contains(a.MeetingId))
+                .ToListAsync();
 
             var peopleIds = meetingAttendees.Select(a => a.PersonId).Distinct();
             if (!peopleIds.Any())
