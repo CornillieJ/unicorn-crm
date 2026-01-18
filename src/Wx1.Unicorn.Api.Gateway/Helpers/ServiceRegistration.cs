@@ -34,5 +34,6 @@ internal static class ServiceRegistration
         });
         services.AddScoped<ITokenService, TokenService>();
         services.AddScoped<IMeetingService, MeetingsService>();
+        services.AddScoped<IPersonService, PersonService>();
     }
 }
