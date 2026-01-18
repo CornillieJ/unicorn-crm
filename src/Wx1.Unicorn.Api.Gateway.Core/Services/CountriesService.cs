@@ -16,10 +16,10 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Services
 {
     public class CountriesService : ICountriesService
     {
-        private const string CrmOrganisationsUrl = "api/organisations";
-        private const string PmMeetingsUrl = "api/meetings";
-        private const string PmProjectsUrl = "api/projects";
-        private const string PmEventsUrl = "api/events";
+        private const string CrmCountriesUrl = "api/Countries";
+        private const string PmMeetingsUrl = "api/Meetings";
+        private const string PmProjectsUrl = "api/Projects";
+        private const string PmEventsUrl = "api/Events";
 
         private readonly ICrmApiService _crmApiService;
         private readonly IPmApiService _pmApiService;
@@ -42,7 +42,7 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Services
             if (meetingIds == null)
                 return ResultModel<IEnumerable<MeetingDto>>.Failure(
                     ErrorType.NotFound,
-                    "Failed to retrieve organisations for country."
+                    "Failed to retrieve Meetings for country."
                 );
             if (meetingIds.Count == 0)
                 return ResultModel<IEnumerable<MeetingDto>>.Success(Enumerable.Empty<MeetingDto>());
@@ -62,7 +62,7 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Services
             if (meetingIds == null)
                 return ResultModel<IEnumerable<ProjectDto>>.Failure(
                     ErrorType.NotFound,
-                    "Failed to retrieve organisations for country."
+                    "Failed to retrieve Projects for country."
                 );
             if (meetingIds.Count == 0)
                 return ResultModel<IEnumerable<ProjectDto>>.Success(Enumerable.Empty<ProjectDto>());
@@ -99,13 +99,12 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Services
         private async Task<List<Guid>> GetMeetingIdsForCountry(Guid countryId)
         {
             var orgsResult = await _crmApiService.GetAsync<IEnumerable<OrganisationDto>>(
-                CrmOrganisationsUrl
+                $"{CrmCountriesUrl}/{countryId}/Organisations"
             );
             if (!orgsResult.IsSuccess)
                 return null;
 
             var orgIds = (orgsResult.Data ?? Enumerable.Empty<OrganisationDto>())
-                .Where(o => o.Country?.Id == countryId)
                 .Select(o => o.Id)
                 .ToList();
 
