@@ -45,6 +45,7 @@ internal static class ServiceRegistration
         services.AddScoped<IMeetingService, MeetingsService>();
         services.AddScoped<ILogisticProgressStatusService, LogisticProgressStatusService>();
         services.AddScoped<ILogisticTypesService, LogisticTypesService>();
+        services.AddScoped<ILogisticService, LogisticService>();
         services.AddMapster();
     }
 }

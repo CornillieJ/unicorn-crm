@@ -14,6 +14,11 @@ namespace Wx1.Unicorn.Api.Gateway.Mapper
                 .PreserveReference(true)
                 .MaxDepth(2);
 
+            TypeAdapterConfig<Logistic, LogisticGwDto>
+                .NewConfig()
+                .PreserveReference(true)
+                .MaxDepth(2);
+
             //Dto to Entity
             TypeAdapterConfig<LogisticProgressStatusGwDto, LogisticProgressStatus>
                 .NewConfig()
@@ -28,6 +33,7 @@ namespace Wx1.Unicorn.Api.Gateway.Mapper
 
             //Dto to Entity
             TypeAdapterConfig<LogisticTypeGwDto, LogisticType>
+            TypeAdapterConfig<LogisticGwDto, Logistic>
                 .NewConfig()
                 .PreserveReference(true)
                 .MaxDepth(2);
