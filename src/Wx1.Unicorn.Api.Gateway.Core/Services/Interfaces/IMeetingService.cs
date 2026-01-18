@@ -6,6 +6,8 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Services.Interfaces
 {
     public interface IMeetingService
     {
-        Task<ResultModel<IEnumerable<MeetingDto>>> GetMeetingsInDepartment(DepartmentRequestModel department);
+        Task<ResultModel<IEnumerable<MeetingDto>>> GetMeetingsInDepartment(
+            DepartmentRequestModel department
+        );
     }
 }

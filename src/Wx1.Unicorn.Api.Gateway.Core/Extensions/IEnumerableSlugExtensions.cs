@@ -2,7 +2,10 @@
 {
     public static class IEnumerableSlugExtensions
     {
-        public static string ToIdsQueryString(this IEnumerable<Guid> ids, string parameterName = "ids")
+        public static string ToIdsQueryString(
+            this IEnumerable<Guid> ids,
+            string parameterName = "ids"
+        )
         {
             var guids = ids as Guid[] ?? ids.ToArray();
 
@@ -10,7 +13,8 @@
                 return string.Empty;
 
             var queryParts = guids.Select(g => $"{parameterName}={g}");
-            return string.Join("&", queryParts);
+            var queryString = string.Join("&", queryParts);
+            return $"?{queryString}";
         }
     }
 }

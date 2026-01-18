@@ -1,0 +1,108 @@
+﻿using System.Net.Http.Headers;
+using Wx1.Unicorn.Api.Shared.Services.Models.ResultModels;
+using Wx1.Unicorn.Blazor.Exceptions;
+using Wx1.Unicorn.Blazor.Extensions;
+using Wx1.Unicorn.Blazor.Helpers;
+using Wx1.Unicorn.Blazor.Services.Api.Interfaces;
+
+namespace Wx1.Unicorn.Blazor.Services.Api;
+
+public class ApiService : IApiService
+{
+    public HttpClient HttpClient { get; }
+    protected readonly ITokenService TokenService;
+
+    public void SetToken(string token)
+    {
+        TokenService.Token = token;
+        HttpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue(
+            "Bearer",
+            token ?? string.Empty
+        );
+    }
+
+    public ApiService(HttpClient httpClient, ITokenService tokenService)
+    {
+        HttpClient = httpClient;
+        TokenService = tokenService;
+    }
+
+    public async Task<ResultModel<T>> GetAsync<T>(string url)
+    {
+        return await ErrorHandlingService.TryAsync(async () =>
+        {
+            TokenService.ApplyTokenToHttpClient(HttpClient);
+
+            url = url.Trim('/');
+            var response = await HttpClient.GetAsync(url);
+            if (!response.IsSuccessStatusCode)
+                await HandleErrorResponse(response);
+            return await response.Content.ReadFromJsonAsync<T>();
+        });
+    }
+
+    public async Task<ResultModel<T>> GetAsync<T>(string url, object id)
+    {
+        return await ErrorHandlingService.TryAsync(async () =>
+        {
+            TokenService.ApplyTokenToHttpClient(HttpClient);
+
+            url = url.Trim('/');
+            var response = await HttpClient.GetAsync($"{url}/{id}");
+            if (!response.IsSuccessStatusCode)
+                await HandleErrorResponse(response);
+            return await response.Content.ReadFromJsonAsync<T>();
+        });
+    }
+
+    public async Task<ResultModel<T>> PostAsync<T>(string url, object data)
+    {
+        return await ErrorHandlingService.TryAsync(async () =>
+        {
+            TokenService.ApplyTokenToHttpClient(HttpClient);
+
+            url = url.Trim('/');
+            var response = await HttpClient.PostAsJsonAsync(url, data);
+            if (!response.IsSuccessStatusCode)
+                await HandleErrorResponse(response);
+            return await response.Content.ReadFromJsonAsync<T>();
+        });
+    }
+
+    public async Task<ResultModel<T>> PutAsync<T>(string url, object data)
+    {
+        return await ErrorHandlingService.TryAsync(async () =>
+        {
+            TokenService.ApplyTokenToHttpClient(HttpClient);
+
+            url = url.Trim('/');
+            var response = await HttpClient.PutAsJsonAsync(url, data);
+            if (!response.IsSuccessStatusCode)
+                await HandleErrorResponse(response);
+            return await response.Content.ReadFromJsonAsync<T>();
+        });
+    }
+
+    public async Task<ResultModel<bool>> DeleteAsync(string url, object id)
+    {
+        return await ErrorHandlingService.TryAsync(async () =>
+        {
+            TokenService.ApplyTokenToHttpClient(HttpClient);
+
+            url = url.Trim('/');
+            var response = await HttpClient.DeleteAsync($"{url}/{id}");
+            if (!response.IsSuccessStatusCode)
+                await HandleErrorResponse(response);
+            return true;
+        });
+    }
+
+    protected static async Task HandleErrorResponse(HttpResponseMessage response)
+    {
+        var content = await response.Content?.ReadAsStringAsync();
+        throw new ApiException(
+            content ?? "Unknown error occurred",
+            response.StatusCode.ToErrorType()
+        );
+    }
+}

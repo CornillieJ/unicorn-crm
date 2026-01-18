@@ -156,6 +156,7 @@ public static class ToRequestModelExtensions
 
         return new MeetingUpdateRequestModel
         {
+            Id = dto.Id,
             Name = dto.Name,
             Description = dto.Description,
             StartDate = dto.StartDate,
@@ -324,6 +325,7 @@ public static class ToRequestModelExtensions
         {
             Name = dto.Name,
             Description = dto.Description,
+            SessionIds = dto.Sessions?.Select(s => s.Id) ?? [],
         };
     }
 
@@ -376,8 +378,8 @@ public static class ToRequestModelExtensions
         {
             Name = dto.Name,
             Description = dto.Description,
-            StartDate = dto.StartDate,
-            EndDate = dto.EndDate,
+            StartDate = dto.StartDateTime,
+            EndDate = dto.EndDateTime,
             SessionTypeId = dto.SessionType?.Id ?? Guid.Empty,
             ProgressStatusId = dto.ProgressStatus?.Id ?? Guid.Empty,
             RequestStatusId = dto.RequestStatus?.Id ?? Guid.Empty,
@@ -396,8 +398,8 @@ public static class ToRequestModelExtensions
             Id = dto.Id,
             Name = dto.Name,
             Description = dto.Description,
-            StartDate = dto.StartDate,
-            EndDate = dto.EndDate,
+            StartDate = dto.StartDateTime,
+            EndDate = dto.EndDateTime,
             SessionTypeId = dto.SessionType?.Id ?? Guid.Empty,
             ProgressStatusId = dto.ProgressStatus?.Id ?? Guid.Empty,
             RequestStatusId = dto.RequestStatus?.Id ?? Guid.Empty,
