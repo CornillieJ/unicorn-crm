@@ -54,7 +54,13 @@ namespace Wx1.Unicorn.Api.Gateway.Mapper
 
             //Dto to Entity
             TypeAdapterConfig<LogisticTypeGwDto, LogisticType>
+                .NewConfig()
+                .PreserveReference(true)
+                .MaxDepth(2);
             TypeAdapterConfig<LogisticGwDto, Logistic>
+                .NewConfig()
+                .PreserveReference(true)
+                .MaxDepth(2);
             TypeAdapterConfig<LocationGwDto, Location>
                 .NewConfig()
                 .PreserveReference(true)
