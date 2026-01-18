@@ -72,7 +72,6 @@ namespace Wx1.Unicorn.Api.Gateway.Extensions
             return new LogisticTypeCreateRequestModel
             {
                 Name = dto.Name,
-                Description = dto.Description,
             };
         }
 
@@ -84,7 +83,6 @@ namespace Wx1.Unicorn.Api.Gateway.Extensions
             {
                 Id = dto.Id,
                 Name = dto.Name,
-                Description = dto.Description,
             };
         }
 
