@@ -44,6 +44,7 @@ internal static class ServiceRegistration
         services.AddScoped<ITokenService, TokenService>();
         services.AddScoped<IMeetingService, MeetingsService>();
         services.AddScoped<ILogisticProgressStatusService, LogisticProgressStatusService>();
+        services.AddScoped<ILogisticService, LogisticService>();
         services.AddMapster();
         services.AddScoped<ICountriesService, CountriesService>();
     }
