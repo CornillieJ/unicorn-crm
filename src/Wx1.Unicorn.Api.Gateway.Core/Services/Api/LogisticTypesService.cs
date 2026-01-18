@@ -43,6 +43,9 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Services.Api
                     "Invalid request model"
                 );
 
+            if (string.IsNullOrWhiteSpace(createRequestModel.Name))
+                return ResultModel<LogisticType>.Failure(ErrorType.Validation, "Name is required");
+
             if (await DoesEntityAlreadyExist(createRequestModel))
                 return ResultModel<LogisticType>.Failure(
                     ErrorType.Conflict,
@@ -71,6 +74,9 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Services.Api
                     ErrorType.Forbidden,
                     "Invalid request model"
                 );
+
+            if (string.IsNullOrWhiteSpace(updateRequestModel.Name))
+                return ResultModel<LogisticType>.Failure(ErrorType.Validation, "Name is required");
 
             if (await DoesEntityAlreadyExist(updateRequestModel))
                 return ResultModel<LogisticType>.Failure(
