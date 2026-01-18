@@ -3,6 +3,8 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
+#pragma warning disable CA1814 // Prefer jagged arrays over multidimensional
+
 namespace Wx1.Unicorn.Api.Gateway.Core.Migrations
 {
     /// <inheritdoc />
@@ -26,6 +28,105 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Migrations
             "TwoFactorEnabled",
             "UserName",
         };
+        private static readonly string[] columnsArray = new[]
+        {
+            "Id",
+            "ClassificationId",
+            "ClearanceId",
+            "CreatedAt",
+            "DeletedAt",
+            "UpdatedAt",
+        };
+        private static readonly string[] columnsArray0 = new[]
+        {
+            "Id",
+            "CreatedAt",
+            "DeletedAt",
+            "MeetingId",
+            "RelationId",
+            "UpdatedAt",
+        };
+        private static readonly string[] columnsArray1 = new[]
+        {
+            "Id",
+            "City",
+            "CreatedAt",
+            "DeletedAt",
+            "Latitude",
+            "Longitude",
+            "MeetingIds",
+            "Name",
+            "Number",
+            "PostalCode",
+            "Street",
+            "UpdatedAt",
+        };
+        private static readonly string[] columnsArray2 = new[]
+        {
+            "Id",
+            "CreatedAt",
+            "DeletedAt",
+            "Description",
+            "Name",
+            "UpdatedAt",
+        };
+        private static readonly string[] columnsArray3 = new[]
+        {
+            "Id",
+            "CreatedAt",
+            "DeletedAt",
+            "Name",
+            "UpdatedAt",
+        };
+        private static readonly string[] columnsArray4 = new[]
+        {
+            "Id",
+            "CreatedAt",
+            "DeletedAt",
+            "MeetingId",
+            "PersonId",
+            "PositionId",
+            "SeatNumber",
+            "UpdatedAt",
+        };
+        private static readonly string[] columnsArray5 = new[]
+        {
+            "Id",
+            "CreatedAt",
+            "DeletedAt",
+            "MeetingId",
+            "OrganisationId",
+            "UpdatedAt",
+        };
+        private static readonly string[] columnsArray6 = new[]
+        {
+            "Id",
+            "CreatedAt",
+            "DeletedAt",
+            "PersonId",
+            "ProjectId",
+            "UpdatedAt",
+        };
+        private static readonly string[] columnsArray7 = new[]
+        {
+            "Id",
+            "CreatedAt",
+            "DeletedAt",
+            "Description",
+            "EndDate",
+            "EndLocationId",
+            "ExtraInfo",
+            "LogisticSecurityLevelId",
+            "Price",
+            "ProgressStatusId",
+            "SecurityLevelId",
+            "ServiceId",
+            "StartDate",
+            "StartLocationId",
+            "TypeId",
+            "UpdatedAt",
+        };
+        private static readonly string[] columnsArray8 = new[] { "AttendeesId", "LogisticsId" };
 
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -472,6 +573,11 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Migrations
                         scale: 2,
                         nullable: false
                     ),
+                    Description = table.Column<string>(
+                        type: "nvarchar(500)",
+                        maxLength: 500,
+                        nullable: true
+                    ),
                     ExtraInfo = table.Column<string>(
                         type: "nvarchar(1000)",
                         maxLength: 1000,
@@ -587,12 +693,603 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Migrations
                     null,
                     "ADMIN@HOWEST.BE",
                     "ADMIN",
-                    "AQAAAAIAAYagAAAAEImlcEOsiu7MvCSBMIRD7DSsRNuRGggmKduk4JE4WmICTqV350bJxy2II+E3qp7vAg==",
+                    "AQAAAAIAAYagAAAAEL+xVimBgYFnxPQJLVyZzVWGB7e1IOPjxG2loGiPVGzcqG5pK0Ms6DIVRyacdnlGdw==",
                     null,
                     false,
                     "MQJ6FFIGKZG6HDXPLT2ZKZ7RY9AK1LMN",
                     false,
                     "admin",
+                }
+            );
+
+            migrationBuilder.InsertData(
+                schema: "Gateway",
+                table: "ClassificationClearances",
+                columns: columnsArray,
+                values: new object[,]
+                {
+                    {
+                        new Guid("91919191-9191-9191-9191-919191919101"),
+                        new Guid("92929292-9292-9292-9292-929292929201"),
+                        new Guid("33333333-3333-3333-3333-333333333001"),
+                        new DateTime(2026, 1, 18, 17, 49, 40, 374, DateTimeKind.Utc).AddTicks(3042),
+                        null,
+                        null,
+                    },
+                    {
+                        new Guid("91919191-9191-9191-9191-919191919102"),
+                        new Guid("92929292-9292-9292-9292-929292929202"),
+                        new Guid("33333333-3333-3333-3333-333333333002"),
+                        new DateTime(2026, 1, 18, 17, 49, 40, 374, DateTimeKind.Utc).AddTicks(3044),
+                        null,
+                        null,
+                    },
+                    {
+                        new Guid("91919191-9191-9191-9191-919191919103"),
+                        new Guid("92929292-9292-9292-9292-929292929203"),
+                        new Guid("33333333-3333-3333-3333-333333333003"),
+                        new DateTime(2026, 1, 18, 17, 49, 40, 374, DateTimeKind.Utc).AddTicks(3046),
+                        null,
+                        null,
+                    },
+                    {
+                        new Guid("91919191-9191-9191-9191-919191919104"),
+                        new Guid("92929292-9292-9292-9292-929292929204"),
+                        new Guid("33333333-3333-3333-3333-333333333004"),
+                        new DateTime(2026, 1, 18, 17, 49, 40, 374, DateTimeKind.Utc).AddTicks(3047),
+                        null,
+                        null,
+                    },
+                    {
+                        new Guid("91919191-9191-9191-9191-919191919105"),
+                        new Guid("92929292-9292-9292-9292-929292929205"),
+                        new Guid("33333333-3333-3333-3333-333333333005"),
+                        new DateTime(2026, 1, 18, 17, 49, 40, 374, DateTimeKind.Utc).AddTicks(3049),
+                        null,
+                        null,
+                    },
+                    {
+                        new Guid("91919191-9191-9191-9191-919191919106"),
+                        new Guid("92929292-9292-9292-9292-929292929206"),
+                        new Guid("33333333-3333-3333-3333-333333333006"),
+                        new DateTime(2026, 1, 18, 17, 49, 40, 374, DateTimeKind.Utc).AddTicks(3050),
+                        null,
+                        null,
+                    },
+                }
+            );
+
+            migrationBuilder.InsertData(
+                schema: "Gateway",
+                table: "Encounters",
+                columns: columnsArray0,
+                values: new object[,]
+                {
+                    {
+                        new Guid("12121212-1212-1212-1212-121212121201"),
+                        new DateTime(2026, 1, 18, 17, 49, 40, 374, DateTimeKind.Utc).AddTicks(3053),
+                        null,
+                        new Guid("ffffffff-9999-9999-9999-999999999001"),
+                        new Guid("13131313-1313-1313-1313-131313131301"),
+                        null,
+                    },
+                    {
+                        new Guid("12121212-1212-1212-1212-121212121202"),
+                        new DateTime(2026, 1, 18, 17, 49, 40, 374, DateTimeKind.Utc).AddTicks(3055),
+                        null,
+                        new Guid("ffffffff-9999-9999-9999-999999999002"),
+                        new Guid("13131313-1313-1313-1313-131313131302"),
+                        null,
+                    },
+                }
+            );
+
+            migrationBuilder.InsertData(
+                schema: "Gateway",
+                table: "Locations",
+                columns: columnsArray1,
+                values: new object[,]
+                {
+                    {
+                        new Guid("10101010-1010-1010-1010-101010101001"),
+                        "Brussels",
+                        new DateTime(2026, 1, 18, 17, 49, 40, 374, DateTimeKind.Utc).AddTicks(2944),
+                        null,
+                        50.850299999999997,
+                        4.3517000000000001,
+                        "[]",
+                        "Radisson Collection Grand Place Brussels",
+                        "47",
+                        "1000",
+                        "Wolvengrracht",
+                        null,
+                    },
+                    {
+                        new Guid("10101010-1010-1010-1010-101010101002"),
+                        "Brussels",
+                        new DateTime(2026, 1, 18, 17, 49, 40, 374, DateTimeKind.Utc).AddTicks(2946),
+                        null,
+                        50.850299999999997,
+                        4.3517000000000001,
+                        "[]",
+                        "Hotel Le Plaza Brussels",
+                        "118",
+                        "1000",
+                        "Adolphe Maxlaan",
+                        null,
+                    },
+                    {
+                        new Guid("10101010-1010-1010-1010-101010101003"),
+                        "Roeselare",
+                        new DateTime(2026, 1, 18, 17, 49, 40, 374, DateTimeKind.Utc).AddTicks(2948),
+                        null,
+                        50.865499999999997,
+                        3.1305999999999998,
+                        "[]",
+                        "Boury Roeselare",
+                        "300",
+                        "8800",
+                        "Rumbeeksesteenweg",
+                        null,
+                    },
+                    {
+                        new Guid("10101010-1010-1010-1010-101010101004"),
+                        "Zaventem",
+                        new DateTime(2026, 1, 18, 17, 49, 40, 374, DateTimeKind.Utc).AddTicks(2950),
+                        null,
+                        50.901400000000002,
+                        4.4843000000000002,
+                        "[]",
+                        "Brussels Airport",
+                        "1",
+                        "1930",
+                        "Avenue de l'Aéroport",
+                        null,
+                    },
+                    {
+                        new Guid("10101010-1010-1010-1010-101010101005"),
+                        "Brussels",
+                        new DateTime(2026, 1, 18, 17, 49, 40, 374, DateTimeKind.Utc).AddTicks(2951),
+                        null,
+                        50.8949,
+                        4.3403999999999998,
+                        "[]",
+                        "Atomium",
+                        "1",
+                        "1020",
+                        "Atomiumplein",
+                        null,
+                    },
+                }
+            );
+
+            migrationBuilder.InsertData(
+                schema: "Gateway",
+                table: "LogisticSecurityLevels",
+                columns: columnsArray2,
+                values: new object[,]
+                {
+                    {
+                        new Guid("40404040-4040-4040-4040-404040404001"),
+                        new DateTime(2026, 1, 18, 17, 49, 40, 374, DateTimeKind.Utc).AddTicks(2967),
+                        null,
+                        "Standaard logistiek zonder speciale beveiligingsmaatregelen",
+                        "Geen beveiliging",
+                        null,
+                    },
+                    {
+                        new Guid("40404040-4040-4040-4040-404040404002"),
+                        new DateTime(2026, 1, 18, 17, 49, 40, 374, DateTimeKind.Utc).AddTicks(2968),
+                        null,
+                        "Algemene veiligheidscontroles en standaard protocollen",
+                        "Basis beveiliging",
+                        null,
+                    },
+                    {
+                        new Guid("40404040-4040-4040-4040-404040404003"),
+                        new DateTime(2026, 1, 18, 17, 49, 40, 374, DateTimeKind.Utc).AddTicks(2969),
+                        null,
+                        "Politiebegeleiding tijdens transport",
+                        "Politie escorte",
+                        null,
+                    },
+                    {
+                        new Guid("40404040-4040-4040-4040-404040404004"),
+                        new DateTime(2026, 1, 18, 17, 49, 40, 374, DateTimeKind.Utc).AddTicks(3019),
+                        null,
+                        "Militaire escort en beveiligingspersoneel",
+                        "Militaire beveiliging",
+                        null,
+                    },
+                    {
+                        new Guid("40404040-4040-4040-4040-404040404005"),
+                        new DateTime(2026, 1, 18, 17, 49, 40, 374, DateTimeKind.Utc).AddTicks(3020),
+                        null,
+                        "Inzet van speciale beveiligingseenheden voor hoogrisico transport",
+                        "Speciale eenheden",
+                        null,
+                    },
+                    {
+                        new Guid("40404040-4040-4040-4040-404040404006"),
+                        new DateTime(2026, 1, 18, 17, 49, 40, 374, DateTimeKind.Utc).AddTicks(3021),
+                        null,
+                        "Onopvallend transport met vermomde voertuigen en personeel",
+                        "Covert transport",
+                        null,
+                    },
+                }
+            );
+
+            migrationBuilder.InsertData(
+                schema: "Gateway",
+                table: "LogisticTypes",
+                columns: columnsArray3,
+                values: new object[,]
+                {
+                    {
+                        new Guid("20202020-2020-2020-2020-202020202001"),
+                        new DateTime(2026, 1, 18, 17, 49, 40, 374, DateTimeKind.Utc).AddTicks(2953),
+                        null,
+                        "Transport",
+                        null,
+                    },
+                    {
+                        new Guid("20202020-2020-2020-2020-202020202002"),
+                        new DateTime(2026, 1, 18, 17, 49, 40, 374, DateTimeKind.Utc).AddTicks(2954),
+                        null,
+                        "Accommodatie",
+                        null,
+                    },
+                    {
+                        new Guid("20202020-2020-2020-2020-202020202003"),
+                        new DateTime(2026, 1, 18, 17, 49, 40, 374, DateTimeKind.Utc).AddTicks(2955),
+                        null,
+                        "Catering",
+                        null,
+                    },
+                    {
+                        new Guid("20202020-2020-2020-2020-202020202004"),
+                        new DateTime(2026, 1, 18, 17, 49, 40, 374, DateTimeKind.Utc).AddTicks(2956),
+                        null,
+                        "Beveiliging",
+                        null,
+                    },
+                }
+            );
+
+            migrationBuilder.InsertData(
+                schema: "Gateway",
+                table: "LogisticsProgressStatuses",
+                columns: columnsArray2,
+                values: new object[,]
+                {
+                    {
+                        new Guid("30303030-3030-3030-3030-303030303001"),
+                        new DateTime(2026, 1, 18, 17, 49, 40, 374, DateTimeKind.Utc).AddTicks(2959),
+                        null,
+                        "Logistiek moet nog gepland worden",
+                        "Te plannen",
+                        null,
+                    },
+                    {
+                        new Guid("30303030-3030-3030-3030-303030303002"),
+                        new DateTime(2026, 1, 18, 17, 49, 40, 374, DateTimeKind.Utc).AddTicks(2960),
+                        null,
+                        "Logistiek is gepland",
+                        "Gepland",
+                        null,
+                    },
+                    {
+                        new Guid("30303030-3030-3030-3030-303030303003"),
+                        new DateTime(2026, 1, 18, 17, 49, 40, 374, DateTimeKind.Utc).AddTicks(2961),
+                        null,
+                        "Logistiek wordt voorbereid",
+                        "In voorbereiding",
+                        null,
+                    },
+                    {
+                        new Guid("30303030-3030-3030-3030-303030303004"),
+                        new DateTime(2026, 1, 18, 17, 49, 40, 374, DateTimeKind.Utc).AddTicks(2962),
+                        null,
+                        "Logistiek is klaar voor uitvoering",
+                        "Klaar",
+                        null,
+                    },
+                    {
+                        new Guid("30303030-3030-3030-3030-303030303005"),
+                        new DateTime(2026, 1, 18, 17, 49, 40, 374, DateTimeKind.Utc).AddTicks(2963),
+                        null,
+                        "Logistiek is momenteel actief",
+                        "Lopend",
+                        null,
+                    },
+                    {
+                        new Guid("30303030-3030-3030-3030-303030303006"),
+                        new DateTime(2026, 1, 18, 17, 49, 40, 374, DateTimeKind.Utc).AddTicks(2964),
+                        null,
+                        "Logistiek is afgerond",
+                        "Voltooid",
+                        null,
+                    },
+                    {
+                        new Guid("30303030-3030-3030-3030-303030303007"),
+                        new DateTime(2026, 1, 18, 17, 49, 40, 374, DateTimeKind.Utc).AddTicks(2965),
+                        null,
+                        "Logistiek is geannuleerd",
+                        "Geannuleerd",
+                        null,
+                    },
+                }
+            );
+
+            migrationBuilder.InsertData(
+                schema: "Gateway",
+                table: "MeetingAttendees",
+                columns: columnsArray4,
+                values: new object[,]
+                {
+                    {
+                        new Guid("50505050-5050-5050-5050-505050505001"),
+                        new DateTime(2026, 1, 18, 17, 49, 40, 374, DateTimeKind.Utc).AddTicks(3024),
+                        null,
+                        new Guid("ffffffff-9999-9999-9999-999999999001"),
+                        new Guid("cccccccc-cccc-cccc-cccc-cccccccccc01"),
+                        new Guid("88888888-8888-8888-8888-888888888001"),
+                        1,
+                        null,
+                    },
+                    {
+                        new Guid("50505050-5050-5050-5050-505050505002"),
+                        new DateTime(2026, 1, 18, 17, 49, 40, 374, DateTimeKind.Utc).AddTicks(3026),
+                        null,
+                        new Guid("ffffffff-9999-9999-9999-999999999001"),
+                        new Guid("cccccccc-cccc-cccc-cccc-cccccccccc02"),
+                        new Guid("88888888-8888-8888-8888-888888888002"),
+                        2,
+                        null,
+                    },
+                    {
+                        new Guid("50505050-5050-5050-5050-505050505003"),
+                        new DateTime(2026, 1, 18, 17, 49, 40, 374, DateTimeKind.Utc).AddTicks(3028),
+                        null,
+                        new Guid("ffffffff-9999-9999-9999-999999999002"),
+                        new Guid("cccccccc-cccc-cccc-cccc-cccccccccc03"),
+                        new Guid("88888888-8888-8888-8888-888888888003"),
+                        3,
+                        null,
+                    },
+                }
+            );
+
+            migrationBuilder.InsertData(
+                schema: "Gateway",
+                table: "MeetingHosts",
+                columns: columnsArray5,
+                values: new object[,]
+                {
+                    {
+                        new Guid("70707070-7070-7070-7070-707070707001"),
+                        new DateTime(2026, 1, 18, 17, 49, 40, 374, DateTimeKind.Utc).AddTicks(3032),
+                        null,
+                        new Guid("ffffffff-9999-9999-9999-999999999001"),
+                        new Guid("99999999-9999-9999-9999-999999999001"),
+                        null,
+                    },
+                    {
+                        new Guid("70707070-7070-7070-7070-707070707002"),
+                        new DateTime(2026, 1, 18, 17, 49, 40, 374, DateTimeKind.Utc).AddTicks(3034),
+                        null,
+                        new Guid("ffffffff-9999-9999-9999-999999999002"),
+                        new Guid("99999999-9999-9999-9999-999999999004"),
+                        null,
+                    },
+                }
+            );
+
+            migrationBuilder.InsertData(
+                schema: "Gateway",
+                table: "PersonProjects",
+                columns: columnsArray6,
+                values: new object[,]
+                {
+                    {
+                        new Guid("80808080-8080-8080-8080-808080808001"),
+                        new DateTime(2026, 1, 18, 17, 49, 40, 374, DateTimeKind.Utc).AddTicks(3037),
+                        null,
+                        new Guid("cccccccc-cccc-cccc-cccc-cccccccccc01"),
+                        new Guid("dddddddd-7777-7777-7777-777777777001"),
+                        null,
+                    },
+                    {
+                        new Guid("80808080-8080-8080-8080-808080808002"),
+                        new DateTime(2026, 1, 18, 17, 49, 40, 374, DateTimeKind.Utc).AddTicks(3038),
+                        null,
+                        new Guid("cccccccc-cccc-cccc-cccc-cccccccccc02"),
+                        new Guid("dddddddd-7777-7777-7777-777777777001"),
+                        null,
+                    },
+                    {
+                        new Guid("80808080-8080-8080-8080-808080808003"),
+                        new DateTime(2026, 1, 18, 17, 49, 40, 374, DateTimeKind.Utc).AddTicks(3040),
+                        null,
+                        new Guid("cccccccc-cccc-cccc-cccc-cccccccccc03"),
+                        new Guid("dddddddd-7777-7777-7777-777777777002"),
+                        null,
+                    },
+                }
+            );
+
+            migrationBuilder.InsertData(
+                schema: "Gateway",
+                table: "Logistics",
+                columns: columnsArray7,
+                values: new object[,]
+                {
+                    {
+                        new Guid("14141414-1414-1414-1414-141414141401"),
+                        new DateTime(2026, 1, 18, 17, 49, 40, 374, DateTimeKind.Utc).AddTicks(3092),
+                        null,
+                        "VIP transport met beveiliging",
+                        new DateTime(2026, 1, 20, 18, 49, 40, 374, DateTimeKind.Local).AddTicks(
+                            3085
+                        ),
+                        new Guid("10101010-1010-1010-1010-101010101003"),
+                        "Vereist politie escorte en beveiligde voertuig. Contacteer 24u voor vertrek.",
+                        null,
+                        250.00m,
+                        new Guid("30303030-3030-3030-3030-303030303002"),
+                        new Guid("40404040-4040-4040-4040-404040404003"),
+                        new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaa003"),
+                        new DateTime(2026, 1, 19, 18, 49, 40, 374, DateTimeKind.Local).AddTicks(
+                            3058
+                        ),
+                        new Guid("10101010-1010-1010-1010-101010101001"),
+                        new Guid("20202020-2020-2020-2020-202020202001"),
+                        null,
+                    },
+                    {
+                        new Guid("14141414-1414-1414-1414-141414141402"),
+                        new DateTime(2026, 1, 18, 17, 49, 40, 374, DateTimeKind.Utc).AddTicks(3098),
+                        null,
+                        "Executive suite met ontbijt en beveiliging",
+                        new DateTime(2026, 1, 23, 18, 49, 40, 374, DateTimeKind.Local).AddTicks(
+                            3094
+                        ),
+                        new Guid("10101010-1010-1010-1010-101010101002"),
+                        "Speciale eenheden beveiliging 24/7. Suite op top verdiep met panoramisch uitzicht.",
+                        null,
+                        1200.00m,
+                        new Guid("30303030-3030-3030-3030-303030303001"),
+                        new Guid("40404040-4040-4040-4040-404040404005"),
+                        new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaa001"),
+                        new DateTime(2026, 1, 21, 18, 49, 40, 374, DateTimeKind.Local).AddTicks(
+                            3093
+                        ),
+                        new Guid("10101010-1010-1010-1010-101010101002"),
+                        new Guid("20202020-2020-2020-2020-202020202002"),
+                        null,
+                    },
+                    {
+                        new Guid("14141414-1414-1414-1414-141414141403"),
+                        new DateTime(2026, 1, 18, 17, 49, 40, 374, DateTimeKind.Utc).AddTicks(3103),
+                        null,
+                        "Lunch meeting voor 4 personen in exclusief restaurant",
+                        new DateTime(2026, 1, 20, 18, 49, 40, 374, DateTimeKind.Local).AddTicks(
+                            3100
+                        ),
+                        new Guid("10101010-1010-1010-1010-101010101003"),
+                        "Menu al geselecteerd. Dieetwensen: 1 vegetarisch, 1 glutenvrij. Reservering onder naam 'Project Unicorn'.",
+                        null,
+                        350.00m,
+                        new Guid("30303030-3030-3030-3030-303030303004"),
+                        new Guid("40404040-4040-4040-4040-404040404002"),
+                        new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaa004"),
+                        new DateTime(2026, 1, 20, 18, 49, 40, 374, DateTimeKind.Local).AddTicks(
+                            3099
+                        ),
+                        new Guid("10101010-1010-1010-1010-101010101003"),
+                        new Guid("20202020-2020-2020-2020-202020202003"),
+                        null,
+                    },
+                    {
+                        new Guid("14141414-1414-1414-1414-141414141404"),
+                        new DateTime(2026, 1, 18, 17, 49, 40, 374, DateTimeKind.Utc).AddTicks(3109),
+                        null,
+                        "Pickup van Brussels Airport met beveiligde transport",
+                        new DateTime(2026, 1, 22, 18, 49, 40, 374, DateTimeKind.Local).AddTicks(
+                            3105
+                        ),
+                        new Guid("10101010-1010-1010-1010-101010101001"),
+                        "Vlucht BA847 om 14:30. Chauffeur wacht bij aankomsthal met naambord. Bagage limiet: 2 koffers per persoon.",
+                        null,
+                        180.00m,
+                        new Guid("30303030-3030-3030-3030-303030303002"),
+                        new Guid("40404040-4040-4040-4040-404040404003"),
+                        new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaa003"),
+                        new DateTime(2026, 1, 22, 18, 49, 40, 374, DateTimeKind.Local).AddTicks(
+                            3104
+                        ),
+                        new Guid("10101010-1010-1010-1010-101010101004"),
+                        new Guid("20202020-2020-2020-2020-202020202001"),
+                        null,
+                    },
+                    {
+                        new Guid("14141414-1414-1414-1414-141414141405"),
+                        new DateTime(2026, 1, 18, 17, 49, 40, 374, DateTimeKind.Utc).AddTicks(3114),
+                        null,
+                        "tour door Brussel met professionele gids",
+                        new DateTime(2026, 1, 23, 18, 49, 40, 374, DateTimeKind.Local).AddTicks(
+                            3110
+                        ),
+                        new Guid("10101010-1010-1010-1010-101010101001"),
+                        "Gids spreekt Engels en Nederlands. Tour duurt 3 uur. Focus op historische centrum en EU instellingen.",
+                        null,
+                        450.00m,
+                        new Guid("30303030-3030-3030-3030-303030303004"),
+                        new Guid("40404040-4040-4040-4040-404040404002"),
+                        new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaa002"),
+                        new DateTime(2026, 1, 23, 18, 49, 40, 374, DateTimeKind.Local).AddTicks(
+                            3109
+                        ),
+                        new Guid("10101010-1010-1010-1010-101010101001"),
+                        new Guid("20202020-2020-2020-2020-202020202004"),
+                        null,
+                    },
+                    {
+                        new Guid("14141414-1414-1414-1414-141414141406"),
+                        new DateTime(2026, 1, 18, 17, 49, 40, 374, DateTimeKind.Utc).AddTicks(3119),
+                        null,
+                        "Bezoek aan Atomium met skip-the-line tickets",
+                        new DateTime(2026, 1, 24, 18, 49, 40, 374, DateTimeKind.Local).AddTicks(
+                            3116
+                        ),
+                        new Guid("10101010-1010-1010-1010-101010101005"),
+                        "Tickets reeds aangekocht. Ontmoetingspunt: ingang Atomium om 10:00. Duur bezoek: 2 uur.",
+                        null,
+                        85.00m,
+                        new Guid("30303030-3030-3030-3030-303030303004"),
+                        new Guid("40404040-4040-4040-4040-404040404001"),
+                        new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaa004"),
+                        new DateTime(2026, 1, 24, 18, 49, 40, 374, DateTimeKind.Local).AddTicks(
+                            3115
+                        ),
+                        new Guid("10101010-1010-1010-1010-101010101001"),
+                        new Guid("20202020-2020-2020-2020-202020202003"),
+                        null,
+                    },
+                }
+            );
+
+            migrationBuilder.InsertData(
+                schema: "Gateway",
+                table: "LogisticMeetingAttendee",
+                columns: columnsArray8,
+                values: new object[,]
+                {
+                    {
+                        new Guid("50505050-5050-5050-5050-505050505001"),
+                        new Guid("14141414-1414-1414-1414-141414141401"),
+                    },
+                    {
+                        new Guid("50505050-5050-5050-5050-505050505001"),
+                        new Guid("14141414-1414-1414-1414-141414141404"),
+                    },
+                    {
+                        new Guid("50505050-5050-5050-5050-505050505002"),
+                        new Guid("14141414-1414-1414-1414-141414141402"),
+                    },
+                    {
+                        new Guid("50505050-5050-5050-5050-505050505002"),
+                        new Guid("14141414-1414-1414-1414-141414141405"),
+                    },
+                    {
+                        new Guid("50505050-5050-5050-5050-505050505003"),
+                        new Guid("14141414-1414-1414-1414-141414141403"),
+                    },
+                    {
+                        new Guid("50505050-5050-5050-5050-505050505003"),
+                        new Guid("14141414-1414-1414-1414-141414141406"),
+                    },
                 }
             );
 

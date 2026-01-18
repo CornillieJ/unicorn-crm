@@ -9,5 +9,6 @@ namespace Wx1.Unicorn.Api.Gateway.Core.Services.Interfaces
         Task<ResultModel<IEnumerable<MeetingDto>>> GetMeetingsInDepartment(
             DepartmentRequestModel department
         );
+        Task<ResultModel<IEnumerable<MeetingDto>>> GetHostedMeetings(Guid countryId);
     }
 }
