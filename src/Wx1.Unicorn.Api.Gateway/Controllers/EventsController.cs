@@ -19,9 +19,9 @@ namespace Wx1.Unicorn.Api.Gateway.Controllers
             _peopleService = peopleService;
         }
 
-        [HttpGet("{id:guid}/project")]
+        [HttpGet("{id:guid}/Project")]
         public async Task<IActionResult> GetProjectByEventId(Guid id) =>
-            await GetSubEndpoint<ProjectDto>(id, "project");
+            await GetSubEndpoint<ProjectDto>(id, "Project");
 
         [HttpGet("{id:guid}/People")]
         public async Task<IActionResult> GetPeopleWithEvent(Guid id)
