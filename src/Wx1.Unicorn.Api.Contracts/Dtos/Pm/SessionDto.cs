@@ -7,8 +7,8 @@ public class SessionDto : IDto
     public Guid Id { get; set; }
     public string Name { get; set; }
     public string Description { get; set; }
-    public DateTime StartDate { get; set; }
-    public DateTime EndDate { get; set; }
+    public DateTime StartDateTime { get; set; }
+    public DateTime EndDateTime { get; set; }
 
     [SwaggerIgnore]
     public SessionTypeDto SessionType { get; set; }

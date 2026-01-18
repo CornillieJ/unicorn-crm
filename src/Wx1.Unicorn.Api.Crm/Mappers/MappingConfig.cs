@@ -56,7 +56,7 @@ public static class MappingConfig
 
         TypeAdapterConfig<Person, PersonDto>
             .NewConfig()
-            .MaxDepth(2)
+            .MaxDepth(3)
             .Map(dest => dest.DepartmentId, src => src.DepartmentId ?? Guid.Empty)
             .Map(dest => dest.CountryId, src => src.CountryId ?? Guid.Empty)
             .Map(dest => dest.ClearanceLevelId, src => src.ClearanceLevelId ?? Guid.Empty);
