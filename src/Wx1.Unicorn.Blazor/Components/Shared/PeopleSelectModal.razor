@@ -1,0 +1,120 @@
+@using Wx1.Unicorn.Blazor.Models.Crm
+
+<Modal IsOpen="IsOpen"
+       IsOpenChanged="OnModalClosed"
+       Title="@Title"
+       Icon="@Icon"
+       ShowButtons="false"
+       IsLarge="true">
+    <div class="mb-3">
+        <label class="form-label text-primary">Zoek persoon</label>
+        <input type="text" class="form-control" @bind="searchText" @bind:event="oninput"
+               placeholder="Zoek op naam..."
+               style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);"/>
+    </div>
+
+    @if (IsLoading)
+    {
+        <div class="text-center py-4">
+            <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Personen laden...</span>
+            </div>
+            <p class="mt-2"><em>Personen laden...</em></p>
+        </div>
+    }
+    else if (FilteredPeople?.Any() == true)
+    {
+        <div class="list-group" style="max-height: 400px; overflow-y: auto;">
+            @foreach (var person in FilteredPeople)
+            {
+                <div class="list-group-item d-flex justify-content-between align-items-center"
+                     style="background: var(--mi-darker); color: var(--mi-text); border-color: var(--mi-primary);">
+                    <div class="d-flex align-items-center flex-grow-1"
+                         style="cursor: pointer;"
+                         @onclick="() => SelectPerson(person)">
+                        <div class="bg-dark rounded-circle d-inline-flex align-items-center justify-content-center me-3"
+                             style="width: 40px; height: 40px; border: 1px solid var(--mi-primary);">
+                            <i class="bi bi-person-fill text-primary"></i>
+                        </div>
+                        <div>
+                            <h6 class="mb-0">@person.FirstName @person.LastName</h6>
+                            @if (!string.IsNullOrEmpty(person.Email))
+                            {
+                                <small class="text-muted">@person.Email</small>
+                            }
+                        </div>
+                    </div>
+                    @if (selectedPerson?.Id == person.Id)
+                    {
+                        <button type="button" class="btn btn-primary btn-sm ms-2"
+                                @onclick="ConfirmSelection">
+                            <i class="bi bi-plus-circle me-1"></i>@ConfirmButtonText
+                        </button>
+                    }
+                    else
+                    {
+                        <i class="bi bi-chevron-right text-muted"></i>
+                    }
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="text-center py-4">
+            <i class="bi bi-search display-4 text-muted"></i>
+            <p class="text-muted mt-2">Geen personen gevonden</p>
+        </div>
+    }
+</Modal>
+
+@code {
+    [Parameter] public bool IsOpen { get; set; }
+    [Parameter] public EventCallback<bool> IsOpenChanged { get; set; }
+    
+    [Parameter] public string Title { get; set; } = "Persoon Selecteren";
+    [Parameter] public string Icon { get; set; } = "bi bi-people-fill";
+    [Parameter] public string ConfirmButtonText { get; set; } = "Selecteren";
+    
+    [Parameter] public List<PersonModel>? People { get; set; }
+    [Parameter] public IEnumerable<Guid>? ExcludedPersonIds { get; set; }
+    [Parameter] public bool IsLoading { get; set; }
+    
+    [Parameter] public EventCallback<PersonModel> OnPersonConfirmed { get; set; }
+
+    private string searchText = "";
+    private PersonModel? selectedPerson;
+
+    private IEnumerable<PersonModel> FilteredPeople =>
+        People?.Where(p =>
+            (ExcludedPersonIds == null || !ExcludedPersonIds.Contains(p.Id)) &&
+            (string.IsNullOrWhiteSpace(searchText) ||
+             $"{p.FirstName} {p.LastName}".Contains(searchText, StringComparison.OrdinalIgnoreCase)))
+        ?? Enumerable.Empty<PersonModel>();
+
+    private void SelectPerson(PersonModel person)
+    {
+        selectedPerson = selectedPerson?.Id == person.Id ? null : person;
+    }
+
+    private async Task OnModalClosed(bool isOpen)
+    {
+        if (!isOpen)
+        {
+            selectedPerson = null;
+            searchText = "";
+        }
+        await IsOpenChanged.InvokeAsync(isOpen);
+    }
+
+    private async Task ConfirmSelection()
+    {
+        if (selectedPerson != null)
+        {
+            await OnPersonConfirmed.InvokeAsync(selectedPerson);
+            selectedPerson = null;
+            searchText = "";
+            await IsOpenChanged.InvokeAsync(false);
+        }
+    }
+}

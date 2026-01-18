@@ -7,5 +7,6 @@ public class LogisticProgressStatusGwDto : IDto
     public string Name { get; set; }
     public string Description { get; set; }
 
+    [SwaggerIgnore]
     public IEnumerable<Guid> LogisticsIds { get; set; }
 }

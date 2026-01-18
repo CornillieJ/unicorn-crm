@@ -27,7 +27,7 @@ public class Person : BaseEntity
     public string Website { get; set; }
 
     // Navigation props
-    public Department Department { get; set; }
+    public Department? Department { get; set; }
     public Country Country { get; set; }
     public ClearanceLevel ClearanceLevel { get; set; }
     public ICollection<Relation> Relations =>
