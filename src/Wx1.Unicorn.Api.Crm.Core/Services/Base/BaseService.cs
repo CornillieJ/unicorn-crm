@@ -33,7 +33,7 @@ public class BaseService<T> : BaseServiceBareBones<T>
     {
         return await ServiceHelper.TryAsync<T>(async () =>
         {
-            return await IncludePropertiesForSome(DbSet).FirstOrDefaultAsync(x => x.Id == id);
+            return await IncludePropertiesForOne(DbSet).FirstOrDefaultAsync(x => x.Id == id);
         });
     }
 
@@ -48,7 +48,7 @@ public class BaseService<T> : BaseServiceBareBones<T>
             return ResultModel<IEnumerable<T>>.Failure(ErrorType.Validation, "Invalid ids");
 
         return await ServiceHelper.TryAsync<IEnumerable<T>>(async () =>
-            await IncludePropertiesForOne(DbSet).Where(t => ids.Contains(t.Id)).ToListAsync()
+            await IncludePropertiesForSome(DbSet).Where(t => ids.Contains(t.Id)).ToListAsync()
         );
     }
 
